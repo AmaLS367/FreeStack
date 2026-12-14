@@ -11,11 +11,179 @@ const BUDGETS = {
   maxSingleLogoBytes: 5120,
 };
 
+// P0-9b: budgets for the Cloudflare Pages build (dist-pages/).
+const PAGES_BUDGETS = {
+  maxFirstLoadJsGzipKB: 150,
+  maxCssGzipKB: 40,
+  maxSingleChunkGzipKB: 250,
+  maxRouteHtmlGzipKB: 25,
+  maxDetailBucketGzipKB: 100,
+  // Interim guard until catalog-index sharding lands (P0-9a follow-up):
+  // the single index file must not grow unbounded.
+  maxCatalogIndexRawMB: 12,
+};
+
 function gzipSizeKB(buf: Buffer): number {
   return Number((zlib.gzipSync(buf, { level: 9 }).byteLength / 1024).toFixed(2));
 }
 
+function walkFiles(dir: string, predicate: (file: string) => boolean): string[] {
+  const out: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkFiles(full, predicate));
+    else if (predicate(entry.name)) out.push(full);
+  }
+  return out;
+}
+
+function runPagesCheck() {
+  const distPagesDir = path.resolve(process.cwd(), 'dist-pages');
+  const assetsDir = path.join(distPagesDir, 'assets');
+  const indexHtmlPath = path.join(distPagesDir, 'index.html');
+
+  if (!fs.existsSync(indexHtmlPath) || !fs.existsSync(assetsDir)) {
+    console.error('[perf:check --pages] dist-pages/ not found. Run `npm run build:pages` first.');
+    process.exit(1);
+  }
+
+  const failures: string[] = [];
+  const indexHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
+  const assetFiles = fs
+    .readdirSync(assetsDir)
+    .filter(
+      (f) =>
+        !f.endsWith('.gz') &&
+        !f.endsWith('.br') &&
+        fs.statSync(path.join(assetsDir, f)).isFile()
+    );
+
+  let totalCssGzipKB = 0;
+  let maxChunkName = '';
+  let maxChunkGzipKB = 0;
+  for (const file of assetFiles) {
+    if (!(file.endsWith('.js') || file.endsWith('.css'))) continue;
+    const gzKB = gzipSizeKB(fs.readFileSync(path.join(assetsDir, file)));
+    if (file.endsWith('.css')) totalCssGzipKB += gzKB;
+    if (gzKB > maxChunkGzipKB) {
+      maxChunkGzipKB = gzKB;
+      maxChunkName = file;
+    }
+    if (gzKB > PAGES_BUDGETS.maxSingleChunkGzipKB) {
+      failures.push(
+        `Chunk ${file} (${gzKB} KB gzip) exceeds single-chunk budget (${PAGES_BUDGETS.maxSingleChunkGzipKB} KB gzip)`
+      );
+    }
+  }
+  totalCssGzipKB = Number(totalCssGzipKB.toFixed(2));
+
+  const uniqueInitialJs = Array.from(
+    new Set(
+      Array.from(indexHtml.matchAll(/(?:src|href)="\/assets\/([^"]+\.js)"/g)).map((m) => m[1])
+    )
+  );
+  let firstLoadJsGzipKB = 0;
+  for (const jsFile of uniqueInitialJs) {
+    const p = path.join(assetsDir, jsFile);
+    if (fs.existsSync(p)) firstLoadJsGzipKB += gzipSizeKB(fs.readFileSync(p));
+  }
+  firstLoadJsGzipKB = Number(firstLoadJsGzipKB.toFixed(2));
+
+  if (firstLoadJsGzipKB > PAGES_BUDGETS.maxFirstLoadJsGzipKB) {
+    failures.push(
+      `Entry JS (${firstLoadJsGzipKB} KB gzip) exceeds budget (${PAGES_BUDGETS.maxFirstLoadJsGzipKB} KB gzip)`
+    );
+  }
+  if (totalCssGzipKB > PAGES_BUDGETS.maxCssGzipKB) {
+    failures.push(
+      `Total CSS (${totalCssGzipKB} KB gzip) exceeds budget (${PAGES_BUDGETS.maxCssGzipKB} KB gzip)`
+    );
+  }
+
+  // Per-route HTML (pre-rendered pages incl. inline route bootstrap)
+  const htmlFiles = walkFiles(distPagesDir, (f) => f.endsWith('.html'));
+  let largestHtml = { file: '', gzKB: 0 };
+  let overHtmlBudget = 0;
+  for (const file of htmlFiles) {
+    const gzKB = gzipSizeKB(fs.readFileSync(file));
+    if (gzKB > largestHtml.gzKB) {
+      largestHtml = { file: path.relative(distPagesDir, file), gzKB };
+    }
+    if (gzKB > PAGES_BUDGETS.maxRouteHtmlGzipKB) overHtmlBudget += 1;
+  }
+  if (overHtmlBudget > 0) {
+    failures.push(
+      `${overHtmlBudget} route HTML file(s) exceed ${PAGES_BUDGETS.maxRouteHtmlGzipKB} KB gzip (largest: ${largestHtml.file} at ${largestHtml.gzKB} KB)`
+    );
+  }
+
+  // Detail buckets + catalog index
+  const detailsDir = path.join(distPagesDir, '_data', 'details');
+  let maxBucketGzipKB = 0;
+  let maxBucketName = '';
+  if (fs.existsSync(detailsDir)) {
+    for (const file of fs.readdirSync(detailsDir).filter((f) => f.endsWith('.json'))) {
+      const gzKB = gzipSizeKB(fs.readFileSync(path.join(detailsDir, file)));
+      if (gzKB > maxBucketGzipKB) {
+        maxBucketGzipKB = gzKB;
+        maxBucketName = file;
+      }
+      if (gzKB > PAGES_BUDGETS.maxDetailBucketGzipKB) {
+        failures.push(
+          `Detail bucket ${file} (${gzKB} KB gzip) exceeds budget (${PAGES_BUDGETS.maxDetailBucketGzipKB} KB gzip)`
+        );
+      }
+    }
+  }
+  const catalogIndexPath = path.join(distPagesDir, '_data', 'catalog-index.json');
+  let catalogRawMB = 0;
+  let catalogGzipKB = 0;
+  if (fs.existsSync(catalogIndexPath)) {
+    const buf = fs.readFileSync(catalogIndexPath);
+    catalogRawMB = Number((buf.byteLength / 1048576).toFixed(2));
+    catalogGzipKB = gzipSizeKB(buf);
+    if (catalogRawMB > PAGES_BUDGETS.maxCatalogIndexRawMB) {
+      failures.push(
+        `catalog-index.json (${catalogRawMB} MB raw) exceeds interim guard (${PAGES_BUDGETS.maxCatalogIndexRawMB} MB) — shard the index (P0-9a follow-up)`
+      );
+    }
+  } else {
+    failures.push('catalog-index.json missing from dist-pages/_data/');
+  }
+
+  console.log('=== FreeStack Pages Performance Budget Check (dist-pages) ===');
+  console.log(
+    `  Entry JS (gzip):        ${firstLoadJsGzipKB} KB / ${PAGES_BUDGETS.maxFirstLoadJsGzipKB} KB`
+  );
+  console.log(
+    `  Total CSS (gzip):       ${totalCssGzipKB} KB / ${PAGES_BUDGETS.maxCssGzipKB} KB`
+  );
+  console.log(
+    `  Largest Chunk (gzip):   ${maxChunkGzipKB} KB (${maxChunkName}) / ${PAGES_BUDGETS.maxSingleChunkGzipKB} KB`
+  );
+  console.log(
+    `  Largest Route HTML:     ${largestHtml.gzKB} KB gzip (${largestHtml.file}) / ${PAGES_BUDGETS.maxRouteHtmlGzipKB} KB (${htmlFiles.length} files, ${overHtmlBudget} over)`
+  );
+  console.log(
+    `  Largest Detail Bucket:  ${maxBucketGzipKB} KB gzip (${maxBucketName}) / ${PAGES_BUDGETS.maxDetailBucketGzipKB} KB`
+  );
+  console.log(
+    `  catalog-index.json:     ${catalogRawMB} MB raw / ${catalogGzipKB} KB gzip (interim guard ${PAGES_BUDGETS.maxCatalogIndexRawMB} MB raw)`
+  );
+
+  if (failures.length > 0) {
+    console.error('\n[perf:check --pages] FAILED:');
+    for (const f of failures) console.error(`  - ${f}`);
+    process.exit(1);
+  }
+  console.log('\n[perf:check --pages] PASSED all Pages performance budgets.');
+}
+
 function main() {
+  if (process.argv.includes('--pages')) {
+    runPagesCheck();
+    return;
+  }
   const distDir = path.resolve(process.cwd(), 'dist');
   const assetsDir = path.join(distDir, 'assets');
   const indexHtmlPath = path.join(distDir, 'index.html');

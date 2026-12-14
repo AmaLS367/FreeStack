@@ -48,5 +48,11 @@ jobs:
         continue-on-error: true
         run: npm run perf:check
 
+      - name: Build Cloudflare Pages output (Pages-only breakage guard)
+        run: npm run build:pages
+
+      - name: Check Pages performance budgets (dist-pages)
+        run: npm run perf:pages
+
       - name: Production dependency vulnerability audit
         run: npm audit --omit=dev --audit-level=high
