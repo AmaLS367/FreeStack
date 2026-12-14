@@ -12,6 +12,7 @@ import {
   HOME_FAQ_ITEMS,
   SEO_COLLECTIONS,
   buildCategoryFaqItems,
+  buildCategoryIntro,
   buildOfferFaqItems,
   getCollectionsForCategory,
   getMatchingCollectionsForOffer,
@@ -229,6 +230,21 @@ function renderCategorySnapshot(
     .slice(0, 12)
     .map((s) => escapeHtmlText(s.name))
     .join(', ');
+  const subcatCounts = new Map<string, number>();
+  for (const o of catOffers) {
+    const sub = o.classification.subcategory;
+    subcatCounts.set(sub, (subcatCounts.get(sub) ?? 0) + 1);
+  }
+  const topSubcategories = [...subcatCounts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 5)
+    .map(([name]) => name);
+  const lastVerifiedAt =
+    catOffers
+      .map((o) => o.verification.last_verified_at)
+      .filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d))
+      .sort()
+      .pop() ?? null;
   const catCollections = getCollectionsForCategory(cat.slug);
   const catCollectionsHtml =
     catCollections.length > 0
@@ -245,7 +261,7 @@ function renderCategorySnapshot(
     `<h1>${escapeHtmlText(cat.name)} — ${catOffers.length.toLocaleString(
       'en-US'
     )} Free &amp; Verified Options</h1>`,
-    `<p>${escapeHtmlText(cat.description)} Explore ${catOffers.length.toLocaleString('en-US')} verified free ${escapeHtmlText(cat.name.toLowerCase())} resources on FreeStack with clear free-tier limits, credit card rules, eligibility details, and direct official links.</p>`,
+    `<p>${escapeHtmlText(buildCategoryIntro(cat, catOffers.length, noCardCount, topSubcategories, lastVerifiedAt))}</p>`,
     subcatList
       ? `<section><h2>Covered Subcategories</h2><p>Browse free offerings across ${subcatList}. Every listing documents real usage quotas, regional availability, and verification status directly from official provider documentation.</p></section>`
       : '',

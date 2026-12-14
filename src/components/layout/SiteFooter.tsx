@@ -40,9 +40,9 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
             {/* Right: 4 columns including Legal & Privacy */}
             <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
               <div>
-                <h2 className="font-[var(--font-wallop)] font-bold text-[13.5px] sm:text-[16px] leading-[1.2] text-midnight-mouth mb-1.5 sm:mb-2">
+                <p className="font-[var(--font-wallop)] font-bold text-[13.5px] sm:text-[16px] leading-[1.2] text-midnight-mouth mb-1.5 sm:mb-2">
                   Directory
-                </h2>
+                </p>
                 <ul className="flex flex-col gap-0 sm:gap-0.5">
                   {[
                     { label: 'Home', path: '/' },
@@ -65,9 +65,9 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
               </div>
 
               <div>
-                <h2 className="font-[var(--font-wallop)] font-bold text-[13.5px] sm:text-[16px] leading-[1.2] text-midnight-mouth mb-1.5 sm:mb-2">
+                <p className="font-[var(--font-wallop)] font-bold text-[13.5px] sm:text-[16px] leading-[1.2] text-midnight-mouth mb-1.5 sm:mb-2">
                   Popular Stacks
-                </h2>
+                </p>
                 <ul className="flex flex-col gap-0 sm:gap-0.5">
                   {[
                     { label: 'AI Models', path: '/category/ai-ml' },
@@ -94,9 +94,9 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
               </div>
 
               <div>
-                <h2 className="font-[var(--font-wallop)] font-bold text-[13.5px] sm:text-[16px] leading-[1.2] text-midnight-mouth mb-1.5 sm:mb-2">
+                <p className="font-[var(--font-wallop)] font-bold text-[13.5px] sm:text-[16px] leading-[1.2] text-midnight-mouth mb-1.5 sm:mb-2">
                   Curated &amp; Trust
-                </h2>
+                </p>
                 <ul className="flex flex-col gap-0 sm:gap-0.5">
                   <li>
                     <a
@@ -161,13 +161,42 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                       Design System
                     </a>
                   </li>
+                  <li>
+                    <a
+                      href="/data"
+                      onClick={(e) => go(e, '/data')}
+                      className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
+                    >
+                      Open Dataset
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/contact"
+                      onClick={(e) => go(e, '/contact')}
+                      className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
+                    >
+                      Contact
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/aniketkolse/FreeStack"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid="footer-github-link"
+                      className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
+                    >
+                      GitHub Repository
+                    </a>
+                  </li>
                 </ul>
               </div>
 
               <div>
-                <h2 className="font-[var(--font-wallop)] font-bold text-[13.5px] sm:text-[16px] leading-[1.2] text-midnight-mouth mb-1.5 sm:mb-2">
+                <p className="font-[var(--font-wallop)] font-bold text-[13.5px] sm:text-[16px] leading-[1.2] text-midnight-mouth mb-1.5 sm:mb-2">
                   Legal &amp; Privacy
-                </h2>
+                </p>
                 <ul className="flex flex-col gap-0 sm:gap-0.5">
                   <li>
                     <a

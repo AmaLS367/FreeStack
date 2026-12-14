@@ -616,6 +616,42 @@ export function getCollectionsForCategory(
 }
 
 /**
+ * Builds the category hub intro (~120-180 words): the category's own
+ * description plus generated counts, card split, top subcategories, and the
+ * verification method. Rendered visibly on the hub and in the SSR snapshot;
+ * counts must come from the same catalog data on both paths.
+ */
+export function buildCategoryIntro(
+  category: Category,
+  totalCount: number,
+  noCardCount: number,
+  topSubcategories: readonly string[],
+  lastVerifiedAt: string | null
+): string {
+  const countFmt = totalCount.toLocaleString('en-US');
+  const noCardFmt = noCardCount.toLocaleString('en-US');
+  const lowerName = category.name.toLowerCase();
+  const noCardPct =
+    totalCount > 0 ? Math.round((noCardCount / totalCount) * 1000) / 10 : 0;
+  const sentences: string[] = [
+    category.description,
+    `FreeStack currently indexes ${countFmt} free ${lowerName} resources, each structured with its pricing model, free-tier limits, payment card rule, eligibility notes, and a direct link to the provider's official documentation.`,
+    `${noCardFmt} of the ${countFmt} listed ${lowerName} resources (${noCardPct}%) require no credit card, while the remainder either require a card for verification or do not state the rule — unknown requirements are labeled unknown and never guessed.`,
+  ];
+  if (topSubcategories.length > 0) {
+    sentences.push(
+      `Coverage spans ${topSubcategories.join(', ')} — use the subcategory filters on this page to narrow the directory to the exact stack you need.`
+    );
+  }
+  sentences.push(
+    `FreeStack audits free-tier limits, credit card rules, and eligibility against official HTTPS documentation pages and records the date each check was performed,${
+      lastVerifiedAt ? ` most recently on ${lastVerifiedAt} in this category.` : '.'
+    } Permanent free plans are separated from time-limited trials throughout, and listings that have not passed verification are flagged needs_review instead of being presented as confirmed.`
+  );
+  return sentences.join(' ');
+}
+
+/**
  * Builds targeted FAQ items for a category landing page (Page 1).
  */
 export function buildCategoryFaqItems(

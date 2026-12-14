@@ -756,6 +756,12 @@ export function resolveRouteMeta(
           (page - 1) * LIST_PAGE_SIZE,
           page * LIST_PAGE_SIZE
         );
+        const categoryLastVerified =
+          catOffers
+            .map((o) => o.verification.last_verified_at)
+            .filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d))
+            .sort()
+            .pop() ?? null;
         const graphNodes: Array<Record<string, unknown>> = [
           {
             '@type': 'CollectionPage',
@@ -763,6 +769,7 @@ export function resolveRouteMeta(
             description,
             url: canonicalUrl,
             numberOfItems: itemCount,
+            ...(categoryLastVerified ? { dateModified: categoryLastVerified } : {}),
             ...(pageWindowOffers.length > 0
               ? {
                   mainEntity: toOfferItemList(

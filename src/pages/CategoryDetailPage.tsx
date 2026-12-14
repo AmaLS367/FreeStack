@@ -21,12 +21,16 @@ import { LIST_PAGE_SIZE, categoryPageCount, categoryPagePath } from '../lib/data
 import type { CategoryFacetSummary } from '../lib/server/offerCatalogIndex';
 import { getBackNavigationMeta } from '../lib/router/navigationHistory';
 import { prefetchRouteWithData } from '../lib/router/routePrefetch';
-import { buildCategoryFaqItems, getCollectionsForCategory } from '../lib/seo/collections';
+import {
+  buildCategoryFaqItems,
+  buildCategoryIntro,
+  getCollectionsForCategory,
+} from '../lib/seo/collections';
 import {
   findPrimaryTypeForSubcategory,
   hasMacroTypeGroups,
 } from '../lib/filters/categoryGroups';
-import { formatPricingModel } from '../lib/utils/formatters';
+import { formatDate, formatPricingModel } from '../lib/utils/formatters';
 import type { NavigateOptions } from '../lib/router/useRouter';
 import type { PricingModel, RequirementState, SortOption } from '../types/resource';
 import { CategoryStickerIcon, getCategoryBgClass } from '../components/illustrations/TocaStickers';
@@ -223,6 +227,23 @@ export function CategoryDetailPage({
   const categoryFaqs = useMemo(() => {
     if (!category || isPaged || typeof categorySummary?.noCardCount !== 'number') return [];
     return buildCategoryFaqItems(category, totalInCategoryCount, categorySummary.noCardCount);
+  }, [category, isPaged, categorySummary, totalInCategoryCount]);
+
+  // Hub intro (~120-180 words, generated counts) + visible last-verified date;
+  // the SSR snapshot renders the same builder output (ssrSnapshot.ts).
+  const categoryIntro = useMemo(() => {
+    if (!category || isPaged || typeof categorySummary?.noCardCount !== 'number') return '';
+    const topSubcategories = [...(categorySummary.allPopulatedSubcategories ?? [])]
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 5)
+      .map((s) => s.name);
+    return buildCategoryIntro(
+      category,
+      totalInCategoryCount,
+      categorySummary.noCardCount,
+      topSubcategories,
+      categorySummary.lastVerifiedAt ?? null
+    );
   }, [category, isPaged, categorySummary, totalInCategoryCount]);
 
   const primaryTypeGroups = useMemo(() => {
@@ -844,6 +865,9 @@ export function CategoryDetailPage({
               {typeof categorySummary?.noCardCount === 'number'
                 ? ` · ${categorySummary.noCardCount.toLocaleString('en-US')} no credit card required`
                 : ''}
+              {categorySummary?.lastVerifiedAt
+                ? ` · Updated ${formatDate(categorySummary.lastVerifiedAt)}`
+                : ''}
               {isPaged ? ` · page ${page}` : ''}
             </p>
           </div>
@@ -869,6 +893,18 @@ export function CategoryDetailPage({
           />
         </div>
       </section>
+
+      {/* Hub intro — generated counts/card-split/subcategories/verification date */}
+      {categoryIntro && (
+        <section
+          aria-label={`About ${category.name} on FreeStack`}
+          className="bg-daylight rounded-[15px] sm:rounded-[24px] p-3.5 sm:p-6"
+        >
+          <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[14px] leading-[1.55] text-ink/85 max-w-4xl">
+            {categoryIntro}
+          </p>
+        </section>
+      )}
 
       {/* Mobile / Tablet Filter Trigger Bar (< lg) */}
       <div className="lg:hidden flex items-center justify-between gap-2">

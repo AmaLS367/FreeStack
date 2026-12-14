@@ -228,11 +228,31 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[15px] leading-[1.45] text-ink">
           {EDITORIAL_POLICY.maintainer}. Last reviewed: {EDITORIAL_POLICY.lastReviewed}.
         </p>
+        <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[15px] leading-[1.45] text-ink">
+          Responsible editor:{' '}
+          <a
+            href={EDITORIAL_POLICY.editor.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-midnight-mouth underline underline-offset-2"
+          >
+            {EDITORIAL_POLICY.editor.name}
+          </a>{' '}
+          — {EDITORIAL_POLICY.editor.role}. {EDITORIAL_POLICY.editor.reviewCadence}
+        </p>
         <ol className="list-decimal pl-5 flex flex-col gap-1 font-[var(--font-inter)] text-[12px] sm:text-[14px] leading-[1.45] text-ink">
           {EDITORIAL_POLICY.methodology.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
+        <p className="font-[var(--font-inter)] text-[12px] sm:text-[14px] leading-[1.45] text-ink">
+          Review cadence and corrections: automated link checks run weekly, and every catalog
+          entry is rechecked against its official source on a rolling basis rather than on a
+          fixed schedule. When a provider changes its free tier, the affected listing is flagged
+          or corrected in the open — terms are never silently edited to look current. Correction
+          reports that link the provider&apos;s own pricing or documentation are prioritized, and
+          unknowns stay labeled unknown until a primary source states otherwise.
+        </p>
         <p className="font-[var(--font-inter)] text-[12px] sm:text-[14px] leading-[1.45] text-ink">
           If a quota, card rule, or source is wrong or out of date, report it in the public{' '}
           <a

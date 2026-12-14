@@ -15,7 +15,7 @@ import {
   loadOffersFromDisk,
   loadSourceRegistryFromDisk,
 } from '../data/nodeLoader';
-import { HOME_FAQ_ITEMS, SEO_COLLECTIONS } from '../seo/collections';
+import { HOME_FAQ_ITEMS, SEO_COLLECTIONS, buildCategoryIntro } from '../seo/collections';
 import { onRequest as pages404Middleware } from '../../../functions/_middleware.js';
 
 const ROOT_DIR = process.cwd();
@@ -443,6 +443,74 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         `${route} snapshot must have exactly 1 H1`
       );
     }
+  });
+
+  it('builds 120-180 word category intros and stamps the category dateModified from max last_verified_at', () => {
+    for (const cat of CATEGORIES) {
+      const catOffers = ALL_OFFERS.filter((o) => o.classification.category === cat.slug);
+      const noCard = catOffers.filter(
+        (o) => o.access.requirements.card_required === 'not_required'
+      ).length;
+      const subCounts = new Map<string, number>();
+      for (const o of catOffers) {
+        const sub = o.classification.subcategory;
+        subCounts.set(sub, (subCounts.get(sub) ?? 0) + 1);
+      }
+      const topSubs = [...subCounts.entries()]
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .slice(0, 5)
+        .map(([name]) => name);
+      const maxDate =
+        catOffers
+          .map((o) => o.verification.last_verified_at)
+          .filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d))
+          .sort()
+          .pop() ?? null;
+      const intro = buildCategoryIntro(cat, catOffers.length, noCard, topSubs, maxDate);
+      const words = intro.split(/\s+/).filter(Boolean).length;
+      assert.ok(
+        words >= 120 && words <= 180,
+        `${cat.slug} intro should be 120-180 words, got ${words}`
+      );
+      const meta = resolveRouteMeta(
+        `/category/${cat.slug}`,
+        false,
+        'https://freestack.ai.studio',
+        offerBySlug,
+        categoryBySlug,
+        ALL_OFFERS
+      );
+      const graph = (meta.jsonLd as { '@graph': Array<Record<string, any>> })['@graph'];
+      const pageNode = graph.find((n) => n['@type'] === 'CollectionPage');
+      if (maxDate) {
+        assert.equal(pageNode?.dateModified, maxDate, `${cat.slug} dateModified`);
+      }
+      const snapshot = buildRouteSsrSnapshot({
+        pathname: `/category/${cat.slug}`,
+        categories: CATEGORIES,
+        offers: ALL_OFFERS,
+        offerBySlug,
+        categoryBySlug,
+      });
+      assert.ok(
+        snapshot.includes(escapeHtmlText(intro.slice(0, 60))),
+        `${cat.slug} snapshot should carry the generated intro`
+      );
+    }
+  });
+
+  it('keeps footer column headings out of the h2 outline and links GitHub', () => {
+    const html = renderToString(React.createElement(App));
+    const footerStart = html.indexOf('<footer');
+    assert.ok(footerStart > -1, 'App should render a footer');
+    const footerHtml = html.slice(footerStart);
+    assert.ok(!footerHtml.includes('<h2'), 'Footer must not inject h2 headings on every page');
+    assert.ok(
+      footerHtml.includes('https://github.com/aniketkolse/FreeStack'),
+      'Footer should link the GitHub repository'
+    );
+    assert.ok(footerHtml.includes('/data'), 'Footer should link the dataset page');
+    assert.ok(footerHtml.includes('/contact'), 'Footer should link the contact page');
   });
 
   it('generates exact 1 H1, 300+ words, and rich internal links in SSR semantic snapshots', () => {
