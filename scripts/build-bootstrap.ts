@@ -84,8 +84,18 @@ const recentlyVerified = [...curatedRecentlyVerified, ...verifiedByRecency]
   .slice(0, 4)
   .map((o) => stripUnusedOfferFields(index.cardBySlug.get(o.identity.slug) ?? o));
 
+const verifiedOffersCount = index.fullOffers.filter(
+  (o) => o.verification.status === 'verified'
+).length;
+const noCardOffersCount = index.fullOffers.filter(
+  (o) => o.access.requirements.card_required === 'not_required'
+).length;
+
 const bootstrapPayload = {
   totalOffers: index.fullOffers.length,
+  verifiedOffers: verifiedOffersCount,
+  needsReviewOffers: index.fullOffers.length - verifiedOffersCount,
+  noCreditCardOffers: noCardOffersCount,
   categories,
   categoryCounts: index.categoryCounts,
   learningHighlights,

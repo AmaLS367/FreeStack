@@ -47,7 +47,7 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
-          className="shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 rounded-full min-h-[34px] sm:min-h-[38px] inline-flex items-center"
+          className="shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 rounded-full min-h-[44px] sm:min-h-[38px] inline-flex items-center"
           aria-label="FreeStack Home"
         >
           <FreeStackLogo size="sm" />
@@ -96,7 +96,7 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
             onFocus={() => prefetchRouteWithData('/saved')}
             onPointerDown={() => prefetchRouteWithData('/saved')}
             aria-label={`Saved tools (${savedCount})`}
-            className="inline-flex items-center justify-center gap-1 sm:gap-1.5 font-[var(--font-wallop)] font-semibold text-[12px] sm:text-[13px] leading-none rounded-full px-2.5 sm:px-3.5 py-1.5 sm:py-2 min-h-[34px] sm:min-h-[38px] bg-daylight text-midnight-mouth hover:bg-sunshine-yellow spring-pill"
+            className="inline-flex items-center justify-center gap-1 sm:gap-1.5 font-[var(--font-wallop)] font-semibold text-[12px] sm:text-[13px] leading-none rounded-full px-2.5 sm:px-3.5 py-1.5 sm:py-2 min-h-[44px] sm:min-h-[38px] bg-daylight text-midnight-mouth hover:bg-sunshine-yellow spring-pill"
           >
             <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Saved</span>
@@ -110,7 +110,7 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
             data-testid="header-github-link"
             aria-label="Star FreeStack on GitHub"
             title="Star FreeStack on GitHub"
-            className="inline-flex items-center justify-center w-8.5 h-8.5 sm:w-10 sm:h-10 rounded-full bg-daylight text-midnight-mouth hover:bg-sunshine-yellow spring-pill shrink-0"
+            className="inline-flex items-center justify-center w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-daylight text-midnight-mouth hover:bg-sunshine-yellow spring-pill shrink-0"
           >
             <svg
               viewBox="0 0 24 24"
@@ -128,7 +128,7 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden inline-flex items-center justify-center w-8.5 h-8.5 sm:w-10 sm:h-10 rounded-full bg-daylight text-midnight-mouth spring-pill cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-daylight text-midnight-mouth spring-pill cursor-pointer"
           >
             {mobileOpen ? <X className="w-4.5 h-4.5 sm:w-5 sm:h-5" /> : <Menu className="w-4.5 h-4.5 sm:w-5 sm:h-5" />}
           </button>
@@ -154,7 +154,7 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
                   href={item.href}
                   onClick={(e) => handleLinkClick(e, item.href)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`font-[var(--font-wallop)] font-semibold text-[14px] sm:text-[15px] text-midnight-mouth px-3 sm:px-3.5 py-2 sm:py-2.5 min-h-[38px] sm:min-h-[42px] flex items-center rounded-[12px] sm:rounded-[14px] ${
+                  className={`font-[var(--font-wallop)] font-semibold text-[14px] sm:text-[15px] text-midnight-mouth px-3 sm:px-3.5 py-2 sm:py-2.5 min-h-[44px] sm:min-h-[42px] flex items-center rounded-[12px] sm:rounded-[14px] ${
                     isActive ? 'bg-paper' : 'hover:bg-paper/60'
                   }`}
                 >
@@ -165,7 +165,7 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
             <a
               href="/saved"
               onClick={(e) => handleLinkClick(e, '/saved')}
-              className="font-[var(--font-wallop)] font-semibold text-[14px] sm:text-[15px] text-midnight-mouth px-3 sm:px-3.5 py-2 sm:py-2.5 min-h-[38px] sm:min-h-[42px] flex items-center justify-between rounded-[12px] sm:rounded-[14px] hover:bg-paper/60"
+              className="font-[var(--font-wallop)] font-semibold text-[14px] sm:text-[15px] text-midnight-mouth px-3 sm:px-3.5 py-2 sm:py-2.5 min-h-[44px] sm:min-h-[42px] flex items-center justify-between rounded-[12px] sm:rounded-[14px] hover:bg-paper/60"
             >
               <span>Saved Tools</span>
               <span className="tabular-nums">({savedCount})</span>
@@ -173,7 +173,7 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
             <a
               href="/explore"
               onClick={(e) => handleLinkClick(e, '/explore')}
-              className="mt-1 sm:mt-1.5 inline-flex items-center justify-center bg-midnight-mouth text-daylight font-[var(--font-wallop)] font-semibold text-[13.5px] sm:text-[14px] rounded-full px-4 sm:px-5 py-2 sm:py-2.5 min-h-[38px] sm:min-h-[42px]"
+              className="mt-1 sm:mt-1.5 inline-flex items-center justify-center bg-midnight-mouth text-daylight font-[var(--font-wallop)] font-semibold text-[13.5px] sm:text-[14px] rounded-full px-4 sm:px-5 py-2 sm:py-2.5 min-h-[44px] sm:min-h-[42px]"
             >
               Browse Directory
             </a>

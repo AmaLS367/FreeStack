@@ -53,6 +53,13 @@ export const ResourceCard = memo(function ResourceCard({
 
   const compactLimit = getCompactLimitPair(offer);
 
+  // Decision chips mirror collection predicates (collections.ts) + card rule.
+  const decisionChips: string[] = [];
+  if (offer.access.requirements.card_required === 'not_required') decisionChips.push('No card');
+  if (offer.classification.tags.includes('no-api-key')) decisionChips.push('No API key');
+  if (offer.classification.tags.includes('cors-enabled')) decisionChips.push('CORS');
+  if (offer.classification.tags.includes('official-implementation')) decisionChips.push('Official');
+
   const statusIcon =
     offer.verification.status === 'verified' ? (
       <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-midnight-mouth shrink-0" aria-hidden="true" />
@@ -184,6 +191,23 @@ export const ResourceCard = memo(function ResourceCard({
           </h3>
         </div>
       </div>
+
+      {decisionChips.length > 0 && (
+        <ul
+          aria-label="Key access facts"
+          className="flex flex-wrap gap-1 sm:gap-1.5 pt-2 sm:pt-2.5"
+        >
+          {decisionChips.map((chip) => (
+            <li
+              key={chip}
+              data-testid={`decision-chip-${offer.identity.slug}-${chip.replace(/\s+/g, '-').toLowerCase()}`}
+              className="bg-paper text-midnight-mouth border border-midnight-mouth/20 font-[var(--font-inter)] font-medium text-[10px] sm:text-[11px] leading-none rounded-full px-1.5 sm:px-2 py-1 whitespace-nowrap"
+            >
+              {chip}
+            </li>
+          ))}
+        </ul>
+      )}
 
       {/* Middle Free-Tier Truth Summary */}
       <div className="pt-2 sm:pt-2.5 border-t border-midnight-mouth/10 min-w-0 sm:mb-1">

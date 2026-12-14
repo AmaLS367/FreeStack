@@ -3,10 +3,15 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { CategoryColorToken } from '../types/resource';
 import {
   CATEGORIES,
+  NO_CREDIT_CARD_OFFERS_COUNT,
+  TOTAL_OFFERS_COUNT,
+  VERIFIED_OFFERS_COUNT,
   getCategoryCounts,
   getLearningOffers,
   getRecentlyVerifiedOffers,
 } from '../lib/data/resources';
+import { EDITORIAL_POLICY } from '../lib/verification/editorialPolicy';
+import { formatDate } from '../lib/utils/formatters';
 import { prefetchRouteWithData } from '../lib/router/routePrefetch';
 import { HOME_FAQ_ITEMS } from '../lib/seo/faqs';
 import {
@@ -226,6 +231,30 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
         {/* Search Bar directly above Popular Categories */}
         <SearchBar onSubmitQuery={handleSearch} showSuggestions={false} />
+
+        {/* Above-fold proof strip + primary CTA (counts derived from catalog bootstrap) */}
+        <div
+          data-testid="home-proof-strip"
+          className="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
+        >
+          <p className="font-[var(--font-inter)] text-[12px] sm:text-[13px] leading-[1.4] text-ink/80 tabular-nums">
+            {TOTAL_OFFERS_COUNT.toLocaleString('en-US')} tools ·{' '}
+            {VERIFIED_OFFERS_COUNT.toLocaleString('en-US')} link-checked against official
+            sources ({formatDate(EDITORIAL_POLICY.lastReviewed)}) ·{' '}
+            {NO_CREDIT_CARD_OFFERS_COUNT.toLocaleString('en-US')} need no credit card
+          </p>
+          <a
+            href="/explore"
+            onClick={(e) => go(e, '/explore')}
+            onMouseEnter={() => prefetchRouteWithData('/explore')}
+            onFocus={() => prefetchRouteWithData('/explore')}
+            onPointerDown={() => prefetchRouteWithData('/explore')}
+            className="bg-midnight-mouth text-daylight font-[var(--font-wallop)] font-semibold text-[13px] sm:text-[14px] rounded-full px-4 sm:px-5 min-h-[44px] inline-flex items-center justify-center gap-1.5 sm:gap-2 spring-pill"
+          >
+            <span>Browse free tools</span>
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+          </a>
+        </div>
       </section>
 
       {/* 3. Popular Categories directly under Search Bar */}
@@ -325,7 +354,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   scrollToLearningSlide((activeLearningSlide + 1) % learningHighlights.length);
                 }
               }}
-              className="min-h-[28px] px-2.5 inline-flex items-center justify-center gap-1.5 rounded-full cursor-pointer"
+              className="min-h-[44px] px-2.5 inline-flex items-center justify-center gap-1.5 rounded-full cursor-pointer"
             >
               {learningHighlights.map((item, idx) => {
                 const active = idx === activeLearningSlide;
@@ -335,7 +364,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     data-slide-index={idx}
                     data-active={active ? 'true' : 'false'}
                     className={`h-1.5 rounded-full transition-all duration-200 ${
-                      active ? 'w-5 bg-midnight-mouth' : 'w-1.5 bg-midnight-mouth/25'
+                      active ? 'w-5 bg-midnight-mouth' : 'w-1.5 bg-midnight-mouth/60'
                     }`}
                   />
                 );
@@ -410,7 +439,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   scrollToRecentSlide((activeRecentSlide + 1) % recentlyVerified.length);
                 }
               }}
-              className="min-h-[28px] px-2.5 inline-flex items-center justify-center gap-1.5 rounded-full cursor-pointer"
+              className="min-h-[44px] px-2.5 inline-flex items-center justify-center gap-1.5 rounded-full cursor-pointer"
             >
               {recentlyVerified.map((offer, idx) => {
                 const active = idx === activeRecentSlide;
@@ -420,7 +449,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     data-slide-index={idx}
                     data-active={active ? 'true' : 'false'}
                     className={`h-1.5 rounded-full transition-all duration-200 ${
-                      active ? 'w-5 bg-midnight-mouth' : 'w-1.5 bg-midnight-mouth/25'
+                      active ? 'w-5 bg-midnight-mouth' : 'w-1.5 bg-midnight-mouth/60'
                     }`}
                   />
                 );

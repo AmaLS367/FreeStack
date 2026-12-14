@@ -12,6 +12,9 @@ import type {
 
 interface BootstrapPayload {
   totalOffers: number;
+  verifiedOffers?: number;
+  needsReviewOffers?: number;
+  noCreditCardOffers?: number;
   categories: Category[];
   categoryCounts: Record<CategorySlug, number>;
   learningHighlights: Offer[];
@@ -22,6 +25,9 @@ const typedBootstrap = bootstrapData as unknown as BootstrapPayload;
 
 export const CATEGORIES: Category[] = typedBootstrap.categories;
 export const TOTAL_OFFERS_COUNT: number = typedBootstrap.totalOffers;
+export const VERIFIED_OFFERS_COUNT: number = typedBootstrap.verifiedOffers ?? 0;
+export const NEEDS_REVIEW_OFFERS_COUNT: number = typedBootstrap.needsReviewOffers ?? 0;
+export const NO_CREDIT_CARD_OFFERS_COUNT: number = typedBootstrap.noCreditCardOffers ?? 0;
 
 // Client-side in-memory offer registry seeded with bootstrap highlights
 // and progressively enriched as pages load from /api/offers and /api/offers/:slug.
@@ -379,6 +385,11 @@ export function prefetchOfferDetail(slug: string): void {
 }
 
 export function prefetchOffersQuery(queryString: string): void {
+  // P0-9a (INP): in Pages static mode an offers query downloads + parses the
+  // full catalog index on the main thread. Hover/focus prefetch must stay
+  // route-chunk-only; the index loads once on real navigation instead.
+  // (Full index sharding / Web Worker parse is tracked as P1 follow-up.)
+  if (IS_STATIC_PAGES) return;
   if (queryResponseCache.has(queryString) || isSaveDataEnabled()) return;
   void fetchOffersApi(queryString).catch(() => {
     // Ignore prefetch errors

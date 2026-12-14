@@ -188,7 +188,7 @@ export function ReportIssueModal({ isOpen, context, onClose }: ReportIssueModalP
             value={details}
             onChange={(e) => setDetails(e.target.value)}
             placeholder={COMPACT_PLACEHOLDERS[category]}
-            className="w-full rounded-[16px] bg-paper border border-midnight-mouth/10 focus:border-sky-blue focus:ring-2 focus:ring-sky-blue/25 focus:outline-none px-4 py-3 font-[var(--font-inter)] text-[16px] sm:text-[13.5px] leading-[1.5] text-midnight-mouth placeholder:text-ink/45 resize-y transition-colors duration-150"
+            className="w-full rounded-[16px] bg-paper border border-midnight-mouth/10 focus:border-sky-blue focus:ring-2 focus:ring-sky-blue/25 focus:outline-none px-4 py-3 font-[var(--font-inter)] text-[16px] sm:text-[13.5px] leading-[1.5] text-midnight-mouth placeholder:text-ink/70 resize-y transition-colors duration-150"
           />
         </div>
 
