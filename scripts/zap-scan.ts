@@ -17,6 +17,8 @@ import path from 'node:path';
  *   ZAP_FAIL_ON_RISK    high | medium | low | none (default: medium)
  *   ZAP_SCAN_TIMEOUT    Scan timeout in minutes (default: 30)
  *   ZAP_ACTIVE_SCAN_TIMEOUT Active scan timeout in minutes (defaults to ZAP_SCAN_TIMEOUT)
+ *   ZAP_ACTIVE_SCAN_MAX_DURATION Active scan duration limit in minutes (default: 5 minutes less than its timeout)
+ *   ZAP_ACTIVE_SCAN_MAX_RULE_DURATION Maximum time per active scan rule in minutes (default: 5)
  *   ZAP_DIR             Directory containing zap.sh/zap.bat (default: ./tools/zap)
  *   ZAP_DOWNLOAD_URL    Direct URL to a ZAP Linux tarball to download if ZAP_DIR is empty
  *   ZAP_OUTPUT_DIR      Directory for reports (default: ./zap-reports)
@@ -32,6 +34,13 @@ const ZAP_FAIL_ON_RISK = (process.env.ZAP_FAIL_ON_RISK || 'medium') as
 const ZAP_SCAN_TIMEOUT_MINUTES = Number(process.env.ZAP_SCAN_TIMEOUT || 30);
 const ZAP_ACTIVE_SCAN_TIMEOUT_MINUTES = Number(
   process.env.ZAP_ACTIVE_SCAN_TIMEOUT || ZAP_SCAN_TIMEOUT_MINUTES
+);
+const ZAP_ACTIVE_SCAN_MAX_DURATION_MINUTES = Number(
+  process.env.ZAP_ACTIVE_SCAN_MAX_DURATION ||
+    Math.max(1, ZAP_ACTIVE_SCAN_TIMEOUT_MINUTES - 5)
+);
+const ZAP_ACTIVE_SCAN_MAX_RULE_DURATION_MINUTES = Number(
+  process.env.ZAP_ACTIVE_SCAN_MAX_RULE_DURATION || 5
 );
 const ZAP_DIR = process.env.ZAP_DIR || path.resolve('tools/zap');
 const ZAP_DOWNLOAD_URL = process.env.ZAP_DOWNLOAD_URL;
@@ -300,6 +309,22 @@ async function main(): Promise<void> {
     await pollStatus('/JSON/spider/view/status/', 'Spider', ZAP_SCAN_TIMEOUT_MINUTES);
 
     // 4. Active scan
+    log(
+      `Active scan limits: ${ZAP_ACTIVE_SCAN_MAX_DURATION_MINUTES} min total, ` +
+        `${ZAP_ACTIVE_SCAN_MAX_RULE_DURATION_MINUTES} min per rule`
+    );
+    await zapPost(
+      '/JSON/ascan/action/setOptionMaxScanDurationInMins/',
+      new URLSearchParams({
+        Integer: String(ZAP_ACTIVE_SCAN_MAX_DURATION_MINUTES),
+      }).toString()
+    );
+    await zapPost(
+      '/JSON/ascan/action/setOptionMaxRuleDurationInMins/',
+      new URLSearchParams({
+        Integer: String(ZAP_ACTIVE_SCAN_MAX_RULE_DURATION_MINUTES),
+      }).toString()
+    );
     log('Starting active scan...');
     await zapPost(
       '/JSON/ascan/action/scan/',
