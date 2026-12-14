@@ -60,14 +60,13 @@ Spec: `FREESTACK-SEARCH-VISIBILITY-SPEC.md` (merged 15 Dec 2026). Decisions:
 | P0-9a prefetch restriction | `src/lib/data/resources.ts` | Static-mode `prefetchOffersQuery` is a no-op: hover/focus prefetch is route-chunk-only; the 10.4 MB catalog index loads once on real navigation. Offer-detail prefetch already uses ≤100 KB hash buckets. **PARTIAL:** full index sharding / Web Worker parse deferred to P1 (see below) |
 | P0-9b Pages perf budgets + CI | `scripts/perf-check.ts` (`--pages`), `package.json` (`perf:pages`, `verify:pages`), `.github/workflows/ci.yml` | Real `build:pages` output (8,667 pages, 62s): entry JS 115.51/150 KB gz · CSS 12.94/40 · largest chunk 86.53/250 · largest route HTML 20.2/25 KB gz (0/8,668 over) · largest detail bucket 41.29/100 · catalog-index 10.4 MB raw (interim 12 MB guard). CI now builds Pages + runs `perf:pages` as blocking steps |
 
-**Test status 2026-12-15:** `npm run lint` clean. Targeted SEO tests
-(lastmod honesty, needs_review noindex/schema, Pages middleware query-noindex)
-pass. `seoAndAiVisibility.test.ts` has **12 pre-existing failures** on a clean
-checkout (stale `dist/` HTML-route integration tests; verified by stashing all
-spec changes and re-running: 24 pass / 12 fail baseline vs 24 pass / 12+1 fail
-before the lastmod test correction). `npm run build:pages` + `perf:pages`
-pass on real output (see P0-9b row). Full `npm run verify` (Express build)
-still required before deploy.
+**Test status 2026-12-15 (corrected):** `npm run lint` clean; **132/132 tests
+pass** after `npm ci` + `npm run build`. The earlier "12 pre-existing
+failures" were a stale local environment (Express 4.22.3 in `node_modules`
+vs `^5.3.0` in the manifest/lockfile, so the Express-5 `/{*path}` catch-all
+never matched and every HTML-route test 404'd) plus a stale `dist/`. CI was
+never affected (`npm ci` installs 5.3.0). `npm run build:pages` +
+`perf:pages` pass on real output (see P0-9b row).
 **Generated-output spot-checks (2026-12-15, `dist-pages/`):** verified offer →
 `index, follow` + FAQPage + WebPage, no `SoftwareApplication`; needs_review
 offer → `noindex, follow`, no FAQPage; sitemap excludes needs_review slug and
@@ -79,3 +78,42 @@ Options” suffix for non-rendering crawlers (guarded by test); hydrated React
 H1 is name-only with the counts as a visible line beneath it.
 **Not yet done:** P0-9a full sharding/Web Worker (P1), P0-1/P0-11
 (unlock + consoles, human-gated), P1 items (§6), §7 GitHub (human).
+
+---
+
+## 4. 2026-12-15 (evening) — P1 execution (§6)
+
+| Item | Files | Verification evidence |
+| :--- | :--- | :--- |
+| §6.2 ItemList + ListItem `url→item` | `htmlMeta.ts` | `mainEntity` ItemList (first-page offers, absolute `/offer/…`) on category/collection/learning/students; test asserts counts, URLs, first item |
+| §6.2 `/about` @graph | `htmlMeta.ts` | AboutPage + BreadcrumbList + Organization `@id` graph; test asserts node types + `@id` |
+| §6.2 `/data` Dataset page | `DataPage.tsx`, `App.tsx`, `htmlMeta.ts`, `createApp.ts` (sitemap + `/data` guard exemption), `build-pages.ts`, `ssrSnapshot.ts`, `routePrefetch.ts` | Dataset JSON-LD with AGPL + 3 distributions; snapshot test; sitemap contains `/data`; generated HTML spot-check |
+| §6.2 `/contact` page | `ContactPage.tsx`, same wiring | ContactPage JSON-LD with support/legal/security contactPoints; snapshot test |
+| §6.3 canonical descriptions | `site-facts.json`, `brandDescription.ts`, `faqs.ts`, `htmlMeta.ts`, `createApp.ts`, `package.json` | Test: llms/ai-catalog/Organization/Home-FAQ + `package.json` description all equal `siteFacts.brand.shortDescription` verbatim |
+| §6.3/§6.4 `brand-facts.json` | `createApp.ts` (generator + route + guard allowlist), `build-pages.ts` (emitter, `_headers`, requiredOutputs) | Fetch test: descriptions match site-facts, generated counts; generated file spot-check (8,458/8,262/196/8,430/11/13) |
+| §6.4 ARD fix | `createApp.ts`, `htmlMeta.ts` | `ai-catalog.json` is now ARD 1.0 (`specVersion`, `urn:air:<host>:catalog`, entry `data` payload, no top-level `collections`); `ard.json` aliases it; `<link rel="ai-catalog">`; ARD-shape + catalog tests pass |
+| §6.4 llms-full parity + CORS | `createApp.ts`, `build-pages.ts` | Long description + verification block prepended; subcategories Markdown-linked, all emitted; ACAO `*` on llms/llms-full/ai-catalog/security.txt (Express + Pages `_headers`) |
+| §6.6 `_redirects` + strict SITE_URL | `build-pages.ts` | Generated `_redirects` (`/index.html / 301`, 11× category page/1→hub) in requiredOutputs; `validateSiteUrl(..., strict)` when `SITE_URL` set; generated-file spot-check |
+| §6.6 IndexNow | `public/<key>.txt`, `scripts/submit-indexnow.ts`, `package.json` | Dry-run: 8,466 canonical locs from sitemap (8,663 − 196 needs_review − `/explore`), key discovery self-validates. Live submit runs post-unlock (human/CI) |
+| §6.2 footer H2 + links | `SiteFooter.tsx` | 4 column `<h2>`→`<p>`; Open Dataset/Contact/GitHub links; render test asserts no `<h2>` in footer |
+| §6.2 About editor/methodology | `AboutPage.tsx` | Editor name/role/GitHub + review cadence visible; cadence/corrections paragraph added |
+| §6.2 category intros + last-updated | `collections.ts` (`buildCategoryIntro`), `offerCatalogIndex.ts` (`lastVerifiedAt`), `CategoryDetailPage.tsx`, `ssrSnapshot.ts`, `htmlMeta.ts` | Test: every category intro 120–180 words; schema `dateModified` = max `last_verified_at`; snapshot carries same intro text |
+| §6.1 best-free-mcp-servers | `collections.ts` (13th), `CollectionDetailPage.tsx` (top-10 panel), `site-facts.json`, `HomePage.tsx`, `htmlMeta.ts` | Gate check: 5,000 verified MCP matches, title 40 chars, desc 156, snapshot 1,738 words/1 H1. Panel lists card rule + verified date from catalog data (no fabricated install commands — no such field exists) |
+| §6.1.3 proof panels | `CollectionDetailPage.tsx` | no-key/CORS: live `fetch()` snippet from first matching offer's official URL; free-llm: top-5 limit table from `free_limits` data |
+| §6.5 ReportIssueModal | `reportIssue.ts` (`validateReportDetails`), `ReportIssueModal.tsx` | Per-category minimums block placeholder submissions (unit-tested); inline error + `aria-invalid`/`aria-describedby`, char counter (no silent truncation), focus textarea + trap + return-focus, visible clipboard-failure message |
+| §6.5 Search | `SearchBar.tsx`, `HomePage.tsx`, `ExplorePage.tsx` | Suggestions on Home; top-5 filtered autocomplete + aria-live; ⌘K/Ctrl+K focus; home-clear stays home; Explore reset is mode-aware (`/search` no longer teleports to `/explore`) + draft reset; aria-live result counts; refresh-failure banners (Explore + Collection) |
+| §6.5/§6.6 touch | `ResourceCard.tsx`, `OfferDetailPage.tsx`, `SearchBar.tsx`, `ReportIssueModal.tsx` | Card actions ≥44px mobile; offer sticky CTA 42→48px; modal close/suggestion chips raised; home subhead 13→15px mobile |
+| §6.7 title parity | `src/lib/seo/titles.ts`, `htmlMeta.ts`, `App.tsx` | `buildOfferTitle`/`buildCategoryTitle` extracted to one shared module; parity test vs SSR titles. `metadata.json` (AI-Studio leftover, unreferenced) deleted |
+
+**Final gate 2026-12-15:** `npm run lint` clean · **`npm test` 132/132** ·
+`validate:data` pass (8,458 files; 8,262 verified / 196 needs_review) ·
+`build:pages` 8,670 pages · `perf:pages` + `perf:check` pass (entry JS
+115.25/150 KB gz, route HTML max 21.4/25 KB gz, 0 over).
+
+**Not yet done (honest list):** P0-9a full catalog-index sharding / Web
+Worker parse (P1 remainder; interim guards shipped) · §6.1.2
+`/alternatives/[slug]` template (deliberately not rushed; needs its own
+quality-gate pass) · sticky filter bar extension to 640–1023px + `clamp()`
+H1 sizing (deferred polish) · P0-1 unlock + P0-11 consoles (human, launch
+day) · §7 GitHub About/topics/social-preview/release `v1.2.0` (human) ·
+§10 outreach (human) · IndexNow live submission (post-unlock command ready).

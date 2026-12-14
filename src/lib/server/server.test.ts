@@ -189,7 +189,11 @@ describe('FreeStack Server Security & API Hardening (Phase 2 & 6)', () => {
     });
     assert.equal(resSitemap.status, 200);
     const xml = await resSitemap.text();
-    assert.ok(xml.includes('https://freestack.example.com/explore'));
+    assert.ok(xml.includes('https://freestack.example.com/collections'));
+    assert.ok(
+      !xml.includes('https://freestack.example.com/explore</loc>'),
+      '/explore is noindex and excluded from the sitemap (DECISIONS.md D2)'
+    );
     assert.ok(!xml.includes('evil-attacker.example.org'));
 
     const resRobots = await fetch(`${baseUrl}/robots.txt`, {

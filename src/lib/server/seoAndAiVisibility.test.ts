@@ -1303,11 +1303,17 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.ok(llmsTxt.includes('https://freestack.io/collections/no-api-key-apis'));
 
       const aiCatalog = (await aiCatalogRes.json()) as {
-        counts: { collections: number };
-        collections: Array<{ slug: string; url: string; offers: number }>;
+        entries: Array<{
+          data?: {
+            counts: { collections: number };
+            collections: Array<{ slug: string; url: string; offers: number }>;
+          };
+        }>;
       };
-      assert.equal(aiCatalog.counts.collections, SEO_COLLECTIONS.length);
-      assert.ok(aiCatalog.collections.every((c) => c.url.startsWith('https://freestack.io/collections/')));
+      const catalogData = aiCatalog.entries[0]?.data;
+      assert.ok(catalogData, 'ai-catalog entry data should be present');
+      assert.equal(catalogData.counts.collections, SEO_COLLECTIONS.length);
+      assert.ok(catalogData.collections.every((c) => c.url.startsWith('https://freestack.io/collections/')));
 
       // Verify FAQPage structured data is emitted on Home, Category, and Offer routes
       const homeMeta = resolveRouteMeta('/', false, 'https://freestack.io', offerBySlug, categoryBySlug, ALL_OFFERS);
