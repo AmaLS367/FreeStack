@@ -194,6 +194,88 @@ export function CollectionDetailPage({
         </p>
       </section>
 
+      {/* Live-proof panels: runnable fetch example (no-key/CORS) and LLM limit table */}
+      {(collection.slug === 'no-api-key-apis' || collection.slug === 'cors-enabled-apis') &&
+        items.length > 0 &&
+        !debouncedQuery &&
+        typeof items[0]?.links.official === 'string' &&
+        items[0].links.official.startsWith('https://') && (
+          <section
+            aria-label="Try it from your browser"
+            className="bg-daylight rounded-[15px] sm:rounded-[22px] p-3.5 sm:p-6 flex flex-col gap-2.5"
+          >
+            <h2 className="font-[var(--font-wallop)] font-extrabold text-[17.5px] sm:text-[24px] leading-[1.15] text-midnight-mouth">
+              Try it from your browser — no key, no server
+            </h2>
+            <p className="font-[var(--font-inter)] text-[12px] sm:text-[13.5px] leading-[1.5] text-ink/80">
+              Every endpoint in this collection accepts direct browser requests. Paste this into
+              your browser console on any listed API&apos;s documentation page — the example uses{' '}
+              {items[0].identity.name}&apos;s official documentation URL:
+            </p>
+            <pre className="bg-paper rounded-[12px] p-3 sm:p-4 overflow-x-auto font-[var(--font-mono)] text-[11.5px] sm:text-[12.5px] leading-[1.5] text-midnight-mouth">
+{`// ${items[0].identity.name} — direct fetch, no signup, no API key
+const res = await fetch('${items[0].links.official}');
+const data = await res.json();
+console.log(res.status, data);`}
+            </pre>
+          </section>
+        )}
+
+      {collection.slug === 'free-llm-apis' && items.length > 0 && !debouncedQuery && (
+        <section
+          aria-label="Free LLM API limits at a glance"
+          className="bg-daylight rounded-[15px] sm:rounded-[22px] p-3.5 sm:p-6 flex flex-col gap-3"
+        >
+          <h2 className="font-[var(--font-wallop)] font-extrabold text-[17.5px] sm:text-[24px] leading-[1.15] text-midnight-mouth">
+            Free LLM API limits at a glance
+          </h2>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[480px] text-left border-collapse">
+              <caption className="sr-only">
+                Top free LLM APIs with their headline free-tier limits
+              </caption>
+              <thead>
+                <tr className="font-[var(--font-inter)] text-[11px] sm:text-[12px] text-ink/70">
+                  <th scope="col" className="py-1.5 pr-2 font-semibold">Model / API</th>
+                  <th scope="col" className="py-1.5 pr-2 font-semibold">Headline free limit</th>
+                  <th scope="col" className="py-1.5 font-semibold">Card rule</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.slice(0, 5).map((offer) => {
+                  const limit = offer.access.free_limits[0];
+                  return (
+                    <tr
+                      key={offer.identity.slug}
+                      className="border-t border-midnight-mouth/10 font-[var(--font-inter)] text-[12.5px] sm:text-[13.5px] text-ink"
+                    >
+                      <td className="py-2 pr-2">
+                        <a
+                          href={`/offer/${offer.identity.slug}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate(`/offer/${offer.identity.slug}`);
+                          }}
+                          className="font-semibold text-midnight-mouth hover:underline underline-offset-4"
+                        >
+                          {offer.identity.name}
+                        </a>
+                      </td>
+                      <td className="py-2 pr-2">
+                        {limit
+                          ? `${limit.name}: ${limit.value ?? 'Free'}${limit.period ? ` / ${limit.period}` : ''}`
+                          : formatCardRequirement(offer.access.requirements.card_required)}
+                      </td>
+                      <td className="py-2">{formatCardRequirement(offer.access.requirements.card_required)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       {/* Ranked top-10 proof panel (comparison intent for the Best MCP guide) */}
       {collection.slug === 'best-free-mcp-servers' && items.length > 0 && !debouncedQuery && (
         <section
@@ -262,9 +344,25 @@ export function CollectionDetailPage({
               : `Top ${collection.shortLabel} Resources (${total.toLocaleString('en-US')})`}
           </h2>
           {isTransitioning && (
-            <span className="font-[var(--font-inter)] text-[12px] text-ink/65">Updating…</span>
+            <span aria-live="polite" className="font-[var(--font-inter)] text-[12px] text-ink/65">Updating…</span>
           )}
         </div>
+
+        {error && items.length > 0 && (
+          <div
+            role="status"
+            className="bg-paper border border-midnight-mouth/15 rounded-[14px] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 font-[var(--font-inter)] text-[12.5px] sm:text-[13px] text-ink"
+          >
+            <span>Showing recently loaded results — the refresh failed.</span>
+            <button
+              type="button"
+              onClick={retry}
+              className="font-semibold text-midnight-mouth underline underline-offset-4 cursor-pointer min-h-[44px] inline-flex items-center"
+            >
+              Retry
+            </button>
+          </div>
+        )}
 
         {error && items.length === 0 ? (
           <OffersErrorState message={error} onRetry={retry} onNavigate={onNavigate} />

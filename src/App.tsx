@@ -4,6 +4,7 @@ import { getBackNavigationMeta } from './lib/router/navigationHistory';
 import { getCategoryBySlug, getOfferBySlug } from './lib/data/resources';
 import { parseCategoryPagePath } from './lib/data/pagination';
 import { getSeoCollectionBySlug } from './lib/seo/collections';
+import { buildCategoryTitle, buildOfferTitle } from './lib/seo/titles';
 import { isLikelyNetworkOrLoadMessage } from './lib/errors/errorClassification';
 import { SiteHeader } from './components/layout/SiteHeader';
 import { SiteFooter } from './components/layout/SiteFooter';
@@ -238,17 +239,14 @@ export default function App() {
       const categoryLocation = parseCategoryPagePath(pathname);
       const catName = categoryLocation ? getCategoryBySlug(categoryLocation.slug)?.name : undefined;
       if (catName) {
-        title =
-          categoryLocation && categoryLocation.page > 1
-            ? `${catName} — Page ${categoryLocation.page} | FreeStack`
-            : `${catName} — Free Tools | FreeStack`;
+        title = buildCategoryTitle(catName, categoryLocation?.page ?? 1);
       } else {
         title = 'Category Resources — FreeStack';
       }
     } else if (pathname.startsWith('/offer/')) {
       const slug = pathname.replace('/offer/', '').replace(/\/$/, '');
       const offerName = getOfferBySlug(slug)?.identity.name;
-      title = offerName ? `${offerName} Free Limits | FreeStack` : 'Resource Details — FreeStack';
+      title = offerName ? buildOfferTitle(offerName) : 'Resource Details — FreeStack';
     } else if (pathname === '/learning') title = 'Free Coding Courses, Books & Roadmaps | FreeStack';
     else if (pathname === '/students') title = 'Free Student Dev Packs & Cloud Credits | FreeStack';
     else if (pathname === '/saved') title = 'Saved Free Developer Stack — FreeStack';

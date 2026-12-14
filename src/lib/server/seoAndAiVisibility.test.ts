@@ -16,6 +16,7 @@ import {
   loadSourceRegistryFromDisk,
 } from '../data/nodeLoader';
 import { HOME_FAQ_ITEMS, SEO_COLLECTIONS, buildCategoryIntro } from '../seo/collections';
+import { buildCategoryTitle, buildOfferTitle } from '../seo/titles';
 import { onRequest as pages404Middleware } from '../../../functions/_middleware.js';
 
 const ROOT_DIR = process.cwd();
@@ -112,6 +113,35 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.ok(
         meta.canonicalUrl.startsWith('https://freestack.ai.studio'),
         `Canonical for ${route} should use https://freestack.ai.studio`
+      );
+    }
+  });
+
+  it('keeps client document.title builders identical to SSR titles (category + offer)', () => {
+    for (const cat of CATEGORIES) {
+      const meta = resolveRouteMeta(
+        `/category/${cat.slug}`,
+        false,
+        'https://freestack.ai.studio',
+        offerBySlug,
+        categoryBySlug,
+        ALL_OFFERS
+      );
+      assert.equal(meta.title, buildCategoryTitle(cat.name, 1), `${cat.slug} client/SSR title parity`);
+    }
+    for (const offer of ALL_OFFERS.slice(0, 40)) {
+      const meta = resolveRouteMeta(
+        `/offer/${offer.identity.slug}`,
+        false,
+        'https://freestack.ai.studio',
+        offerBySlug,
+        categoryBySlug,
+        ALL_OFFERS
+      );
+      assert.equal(
+        meta.title,
+        buildOfferTitle(offer.identity.name),
+        `${offer.identity.slug} client/SSR title parity`
       );
     }
   });

@@ -889,6 +889,22 @@ export function ExplorePage({
               : `${totalResultsCount.toLocaleString('en-US')} results available`}
           </p>
 
+          {error && displayedResults.length > 0 && (
+            <div
+              role="status"
+              className="bg-daylight border border-midnight-mouth/15 rounded-[14px] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 font-[var(--font-inter)] text-[12.5px] sm:text-[13px] text-ink"
+            >
+              <span>Showing recently loaded results — the refresh failed.</span>
+              <button
+                type="button"
+                onClick={retry}
+                className="font-semibold text-midnight-mouth underline underline-offset-4 cursor-pointer min-h-[44px] inline-flex items-center"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+
           {/* Resource Grid, Skeleton, Error, or Empty State */}
           {isInitialLoading && displayedResults.length === 0 ? (
             <CardGridSkeleton count={6} />
