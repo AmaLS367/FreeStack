@@ -24,7 +24,6 @@
 
 [![CI](https://github.com/aniketkolse/FreeStack/actions/workflows/ci.yml/badge.svg)](https://github.com/aniketkolse/FreeStack/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/aniketkolse/FreeStack/actions/workflows/codeql.yml/badge.svg)](https://github.com/aniketkolse/FreeStack/actions/workflows/codeql.yml)
-[![OWASP ZAP Security Scan](https://github.com/aniketkolse/FreeStack/actions/workflows/zap-scan.yml/badge.svg)](https://github.com/aniketkolse/FreeStack/actions/workflows/zap-scan.yml)
 [![Gitleaks Secret Scan](https://github.com/aniketkolse/FreeStack/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/aniketkolse/FreeStack/actions/workflows/gitleaks.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL--3.0-59ACFF.svg)](./LICENSE)
 
@@ -40,7 +39,7 @@
 - **Zero Free-Trial Traps**: Removed all `8` time-limited `free_trial`-only listings so FreeStack exclusively catalogs ongoing free tiers, completely free tools, open-source software, and student developer perks.
 - **747 Newly Live-Verified 2026 Resources Added**: Added `30` flagship 2026 AI, MCP & dev tools (with verified official brand logos), `297` newly verified public APIs, and `420` newly verified open-source MCP servers — hitting **exactly `5,000` MCP servers** with the addition of **[Official MCP Inspector](https://freestack.ai.studio/offer/official-mcp-inspector)**.
 - **Refreshed Homepage Experience**: Updated **Recently Verified** picks (**NVIDIA Build Models NIM API**, **Supabase Free Plan**, **Cloudflare Free Plan**, **Figma Starter Plan**), compact Toca-style **Popular Free Developer Stacks** cards, and psychology-balanced category color architecture tailored for mobile and desktop viewports.
-- **Security & Trademark Compliance Hardening**: Added automated **OWASP ZAP DAST**, **CodeQL**, and **Gitleaks** security workflows, strict `<= 5 KB` logo performance budgets (`108 KB` gzip first-load JS, `2.85 KB` home data payload), explicit **AGPL-3.0 license exclusion for third-party logos**, and a 48-hour **Brand Owner Logo Update/Removal Policy** ([`TRADEMARKS.md`](./TRADEMARKS.md)).
+- **Security & Trademark Compliance Hardening**: Added automated **CodeQL** and **Gitleaks** security workflows, strict `<= 5 KB` logo performance budgets (`108 KB` gzip first-load JS, `2.85 KB` home data payload), explicit **AGPL-3.0 license exclusion for third-party logos**, and a 48-hour **Brand Owner Logo Update/Removal Policy** ([`TRADEMARKS.md`](./TRADEMARKS.md)).
 
 ---
 
@@ -260,7 +259,6 @@ SITE_URL=https://your-domain.example.com NODE_ENV=production npm run start:prod
 | `npm run check:internal-links` | Verifies all `8,442` offer pages have internal SSR crawl paths with zero orphan pages |
 | `npm run perf:check` | Enforces JS (`<= 150 KB` gzip), CSS, font (`<= 100 KB`), bootstrap payload & logo (`<= 5 KB`) performance budgets |
 | `npm run test:e2e` | End-to-end live server smoke tests covering routes, ETag/304 caching, facets & rate-limit behavior |
-| `npm run zap:scan:local` | Runs local OWASP ZAP baseline security scan against `http://localhost:3000` |
 | `npm run check:links` | Audits outbound `https://` links with SSRF/private-IP protection (`--dry-run` supported) |
 | `npm run audit:prod` | Runs `npm audit --omit=dev --audit-level=high` |
 
@@ -285,7 +283,7 @@ Before opening a Pull Request:
 
 ## 🔒 Security, Performance, Privacy & Deployment
 
-- **Automated Security Pipeline (5 GitHub Actions Workflows)**: Continuous `CI` (lint, 117 tests, catalog validation, orphan-link check, build, perf budgets, npm audit), **OWASP ZAP DAST Security Scan**, **CodeQL Static Analysis**, **Gitleaks Secret Scanning**, and scheduled **Link Checks**.
+- **Automated Security Pipeline (4 GitHub Actions Workflows)**: Continuous `CI` (lint, 117 tests, catalog validation, orphan-link check, build, perf budgets, npm audit), **CodeQL Static Analysis**, **Gitleaks Secret Scanning**, and scheduled **Link Checks**.
 - **Strict Performance Budgets**: `108 KB` gzip first-load JS (`< 150 KB` budget), `2.85 KB` gzip home data bootstrap payload, `0` third-party network requests, and every provider logo in `public/logos/` kept strictly `<= 5 KB`.
 - **Zero Cookies & Zero Trackers**: Server middleware strips accidental `Set-Cookie` headers (`0` cookies emitted). Variable fonts (`@fontsource-variable/*`) and all `1,408` logos (`/logos/*`) are self-hosted on-origin under a strict hash-based Content Security Policy (`default-src 'self'`, `img-src 'self' data:`, `frame-ancestors 'none'`).
 - **Global Privacy Alignment**: Zero-PII architecture with self-service local storage inspector, one-click erasure, PDF portability export, and permanently enforced Global Privacy Control (`Sec-GPC: 1`) aligned with India DPDP Act 2023, US CCPA/CPRA & state laws, and EU/UK GDPR — visit [`/privacy`](https://freestack.ai.studio/privacy) and [`/privacy-requests`](https://freestack.ai.studio/privacy-requests).
