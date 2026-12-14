@@ -42,6 +42,7 @@ import {
   parseCategoryPagePath,
 } from '../data/pagination.ts';
 import { SEO_COLLECTIONS, getSeoCollectionBySlug } from '../seo/collections.ts';
+import { EDITORIAL_POLICY } from '../verification/editorialPolicy.ts';
 
 export interface CreateAppOptions {
   rootDir?: string;
@@ -305,7 +306,7 @@ function buildSitemapXml(
   const cleanSiteUrl = siteUrl.replace(/\/+$/, '');
   const staticRoutes = [
     '/',
-    '/explore',
+    // '/explore' is noindex (utility/filter surface) — excluded from sitemap.
     '/collections',
     '/categories',
     '/learning',
@@ -315,17 +316,21 @@ function buildSitemapXml(
     '/privacy-requests',
     '/terms',
   ];
-  const isIsoDate = (value: string | undefined): value is string =>
+  const isIsoDate = (value: string | null | undefined): value is string =>
     typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
-  const latestUpdate = offers
-    .map((o) => o.metadata?.updated_at)
-    .filter(isIsoDate)
-    .sort()
-    .pop();
+  const effectiveDate = (o: Offer): string | undefined => {
+    const verifiedAt = o.verification?.last_verified_at;
+    if (isIsoDate(verifiedAt)) return verifiedAt;
+    const updatedAt = o.metadata?.updated_at;
+    return isIsoDate(updatedAt) ? updatedAt : undefined;
+  };
+  const maxEffectiveDate = (list: Offer[]): string | undefined =>
+    list.map(effectiveDate).filter(isIsoDate).sort().pop();
+  const latestUpdate = maxEffectiveDate(offers);
   const categoryLastmod = new Map<string, string>();
   for (const o of offers) {
-    const updated = o.metadata?.updated_at;
-    if (!isIsoDate(updated)) continue;
+    const updated = effectiveDate(o);
+    if (!updated) continue;
     const slug = o.classification.category;
     const previous = categoryLastmod.get(slug);
     if (!previous || updated > previous) categoryLastmod.set(slug, updated);
@@ -343,36 +348,46 @@ function buildSitemapXml(
   }
 
   const urls: string[] = [];
+  // Only routes with a traceable own-edit/review date carry a lastmod; the rest omit it
+  // rather than inheriting an unrelated catalog-wide date.
+  const staticLastmod: Record<string, string> = {
+    '/about': EDITORIAL_POLICY.lastReviewed,
+  };
   for (const route of staticRoutes) {
-    const lastmod = latestUpdate ? `<lastmod>${escapeXml(latestUpdate)}</lastmod>` : '';
+    const routeDate = staticLastmod[route];
+    const lastmod = routeDate ? `<lastmod>${escapeXml(routeDate)}</lastmod>` : '';
     urls.push(`  <url><loc>${escapeXml(`${cleanSiteUrl}${route}`)}</loc>${lastmod}</url>`);
   }
   for (const col of SEO_COLLECTIONS) {
-    const updated =
-      (col.parentCategory ? categoryLastmod.get(col.parentCategory) : undefined) ?? latestUpdate;
+    const updated = maxEffectiveDate(offers.filter((o) => col.matchesOffer(o)));
     const lastmod = updated ? `<lastmod>${escapeXml(updated)}</lastmod>` : '';
     urls.push(
       `  <url><loc>${escapeXml(`${cleanSiteUrl}/collections/${encodeURIComponent(col.slug)}`)}</loc>${lastmod}</url>`
     );
   }
   for (const { path, slug } of categoryRoutes) {
-    const updated = categoryLastmod.get(slug) ?? latestUpdate;
+    const updated = categoryLastmod.get(slug);
     const lastmod = updated ? `<lastmod>${escapeXml(updated)}</lastmod>` : '';
     urls.push(`  <url><loc>${escapeXml(`${cleanSiteUrl}${path}`)}</loc>${lastmod}</url>`);
     const pageCount = categoryPageCount(categoryOfferCounts.get(slug) ?? 0);
     for (let page = 2; page <= pageCount; page += 1) {
       const pageLoc = escapeXml(`${cleanSiteUrl}${categoryPagePath(slug, page)}`);
-      urls.push(`  <url><loc>${pageLoc}</loc>${lastmod}</url>`);
+      // Paginated pages omit lastmod: the hub date does not describe this window.
+      urls.push(`  <url><loc>${pageLoc}</loc></url>`);
     }
   }
 
+  const seenOfferSlugs = new Set<string>();
   for (const o of offers) {
+    // Only verified offers are submitted for indexing; needs_review/unverified
+    // offer pages carry noindex (see htmlMeta) and must not appear here.
+    if (o.verification?.status !== 'verified') continue;
     if (!/^[a-z0-9-]+$/.test(o.identity.slug)) continue;
+    if (seenOfferSlugs.has(o.identity.slug)) continue;
+    seenOfferSlugs.add(o.identity.slug);
     const loc = escapeXml(`${cleanSiteUrl}/offer/${encodeURIComponent(o.identity.slug)}`);
-    const lastmod =
-      o.metadata?.updated_at && /^\d{4}-\d{2}-\d{2}$/.test(o.metadata.updated_at)
-        ? `<lastmod>${escapeXml(o.metadata.updated_at)}</lastmod>`
-        : '';
+    const updated = effectiveDate(o);
+    const lastmod = updated ? `<lastmod>${escapeXml(updated)}</lastmod>` : '';
     urls.push(`  <url><loc>${loc}</loc>${lastmod}</url>`);
   }
 
@@ -501,10 +516,16 @@ export function createApp(options: CreateAppOptions) {
       const noCardCount = offers.filter(
         (o) => o.access.requirements.card_required === 'not_required'
       ).length;
+      const verifiedByCategory = new Map<string, number>();
+      for (const o of offers) {
+        if (o.verification?.status !== 'verified') continue;
+        const slug = o.classification.category;
+        verifiedByCategory.set(slug, (verifiedByCategory.get(slug) ?? 0) + 1);
+      }
       const categoryLines = categories.map(
         (c) =>
           `- [${c.name}](${origin}/category/${c.slug}): ${c.description} (${
-            catalogIndex.categoryCounts[c.slug] ?? 0
+            verifiedByCategory.get(c.slug) ?? 0
           } verified offers)`
       );
       const collectionLines = SEO_COLLECTIONS.map(
@@ -519,7 +540,7 @@ export function createApp(options: CreateAppOptions) {
         '## Brand & Verification Facts',
         `- Maintainer: Aniket Kolse (https://github.com/aniketkolse) & open-source contributors`,
         `- Source repository: https://github.com/aniketkolse/FreeStack`,
-        `- Verified listings: ${verifiedCount.toLocaleString('en-US')} of ${offers.length.toLocaleString('en-US')} backed by primary HTTPS documentation`,
+        `- Verified listings: ${verifiedCount.toLocaleString('en-US')} of ${offers.length.toLocaleString('en-US')} link-checked against primary HTTPS documentation (limits quoted from those sources; remaining listings are flagged needs_review and excluded from the index) — audit ${EDITORIAL_POLICY.lastReviewed}`,
         `- Privacy & editorial stance: 0 cookies, 0 trackers, 0 paid placements, 0 login walls`,
         `- Contact: support@thefreestack.com (general) · legal@thefreestack.com (takedowns & trademarks)`,
         '',
@@ -576,6 +597,14 @@ export function createApp(options: CreateAppOptions) {
           categories: categories.length,
           collections: SEO_COLLECTIONS.length,
         },
+        verification: {
+          verifiedOffers: verifiedCount,
+          totalOffers: offers.length,
+          needsReviewOffers: offers.length - verifiedCount,
+          method:
+            'Live HTTP-200 check of official HTTPS pricing/docs links; limits quoted from those sources; needs_review listings excluded from sitemap/index.',
+          asOf: EDITORIAL_POLICY.lastReviewed,
+        },
         collections: SEO_COLLECTIONS.map((col) => ({
           name: col.name,
           slug: col.slug,
@@ -588,6 +617,9 @@ export function createApp(options: CreateAppOptions) {
           slug: c.slug,
           url: `${origin}/category/${encodeURIComponent(c.slug)}`,
           offers: catalogIndex.categoryCounts[c.slug] ?? 0,
+          verifiedOffers: offers.filter(
+            (o) => o.classification.category === c.slug && o.verification?.status === 'verified'
+          ).length,
           subcategories: c.subcategories.map((s) => s.name),
         })),
       });
@@ -646,12 +678,18 @@ export function createApp(options: CreateAppOptions) {
         (col) =>
           `- [${col.name}](${origin}/collections/${encodeURIComponent(col.slug)}): ${col.description}`
       );
+      const verifiedByCategory = new Map<string, number>();
+      for (const o of offers) {
+        if (o.verification?.status !== 'verified') continue;
+        const slug = o.classification.category;
+        verifiedByCategory.set(slug, (verifiedByCategory.get(slug) ?? 0) + 1);
+      }
       const sections = categories.map((c) => {
-        const subNames = c.subcategories.slice(0, 25).map((s) => s.name).join(', ');
+        const subNames = c.subcategories.map((s) => s.name).join(', ');
         return [
           `## ${c.name}`,
           `- URL: ${origin}/category/${encodeURIComponent(c.slug)}`,
-          `- Verified offers: ${catalogIndex.categoryCounts[c.slug] ?? 0}`,
+          `- Verified offers: ${verifiedByCategory.get(c.slug) ?? 0} of ${catalogIndex.categoryCounts[c.slug] ?? 0} listed`,
           `- Subcategories: ${subNames}`,
           '',
         ].join('\n');

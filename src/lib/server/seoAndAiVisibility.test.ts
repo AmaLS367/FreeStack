@@ -691,17 +691,34 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const entries = xml.split('<url>').slice(1);
       const entryFor = (route: string) =>
         entries.find((e) => e.includes(`<loc>https://freestack.ai.studio${route}</loc>`));
-      for (const route of ['/', '/categories', '/category/ai-ml']) {
+      for (const route of ['/', '/categories', '/category/ai-ml', '/about']) {
         const entry = entryFor(route);
         assert.ok(entry, `Sitemap should contain ${route}`);
+      }
+      // /about carries its traceable review date; static routes without their own
+      // edit date omit lastmod instead of inheriting a catalog-wide date. (This
+      // suite's sliced catalog contains no ai-ml offers, so that hub correctly
+      // omits lastmod here; production uses the full catalog.)
+      for (const route of ['/about']) {
         assert.match(
-          entry,
+          entryFor(route) ?? '',
           /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/,
           `Sitemap entry for ${route} should carry lastmod`
         );
       }
+      assert.ok(
+        !(entryFor('/') ?? '').includes('<lastmod>'),
+        'Home sitemap entry must omit fabricated lastmod'
+      );
       for (const route of ['/design-system', '/search', '/saved']) {
         assert.ok(!entryFor(route), `Sitemap must not contain noindex route ${route}`);
+      }
+      const needsReviewOffer = ALL_OFFERS.find((o) => o.verification.status === 'needs_review');
+      if (needsReviewOffer) {
+        assert.ok(
+          !xml.includes(`/offer/${needsReviewOffer.identity.slug}</loc>`),
+          'Sitemap must exclude needs_review offers'
+        );
       }
     });
 
@@ -1043,8 +1060,10 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       // Verify FAQPage structured data is emitted on Home, Category, and Offer routes
       const homeMeta = resolveRouteMeta('/', false, 'https://freestack.io', offerBySlug, categoryBySlug, ALL_OFFERS);
       assert.ok(JSON.stringify(homeMeta.jsonLd).includes('FAQPage'), 'Home must include FAQPage JSON-LD');
+      const verifiedOffer =
+        ALL_OFFERS.find((o) => o.verification.status === 'verified') ?? ALL_OFFERS[0];
       const offerMeta = resolveRouteMeta(
-        `/offer/${ALL_OFFERS[0].identity.slug}`,
+        `/offer/${verifiedOffer.identity.slug}`,
         false,
         'https://freestack.io',
         offerBySlug,
@@ -1052,6 +1071,12 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         ALL_OFFERS
       );
       assert.ok(JSON.stringify(offerMeta.jsonLd).includes('FAQPage'), 'Offer must include FAQPage JSON-LD');
+      const offerLd = JSON.stringify(offerMeta.jsonLd);
+      assert.ok(offerLd.includes('WebPage'), 'Verified offer JSON-LD must be a WebPage about the listing');
+      assert.ok(
+        !offerLd.includes('SoftwareApplication'),
+        'Third-party offers must not be marked up as SoftwareApplication'
+      );
     });
 
     it('resolves canonical URLs, robots.txt, sitemap.xml, and llms.txt to https://thefreestack.com for apex and www hosts', async () => {
@@ -1156,6 +1181,40 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         "default-src 'self';script-src 'self'"
       );
       assert.equal(await handled404.text(), '<html>404</html>');
+
+      const queryResponse = new Response('<html>filtered</html>', {
+        status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Frame-Options': 'DENY' },
+      });
+      const handledQuery = await pages404Middleware({
+        next: async () => queryResponse,
+        request: new Request('https://thefreestack.com/explore?category=mcp'),
+      });
+      assert.equal(handledQuery.status, 200);
+      assert.equal(
+        handledQuery.headers.get('X-Robots-Tag'),
+        'noindex, follow',
+        'Query-string HTML variants must be noindexed on Pages (Express parity)'
+      );
+      assert.equal(await handledQuery.text(), '<html>filtered</html>');
+    });
+
+    it('marks non-verified offers noindex without FAQ schema assertions', () => {
+      const needsReviewOffer = ALL_OFFERS.find((o) => o.verification.status === 'needs_review');
+      assert.ok(needsReviewOffer, 'Catalog should contain a needs_review sample');
+      const meta = resolveRouteMeta(
+        `/offer/${needsReviewOffer.identity.slug}`,
+        false,
+        'https://thefreestack.com',
+        offerBySlug,
+        categoryBySlug,
+        ALL_OFFERS
+      );
+      assert.equal(meta.robots, 'noindex, follow');
+      const jsonLd = JSON.stringify(meta.jsonLd);
+      assert.ok(!jsonLd.includes('FAQPage'), 'Unverified offers must not assert FAQ schema');
+      assert.ok(!jsonLd.includes('SoftwareApplication'), 'Offers must not use SoftwareApplication');
+      assert.ok(jsonLd.includes('WebPage'), 'Offer JSON-LD should describe the review WebPage');
     });
 
     it('ships <=100KB OG image, full favicon/manifest suite, site-facts.json parity, expanded AI crawlers, and /learning /students /about JSON-LD', async () => {

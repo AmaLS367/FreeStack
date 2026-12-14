@@ -53,9 +53,12 @@ const STATIC_ROUTES: Record<string, { title: string; description: string; noinde
       'Discover 8,400+ free AI APIs, MCP servers, public APIs, cloud tiers, and databases with no credit card required, clear limits, and official docs.',
   },
   '/explore': {
+    // Utility/filter surface, not a landing page: home owns the head term and
+    // /collections/no-credit-card owns the constraint phrase (DECISIONS.md).
     title: 'Explore 8,400+ Free Dev Tools, AI & APIs | FreeStack',
     description:
       'Filter 8,400+ free AI APIs, MCP servers, public APIs, cloud tiers, and databases by no-credit-card rules, pricing model, and verified limits.',
+    noindex: true,
   },
   '/collections': {
     title: 'Curated Free Developer Stacks & Guides | FreeStack',
@@ -116,25 +119,6 @@ const STATIC_ROUTES: Record<string, { title: string; description: string; noinde
     // Internal style reference: real page but thin prose, so it must not compete in the index.
     noindex: true,
   },
-};
-
-/**
- * schema.org `applicationCategory` only accepts a fixed vocabulary; the internal
- * category slugs are not valid values (they previously produced an invalid
- * SoftwareApplication node). Map each catalog category to the closest accepted term.
- */
-const SCHEMA_APPLICATION_CATEGORY: Record<string, string> = {
-  'ai-ml': 'DeveloperApplication',
-  mcp: 'DeveloperApplication',
-  'cloud-hosting': 'DeveloperApplication',
-  'developer-tools': 'DeveloperApplication',
-  'databases-backend': 'DeveloperApplication',
-  'apis-integrations': 'DeveloperApplication',
-  'security-networking': 'SecurityApplication',
-  'design-creative': 'DesignApplication',
-  learning: 'EducationalApplication',
-  'student-benefits': 'EducationalApplication',
-  'productivity-collaboration': 'BusinessApplication',
 };
 
 function clampText(input: string, maxLen: number): string {
@@ -218,7 +202,6 @@ export function resolveRouteMeta(
     const spec = STATIC_ROUTES[normalizedPath];
     const shouldNoIndex = Boolean(spec.noindex) || (normalizedPath === '/explore' && hasQueryParams);
     const categoryList = Array.from(categoryBySlug.values());
-    const totalOfferCount = offers?.length ?? offerBySlug.size;
     return {
       status: 200,
       title: spec.title,
@@ -272,7 +255,7 @@ export function resolveRouteMeta(
                     name: 'Explore Free Developer Tools, AI & APIs — FreeStack',
                     description: spec.description,
                     url: `${cleanSiteUrl}/explore`,
-                    ...(totalOfferCount > 0 ? { numberOfItems: totalOfferCount } : {}),
+                    ...(categoryList.length > 0 ? { numberOfItems: categoryList.length } : {}),
                   },
                   {
                     '@type': 'ItemList',
@@ -606,46 +589,57 @@ export function resolveRouteMeta(
         const lastVerified = /^\d{4}-\d{2}-\d{2}$/.test(candidateDate ?? '')
           ? candidateDate
           : undefined;
+        const isVerified = offer.verification.status === 'verified';
         const rawDesc = offer.description.trim();
-        const cardHint =
-          offer.access.requirements.card_required === 'not_required'
-            ? 'No credit card required. '
-            : '';
-        const enrichedDesc =
-          rawDesc.length < 85
-            ? `${rawDesc.replace(/\.$/, '')}. ${cardHint}Compare verified free limits, card rules, and official docs on FreeStack.`
-            : rawDesc;
+        const firstLimit = offer.access.free_limits[0];
+        let enrichedDesc = rawDesc;
+        if (rawDesc.length < 85) {
+          const extras: string[] = [];
+          if (offer.access.requirements.card_required === 'not_required') {
+            extras.push('No credit card required');
+          }
+          if (firstLimit?.name) {
+            extras.push(`Free limit: ${firstLimit.name}`);
+          }
+          if (extras.length > 0 && rawDesc.length > 0) {
+            enrichedDesc = `${rawDesc.replace(/\.$/, '')}. ${extras.join('. ')}.`;
+          }
+        }
         const description = clampText(enrichedDesc, 156);
+        const providerUrls = [
+          ...new Set(
+            [offer.links.official, offer.links.pricing, offer.links.documentation].filter(
+              (u): u is string => typeof u === 'string' && u.startsWith('https://')
+            )
+          ),
+        ];
         return {
           status: 200,
           title,
           description,
           canonicalUrl,
-          robots: hasQueryParams ? 'noindex, follow' : 'index, follow',
+          // needs_review/unverified offers stay out of the index until their
+          // limits are human-verified (sitemap mirrors this allowlist).
+          robots: hasQueryParams || !isVerified ? 'noindex, follow' : 'index, follow',
           jsonLd: {
             '@context': 'https://schema.org',
             '@graph': [
               {
-                '@type': 'SoftwareApplication',
-                name: offer.identity.name,
-                applicationCategory:
-                  SCHEMA_APPLICATION_CATEGORY[offer.classification.category] ??
-                  'DeveloperApplication',
-                operatingSystem: 'Web, Cross-platform',
+                '@type': 'WebPage',
+                '@id': `${canonicalUrl}#webpage`,
+                name: title,
                 description,
                 url: canonicalUrl,
-                author: {
+                inLanguage: 'en',
+                isPartOf: { '@id': `${cleanSiteUrl}/#website` },
+                publisher: { '@id': `${cleanSiteUrl}/#organization` },
+                ...(isVerified && lastVerified ? { dateModified: lastVerified } : {}),
+                mainEntity: {
                   '@type': 'Organization',
                   name: offer.identity.provider,
+                  ...(providerUrls[0] ? { url: providerUrls[0] } : {}),
+                  ...(providerUrls.length > 1 ? { sameAs: providerUrls.slice(1) } : {}),
                 },
-                offers: {
-                  '@type': 'Offer',
-                  price: '0',
-                  priceCurrency: 'USD',
-                  availability: 'https://schema.org/InStock',
-                  url: canonicalUrl,
-                },
-                ...(lastVerified ? { dateModified: lastVerified } : {}),
               },
               {
                 '@type': 'BreadcrumbList',
@@ -667,7 +661,7 @@ export function resolveRouteMeta(
                   },
                 ],
               },
-              toFaqPageNode(buildOfferFaqItems(offer, offerCategory)),
+              ...(isVerified ? [toFaqPageNode(buildOfferFaqItems(offer, offerCategory))] : []),
             ],
           },
         };
