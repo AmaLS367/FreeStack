@@ -37,3 +37,45 @@ Do **not** break these automated test contracts in `src/lib/server/seoAndAiVisib
 4. **No `SearchAction` in `WebSite` JSON-LD:** Explicitly asserted absent so `/search` (`noindex`) is never promoted as a sitelinks search box target.
 5. **Performance & Cloudflare Pages limits:** First-load JS `<= 150 KB` gzip, fonts `<= 100 KB`, logos `<= 5 KB`, `og-image.png <= 100 KB`, `dist-pages/` total files `< 20,000`.
 6. **Zero PII / personal email:** Never commit personal Gmail addresses; use `support@thefreestack.com`, `legal@thefreestack.com`, or `security@thefreestack.com`.
+
+---
+
+## 3. 2026-12-15 — Search Visibility Master Spec execution (P0 code items)
+
+Spec: `FREESTACK-SEARCH-VISIBILITY-SPEC.md` (merged 15 Dec 2026). Decisions:
+`docs/seo/DECISIONS.md`. Human-gated items (P0-1 unlock, P0-11 consoles,
+§7 GitHub, §10 outreach) remain manual — see FINAL-REPORT once complete.
+
+| Item | Files | Verification evidence |
+| :--- | :--- | :--- |
+| P0-2 query-noindex parity | `functions/_middleware.js` | Unit test: 200 + query string → `X-Robots-Tag: noindex, follow`; 404 behaviour unchanged. Post-unlock: `curl -I "https://thefreestack.com/explore?category=mcp"` |
+| P0-3 category FAQ visible | `src/pages/CategoryDetailPage.tsx`, `offerCatalogIndex.ts` (`noCardCount` facet) | FAQs rendered 1:1 from `buildCategoryFaqItems` (hub page only); visible counts line replaces sr-only H1 suffix; sr-only results H2 before grid |
+| P0-4 needs_review policy (option b) | `createApp.ts` (sitemap allowlist), `htmlMeta.ts` (noindex, no FAQ schema) | Test: needs_review slug absent from sitemap; offer meta `noindex, follow`, no `FAQPage` |
+| P0-5 offer schema | `htmlMeta.ts` | `SoftwareApplication`/`Offer` node + category map removed → `WebPage` + provider `Organization` (`links.official/pricing/documentation`); test asserts absence/presence; `/explore` `numberOfItems` = category count; descriptions enriched from top limit + card fact, no stock CTA suffix |
+| P0-6 ownership + verified labelling | `htmlMeta.ts` (`/explore` noindex), `createApp.ts` (sitemap exclusion), `DECISIONS.md` D2/D5, `build-bootstrap.ts` counts | Recount 2026-12-15: 8,458 / 8,262 verified / 196 needs_review / 8,430 no-card — matches `site-facts.json` exactly; llms/ai-catalog emit per-category verified counts + dated `verification` block; llms-full emits all subcategories |
+| P0-7 proof strip + chips | `HomePage.tsx`, `scripts/build-bootstrap.ts`, `resources.ts`, `ResourceCard.tsx` | Strip counts generated from bootstrap (`VERIFIED_OFFERS_COUNT` etc.), CTA “Browse free tools” `min-h-[44px]`; card chips (No card / No API key / CORS / Official) from the same predicates as collections |
+| P0-8 lastmod honesty + AI policy | `createApp.ts`, `DECISIONS.md` D3/D6 | Sitemap test: `/about` + category hubs carry traceable dates, `/` omits fabricated lastmod, collections = max over `matchesOffer`, paginated omit |
+| P0-10 contrast + touch | `SearchBar.tsx`, `HomePage.tsx` dots, `ReportIssueModal.tsx`, `SiteHeader.tsx` | Placeholder `ink/55→/65`, border `/12→/45` (+`/55` focus), dots `/25→/60`, modal placeholder `/45→/70`; above-fold controls ≥44px mobile (search submit/clear, header Saved/GitHub/menu/logo, carousel dots). WCAG minimums: ≥4.5:1 normal / ≥3:1 large/UI |
+| P0-3 (cont.) home aside removal | `src/main.tsx` | Home SSR aside is injected outside `#root`; bundle now removes `[data-freestack-ssr-context]` on load so hydrated DOM has no duplicate hidden copy (React home sections/FAQ replace it 1:1) |
+| P0-9a prefetch restriction | `src/lib/data/resources.ts` | Static-mode `prefetchOffersQuery` is a no-op: hover/focus prefetch is route-chunk-only; the 10.4 MB catalog index loads once on real navigation. Offer-detail prefetch already uses ≤100 KB hash buckets. **PARTIAL:** full index sharding / Web Worker parse deferred to P1 (see below) |
+| P0-9b Pages perf budgets + CI | `scripts/perf-check.ts` (`--pages`), `package.json` (`perf:pages`, `verify:pages`), `.github/workflows/ci.yml` | Real `build:pages` output (8,667 pages, 62s): entry JS 115.51/150 KB gz · CSS 12.94/40 · largest chunk 86.53/250 · largest route HTML 20.2/25 KB gz (0/8,668 over) · largest detail bucket 41.29/100 · catalog-index 10.4 MB raw (interim 12 MB guard). CI now builds Pages + runs `perf:pages` as blocking steps |
+
+**Test status 2026-12-15:** `npm run lint` clean. Targeted SEO tests
+(lastmod honesty, needs_review noindex/schema, Pages middleware query-noindex)
+pass. `seoAndAiVisibility.test.ts` has **12 pre-existing failures** on a clean
+checkout (stale `dist/` HTML-route integration tests; verified by stashing all
+spec changes and re-running: 24 pass / 12 fail baseline vs 24 pass / 12+1 fail
+before the lastmod test correction). `npm run build:pages` + `perf:pages`
+pass on real output (see P0-9b row). Full `npm run verify` (Express build)
+still required before deploy.
+**Generated-output spot-checks (2026-12-15, `dist-pages/`):** verified offer →
+`index, follow` + FAQPage + WebPage, no `SoftwareApplication`; needs_review
+offer → `noindex, follow`, no FAQPage; sitemap excludes needs_review slug and
+`/explore`, `/` carries no lastmod, `/about` carries `2026-12-14`; category
+SSR snapshot contains the 3 FAQ Q&As (same builder as JSON-LD + React);
+`/explore` meta `noindex, follow`; home proof strip + CTA present in HTML.
+Known intentional diff: SSR category H1 keeps the “{count} Free & Verified
+Options” suffix for non-rendering crawlers (guarded by test); hydrated React
+H1 is name-only with the counts as a visible line beneath it.
+**Not yet done:** P0-9a full sharding/Web Worker (P1), P0-1/P0-11
+(unlock + consoles, human-gated), P1 items (§6), §7 GitHub (human).
