@@ -6,6 +6,7 @@ import {
 } from './securityUtils.ts';
 import { EDITORIAL_POLICY } from '../verification/editorialPolicy.ts';
 import {
+  LIST_PAGE_SIZE,
   categoryPageCount,
   categoryPagePath,
   parseCategoryPagePath,
@@ -18,6 +19,25 @@ import {
   getSeoCollectionBySlug,
   type SeoFaqItem,
 } from '../seo/collections.ts';
+
+function toOfferItemList(
+  cleanSiteUrl: string,
+  name: string,
+  pageOffers: Offer[],
+  totalCount: number
+): Record<string, unknown> {
+  return {
+    '@type': 'ItemList',
+    name,
+    numberOfItems: totalCount,
+    itemListElement: pageOffers.map((o, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: o.identity.name,
+      item: `${cleanSiteUrl}/offer/${encodeURIComponent(o.identity.slug)}`,
+    })),
+  };
+}
 
 function toFaqPageNode(faqs: readonly SeoFaqItem[]): Record<string, unknown> {
   return {
@@ -264,7 +284,7 @@ export function resolveRouteMeta(
                       '@type': 'ListItem',
                       position: idx + 1,
                       name: cat.name,
-                      url: `${cleanSiteUrl}/category/${encodeURIComponent(cat.slug)}`,
+                      item: `${cleanSiteUrl}/category/${encodeURIComponent(cat.slug)}`,
                     })),
                   },
                   {
@@ -299,7 +319,7 @@ export function resolveRouteMeta(
                         '@type': 'ListItem',
                         position: idx + 1,
                         name: cat.name,
-                        url: `${cleanSiteUrl}/category/${encodeURIComponent(cat.slug)}`,
+                        item: `${cleanSiteUrl}/category/${encodeURIComponent(cat.slug)}`,
                       })),
                     },
                     {
@@ -334,7 +354,7 @@ export function resolveRouteMeta(
                           '@type': 'ListItem',
                           position: idx + 1,
                           name: col.name,
-                          url: `${cleanSiteUrl}/collections/${col.slug}`,
+                          item: `${cleanSiteUrl}/collections/${encodeURIComponent(col.slug)}`,
                         })),
                       },
                       {
@@ -352,22 +372,29 @@ export function resolveRouteMeta(
                     ],
                   }
                 : normalizedPath === '/learning'
-                  ? {
-                      '@context': 'https://schema.org',
-                      '@graph': [
-                        {
-                          '@type': 'CollectionPage',
-                          name: 'Free Coding Courses, Books & Roadmaps — FreeStack',
-                          description: spec.description,
-                          url: `${cleanSiteUrl}/learning`,
-                          ...(offers
-                            ? {
-                                numberOfItems: offers.filter(
-                                  (o) => o.classification.category === 'learning'
-                                ).length,
-                              }
-                            : {}),
-                        },
+                  ? (() => {
+                      const learningOffers =
+                        offers?.filter((o) => o.classification.category === 'learning') ?? [];
+                      return {
+                        '@context': 'https://schema.org',
+                        '@graph': [
+                          {
+                            '@type': 'CollectionPage',
+                            name: 'Free Coding Courses, Books & Roadmaps — FreeStack',
+                            description: spec.description,
+                            url: `${cleanSiteUrl}/learning`,
+                            ...(offers ? { numberOfItems: learningOffers.length } : {}),
+                            ...(learningOffers.length > 0
+                              ? {
+                                  mainEntity: toOfferItemList(
+                                    cleanSiteUrl,
+                                    'Free Learning Resources',
+                                    learningOffers.slice(0, LIST_PAGE_SIZE),
+                                    learningOffers.length
+                                  ),
+                                }
+                              : {}),
+                          },
                         {
                           '@type': 'BreadcrumbList',
                           itemListElement: [
@@ -385,25 +412,35 @@ export function resolveRouteMeta(
                             },
                           ],
                         },
-                      ],
-                    }
+                        ],
+                      };
+                    })()
                   : normalizedPath === '/students'
-                    ? {
-                        '@context': 'https://schema.org',
-                        '@graph': [
-                          {
-                            '@type': 'CollectionPage',
-                            name: 'Free Student Developer Packs & Cloud Credits — FreeStack',
-                            description: spec.description,
-                            url: `${cleanSiteUrl}/students`,
-                            ...(offers
-                              ? {
-                                  numberOfItems: offers.filter(
-                                    (o) => o.classification.category === 'student-benefits'
-                                  ).length,
-                                }
-                              : {}),
-                          },
+                    ? (() => {
+                        const studentOffers =
+                          offers?.filter(
+                            (o) => o.classification.category === 'student-benefits'
+                          ) ?? [];
+                        return {
+                          '@context': 'https://schema.org',
+                          '@graph': [
+                            {
+                              '@type': 'CollectionPage',
+                              name: 'Free Student Developer Packs & Cloud Credits — FreeStack',
+                              description: spec.description,
+                              url: `${cleanSiteUrl}/students`,
+                              ...(offers ? { numberOfItems: studentOffers.length } : {}),
+                              ...(studentOffers.length > 0
+                                ? {
+                                    mainEntity: toOfferItemList(
+                                      cleanSiteUrl,
+                                      'Free Student Developer Packs',
+                                      studentOffers.slice(0, LIST_PAGE_SIZE),
+                                      studentOffers.length
+                                    ),
+                                  }
+                                : {}),
+                            },
                           {
                             '@type': 'BreadcrumbList',
                             itemListElement: [
@@ -421,27 +458,61 @@ export function resolveRouteMeta(
                               },
                             ],
                           },
-                        ],
-                      }
+                          ],
+                        };
+                      })()
                     : normalizedPath === '/about'
                       ? {
                           '@context': 'https://schema.org',
-                          '@type': 'AboutPage',
-                          name: spec.title,
-                          description: spec.description,
-                          url: `${cleanSiteUrl}/about`,
-                          dateModified: EDITORIAL_POLICY.lastReviewed,
-                          author: {
-                            '@type': 'Person',
-                            name: EDITORIAL_POLICY.editor.name,
-                            url: EDITORIAL_POLICY.editor.profileUrl,
-                          },
-                          about: {
-                            '@type': 'Organization',
-                            '@id': `${cleanSiteUrl}/#organization`,
-                            name: 'FreeStack',
-                            url: `${cleanSiteUrl}/`,
-                          },
+                          '@graph': [
+                            {
+                              '@type': 'AboutPage',
+                              '@id': `${cleanSiteUrl}/about#webpage`,
+                              name: spec.title,
+                              description: spec.description,
+                              url: `${cleanSiteUrl}/about`,
+                              inLanguage: 'en',
+                              isPartOf: { '@id': `${cleanSiteUrl}/#website` },
+                              publisher: { '@id': `${cleanSiteUrl}/#organization` },
+                              dateModified: EDITORIAL_POLICY.lastReviewed,
+                              author: {
+                                '@type': 'Person',
+                                name: EDITORIAL_POLICY.editor.name,
+                                url: EDITORIAL_POLICY.editor.profileUrl,
+                              },
+                              about: { '@id': `${cleanSiteUrl}/#organization` },
+                            },
+                            {
+                              '@type': 'Organization',
+                              '@id': `${cleanSiteUrl}/#organization`,
+                              name: 'FreeStack',
+                              url: `${cleanSiteUrl}/`,
+                              logo: {
+                                '@type': 'ImageObject',
+                                url: `${cleanSiteUrl}/icon-512.png`,
+                                width: 512,
+                                height: 512,
+                              },
+                              sameAs: ['https://github.com/aniketkolse/FreeStack'],
+                            },
+                            {
+                              '@type': 'BreadcrumbList',
+                              itemListElement: [
+                                {
+                                  '@type': 'ListItem',
+                                  position: 1,
+                                  name: 'Home',
+                                  item: `${cleanSiteUrl}/`,
+                                },
+                                {
+                                  '@type': 'ListItem',
+                                  position: 2,
+                                  name: 'About FreeStack & Verification Policy',
+                                  item: `${cleanSiteUrl}/about`,
+                                },
+                              ],
+                            },
+                          ],
                         }
                       : null,
     };
@@ -452,7 +523,8 @@ export function resolveRouteMeta(
     const col = getSeoCollectionBySlug(slug);
     if (col) {
       const canonicalUrl = `${cleanSiteUrl}/collections/${encodeURIComponent(col.slug)}`;
-      const itemCount = offers ? offers.filter((o) => col.matchesOffer(o)).length : 0;
+      const matchedOffers = offers ? offers.filter((o) => col.matchesOffer(o)) : [];
+      const itemCount = matchedOffers.length;
       const breadcrumb: Array<Record<string, unknown>> = [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
         {
@@ -483,6 +555,16 @@ export function resolveRouteMeta(
               description: col.description,
               url: canonicalUrl,
               ...(itemCount > 0 ? { numberOfItems: itemCount } : {}),
+              ...(itemCount > 0
+                ? {
+                    mainEntity: toOfferItemList(
+                      cleanSiteUrl,
+                      col.name,
+                      matchedOffers.slice(0, LIST_PAGE_SIZE),
+                      itemCount
+                    ),
+                  }
+                : {}),
             },
             { '@type': 'BreadcrumbList', itemListElement: breadcrumb },
             toFaqPageNode(col.faqs),
@@ -496,8 +578,9 @@ export function resolveRouteMeta(
   if (categoryLocation) {
     const cat = Map.prototype.get.call(categoryBySlug, categoryLocation.slug) as Category | undefined;
     if (cat) {
-      const itemCount =
-        offers?.filter((o) => o.classification.category === cat.slug).length ?? 0;
+      const catOffers =
+        offers?.filter((o) => o.classification.category === cat.slug) ?? [];
+      const itemCount = catOffers.length;
       const totalPages = categoryPageCount(itemCount);
       if (categoryLocation.page <= totalPages) {
         const page = categoryLocation.page;
@@ -545,6 +628,10 @@ export function resolveRouteMeta(
               o.classification.category === cat.slug &&
               o.access.requirements.card_required === 'not_required'
           ).length ?? 0;
+        const pageWindowOffers = catOffers.slice(
+          (page - 1) * LIST_PAGE_SIZE,
+          page * LIST_PAGE_SIZE
+        );
         const graphNodes: Array<Record<string, unknown>> = [
           {
             '@type': 'CollectionPage',
@@ -552,6 +639,16 @@ export function resolveRouteMeta(
             description,
             url: canonicalUrl,
             numberOfItems: itemCount,
+            ...(pageWindowOffers.length > 0
+              ? {
+                  mainEntity: toOfferItemList(
+                    cleanSiteUrl,
+                    `${cat.name} offers`,
+                    pageWindowOffers,
+                    itemCount
+                  ),
+                }
+              : {}),
           },
           { '@type': 'BreadcrumbList', itemListElement: breadcrumb },
         ];

@@ -326,6 +326,70 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     );
   });
 
+  it('exposes offer ItemLists via CollectionPage mainEntity (category, collection, learning, students)', () => {
+    const origin = 'https://freestack.ai.studio';
+    const cases: Array<{ route: string; expected: typeof ALL_OFFERS }> = [
+      {
+        route: '/category/mcp',
+        expected: ALL_OFFERS.filter((o) => o.classification.category === 'mcp'),
+      },
+      {
+        route: '/collections/no-credit-card',
+        expected: (() => {
+          const col = SEO_COLLECTIONS.find((c) => c.slug === 'no-credit-card');
+          assert.ok(col, 'no-credit-card collection should exist');
+          return ALL_OFFERS.filter((o) => col.matchesOffer(o));
+        })(),
+      },
+      {
+        route: '/learning',
+        expected: ALL_OFFERS.filter((o) => o.classification.category === 'learning'),
+      },
+      {
+        route: '/students',
+        expected: ALL_OFFERS.filter((o) => o.classification.category === 'student-benefits'),
+      },
+    ];
+    for (const { route, expected } of cases) {
+      const meta = resolveRouteMeta(route, false, origin, offerBySlug, categoryBySlug, ALL_OFFERS);
+      const graph = (meta.jsonLd as { '@graph': Array<Record<string, any>> })['@graph'];
+      const pageNode = graph.find((n) => n['@type'] === 'CollectionPage');
+      assert.ok(pageNode, `${route} should emit a CollectionPage node`);
+      assert.equal(pageNode.numberOfItems, expected.length, `${route} numberOfItems`);
+      const itemList = pageNode.mainEntity as
+        | { '@type': string; itemListElement?: Array<{ item: string; position: number }> }
+        | undefined;
+      assert.ok(itemList, `${route} CollectionPage should carry mainEntity ItemList`);
+      assert.equal(itemList['@type'], 'ItemList');
+      const elements = itemList.itemListElement ?? [];
+      assert.equal(
+        elements.length,
+        Math.min(expected.length, 48),
+        `${route} ItemList should hold the first page of offers`
+      );
+      assert.ok(
+        elements.every((el) => el.item.startsWith(`${origin}/offer/`)),
+        `${route} ItemList items must be absolute /offer/ URLs`
+      );
+      if (expected.length > 0) {
+        assert.equal(
+          elements[0].item,
+          `${origin}/offer/${expected[0].identity.slug}`,
+          `${route} ItemList should start with the first filtered offer`
+        );
+      }
+    }
+    // /about is an @graph with AboutPage + BreadcrumbList + canonical Organization
+    const aboutMeta = resolveRouteMeta('/about', false, origin, offerBySlug, categoryBySlug);
+    const aboutGraph = (aboutMeta.jsonLd as { '@graph': Array<Record<string, any>> })['@graph'];
+    const types = aboutGraph.map((n) => n['@type']);
+    assert.ok(types.includes('AboutPage'), '/about graph should include AboutPage');
+    assert.ok(types.includes('Organization'), '/about graph should include Organization');
+    assert.ok(types.includes('BreadcrumbList'), '/about graph should include BreadcrumbList');
+    const orgNode = aboutGraph.find((n) => n['@type'] === 'Organization');
+    assert.equal(orgNode?.['@id'], `${origin}/#organization`);
+  });
+
   it('generates exact 1 H1, 300+ words, and rich internal links in SSR semantic snapshots', () => {
     const categoryCounts: Record<string, number> = {};
     for (const o of ALL_OFFERS) {
@@ -1135,12 +1199,12 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         const collectionNode = parsed['@graph'].find((n) => n['@type'] === 'CollectionPage');
         assert.equal(collectionNode?.url, `https://thefreestack.com${route}`);
         const itemListNode = parsed['@graph'].find((n) => n['@type'] === 'ItemList') as
-          | { itemListElement?: Array<{ url: string }> }
+          | { itemListElement?: Array<{ item: string }> }
           | undefined;
         assert.equal(itemListNode?.itemListElement?.length, CATEGORIES.length);
         assert.ok(
           itemListNode?.itemListElement?.every((item) =>
-            item.url.startsWith('https://thefreestack.com/category/')
+            item.item.startsWith('https://thefreestack.com/category/')
           )
         );
       }
