@@ -8,17 +8,17 @@ FreeStack deploys directly to **Cloudflare Pages** as a pre-rendered static edge
 
 Running `npm run build:pages` executes [`scripts/build-pages.ts`](./scripts/build-pages.ts) and generates `dist-pages/`:
 
-- **8,650 Pre-Rendered SEO HTML Pages**: Real static HTML with `<title>`, `<meta description>`, `<link rel="canonical" href="https://thefreestack.com/...">`, OpenGraph/Twitter tags, `FAQPage` + `BreadcrumbList` + `ItemList`/`SoftwareApplication` JSON-LD, crawlable SSR content, and zero-CLS inlined `<script id="freestack-route-data">` for:
+- **8,667 Pre-Rendered SEO HTML Pages**: Real static HTML with `<title>`, `<meta description>`, `<link rel="canonical" href="https://thefreestack.com/...">`, OpenGraph/Twitter tags, `WebPage` + `BreadcrumbList` + `FAQPage` (verified offers only) JSON-LD, crawlable SSR content, and zero-CLS inlined `<script id="freestack-route-data">` for:
   - `/` (Homepage), `/explore`, `/categories`, `/collections`, `/learning`, `/students`, `/about`, `/privacy`, `/privacy-requests`, `/terms`, `/design-system`, `/search`, `/saved`, and native `/404.html`
   - All **12 Curated Collections** (`/collections/<slug>`)
   - All **11 Categories** (`/category/<slug>`) plus all crawlable paginated pages (`/category/<slug>/page/<n>`)
-  - All **8,442 Verified Offers** (`/offer/<slug>`)
+  - All **8,458 Offers** (`/offer/<slug>`; 8,262 verified = indexable, 196 `needs_review` pre-rendered but `noindex, follow` and excluded from the sitemap)
 - **Zero-API-Latency Client Search & Sharded Details (`/_data/`)**:
   - `/_data/catalog-index.json` (lazy-loaded once when filtering/searching in SPA mode, running the exact `OfferCatalogIndex` engine client-side)
   - `/_data/details/000.json`..`199.json` (200 deterministic FNV-1a shards so SPA offer-detail clicks fetch ~35 KB gzip from Cloudflare's edge)
 - **SEO & AI Discovery Endpoints**: `/robots.txt` (allows all search & 15 AI bots with `Content-Signal` + `Sitemap: https://thefreestack.com/sitemap.xml`), `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`, `/.well-known/ai-catalog.json`, `/.well-known/ard.json`, `/.well-known/security.txt`, `/api/health`, `/api/quality-report`, `/og-image.png`, and favicons.
 - **Automated Edge Security & Caching (`dist-pages/_headers`)**: Generated automatically with exact SHA-256 `<style>` CSP hashes (zero `'unsafe-inline'` scripts), `HSTS preload`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Robots-Tag` noindex guards on `/_data/*`, `/api/*`, `/search`, `/saved`, and `/404.html`, plus 1-year immutable caching on `/assets/*`, `/logos/*`, and `/fonts/*`.
-- **Automatic Limit Guardrails**: Fails the build immediately if total files approach Cloudflare Pages' `20,000`-file limit (currently **~10,305 files**) or if any single file exceeds `25 MB` (largest file currently **~10.4 MB**).
+- **Automatic Limit Guardrails**: Fails the build immediately if total files approach Cloudflare Pages' `20,000`-file limit (currently **10,344 files**) or if any single file exceeds `25 MB` (largest file currently **~10.4 MB**).
 
 ---
 
