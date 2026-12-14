@@ -829,7 +829,7 @@ export function OfferDetailPage({
               href={goOfficial}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 bg-midnight-mouth text-daylight font-[var(--font-wallop)] font-semibold text-[13px] rounded-full px-4 py-2.5 min-h-[42px] inline-flex items-center justify-center gap-1.5 spring-pill"
+              className="flex-1 bg-midnight-mouth text-daylight font-[var(--font-wallop)] font-semibold text-[13px] rounded-full px-4 py-2.5 min-h-[48px] inline-flex items-center justify-center gap-1.5 spring-pill"
             >
               <span>Visit official site</span>
               <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -839,7 +839,7 @@ export function OfferDetailPage({
               aria-pressed={saved}
               aria-label={saved ? 'Remove from saved stack' : 'Save tool to stack'}
               onClick={() => toggleSave(offer.identity.slug)}
-              className={`font-[var(--font-wallop)] font-semibold text-[12.5px] rounded-full px-3.5 py-2.5 min-h-[42px] inline-flex items-center justify-center gap-1.5 cursor-pointer spring-pill border border-midnight-mouth/12 ${
+              className={`font-[var(--font-wallop)] font-semibold text-[12.5px] rounded-full px-3.5 py-2.5 min-h-[48px] inline-flex items-center justify-center gap-1.5 cursor-pointer spring-pill border border-midnight-mouth/12 ${
                 saved ? 'bg-sunshine-yellow text-[#101014]' : 'bg-daylight text-midnight-mouth'
               }`}
             >

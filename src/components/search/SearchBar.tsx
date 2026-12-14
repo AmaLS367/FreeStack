@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X, ArrowRight } from 'lucide-react';
 
 interface SearchBarProps {
@@ -32,10 +32,24 @@ export function SearchBar({
   inputId = 'freestack-search-input',
 }: SearchBarProps) {
   const [value, setValue] = useState(initialQuery);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     setValue((prev) => (prev.trim() === initialQuery.trim() ? prev : initialQuery));
   }, [initialQuery]);
+
+  // ⌘K / Ctrl+K jumps straight to this search input from anywhere on the page.
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        inputRef.current?.focus();
+        inputRef.current?.select();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,6 +74,13 @@ export function SearchBar({
 
   const suggestionList = suggestions && suggestions.length > 0 ? suggestions : EXAMPLE_QUERIES;
 
+  // While typing, narrow to the top-5 matching suggestions (autocomplete).
+  const visibleSuggestions = useMemo(() => {
+    const q = value.trim().toLowerCase();
+    if (!q) return suggestionList;
+    return suggestionList.filter((s) => s.toLowerCase().includes(q)).slice(0, 5);
+  }, [suggestionList, value]);
+
   return (
     <div className="w-full max-w-2xl mx-auto">
       <form
@@ -72,6 +93,7 @@ export function SearchBar({
           {label}
         </label>
         <input
+          ref={inputRef}
           id={inputId}
           type="search"
           enterKeyHint="search"
@@ -103,22 +125,25 @@ export function SearchBar({
         </button>
       </form>
 
-      {showSuggestions && suggestionList.length > 0 && (
+      {showSuggestions && visibleSuggestions.length > 0 && (
         <div
           aria-label="Suggested searches"
           className="mt-2 sm:mt-2.5 flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 py-0.5"
         >
+          <span className="sr-only" aria-live="polite">
+            {visibleSuggestions.length} search suggestion{visibleSuggestions.length === 1 ? '' : 's'} available
+          </span>
           <span className="font-[var(--font-inter)] font-medium text-[11px] sm:text-[12px] text-midnight-mouth/75 mr-0.5 shrink-0">
             Quick search:
           </span>
-          {suggestionList.map((example) => {
+          {visibleSuggestions.map((example) => {
             const isSelected = value.toLowerCase() === example.toLowerCase();
             return (
               <button
                 key={example}
                 type="button"
                 onClick={() => handleSuggestion(example)}
-                className={`font-[var(--font-wallop)] font-semibold text-[11px] sm:text-[12.5px] rounded-full px-2.5 sm:px-3 py-0.5 sm:py-1 min-h-[26px] sm:min-h-[28px] filter-pill whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`font-[var(--font-wallop)] font-semibold text-[12px] sm:text-[12.5px] rounded-full px-2.5 sm:px-3 py-0.5 sm:py-1 min-h-[36px] sm:min-h-[32px] inline-flex items-center filter-pill whitespace-nowrap shrink-0 cursor-pointer ${
                   isSelected
                     ? 'bg-midnight-mouth text-daylight shadow-xs'
                     : 'bg-daylight/90 hover:bg-sunshine-yellow text-midnight-mouth'

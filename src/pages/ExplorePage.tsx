@@ -226,7 +226,9 @@ export function ExplorePage({
 
   const resetAll = () => {
     setSearchInput('');
-    onNavigate('/explore', { replace: true, scrollTop: false });
+    setDraftFilters(searchParamsToFilters(new URLSearchParams()));
+    // Reset within the current mode: /search must not teleport to /explore.
+    onNavigate(mode === 'search' ? '/search' : '/explore', { replace: true, scrollTop: false });
     setDrawerOpen(false);
   };
 
@@ -880,6 +882,12 @@ export function ExplorePage({
               )}
             </div>
           )}
+
+          <p aria-live="polite" className="sr-only">
+            {isInitialLoading
+              ? 'Loading results'
+              : `${totalResultsCount.toLocaleString('en-US')} results available`}
+          </p>
 
           {/* Resource Grid, Skeleton, Error, or Empty State */}
           {isInitialLoading && displayedResults.length === 0 ? (

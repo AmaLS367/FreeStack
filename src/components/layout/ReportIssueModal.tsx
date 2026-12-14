@@ -2,8 +2,10 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { X, Mail, ArrowUpRight, Copy, Check } from 'lucide-react';
 import {
   REPORT_CATEGORIES,
+  REPORT_DETAILS_MAX_LENGTH,
   buildReportDraft,
   getReportCategoryMeta,
+  validateReportDetails,
   type ReportCategory,
   type ReportContext,
 } from '../../lib/feedback/reportIssue';
@@ -34,20 +36,30 @@ export function ReportIssueModal({ isOpen, context, onClose }: ReportIssueModalP
   );
   const [details, setDetails] = useState('');
   const [copied, setCopied] = useState(false);
+  const [detailsError, setDetailsError] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState(false);
   const titleId = useId();
   const textareaId = useId();
+  const errorId = useId();
+  const counterId = useId();
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
     setCategory(context.defaultCategory ?? (context.offerSlug ? 'broken_offer' : 'site_ux'));
     setDetails('');
     setCopied(false);
+    setDetailsError(null);
+    setCopyError(false);
   }, [isOpen, context.defaultCategory, context.offerSlug, context.pagePath]);
 
   useEffect(() => {
     if (!isOpen) return;
-    closeButtonRef.current?.focus();
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    textareaRef.current?.focus();
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -56,12 +68,29 @@ export function ReportIssueModal({ isOpen, context, onClose }: ReportIssueModalP
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
+        return;
+      }
+      if (event.key === 'Tab' && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      previouslyFocused?.focus?.();
     };
   }, [isOpen, onClose]);
 
@@ -73,7 +102,28 @@ export function ReportIssueModal({ isOpen, context, onClose }: ReportIssueModalP
 
   if (!isOpen) return null;
 
+  const guardValidDetails = (
+    e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>
+  ): boolean => {
+    const err = validateReportDetails(category, details);
+    if (err) {
+      e.preventDefault();
+      setDetailsError(err);
+      textareaRef.current?.focus();
+      return false;
+    }
+    setDetailsError(null);
+    return true;
+  };
+
   const handleCopy = async () => {
+    const err = validateReportDetails(category, details);
+    if (err) {
+      setDetailsError(err);
+      textareaRef.current?.focus();
+      return;
+    }
+    setDetailsError(null);
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(draft.clipboardText);
@@ -89,9 +139,13 @@ export function ReportIssueModal({ isOpen, context, onClose }: ReportIssueModalP
         document.body.removeChild(el);
       }
       setCopied(true);
+      setCopyError(false);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Clipboard unavailable; mailto and GitHub links remain active
+      // Clipboard blocked (permissions/insecure context): surface it visibly
+      // instead of failing silently — Email/GitHub actions remain available.
+      setCopyError(true);
+      window.setTimeout(() => setCopyError(false), 5000);
     }
   };
 
@@ -101,6 +155,7 @@ export function ReportIssueModal({ isOpen, context, onClose }: ReportIssueModalP
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -135,7 +190,7 @@ export function ReportIssueModal({ isOpen, context, onClose }: ReportIssueModalP
             type="button"
             onClick={onClose}
             aria-label="Close report dialog"
-            className="w-9 h-9 -mr-1 -mt-0.5 rounded-full bg-paper/85 hover:bg-paper text-midnight-mouth inline-flex items-center justify-center shrink-0 cursor-pointer spring-pill"
+            className="w-11 h-11 sm:w-9 sm:h-9 -mr-1 -mt-0.5 rounded-full bg-paper/85 hover:bg-paper text-midnight-mouth inline-flex items-center justify-center shrink-0 cursor-pointer spring-pill"
           >
             <X className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
           </button>
@@ -182,20 +237,53 @@ export function ReportIssueModal({ isOpen, context, onClose }: ReportIssueModalP
             Describe the issue
           </label>
           <textarea
+            ref={textareaRef}
             id={textareaId}
             rows={3}
-            maxLength={2000}
             value={details}
-            onChange={(e) => setDetails(e.target.value)}
+            onChange={(e) => {
+              setDetails(e.target.value);
+              if (detailsError && validateReportDetails(category, e.target.value) === null) {
+                setDetailsError(null);
+              }
+            }}
             placeholder={COMPACT_PLACEHOLDERS[category]}
-            className="w-full rounded-[16px] bg-paper border border-midnight-mouth/10 focus:border-sky-blue focus:ring-2 focus:ring-sky-blue/25 focus:outline-none px-4 py-3 font-[var(--font-inter)] text-[16px] sm:text-[13.5px] leading-[1.5] text-midnight-mouth placeholder:text-ink/70 resize-y transition-colors duration-150"
+            aria-invalid={detailsError ? true : undefined}
+            aria-describedby={`${counterId}${detailsError ? ` ${errorId}` : ''}`}
+            className={`w-full rounded-[16px] bg-paper border focus:ring-2 focus:outline-none px-4 py-3 font-[var(--font-inter)] text-[16px] sm:text-[13.5px] leading-[1.5] text-midnight-mouth placeholder:text-ink/70 resize-y transition-colors duration-150 ${
+              detailsError
+                ? 'border-red-500 focus:border-red-500 focus:ring-red-500/25'
+                : 'border-midnight-mouth/10 focus:border-sky-blue focus:ring-sky-blue/25'
+            }`}
           />
+          <div className="flex items-start justify-between gap-2 mt-1.5">
+            {detailsError ? (
+              <p id={errorId} role="alert" className="font-[var(--font-inter)] text-[12px] leading-[1.4] text-red-600">
+                {detailsError}
+              </p>
+            ) : (
+              <span />
+            )}
+            <p
+              id={counterId}
+              className="font-[var(--font-inter)] text-[11px] leading-[1.4] text-ink/60 tabular-nums shrink-0 ml-auto"
+            >
+              {details.length} / {REPORT_DETAILS_MAX_LENGTH.toLocaleString('en-US')}
+            </p>
+          </div>
+          {copyError && (
+            <p role="status" className="mt-1.5 font-[var(--font-inter)] text-[12px] leading-[1.4] text-red-600">
+              Copy failed — your browser blocked clipboard access. Use the Email button below
+              instead, or select the text manually.
+            </p>
+          )}
         </div>
 
         {/* Actions */}
         <div className="px-0.5 pb-0.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <a
             href={draft.mailtoHref}
+            onClick={guardValidDetails}
             data-testid="report-send-email-link"
             className="sm:flex-1 bg-bubblegum-pink hover:brightness-95 text-midnight-mouth font-[var(--font-wallop)] font-bold text-[13px] rounded-full px-4 min-h-[44px] inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 spring-pill"
           >
@@ -207,6 +295,7 @@ export function ReportIssueModal({ isOpen, context, onClose }: ReportIssueModalP
             {categoryMeta.allowPublicGithubIssue && (
               <a
                 href={draft.githubIssueHref}
+                onClick={guardValidDetails}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="report-github-issue-link"

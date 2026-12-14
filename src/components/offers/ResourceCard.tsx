@@ -259,7 +259,7 @@ export const ResourceCard = memo(function ResourceCard({
           <a
             href={`/offer/${offer.identity.slug}`}
             onClick={handleOpen}
-            className="flex-1 min-w-0 inline-flex items-center justify-center gap-1 bg-midnight-mouth text-daylight font-[var(--font-wallop)] font-semibold text-[11.5px] sm:text-[12.5px] leading-none rounded-full px-2.5 sm:px-3 py-1.5 sm:py-2 min-h-[32px] sm:min-h-[36px] whitespace-nowrap spring-pill"
+            className="flex-1 min-w-0 inline-flex items-center justify-center gap-1 bg-midnight-mouth text-daylight font-[var(--font-wallop)] font-semibold text-[11.5px] sm:text-[12.5px] leading-none rounded-full px-2.5 sm:px-3 py-1.5 sm:py-2 min-h-[44px] sm:min-h-[38px] whitespace-nowrap spring-pill"
           >
             <span>Inspect</span>
             <span className="hidden sm:inline lg:hidden 2xl:inline">offer</span>
@@ -278,7 +278,7 @@ export const ResourceCard = memo(function ResourceCard({
                 e.stopPropagation();
                 toggleSave(offer.identity.slug);
               }}
-              className={`inline-flex items-center justify-center gap-1 font-[var(--font-wallop)] font-semibold text-[11px] sm:text-[11.5px] leading-none rounded-full px-2 sm:px-2.5 py-1 sm:py-1.5 min-h-[32px] sm:min-h-[36px] whitespace-nowrap filter-pill cursor-pointer border ${
+              className={`inline-flex items-center justify-center gap-1 font-[var(--font-wallop)] font-semibold text-[11px] sm:text-[11.5px] leading-none rounded-full px-2 sm:px-2.5 py-1 sm:py-1.5 min-h-[44px] sm:min-h-[38px] whitespace-nowrap filter-pill cursor-pointer border ${
                 saved
                   ? 'bg-sunshine-yellow text-[#101014] border-midnight-mouth/15'
                   : 'bg-paper text-midnight-mouth border-midnight-mouth/10 hover:bg-sunshine-yellow hover:text-[#101014]'
@@ -297,7 +297,7 @@ export const ResourceCard = memo(function ResourceCard({
               aria-label={`Share ${offer.identity.name}`}
               title="Share tool link"
               onClick={handleShare}
-              className={`inline-flex items-center justify-center gap-1 font-[var(--font-wallop)] font-semibold text-[11px] sm:text-[11.5px] leading-none rounded-full px-2 sm:px-2.5 py-1 sm:py-1.5 min-h-[32px] sm:min-h-[36px] whitespace-nowrap filter-pill cursor-pointer border ${
+              className={`inline-flex items-center justify-center gap-1 font-[var(--font-wallop)] font-semibold text-[11px] sm:text-[11.5px] leading-none rounded-full px-2 sm:px-2.5 py-1 sm:py-1.5 min-h-[44px] sm:min-h-[38px] whitespace-nowrap filter-pill cursor-pointer border ${
                 sharedFeedback
                   ? 'bg-grass-green text-[#101014] border-midnight-mouth/15'
                   : 'bg-paper text-midnight-mouth border-midnight-mouth/10 hover:bg-sky-blue hover:text-[#101014]'

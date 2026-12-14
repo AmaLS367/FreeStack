@@ -1,6 +1,10 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildReportDraft, getReportCategoryMeta } from './reportIssue.ts';
+import {
+  buildReportDraft,
+  getReportCategoryMeta,
+  validateReportDetails,
+} from './reportIssue.ts';
 
 describe('Report Issue & Feedback Draft Builder', () => {
   it('routes broken offer reports to support@thefreestack.com with canonical offer URL and GitHub issue link', () => {
@@ -42,5 +46,29 @@ describe('Report Issue & Feedback Draft Builder', () => {
     assert.equal(legalDraft.recipientEmail, 'legal@thefreestack.com');
     assert.ok(legalDraft.mailtoHref.startsWith('mailto:legal@thefreestack.com?subject='));
     assert.equal(getReportCategoryMeta('takedown_legal').allowPublicGithubIssue, false);
+  });
+
+  it('blocks empty/short details with per-category minimums and over-length text', () => {
+    assert.ok(validateReportDetails('broken_offer', '') !== null, 'empty must fail');
+    assert.ok(validateReportDetails('broken_offer', 'short') !== null, 'under 10 chars must fail');
+    assert.equal(validateReportDetails('broken_offer', 'Signup URL returned 404 today.'), null);
+    assert.ok(
+      validateReportDetails('wrong_details', 'limit changed') !== null,
+      'wrong_details needs >= 15 chars'
+    );
+    assert.equal(validateReportDetails('wrong_details', 'Monthly limit changed to 100'), null);
+    assert.ok(
+      validateReportDetails('takedown_legal', 'please remove this') !== null,
+      'takedown_legal needs >= 20 chars'
+    );
+    assert.equal(
+      validateReportDetails('takedown_legal', 'Authorized brand owner requesting logo removal.'),
+      null
+    );
+    assert.ok(
+      validateReportDetails('site_ux', 'x'.repeat(2001)) !== null,
+      'over 2000 chars must fail instead of truncating silently'
+    );
+    assert.equal(validateReportDetails('site_ux', 'Filter pill wraps awkwardly'), null);
   });
 });

@@ -188,8 +188,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
   );
 
   const handleSearch = (query: string) => {
+    // Clearing the home search stays on the home page (no surprise navigation);
+    // only a non-empty submit routes to the search results view.
     if (!query) {
-      onNavigate('/explore');
       return;
     }
     onNavigate(`/search?q=${encodeURIComponent(query)}`);
@@ -225,12 +226,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </span>
         </h1>
 
-        <p className="font-[var(--font-inter)] text-[13px] sm:text-[16.5px] leading-[1.42] sm:leading-[1.5] text-ink/85 max-w-xl mt-2 sm:mt-4 mb-3.5 sm:mb-6">
+        <p className="font-[var(--font-inter)] text-[15px] sm:text-[16.5px] leading-[1.42] sm:leading-[1.5] text-ink/85 max-w-xl mt-2 sm:mt-4 mb-3.5 sm:mb-6">
           Discover verified free AI models, MCP servers, APIs, frontend &amp; design tools, cloud credits, courses, and student packs with cited limits.
         </p>
 
         {/* Search Bar directly above Popular Categories */}
-        <SearchBar onSubmitQuery={handleSearch} showSuggestions={false} />
+        <SearchBar onSubmitQuery={handleSearch} showSuggestions={true} />
 
         {/* Above-fold proof strip + primary CTA (counts derived from catalog bootstrap) */}
         <div

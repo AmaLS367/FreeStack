@@ -66,6 +66,33 @@ export function getReportCategoryMeta(category: ReportCategory): ReportCategoryM
   return REPORT_CATEGORIES.find((item) => item.id === category) ?? REPORT_CATEGORIES[0];
 }
 
+/** Minimum useful detail per category — empty/placeholder reports are blocked in the UI. */
+export const REPORT_DETAILS_MIN_LENGTH: Record<ReportCategory, number> = {
+  broken_offer: 10,
+  wrong_details: 15,
+  site_ux: 10,
+  takedown_legal: 20,
+};
+
+export const REPORT_DETAILS_MAX_LENGTH = 2000;
+
+/**
+ * Returns a user-facing validation error, or null when the details are
+ * submittable. The modal gates Email/GitHub/Copy actions on this so a report
+ * is never submitted with placeholder text for an empty description.
+ */
+export function validateReportDetails(category: ReportCategory, details: string): string | null {
+  const len = details.trim().length;
+  const min = REPORT_DETAILS_MIN_LENGTH[category];
+  if (len < min) {
+    return `Please add a few more details (at least ${min} characters) so we can act on this report.`;
+  }
+  if (len > REPORT_DETAILS_MAX_LENGTH) {
+    return `Please shorten the details to at most ${REPORT_DETAILS_MAX_LENGTH.toLocaleString('en-US')} characters.`;
+  }
+  return null;
+}
+
 export interface ReportDraft {
   recipientEmail: string;
   subject: string;
