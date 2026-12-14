@@ -108,7 +108,7 @@ export function CollectionsIndexPage({ onNavigate, onBack }: CollectionsIndexPag
                       aria-hidden="true"
                     />
                   </span>
-                  <span className="font-[var(--font-inter)] text-[11px] text-ink/60">
+                  <span className="font-[var(--font-inter)] text-[11px] text-ink/80">
                     {col.faqs.length} FAQs included
                   </span>
                 </div>

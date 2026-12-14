@@ -171,7 +171,7 @@ export function CollectionDetailPage({
             onChange={(e) => setLocalQuery(e.target.value)}
             placeholder={`Filter within ${collection.shortLabel.toLowerCase()}…`}
             aria-label={`Filter within ${collection.name}`}
-            className="w-full bg-paper text-midnight-mouth placeholder:text-ink/50 font-[var(--font-inter)] text-[13px] sm:text-[14.5px] rounded-full pl-10 pr-10 py-2 sm:py-2.5 min-h-[38px] sm:min-h-[42px] border border-midnight-mouth/15 focus:outline-none focus:ring-2 focus:ring-midnight-mouth"
+            className="w-full bg-paper text-midnight-mouth placeholder:text-ink/70 font-[var(--font-inter)] text-[13px] sm:text-[14.5px] rounded-full pl-10 pr-10 py-2 sm:py-2.5 min-h-[38px] sm:min-h-[42px] border border-midnight-mouth/15 focus:outline-none focus:ring-2 focus:ring-midnight-mouth"
           />
           {localQuery && (
             <button

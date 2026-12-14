@@ -170,6 +170,56 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
+      {/* Brand Facts & Official Details (E-E-A-T & AI Entity Grounding) */}
+      <section className="bg-daylight rounded-[16px] sm:rounded-[26px] p-3.5 sm:p-7 md:p-9 flex flex-col gap-3 sm:gap-4">
+        <div>
+          <h2 className="font-[var(--font-wallop)] font-extrabold text-[19px] sm:text-[30px] leading-[1.08] tracking-[-0.025em] text-midnight-mouth">
+            Brand Facts &amp; Open Data
+          </h2>
+          <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[14.5px] leading-[1.45] text-ink/85 mt-1">
+            Official facts about FreeStack for developers, researchers, and search engines.
+          </p>
+        </div>
+        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
+          <div className="bg-paper rounded-[12px] sm:rounded-[16px] p-3 sm:p-4">
+            <dt className="font-[var(--font-wallop)] font-bold text-[12.5px] sm:text-[14px] text-midnight-mouth">
+              Official Domain &amp; License
+            </dt>
+            <dd className="font-[var(--font-inter)] text-[12px] sm:text-[13.5px] text-ink/85 mt-0.5">
+              thefreestack.com · Open-source AGPL-3.0 (original code &amp; catalog metadata; third-party logos excluded).
+            </dd>
+          </div>
+          <div className="bg-paper rounded-[12px] sm:rounded-[16px] p-3 sm:p-4">
+            <dt className="font-[var(--font-wallop)] font-bold text-[12.5px] sm:text-[14px] text-midnight-mouth">
+              Catalog Scope &amp; Independence
+            </dt>
+            <dd className="font-[var(--font-inter)] text-[12px] sm:text-[13.5px] text-ink/85 mt-0.5">
+              {TOTAL_OFFERS_COUNT} free tools across {CATEGORIES.length} categories · 0 paid placements · 0 expiring trial-only listings.
+            </dd>
+          </div>
+          <div className="bg-paper rounded-[12px] sm:rounded-[16px] p-3 sm:p-4">
+            <dt className="font-[var(--font-wallop)] font-bold text-[12.5px] sm:text-[14px] text-midnight-mouth">
+              Privacy &amp; Machine-Readable Feeds
+            </dt>
+            <dd className="font-[var(--font-inter)] text-[12px] sm:text-[13.5px] text-ink/85 mt-0.5">
+              0 cookies, 0 trackers, 0 login walls. Public endpoints:{' '}
+              <a href="/llms.txt" className="underline underline-offset-2 text-midnight-mouth font-medium">
+                /llms.txt
+              </a>
+              ,{' '}
+              <a href="/.well-known/ai-catalog.json" className="underline underline-offset-2 text-midnight-mouth font-medium">
+                ai-catalog.json
+              </a>
+              ,{' '}
+              <a href="/api/quality-report" className="underline underline-offset-2 text-midnight-mouth font-medium">
+                quality-report
+              </a>
+              .
+            </dd>
+          </div>
+        </dl>
+      </section>
+
       {/* Editorial ownership, methodology and corrections */}
       <section className="bg-daylight rounded-[16px] sm:rounded-[26px] p-3.5 sm:p-7 md:p-9 flex flex-col gap-2.5 sm:gap-4">
         <h2 className="font-[var(--font-wallop)] font-extrabold text-[19px] sm:text-[30px] leading-[1.08] tracking-[-0.025em] text-midnight-mouth">

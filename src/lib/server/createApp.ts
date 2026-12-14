@@ -451,9 +451,14 @@ export function createApp(options: CreateAppOptions) {
     let txt = cachedRobotsByOrigin.get(origin);
     if (!txt) {
       const aiBots = [
+        'Googlebot',
+        'Bingbot',
+        'Applebot',
         'OAI-SearchBot',
         'PerplexityBot',
         'ChatGPT-User',
+        'Claude-SearchBot',
+        'Claude-User',
         'anthropic-ai',
         'Claude-Web',
         'Perplexity-User',
@@ -492,6 +497,10 @@ export function createApp(options: CreateAppOptions) {
   const getLlmsTxt = (origin: string) => {
     let txt = cachedLlmsByOrigin.get(origin);
     if (!txt) {
+      const verifiedCount = offers.filter((o) => o.verification.status === 'verified').length;
+      const noCardCount = offers.filter(
+        (o) => o.access.requirements.card_required === 'not_required'
+      ).length;
       const categoryLines = categories.map(
         (c) =>
           `- [${c.name}](${origin}/category/${c.slug}): ${c.description} (${
@@ -505,7 +514,14 @@ export function createApp(options: CreateAppOptions) {
       txt = [
         '# FreeStack',
         '',
-        `> FreeStack is a verified, account-free directory of ${offers.length.toLocaleString('en-US')} free developer tools, AI models, MCP servers, public APIs, cloud tiers, learning materials, and student packs with clear limits and payment card rules.`,
+        `> FreeStack (${origin}/) is an independent, open-source (AGPL-3.0), account-free directory of ${offers.length.toLocaleString('en-US')} free developer tools, AI & LLM APIs, Model Context Protocol (MCP) servers, public REST APIs, always-free cloud tiers, databases, learning materials, and student packs — with documented usage limits, explicit payment card rules (${noCardCount.toLocaleString('en-US')} no-card), and zero expiring free-trial bait.`,
+        '',
+        '## Brand & Verification Facts',
+        `- Maintainer: Aniket Kolse (https://github.com/aniketkolse) & open-source contributors`,
+        `- Source repository: https://github.com/aniketkolse/FreeStack`,
+        `- Verified listings: ${verifiedCount.toLocaleString('en-US')} of ${offers.length.toLocaleString('en-US')} backed by primary HTTPS documentation`,
+        `- Privacy & editorial stance: 0 cookies, 0 trackers, 0 paid placements, 0 login walls`,
+        `- Contact: support@thefreestack.com (general) · legal@thefreestack.com (takedowns & trademarks)`,
         '',
         '## Key Pages',
         `- [Home](${origin}/)`,
@@ -517,6 +533,7 @@ export function createApp(options: CreateAppOptions) {
         `- [About & Verification Policy](${origin}/about)`,
         `- [Full Category & Subcategory Map](${origin}/llms-full.txt)`,
         `- [Machine-readable catalog](${origin}/.well-known/ai-catalog.json)`,
+        `- [Live Quality Report JSON](${origin}/api/quality-report)`,
         `- [XML Sitemap](${origin}/sitemap.xml)`,
         '',
         '## Curated Free Collections',
@@ -535,15 +552,27 @@ export function createApp(options: CreateAppOptions) {
   const getAiCatalogJson = (origin: string): string => {
     let json = cachedAiCatalogByOrigin.get(origin);
     if (!json) {
+      const verifiedCount = offers.filter((o) => o.verification.status === 'verified').length;
+      const noCardCount = offers.filter(
+        (o) => o.access.requirements.card_required === 'not_required'
+      ).length;
       json = JSON.stringify({
         name: 'FreeStack',
         description:
-          'Verified, account-free directory of free developer tools, AI models, MCP servers, public APIs, cloud tiers, learning materials, and student packs with clear payment card rules.',
+          'Verified, account-free, open-source directory of free developer tools, AI & LLM APIs, MCP servers, public APIs, always-free cloud tiers, databases, learning materials, and student packs with clear payment card rules and zero trial-only bait.',
         url: `${origin}/`,
+        repository: 'https://github.com/aniketkolse/FreeStack',
+        license: 'AGPL-3.0-only',
+        maintainer: 'Aniket Kolse',
+        contact: 'support@thefreestack.com',
         sitemap: `${origin}/sitemap.xml`,
         llms: `${origin}/llms.txt`,
+        llmsFull: `${origin}/llms-full.txt`,
+        qualityReport: `${origin}/api/quality-report`,
         counts: {
           offers: offers.length,
+          verifiedOffers: verifiedCount,
+          noCreditCardOffers: noCardCount,
           categories: categories.length,
           collections: SEO_COLLECTIONS.length,
         },

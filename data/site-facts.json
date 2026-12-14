@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "lastAudited": "2026-12-14",
+  "scheduledLaunch": {
+    "date": "2026-12-16",
+    "timeIST": "14:30",
+    "isoUtc": "2026-12-16T09:00:00Z"
+  },
+  "brand": {
+    "name": "FreeStack",
+    "domain": "thefreestack.com",
+    "canonicalUrl": "https://thefreestack.com/",
+    "tagline": "Find more. Spend less. Build anything.",
+    "oneLineSummary": "FreeStack is an open-source, login-free directory of 8,458 verified free developer tools, 108 free AI & LLM APIs, 5,000 MCP servers, and 2,424 free public APIs with documented usage limits, explicit payment card rules, and zero expiring free-trial bait.",
+    "license": "AGPL-3.0-only (original code and metadata; third-party logos excluded)",
+    "maintainer": {
+      "name": "Aniket Kolse",
+      "role": "Founding maintainer & catalog editor",
+      "githubUrl": "https://github.com/aniketkolse"
+    },
+    "repositoryUrl": "https://github.com/aniketkolse/FreeStack",
+    "contacts": {
+      "support": "support@thefreestack.com",
+      "legal": "legal@thefreestack.com",
+      "security": "security@thefreestack.com"
+    }
+  },
+  "catalogMetrics": {
+    "totalOffers": 8458,
+    "verifiedOffers": 8262,
+    "verifiedPercent": 97.7,
+    "needsReviewOffers": 196,
+    "unverifiedOffers": 0,
+    "trialOnlyOffers": 0,
+    "noCreditCardOffers": 8430,
+    "noCreditCardPercent": 99.7,
+    "categoriesCount": 11,
+    "curatedCollectionsCount": 12,
+    "prerenderedHtmlPages": 8667,
+    "highlights": {
+      "aiModelsAndApis": 108,
+      "mcpServers": 5000,
+      "officialMcpServers": 456,
+      "publicApis": 2424,
+      "noApiKeyPublicApis": 1150,
+      "corsEnabledPublicApis": 1098,
+      "freeDatabasesNoCard": 124,
+      "alwaysFreeCloud": 107,
+      "learningResources": 119,
+      "studentBenefits": 107,
+      "studentNoEdu": 32
+    }
+  },
+  "privacyAndPerformance": {
+    "cookiesSet": 0,
+    "thirdPartyTrackers": 0,
+    "accountRequired": false,
+    "paidPlacements": false,
+    "cspInlineScripts": false,
+    "firstLoadJsBudgetKbGzip": 150,
+    "maxLogoBytes": 5120,
+    "ogImageMaxBytes": 102400
+  },
+  "discoveryEndpoints": {
+    "robots": "https://thefreestack.com/robots.txt",
+    "sitemap": "https://thefreestack.com/sitemap.xml",
+    "llms": "https://thefreestack.com/llms.txt",
+    "llmsFull": "https://thefreestack.com/llms-full.txt",
+    "aiCatalog": "https://thefreestack.com/.well-known/ai-catalog.json",
+    "ardManifest": "https://thefreestack.com/.well-known/ard.json",
+    "qualityReport": "https://thefreestack.com/api/quality-report",
+    "health": "https://thefreestack.com/api/health"
+  }
+}

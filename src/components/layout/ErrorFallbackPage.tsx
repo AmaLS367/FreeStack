@@ -540,7 +540,7 @@ export function ErrorFallbackPage({
                 <VariantIcon className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{meta.kicker}</span>
               </span>
-              <span className="font-[var(--font-mono)] font-bold text-[12px] text-ink/60 tracking-wide">
+              <span className="font-[var(--font-mono)] font-bold text-[12px] text-ink/80 tracking-wide">
                 {meta.code}
               </span>
             </div>

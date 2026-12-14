@@ -1,9 +1,12 @@
 import type { Category, CategoryColorToken, CategorySlug, Offer } from '../../types/resource.ts';
+import {
+  HOME_FAQ_ITEMS,
+  buildOfferFaqItems,
+  type SeoFaqItem,
+} from './faqs.ts';
 
-export interface SeoFaqItem {
-  question: string;
-  answer: string;
-}
+export { HOME_FAQ_ITEMS, buildOfferFaqItems };
+export type { SeoFaqItem };
 
 export interface SeoCollectionDefinition {
   slug: string;
@@ -613,57 +616,6 @@ export function getCollectionsForCategory(
 }
 
 /**
- * Builds high-intent FAQ entries for an Offer page so search engines and AI
- * answer engines can extract direct answers to "Is X free?", "Does X need a card?",
- * and "What are X's limits?".
- */
-export function buildOfferFaqItems(offer: Offer, category?: Category): SeoFaqItem[] {
-  const name = offer.identity.name;
-  const cardRule = offer.access.requirements.card_required;
-  const cardAnswer =
-    cardRule === 'not_required'
-      ? `No. ${name} does not require a credit or debit card to start using its free tier according to FreeStack's catalog metadata.`
-      : cardRule === 'required'
-        ? `Yes. ${name} requires a payment card for account verification or billing protection even on its free plan.`
-        : `Payment card requirements for ${name} are not explicitly confirmed in public documentation; verify on ${offer.identity.provider}'s official pricing page before signing up.`;
-
-  const limitsSummary =
-    offer.access.free_limits.length > 0
-      ? offer.access.free_limits
-          .slice(0, 4)
-          .map(
-            (l) =>
-              `${l.name}: ${l.value === null ? 'Free' : String(l.value)}${l.period ? ` (${l.period})` : ''}`
-          )
-          .join('; ')
-      : `${offer.classification.pricing_model.replace(/_/g, ' ')} access under ${offer.identity.provider}'s published free terms`;
-
-  const validityType = offer.access.validity.type.replace(/_/g, ' ');
-  const durationSuffix = offer.access.validity.duration
-    ? ` (${offer.access.validity.duration})`
-    : '';
-  const expiryAnswer =
-    offer.access.validity.type === 'ongoing'
-      ? `${name} is categorized as ${validityType}${durationSuffix} access under the ${offer.classification.pricing_model.replace(/_/g, ' ')} model, though providers may update quotas at any time.`
-      : `${name} has ${validityType}${durationSuffix} validity. Check the official pricing page linked on FreeStack for current renewal or expiration rules.`;
-
-  return [
-    {
-      question: `Is ${name} free without a credit card?`,
-      answer: cardAnswer,
-    },
-    {
-      question: `What are the free tier limits for ${name}?`,
-      answer: `${name} (${category?.name ?? offer.classification.category}) includes: ${limitsSummary}.`,
-    },
-    {
-      question: `Does ${name} free access expire?`,
-      answer: expiryAnswer,
-    },
-  ];
-}
-
-/**
  * Builds targeted FAQ items for a category landing page (Page 1).
  */
 export function buildCategoryFaqItems(
@@ -690,29 +642,3 @@ export function buildCategoryFaqItems(
     },
   ];
 }
-
-/**
- * High-intent global FAQ items for the FreeStack homepage.
- */
-export const HOME_FAQ_ITEMS: readonly SeoFaqItem[] = [
-  {
-    question: 'What is FreeStack?',
-    answer:
-      'FreeStack is an open-source, login-free directory of 8,400+ free developer tools, AI model APIs, Model Context Protocol (MCP) servers, public APIs, cloud hosting tiers, databases, courses, and student developer packs—each labeled with real limits and payment card rules.',
-  },
-  {
-    question: 'Do FreeStack developer tools require a credit card?',
-    answer:
-      'Over 99% of listings in FreeStack (8,400+ tools, MCP servers, and public APIs) require no credit card. You can browse all no-card options directly in our No-Credit-Card collection or filter any category by payment card requirement.',
-  },
-  {
-    question: 'How is FreeStack better than static lists like free-for.dev or public-apis?',
-    answer:
-      'Instead of scrolling flat markdown pages, FreeStack gives you instant search, structured free-tier quotas, explicit credit card and .edu student rules, MCP language/scope filters, CORS and no-API-key filters, and official verification timestamps.',
-  },
-  {
-    question: 'Does FreeStack require an account or track my bookmarks?',
-    answer:
-      'No. FreeStack is 100% account-free and cookie-free. Your saved developer stack stays privately in your own browser storage and can be exported or erased anytime.',
-  },
-];

@@ -1,5 +1,7 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import type { Server } from 'node:http';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
@@ -16,6 +18,7 @@ import {
 import { SEO_COLLECTIONS } from '../seo/collections';
 import { onRequest as pages404Middleware } from '../../../functions/_middleware.js';
 
+const ROOT_DIR = process.cwd();
 const CATEGORIES = loadCategoriesFromDisk();
 const ALL_OFFERS = loadOffersFromDisk();
 const SOURCE_REGISTRY = loadSourceRegistryFromDisk();
@@ -1153,6 +1156,67 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         "default-src 'self';script-src 'self'"
       );
       assert.equal(await handled404.text(), '<html>404</html>');
+    });
+
+    it('ships <=100KB OG image, full favicon/manifest suite, site-facts.json parity, expanded AI crawlers, and /learning /students /about JSON-LD', async () => {
+      const publicDir = path.join(ROOT_DIR, 'public');
+      const ogStats = fs.statSync(path.join(publicDir, 'og-image.png'));
+      assert.ok(
+        ogStats.size > 0 && ogStats.size <= 100 * 1024,
+        `og-image.png must be <= 100 KB, got ${ogStats.size} bytes`
+      );
+
+      for (const asset of [
+        'favicon.ico',
+        'favicon.svg',
+        'favicon-32x32.png',
+        'favicon-48x48.png',
+        'apple-touch-icon.png',
+        'icon-192.png',
+        'icon-512.png',
+        'manifest.webmanifest',
+      ]) {
+        const assetPath = path.join(publicDir, asset);
+        assert.ok(fs.existsSync(assetPath), `Missing required public asset: ${asset}`);
+        assert.ok(fs.statSync(assetPath).size > 0, `Empty public asset: ${asset}`);
+      }
+
+      const manifest = JSON.parse(
+        fs.readFileSync(path.join(publicDir, 'manifest.webmanifest'), 'utf-8')
+      ) as { name?: string; icons?: Array<{ src: string; sizes: string }> };
+      assert.ok(manifest.name?.includes('FreeStack'));
+      assert.ok(manifest.icons?.some((i) => i.src === '/icon-192.png' && i.sizes === '192x192'));
+      assert.ok(manifest.icons?.some((i) => i.src === '/icon-512.png' && i.sizes === '512x512'));
+
+      const siteFacts = JSON.parse(
+        fs.readFileSync(path.join(ROOT_DIR, 'data', 'site-facts.json'), 'utf-8')
+      ) as { catalogMetrics: { totalOffers: number }; brand: { domain: string } };
+      assert.equal(siteFacts.brand.domain, 'thefreestack.com');
+      assert.equal(siteFacts.catalogMetrics.totalOffers, ALL_OFFERS.length);
+
+      const headers = { 'X-Forwarded-Host': 'thefreestack.com' };
+      const robotsTxt = await (await fetch(`${baseUrl}/robots.txt`, { headers })).text();
+      for (const bot of ['Googlebot', 'Bingbot', 'Applebot', 'Claude-SearchBot', 'Claude-User']) {
+        assert.ok(
+          robotsTxt.includes(`User-agent: ${bot}`),
+          `robots.txt missing explicit User-agent block for ${bot}`
+        );
+      }
+
+      for (const route of ['/learning', '/students'] as const) {
+        const html = await (await fetch(`${baseUrl}${route}`, { headers })).text();
+        const ldMatches = [
+          ...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi),
+        ];
+        assert.equal(ldMatches.length, 1, `${route} must emit 1 JSON-LD block`);
+        const parsed = JSON.parse(ldMatches[0][1]) as { '@graph': Array<Record<string, unknown>> };
+        const types = parsed['@graph'].map((n) => n['@type']);
+        assert.ok(types.includes('CollectionPage'), `${route} missing CollectionPage`);
+        assert.ok(types.includes('BreadcrumbList'), `${route} missing BreadcrumbList`);
+      }
+
+      const aboutHtml = await (await fetch(`${baseUrl}/about`, { headers })).text();
+      assert.ok(aboutHtml.includes('"@type":"AboutPage"'), '/about should emit AboutPage JSON-LD');
     });
   });
 });

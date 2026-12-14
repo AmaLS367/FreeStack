@@ -232,16 +232,32 @@ export function resolveRouteMeta(
               '@graph': [
                 {
                   '@type': 'WebSite',
+                  '@id': `${cleanSiteUrl}/#website`,
                   name: 'FreeStack',
                   url: `${cleanSiteUrl}/`,
                   inLanguage: 'en',
                   description: spec.description,
+                  publisher: { '@id': `${cleanSiteUrl}/#organization` },
                 },
                 {
                   '@type': 'Organization',
+                  '@id': `${cleanSiteUrl}/#organization`,
                   name: 'FreeStack',
                   url: `${cleanSiteUrl}/`,
-                  logo: `${cleanSiteUrl}/og-image.png`,
+                  description:
+                    'Independent, open-source (AGPL-3.0), account-free directory of verified free developer tools, AI & LLM APIs, MCP servers, public APIs, cloud tiers, databases, and student packs.',
+                  email: EDITORIAL_POLICY.supportEmail,
+                  founder: {
+                    '@type': 'Person',
+                    name: EDITORIAL_POLICY.editor.name,
+                    url: EDITORIAL_POLICY.editor.profileUrl,
+                  },
+                  logo: {
+                    '@type': 'ImageObject',
+                    url: `${cleanSiteUrl}/icon-512.png`,
+                    width: 512,
+                    height: 512,
+                  },
                   sameAs: ['https://github.com/aniketkolse/FreeStack'],
                 },
                 toFaqPageNode(HOME_FAQ_ITEMS),
@@ -352,21 +368,99 @@ export function resolveRouteMeta(
                       },
                     ],
                   }
-                : normalizedPath === '/about'
+                : normalizedPath === '/learning'
                   ? {
                       '@context': 'https://schema.org',
-                      '@type': 'WebPage',
-                      name: spec.title,
-                      url: `${cleanSiteUrl}/about`,
-                      dateModified: EDITORIAL_POLICY.lastReviewed,
-                      author: {
-                        '@type': 'Person',
-                        name: EDITORIAL_POLICY.editor.name,
-                        url: EDITORIAL_POLICY.editor.profileUrl,
-                      },
-                      about: { '@type': 'Organization', name: 'FreeStack' },
+                      '@graph': [
+                        {
+                          '@type': 'CollectionPage',
+                          name: 'Free Coding Courses, Books & Roadmaps — FreeStack',
+                          description: spec.description,
+                          url: `${cleanSiteUrl}/learning`,
+                          ...(offers
+                            ? {
+                                numberOfItems: offers.filter(
+                                  (o) => o.classification.category === 'learning'
+                                ).length,
+                              }
+                            : {}),
+                        },
+                        {
+                          '@type': 'BreadcrumbList',
+                          itemListElement: [
+                            {
+                              '@type': 'ListItem',
+                              position: 1,
+                              name: 'Home',
+                              item: `${cleanSiteUrl}/`,
+                            },
+                            {
+                              '@type': 'ListItem',
+                              position: 2,
+                              name: 'Free Learning Hub',
+                              item: `${cleanSiteUrl}/learning`,
+                            },
+                          ],
+                        },
+                      ],
                     }
-                  : null,
+                  : normalizedPath === '/students'
+                    ? {
+                        '@context': 'https://schema.org',
+                        '@graph': [
+                          {
+                            '@type': 'CollectionPage',
+                            name: 'Free Student Developer Packs & Cloud Credits — FreeStack',
+                            description: spec.description,
+                            url: `${cleanSiteUrl}/students`,
+                            ...(offers
+                              ? {
+                                  numberOfItems: offers.filter(
+                                    (o) => o.classification.category === 'student-benefits'
+                                  ).length,
+                                }
+                              : {}),
+                          },
+                          {
+                            '@type': 'BreadcrumbList',
+                            itemListElement: [
+                              {
+                                '@type': 'ListItem',
+                                position: 1,
+                                name: 'Home',
+                                item: `${cleanSiteUrl}/`,
+                              },
+                              {
+                                '@type': 'ListItem',
+                                position: 2,
+                                name: 'Student Benefits',
+                                item: `${cleanSiteUrl}/students`,
+                              },
+                            ],
+                          },
+                        ],
+                      }
+                    : normalizedPath === '/about'
+                      ? {
+                          '@context': 'https://schema.org',
+                          '@type': 'AboutPage',
+                          name: spec.title,
+                          description: spec.description,
+                          url: `${cleanSiteUrl}/about`,
+                          dateModified: EDITORIAL_POLICY.lastReviewed,
+                          author: {
+                            '@type': 'Person',
+                            name: EDITORIAL_POLICY.editor.name,
+                            url: EDITORIAL_POLICY.editor.profileUrl,
+                          },
+                          about: {
+                            '@type': 'Organization',
+                            '@id': `${cleanSiteUrl}/#organization`,
+                            name: 'FreeStack',
+                            url: `${cleanSiteUrl}/`,
+                          },
+                        }
+                      : null,
     };
   }
 

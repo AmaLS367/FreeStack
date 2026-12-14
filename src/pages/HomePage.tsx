@@ -8,6 +8,7 @@ import {
   getRecentlyVerifiedOffers,
 } from '../lib/data/resources';
 import { prefetchRouteWithData } from '../lib/router/routePrefetch';
+import { HOME_FAQ_ITEMS } from '../lib/seo/faqs';
 import {
   computeActiveSlideIndex,
   computeSlideScrollLeft,
@@ -71,37 +72,37 @@ const HOME_CURATED_STACKS: ReadonlyArray<{
   {
     slug: 'no-credit-card',
     label: 'No Credit Card Required',
-    subtitle: '8,400+ tools · Zero billing card',
+    subtitle: '8,430+ tools · Zero billing card',
     color: 'grass-green',
   },
   {
     slug: 'free-llm-apis',
     label: 'Free AI & LLM APIs',
-    subtitle: 'Verified quotas · RPM & context limits',
+    subtitle: '108 AI models · RPM & context limits',
     color: 'sky-blue',
   },
   {
     slug: 'official-mcp-servers',
     label: 'Official MCP Servers',
-    subtitle: '450+ first-party · Claude & Cursor',
+    subtitle: '456 official · Claude & Cursor',
     color: 'sunshine-yellow',
   },
   {
     slug: 'no-api-key-apis',
     label: 'No-API-Key Public APIs',
-    subtitle: '1,050+ endpoints · Instant JSON',
+    subtitle: '1,150+ endpoints · Instant JSON',
     color: 'tangerine',
   },
   {
     slug: 'cors-enabled-apis',
     label: 'CORS-Enabled Web APIs',
-    subtitle: '990+ web APIs · Direct browser fetch()',
+    subtitle: '1,098+ web APIs · Direct browser fetch()',
     color: 'bubblegum-pink',
   },
   {
     slug: 'free-databases-no-card',
     label: 'Free Databases (No Card)',
-    subtitle: 'Postgres, Redis & edge SQL · $0',
+    subtitle: '124+ Postgres, Redis & edge SQL · $0',
     color: 'grass-green',
   },
 ];
@@ -493,6 +494,39 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <span>View all 12 curated guides</span>
             <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
           </a>
+        </div>
+      </section>
+
+      {/* 9. Visible Frequently Asked Questions (mirrors homepage FAQPage JSON-LD 1:1) */}
+      <section
+        aria-label="Frequently asked questions"
+        className="max-w-[1360px] w-full mx-auto px-3 sm:px-6 lg:px-8 content-visibility-auto"
+      >
+        <div className="bg-daylight rounded-[16px] sm:rounded-[26px] p-3.5 sm:p-8 md:p-10 flex flex-col gap-3 sm:gap-6">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="font-[var(--font-wallop)] font-extrabold text-[19px] sm:text-[30px] lg:text-[34px] leading-[1.08] tracking-[-0.03em] text-midnight-mouth">
+              Frequently asked questions
+            </h2>
+            <p className="font-[var(--font-inter)] text-[12px] sm:text-[14.5px] leading-[1.4] text-ink/80 mt-1 sm:mt-1.5">
+              Clear answers on how FreeStack verifies limits, credit card rules, and privacy.
+            </p>
+          </div>
+
+          <dl className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-4">
+            {HOME_FAQ_ITEMS.map((faq) => (
+              <div
+                key={faq.question}
+                className="bg-paper rounded-[13px] sm:rounded-[18px] p-3.5 sm:p-5 flex flex-col gap-1.5"
+              >
+                <dt className="font-[var(--font-wallop)] font-bold text-[14px] sm:text-[16px] leading-[1.3] text-midnight-mouth">
+                  {faq.question}
+                </dt>
+                <dd className="font-[var(--font-inter)] text-[12.5px] sm:text-[13.5px] leading-[1.5] text-ink/85">
+                  {faq.answer}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
