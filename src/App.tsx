@@ -9,6 +9,7 @@ import { SiteHeader } from './components/layout/SiteHeader';
 import { SiteFooter } from './components/layout/SiteFooter';
 import { ErrorFallbackPage } from './components/layout/ErrorFallbackPage';
 import { HomePage } from './pages/HomePage';
+import type { ReportContext } from './lib/feedback/reportIssue';
 
 function lazyWithRetry<T extends React.ComponentType<any>>(
   importer: () => Promise<{ default: T }>
@@ -89,6 +90,9 @@ const CollectionsIndexPage = lazyWithRetry(() =>
 const CollectionDetailPage = lazyWithRetry(() =>
   import('./pages/CollectionDetailPage').then((m) => ({ default: m.CollectionDetailPage }))
 );
+const ReportIssueModal = lazyWithRetry(() =>
+  import('./components/layout/ReportIssueModal').then((m) => ({ default: m.ReportIssueModal }))
+);
 
 /**
  * Geometry-stable route placeholder.
@@ -165,6 +169,7 @@ export default function App() {
   const [isOnline, setIsOnline] = useState<boolean>(true);
   const [globalLoadError, setGlobalLoadError] = useState<string | null>(null);
   const [retrySeed, setRetrySeed] = useState(0);
+  const [reportModalContext, setReportModalContext] = useState<ReportContext | null>(null);
 
   useEffect(() => {
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
@@ -353,6 +358,7 @@ export default function App() {
           onNavigate={handleNavigate}
           onBack={handleBack}
           previousPath={previousPath}
+          onOpenReport={(ctx) => setReportModalContext(ctx)}
         />
       );
     }
@@ -418,7 +424,24 @@ export default function App() {
           <Suspense fallback={<RouteShell />}>{renderPage()}</Suspense>
         </RouteErrorBoundary>
       </main>
-      <SiteFooter onNavigate={handleNavigate} />
+      <SiteFooter
+        onNavigate={handleNavigate}
+        onOpenReport={() =>
+          setReportModalContext({
+            pagePath: pathname,
+            defaultCategory: pathname.startsWith('/offer/') ? 'broken_offer' : 'site_ux',
+          })
+        }
+      />
+      {reportModalContext && (
+        <Suspense fallback={null}>
+          <ReportIssueModal
+            isOpen
+            context={reportModalContext}
+            onClose={() => setReportModalContext(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

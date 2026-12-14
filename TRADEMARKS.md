@@ -60,6 +60,7 @@ We respect every organization's brand guidelines. Upon request, we will promptly
 
 ### How to Submit a Request
 
+- **Direct Legal & Takedown Email (Private / Preferred):** Email [`legal@thefreestack.com`](mailto:legal@thefreestack.com?subject=%5BTakedown%20%2F%20Trademark%20Request%5D%20FreeStack) with subject `[Brand/Trademark Request] <Company Name>`
 - **GitHub Issue (Public / Fast-Track):** Open an issue at [`https://github.com/aniketkolse/FreeStack/issues`](https://github.com/aniketkolse/FreeStack/issues) titled `[Brand/Trademark Request] <Company Name>`
 - **Security & Legal Contact Metadata:** See [`public/.well-known/security.txt`](./public/.well-known/security.txt) or visit `/terms` and `/privacy-requests` on the live website.
 

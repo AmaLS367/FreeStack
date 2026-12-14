@@ -6,6 +6,9 @@ export const EDITORIAL_POLICY = {
   maintainer: 'FreeStack project, maintained in the open by @aniketkolse and contributors',
   contactUrl: 'https://github.com/aniketkolse/FreeStack/issues/new',
   issuesUrl: 'https://github.com/aniketkolse/FreeStack/issues',
+  supportEmail: 'support@thefreestack.com',
+  legalEmail: 'legal@thefreestack.com',
+  securityEmail: 'security@thefreestack.com',
   lastReviewed: '2026-11-25',
   editor: {
     name: 'Aniket Kolse',

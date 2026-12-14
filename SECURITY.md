@@ -22,7 +22,7 @@ Security fixes are applied to the latest release on the `main` branch.
 If you discover a potential security issue (such as an open redirect, XSS, SSRF, path traversal, injection flaw, rate-limit bypass, or compromised/malicious catalog link), please report it privately using one of the following channels:
 
 1. **GitHub Private Vulnerability Reporting (Preferred)**: Use the **Security → Advisories → Report a vulnerability** button in this repository (`https://github.com/aniketkolse/FreeStack/security/advisories/new`).
-2. **Direct Security Contact**: Send details to **`aniketkolse07@gmail.com`** with the subject line `[SECURITY] FreeStack Vulnerability Report`.
+2. **Direct Security Contact**: Send details to **`security@thefreestack.com`** with the subject line `[SECURITY] FreeStack Vulnerability Report` (for DMCA, trademark, or listing takedown complaints, email **`legal@thefreestack.com`**).
 
 ### What to Include
 

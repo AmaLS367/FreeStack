@@ -3,9 +3,10 @@ import { FreeStackLogo } from '../illustrations/TocaStickers';
 
 interface SiteFooterProps {
   onNavigate: (path: string) => void;
+  onOpenReport?: () => void;
 }
 
-export function SiteFooter({ onNavigate }: SiteFooterProps) {
+export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
   const go = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();
     onNavigate(path);
@@ -213,6 +214,25 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                       US Do Not Sell / Share
                     </a>
                   </li>
+                  <li>
+                    {onOpenReport ? (
+                      <button
+                        type="button"
+                        data-testid="footer-report-issue-btn"
+                        onClick={onOpenReport}
+                        className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4 cursor-pointer"
+                      >
+                        Report Issue / Feedback
+                      </button>
+                    ) : (
+                      <a
+                        href="mailto:support@thefreestack.com?subject=%5BWebsite%20Feedback%5D%20FreeStack"
+                        className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
+                      >
+                        Report Issue / Feedback
+                      </a>
+                    )}
+                  </li>
                 </ul>
               </div>
             </div>
@@ -236,6 +256,12 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                 FreeStack (AGPL-3.0 License for original code &amp; metadata; third-party logos excluded). Designed for India DPDP, US State Privacy Laws, and EU/UK GDPR.
               </p>
               <div className="flex flex-wrap items-center gap-x-3.5 sm:gap-x-4 gap-y-1 font-[var(--font-wallop)] font-semibold text-[11.5px] sm:text-[12.5px] text-midnight-mouth">
+                <a
+                  href="mailto:legal@thefreestack.com?subject=%5BTakedown%20%2F%20Complaint%5D%20FreeStack"
+                  className="inline-flex items-center min-h-[26px] sm:min-h-[28px] hover:underline underline-offset-4"
+                >
+                  Takedowns &amp; Legal: legal@thefreestack.com
+                </a>
                 <a
                   href="/privacy"
                   onClick={(e) => go(e, '/privacy')}

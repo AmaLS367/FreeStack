@@ -14,12 +14,14 @@ import {
   Gavel,
   ExternalLink,
   ShieldAlert,
+  Mail,
 } from 'lucide-react';
 import { JURISDICTION_SPECS, type LegalJurisdiction } from '../lib/legal/privacyRequests';
 import {
   downloadPrivacyExportPdf,
   type LocalStorageExportEntry,
 } from '../lib/legal/privacyPdfExport';
+import { EDITORIAL_POLICY } from '../lib/verification/editorialPolicy';
 import type { NavigateOptions } from '../lib/router/useRouter';
 
 export type LegalTab = 'privacy' | 'privacy-requests' | 'terms';
@@ -553,6 +555,16 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                 </div>
                 <div className="font-[var(--font-inter)] text-[12.5px] leading-[1.45] text-midnight-mouth space-y-2">
                   <p>
+                    <strong>Direct Takedown, Grievance &amp; Legal Email:</strong>
+                    <br />
+                    <a
+                      href={`mailto:${EDITORIAL_POLICY.legalEmail}?subject=${encodeURIComponent('[Takedown / Legal Complaint] FreeStack')}`}
+                      className="font-[var(--font-mono)] font-semibold underline underline-offset-2 hover:opacity-80 break-all"
+                    >
+                      {EDITORIAL_POLICY.legalEmail}
+                    </a>
+                  </p>
+                  <p>
                     <strong>India Grievance Officer (IT Rules &amp; DPDP Act):</strong>
                     <br />
                     Target SLA: 24h Acknowledgement · 15 Days Resolution
@@ -678,8 +690,23 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                 </h2>
               </div>
               <p className="font-[var(--font-inter)] text-[13px] leading-[1.5] text-ink/85">
-                To uphold strict data minimization, FreeStack does <strong>not</strong> host an on-site form collecting your name or email address. For India DPDP/IT Rules grievances, US CCPA/DMCA notices, EU/UK GDPR requests, or catalog takedowns, contact the maintainer directly through our verified open-source channels:
+                To uphold strict data minimization, FreeStack does <strong>not</strong> host an on-site form collecting your name or email address. For takedown requests, DMCA copyright notices, trademark/logo removals, India DPDP/IT Rules grievances, abuse complaints, or privacy inquiries, email us directly or use our verified open-source channels:
               </p>
+              <a
+                href={`mailto:${EDITORIAL_POLICY.legalEmail}?subject=${encodeURIComponent('[Takedown / Complaint] FreeStack')}`}
+                className="bg-sunshine-yellow/75 hover:bg-sunshine-yellow rounded-[14px] p-3.5 sm:p-4 border border-midnight-mouth/12 flex flex-col gap-1 transition-colors"
+              >
+                <span className="font-[var(--font-wallop)] font-bold text-[14px] text-midnight-mouth inline-flex items-center gap-1.5 flex-wrap">
+                  <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Direct Takedown, Grievance &amp; Complaint Email:</span>
+                  <span className="font-[var(--font-mono)] underline underline-offset-2 break-all">
+                    {EDITORIAL_POLICY.legalEmail}
+                  </span>
+                </span>
+                <span className="font-[var(--font-inter)] text-[12px] text-midnight-mouth/85">
+                  Send DMCA notices, trademark/brand logo removals (48h target), India IT Rules/DPDP grievances (24h ack), or listing takedown complaints privately.
+                </span>
+              </a>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <a
                   href="https://github.com/aniketkolse/FreeStack/issues"
@@ -706,7 +733,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   </span>
                   <span className="font-[var(--font-inter)] text-[12px] text-ink/80">
-                    View RFC 9116 security contact metadata and disclosure timelines.
+                    View RFC 9116 security contact metadata ({EDITORIAL_POLICY.securityEmail}) and disclosure timelines.
                   </span>
                 </a>
               </div>
@@ -854,7 +881,14 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                       <strong>Icon &amp; Font Attribution:</strong> Generic UI and category icons derive from Lucide Icons (ISC) and Simple Icons (CC0 1.0, subject to brand guidelines); self-hosted fonts use SIL OFL-1.1; FreeStack&apos;s custom stickers are original works © 2026 Aniket Kolse.
                     </li>
                     <li>
-                      <strong>48-Hour Brand Owner Update or Removal:</strong> If you are a trademark holder or authorized brand representative and would like your logo updated to an official press-kit file or removed entirely (replaced with a neutral category icon), submit a request via our{' '}
+                      <strong>48-Hour Brand Owner Update or Removal:</strong> If you are a trademark holder or authorized brand representative and would like your logo updated to an official press-kit file or removed entirely (replaced with a neutral category icon), email{' '}
+                      <a
+                        href={`mailto:${EDITORIAL_POLICY.legalEmail}?subject=${encodeURIComponent('[Brand/Trademark Request] FreeStack')}`}
+                        className="font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80"
+                      >
+                        {EDITORIAL_POLICY.legalEmail}
+                      </a>
+                      , open a request via our{' '}
                       <a
                         href="https://github.com/aniketkolse/FreeStack/issues"
                         target="_blank"
@@ -862,8 +896,8 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                         className="font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80"
                       >
                         GitHub Maintainer Channel
-                      </a>{' '}
-                      or see our{' '}
+                      </a>
+                      , or see our{' '}
                       <a
                         href="/.well-known/security.txt"
                         target="_blank"
@@ -896,7 +930,14 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                     <strong>User Obligations under Rule 3(1)(b) of IT (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021:</strong> When submitting community catalog corrections or resource links, you shall not host, display, upload, modify, publish, transmit, store, update, or share any information that belongs to another person without right, is defamatory, obscene, invasive of privacy, infringes any patent/trademark/copyright, deceives or misleads the addressee, contains software viruses or malicious code, or threatens the unity, integrity, defence, security or sovereignty of India.
                   </li>
                   <li>
-                    <strong>Intermediary Safe Harbour (Section 79, IT Act 2000):</strong> With respect to third-party links and directory listings, FreeStack operates as an information curator/intermediary and responds promptly to lawful takedown notices submitted via our official maintainer channel within 24 hours.
+                    <strong>Intermediary Safe Harbour (Section 79, IT Act 2000):</strong> With respect to third-party links and directory listings, FreeStack operates as an information curator/intermediary and responds promptly to lawful takedown notices or grievances emailed to{' '}
+                    <a
+                      href={`mailto:${EDITORIAL_POLICY.legalEmail}?subject=${encodeURIComponent('[India IT Rules / Takedown Notice] FreeStack')}`}
+                      className="font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80"
+                    >
+                      {EDITORIAL_POLICY.legalEmail}
+                    </a>{' '}
+                    within 24 hours.
                   </li>
                 </ul>
               </article>
@@ -916,7 +957,14 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                     <strong>47 U.S.C. § 230 Protection:</strong> FreeStack is an interactive computer service cataloging third-party provider offerings and documentation. FreeStack shall not be treated as the publisher or speaker of any information provided by third-party information content providers.
                   </li>
                   <li>
-                    <strong>DMCA Copyright Policy (17 U.S.C. § 512):</strong> If you believe any content or metadata on FreeStack infringes your copyright, please submit a written notice containing the elements required by 17 U.S.C. § 512(c)(3) through our official GitHub maintainer channel listed in Privacy &amp; Data Controls.
+                    <strong>DMCA Copyright Policy (17 U.S.C. § 512):</strong> If you believe any content or metadata on FreeStack infringes your copyright, please submit a written notice containing the elements required by 17 U.S.C. § 512(c)(3) to{' '}
+                    <a
+                      href={`mailto:${EDITORIAL_POLICY.legalEmail}?subject=${encodeURIComponent('[DMCA Takedown Notice] FreeStack')}`}
+                      className="font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80"
+                    >
+                      {EDITORIAL_POLICY.legalEmail}
+                    </a>{' '}
+                    or through our GitHub maintainer channel listed in Privacy &amp; Data Controls.
                   </li>
                   <li>
                     <strong>“AS-IS” Disclaimer of Warranties &amp; Limitation of Liability:</strong> TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW IN THE UNITED STATES, INDIA, AND GLOBALLY, FREESTACK IS PROVIDED “AS IS” AND “AS AVAILABLE” WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL FREESTACK OR ITS CONTRIBUTORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, CONSEQUENTIAL, OR UNEXPECTED CLOUD BILLING DAMAGES.

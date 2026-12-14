@@ -193,7 +193,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           >
             FreeStack issue tracker
           </a>
-          . Reports are reviewed in the open.
+          . For DMCA takedowns, trademark/brand logo removal requests, grievances, or private complaints, email{' '}
+          <a
+            href={`mailto:${EDITORIAL_POLICY.legalEmail}?subject=${encodeURIComponent('[Takedown / Complaint] FreeStack')}`}
+            className="font-semibold text-midnight-mouth underline underline-offset-2"
+          >
+            {EDITORIAL_POLICY.legalEmail}
+          </a>
+          .
         </p>
       </section>
     </div>

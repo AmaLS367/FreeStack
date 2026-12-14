@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   FileText,
   BookOpen,
+  Flag,
 } from 'lucide-react';
 import {
   getCategoryBySlug,
@@ -43,12 +44,14 @@ import { safeExternalUrl } from '../lib/utils/safeExternalUrl';
 import { getCategoryBgClass } from '../components/illustrations/TocaStickers';
 import { OfferLogo } from '../components/offers/OfferLogo';
 import { ResourceCard } from '../components/offers/ResourceCard';
+import type { ReportContext } from '../lib/feedback/reportIssue';
 
 interface OfferDetailPageProps {
   slug: string;
   onNavigate: (path: string) => void;
   onBack?: (fallbackPath?: string) => void;
   previousPath?: string | null;
+  onOpenReport?: (context: ReportContext) => void;
 }
 
 export function OfferDetailPage({
@@ -56,6 +59,7 @@ export function OfferDetailPage({
   onNavigate,
   onBack,
   previousPath = null,
+  onOpenReport,
 }: OfferDetailPageProps) {
   const [sharedFeedback, setSharedFeedback] = useState(false);
   const { isSaved, toggleSave } = useSavedOffers();
@@ -725,6 +729,32 @@ export function OfferDetailPage({
                 >
                   <span>Documentation</span>
                   <ExternalLink className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
+                </a>
+              )}
+              {onOpenReport ? (
+                <button
+                  type="button"
+                  data-testid="detail-report-offer-btn"
+                  onClick={() =>
+                    onOpenReport({
+                      pagePath: `/offer/${offer.identity.slug}`,
+                      offerName: offer.identity.name,
+                      offerSlug: offer.identity.slug,
+                      defaultCategory: 'broken_offer',
+                    })
+                  }
+                  className="mt-1 bg-transparent hover:bg-sunshine-yellow/70 text-midnight-mouth/85 hover:text-midnight-mouth border border-midnight-mouth/15 font-[var(--font-wallop)] font-semibold text-[11.5px] sm:text-[12.5px] rounded-full px-3.5 py-1.5 min-h-[34px] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <Flag className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Report broken offer or wrong limits</span>
+                </button>
+              ) : (
+                <a
+                  href={`mailto:support@thefreestack.com?subject=${encodeURIComponent(`[Broken Offer] ${offer.identity.name} (${offer.identity.slug})`)}`}
+                  className="mt-1 bg-transparent hover:bg-sunshine-yellow/70 text-midnight-mouth/85 hover:text-midnight-mouth border border-midnight-mouth/15 font-[var(--font-wallop)] font-semibold text-[11.5px] sm:text-[12.5px] rounded-full px-3.5 py-1.5 min-h-[34px] inline-flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <Flag className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Report broken offer or wrong limits</span>
                 </a>
               )}
             </div>
