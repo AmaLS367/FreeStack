@@ -5,6 +5,7 @@ import {
   safeJsonLdSerialize,
 } from './securityUtils.ts';
 import { EDITORIAL_POLICY } from '../verification/editorialPolicy.ts';
+import { BRAND_SHORT_DESCRIPTION } from '../verification/brandDescription.ts';
 import {
   LIST_PAGE_SIZE,
   categoryPageCount,
@@ -257,8 +258,7 @@ export function resolveRouteMeta(
                   '@id': `${cleanSiteUrl}/#organization`,
                   name: 'FreeStack',
                   url: `${cleanSiteUrl}/`,
-                  description:
-                    'Independent, open-source (AGPL-3.0), account-free directory of verified free developer tools, AI & LLM APIs, MCP servers, public APIs, cloud tiers, databases, and student packs.',
+                  description: BRAND_SHORT_DESCRIPTION,
                   email: EDITORIAL_POLICY.supportEmail,
                   founder: {
                     '@type': 'Person',
@@ -965,9 +965,10 @@ export function injectHtmlMeta(
 
   const extraTags = [`<meta name="robots" content="${safeRobotsAttr}" />`];
 
-  // Primary ARD discovery: the manifest is also served at /.well-known/ard.json.
-  if (!/rel="ard"/i.test(html)) {
-    extraTags.push('<link rel="ard" href="/.well-known/ard.json" />');
+  // Primary agent discovery: ai-catalog.json is itself a valid ARD 1.0 manifest
+  // (the same document is aliased at /.well-known/ard.json).
+  if (!/rel="ai-catalog"/i.test(html)) {
+    extraTags.push('<link rel="ai-catalog" href="/.well-known/ai-catalog.json" />');
   }
 
   if (meta.canonicalUrl) {

@@ -1,6 +1,6 @@
 {
   "name": "freestack",
-  "description": "FreeStack — Open-source directory of 8,458 free developer tools, 108 free AI & LLM APIs, 5,000 MCP servers, 2,424 free public APIs, always-free cloud hosting, and free databases with no credit card.",
+  "description": "FreeStack is an open-source, account-free directory of verified free developer tools, free AI APIs, MCP servers, and public APIs. Every listing cites official sources for its limits, payment card rules, and eligibility — no paid placements, no expiring trial bait.",
   "author": "Aniket Kolse",
   "homepage": "https://thefreestack.com",
   "repository": {

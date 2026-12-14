@@ -1,4 +1,5 @@
 import type { Category, Offer } from '../../types/resource';
+import { BRAND_SHORT_DESCRIPTION } from '../verification/brandDescription';
 
 export interface SeoFaqItem {
   question: string;
@@ -13,8 +14,7 @@ export interface SeoFaqItem {
 export const HOME_FAQ_ITEMS: readonly SeoFaqItem[] = [
   {
     question: 'What is FreeStack?',
-    answer:
-      'FreeStack is an open-source, login-free directory of 8,458 free developer tools, 108 free AI & LLM APIs, 5,000 Model Context Protocol (MCP) servers, 2,424 public APIs, always-free cloud hosting, databases, courses, and student packs—each labeled with real limits and payment card rules.',
+    answer: BRAND_SHORT_DESCRIPTION,
   },
   {
     question: 'Do FreeStack developer tools require a credit card?',

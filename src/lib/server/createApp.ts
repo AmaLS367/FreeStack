@@ -43,6 +43,10 @@ import {
 } from '../data/pagination.ts';
 import { SEO_COLLECTIONS, getSeoCollectionBySlug } from '../seo/collections.ts';
 import { EDITORIAL_POLICY } from '../verification/editorialPolicy.ts';
+import {
+  BRAND_LONG_DESCRIPTION,
+  BRAND_SHORT_DESCRIPTION,
+} from '../verification/brandDescription.ts';
 
 export interface CreateAppOptions {
   rootDir?: string;
@@ -539,7 +543,9 @@ export function createApp(options: CreateAppOptions) {
       txt = [
         '# FreeStack',
         '',
-        `> FreeStack (${origin}/) is an independent, open-source (AGPL-3.0), account-free directory of ${offers.length.toLocaleString('en-US')} free developer tools, AI & LLM APIs, Model Context Protocol (MCP) servers, public REST APIs, always-free cloud tiers, databases, learning materials, and student packs — with documented usage limits, explicit payment card rules (${noCardCount.toLocaleString('en-US')} no-card), and zero expiring free-trial bait.`,
+        `> ${BRAND_SHORT_DESCRIPTION}`,
+        '',
+        `- Catalog size: ${offers.length.toLocaleString('en-US')} listings (${noCardCount.toLocaleString('en-US')} requiring no credit card) across ${categories.length} categories and ${SEO_COLLECTIONS.length} curated collections.`,
         '',
         '## Brand & Verification Facts',
         `- Maintainer: Aniket Kolse (https://github.com/aniketkolse) & open-source contributors`,
@@ -556,8 +562,11 @@ export function createApp(options: CreateAppOptions) {
         `- [Free Learning Hub](${origin}/learning)`,
         `- [Student Benefits & Packs](${origin}/students)`,
         `- [About & Verification Policy](${origin}/about)`,
+        `- [Open Dataset](${origin}/data)`,
+        `- [Contact](${origin}/contact)`,
         `- [Full Category & Subcategory Map](${origin}/llms-full.txt)`,
         `- [Machine-readable catalog](${origin}/.well-known/ai-catalog.json)`,
+        `- [Brand facts (JSON)](${origin}/.well-known/brand-facts.json)`,
         `- [Live Quality Report JSON](${origin}/api/quality-report)`,
         `- [XML Sitemap](${origin}/sitemap.xml)`,
         '',
@@ -581,67 +590,6 @@ export function createApp(options: CreateAppOptions) {
       const noCardCount = offers.filter(
         (o) => o.access.requirements.card_required === 'not_required'
       ).length;
-      json = JSON.stringify({
-        name: 'FreeStack',
-        description:
-          'Verified, account-free, open-source directory of free developer tools, AI & LLM APIs, MCP servers, public APIs, always-free cloud tiers, databases, learning materials, and student packs with clear payment card rules and zero trial-only bait.',
-        url: `${origin}/`,
-        repository: 'https://github.com/aniketkolse/FreeStack',
-        license: 'AGPL-3.0-only',
-        maintainer: 'Aniket Kolse',
-        contact: 'support@thefreestack.com',
-        sitemap: `${origin}/sitemap.xml`,
-        llms: `${origin}/llms.txt`,
-        llmsFull: `${origin}/llms-full.txt`,
-        qualityReport: `${origin}/api/quality-report`,
-        counts: {
-          offers: offers.length,
-          verifiedOffers: verifiedCount,
-          noCreditCardOffers: noCardCount,
-          categories: categories.length,
-          collections: SEO_COLLECTIONS.length,
-        },
-        verification: {
-          verifiedOffers: verifiedCount,
-          totalOffers: offers.length,
-          needsReviewOffers: offers.length - verifiedCount,
-          method:
-            'Live HTTP-200 check of official HTTPS pricing/docs links; limits quoted from those sources; needs_review listings excluded from sitemap/index.',
-          asOf: EDITORIAL_POLICY.lastReviewed,
-        },
-        collections: SEO_COLLECTIONS.map((col) => ({
-          name: col.name,
-          slug: col.slug,
-          url: `${origin}/collections/${encodeURIComponent(col.slug)}`,
-          description: col.description,
-          offers: catalogIndex.fullOffers.filter((o) => col.matchesOffer(o)).length,
-        })),
-        categories: categories.map((c) => ({
-          name: c.name,
-          slug: c.slug,
-          url: `${origin}/category/${encodeURIComponent(c.slug)}`,
-          offers: catalogIndex.categoryCounts[c.slug] ?? 0,
-          verifiedOffers: offers.filter(
-            (o) => o.classification.category === c.slug && o.verification?.status === 'verified'
-          ).length,
-          subcategories: c.subcategories.map((s) => s.name),
-        })),
-      });
-      cachedAiCatalogByOrigin.set(origin, json);
-    }
-    return json;
-  };
-
-  const cachedArdByOrigin = new Map<string, string>();
-  /**
-   * ARD (Agentic Resource Discovery) manifest — the ARD-v0.91 shape Lighthouse validates.
-   * Requirements: a root `entries` array, and per entry `identifier` (domain-anchored
-   * `urn:air:` URN), `displayName`, `type` (IANA media type), exactly one of `url`/`data`,
-   * plus 2-5 `representativeQueries` (a warning, not an error, when absent).
-   */
-  const getArdManifestJson = (origin: string): string => {
-    let json = cachedArdByOrigin.get(origin);
-    if (!json) {
       const originHost = new URL(origin).hostname;
       json = JSON.stringify({
         specVersion: '1.0',
@@ -650,7 +598,6 @@ export function createApp(options: CreateAppOptions) {
             identifier: `urn:air:${originHost}:catalog`,
             displayName: 'FreeStack Free Developer Resource Catalog',
             type: 'application/ai-catalog+json',
-            url: `${origin}/.well-known/ai-catalog.json`,
             description: `Machine-readable catalog of ${offers.length.toLocaleString('en-US')} verified free developer resources across ${categories.length} categories and ${SEO_COLLECTIONS.length} curated collections, including quota limits, payment card requirements, and official HTTPS documentation sources.`,
             capabilities: [
               'CategoryBrowse',
@@ -666,13 +613,125 @@ export function createApp(options: CreateAppOptions) {
               'always-free cloud hosting and PostgreSQL databases without credit card',
               'free student developer tools without a .edu email',
             ],
+            data: {
+              name: 'FreeStack',
+              description: BRAND_SHORT_DESCRIPTION,
+              url: `${origin}/`,
+              repository: 'https://github.com/aniketkolse/FreeStack',
+              license: 'AGPL-3.0-only',
+              maintainer: 'Aniket Kolse',
+              contact: 'support@thefreestack.com',
+              sitemap: `${origin}/sitemap.xml`,
+              llms: `${origin}/llms.txt`,
+              llmsFull: `${origin}/llms-full.txt`,
+              qualityReport: `${origin}/api/quality-report`,
+              brandFacts: `${origin}/.well-known/brand-facts.json`,
+              dataset: `${origin}/data`,
+              counts: {
+                offers: offers.length,
+                verifiedOffers: verifiedCount,
+                noCreditCardOffers: noCardCount,
+                categories: categories.length,
+                collections: SEO_COLLECTIONS.length,
+              },
+              verification: {
+                verifiedOffers: verifiedCount,
+                totalOffers: offers.length,
+                needsReviewOffers: offers.length - verifiedCount,
+                method:
+                  'Live HTTP-200 check of official HTTPS pricing/docs links; limits quoted from those sources; needs_review listings excluded from sitemap/index.',
+                asOf: EDITORIAL_POLICY.lastReviewed,
+              },
+              collections: SEO_COLLECTIONS.map((col) => ({
+                name: col.name,
+                slug: col.slug,
+                url: `${origin}/collections/${encodeURIComponent(col.slug)}`,
+                description: col.description,
+                offers: catalogIndex.fullOffers.filter((o) => col.matchesOffer(o)).length,
+              })),
+              categories: categories.map((c) => ({
+                name: c.name,
+                slug: c.slug,
+                url: `${origin}/category/${encodeURIComponent(c.slug)}`,
+                offers: catalogIndex.categoryCounts[c.slug] ?? 0,
+                verifiedOffers: offers.filter(
+                  (o) =>
+                    o.classification.category === c.slug && o.verification?.status === 'verified'
+                ).length,
+                subcategories: c.subcategories.map((s) => s.name),
+              })),
+            },
           },
         ],
       });
-      cachedArdByOrigin.set(origin, json);
+      cachedAiCatalogByOrigin.set(origin, json);
     }
     return json;
   };
+
+  const cachedBrandFactsByOrigin = new Map<string, string>();
+  const getBrandFactsJson = (origin: string): string => {
+    let json = cachedBrandFactsByOrigin.get(origin);
+    if (!json) {
+      const verifiedCount = offers.filter((o) => o.verification.status === 'verified').length;
+      const noCardCount = offers.filter(
+        (o) => o.access.requirements.card_required === 'not_required'
+      ).length;
+      json = JSON.stringify({
+        name: 'FreeStack',
+        description: BRAND_SHORT_DESCRIPTION,
+        longDescription: BRAND_LONG_DESCRIPTION,
+        url: `${origin}/`,
+        repository: 'https://github.com/aniketkolse/FreeStack',
+        license: 'AGPL-3.0-only',
+        maintainer: {
+          name: EDITORIAL_POLICY.editor.name,
+          role: EDITORIAL_POLICY.editor.role,
+          githubUrl: EDITORIAL_POLICY.editor.profileUrl,
+        },
+        contacts: {
+          support: EDITORIAL_POLICY.supportEmail,
+          legal: EDITORIAL_POLICY.legalEmail,
+          security: EDITORIAL_POLICY.securityEmail,
+        },
+        counts: {
+          offers: offers.length,
+          verifiedOffers: verifiedCount,
+          needsReviewOffers: offers.length - verifiedCount,
+          noCreditCardOffers: noCardCount,
+          categories: categories.length,
+          collections: SEO_COLLECTIONS.length,
+        },
+        verification: {
+          method:
+            'Live HTTP-200 check of official HTTPS pricing/docs links; limits quoted from those sources; needs_review listings excluded from sitemap/index.',
+          asOf: EDITORIAL_POLICY.lastReviewed,
+        },
+        endpoints: {
+          robots: `${origin}/robots.txt`,
+          sitemap: `${origin}/sitemap.xml`,
+          llms: `${origin}/llms.txt`,
+          llmsFull: `${origin}/llms-full.txt`,
+          aiCatalog: `${origin}/.well-known/ai-catalog.json`,
+          ard: `${origin}/.well-known/ard.json`,
+          brandFacts: `${origin}/.well-known/brand-facts.json`,
+          dataset: `${origin}/data`,
+          qualityReport: `${origin}/api/quality-report`,
+          health: `${origin}/api/health`,
+        },
+      });
+      cachedBrandFactsByOrigin.set(origin, json);
+    }
+    return json;
+  };
+
+  /**
+   * ARD (Agentic Resource Discovery) aliases: /.well-known/ard.json serves the
+   * same valid ARD 1.0 document as ai-catalog.json (entries[] with a
+   * domain-anchored `urn:air:` identifier, exactly one of url/data, 2-5
+   * representativeQueries, no top-level collections).
+   */
+  const getArdManifestJson = (origin: string): string => getAiCatalogJson(origin);
 
   const cachedLlmsFullByOrigin = new Map<string, string>();
   const getLlmsFullTxt = (origin: string): string => {
@@ -689,19 +748,28 @@ export function createApp(options: CreateAppOptions) {
         verifiedByCategory.set(slug, (verifiedByCategory.get(slug) ?? 0) + 1);
       }
       const sections = categories.map((c) => {
-        const subNames = c.subcategories.map((s) => s.name).join(', ');
+        const categoryUrl = `${origin}/category/${encodeURIComponent(c.slug)}`;
+        const subNames = c.subcategories.map((s) => `[${s.name}](${categoryUrl})`).join(', ');
         return [
           `## ${c.name}`,
-          `- URL: ${origin}/category/${encodeURIComponent(c.slug)}`,
+          `- URL: ${categoryUrl}`,
           `- Verified offers: ${verifiedByCategory.get(c.slug) ?? 0} of ${catalogIndex.categoryCounts[c.slug] ?? 0} listed`,
           `- Subcategories: ${subNames}`,
           '',
         ].join('\n');
       });
+      const verifiedCount = offers.filter((o) => o.verification.status === 'verified').length;
       txt = [
         '# FreeStack',
         '',
-        `> A verified, account-free directory of ${offers.length.toLocaleString('en-US')} free developer resources across ${categories.length} categories and ${SEO_COLLECTIONS.length} curated free-tier collections.`,
+        `> ${BRAND_LONG_DESCRIPTION}`,
+        '',
+        '## Brand & Verification Facts',
+        `- Maintainer: Aniket Kolse (https://github.com/aniketkolse) & open-source contributors`,
+        `- License: AGPL-3.0-only (original code and metadata; third-party logos excluded)`,
+        `- Verified listings: ${verifiedCount.toLocaleString('en-US')} of ${offers.length.toLocaleString('en-US')} link-checked against primary HTTPS documentation (limits quoted from those sources; remaining listings are flagged needs_review and excluded from the index) — audit ${EDITORIAL_POLICY.lastReviewed}`,
+        `- Privacy & editorial stance: 0 cookies, 0 trackers, 0 paid placements, 0 login walls`,
+        `- Contact: support@thefreestack.com (general) · legal@thefreestack.com (takedowns & trademarks)`,
         '',
         '## Key Pages',
         `- [Home](${origin}/)`,
@@ -709,7 +777,10 @@ export function createApp(options: CreateAppOptions) {
         `- [Curated Free Collections](${origin}/collections)`,
         `- [All Categories](${origin}/categories)`,
         `- [About & Verification Policy](${origin}/about)`,
+        `- [Open Dataset](${origin}/data)`,
+        `- [Contact](${origin}/contact)`,
         `- [Machine-readable catalog](${origin}/.well-known/ai-catalog.json)`,
+        `- [Brand facts (JSON)](${origin}/.well-known/brand-facts.json)`,
         `- [XML Sitemap](${origin}/sitemap.xml)`,
         '',
         '## Curated Free Collections',
@@ -923,7 +994,8 @@ export function createApp(options: CreateAppOptions) {
     const isAllowedWellKnown =
       lower === '/.well-known/security.txt' ||
       lower === '/.well-known/ai-catalog.json' ||
-      lower === '/.well-known/ard.json';
+      lower === '/.well-known/ard.json' ||
+      lower === '/.well-known/brand-facts.json';
     // The public /data dataset landing page is HTML, not the source data/ dir.
     const isDataPagePath = lower === '/data' || lower === '/data/';
     const isViteDevDep = !isProd && lower.startsWith('/node_modules/.vite/');
@@ -1336,6 +1408,7 @@ export function createApp(options: CreateAppOptions) {
 
   app.get('/llms.txt', (req, res) => {
     const effectiveOrigin = resolveRequestSiteUrl(req);
+    res.setHeader('Access-Control-Allow-Origin', '*');
     sendCompressedPayload(req, res, 'text/plain; charset=utf-8', getLlmsTxt(effectiveOrigin), {
       cacheControl: 'public, max-age=3600',
     });
@@ -1343,6 +1416,7 @@ export function createApp(options: CreateAppOptions) {
 
   app.get('/llms-full.txt', (req, res) => {
     const effectiveOrigin = resolveRequestSiteUrl(req);
+    res.setHeader('Access-Control-Allow-Origin', '*');
     sendCompressedPayload(req, res, 'text/plain; charset=utf-8', getLlmsFullTxt(effectiveOrigin), {
       cacheControl: 'public, max-age=3600',
     });
@@ -1350,11 +1424,24 @@ export function createApp(options: CreateAppOptions) {
 
   app.get('/.well-known/ai-catalog.json', (req, res) => {
     const effectiveOrigin = resolveRequestSiteUrl(req);
+    res.setHeader('Access-Control-Allow-Origin', '*');
     sendCompressedPayload(
       req,
       res,
       'application/json; charset=utf-8',
       getAiCatalogJson(effectiveOrigin),
+      { cacheControl: 'public, max-age=3600' }
+    );
+  });
+
+  app.get('/.well-known/brand-facts.json', (req, res) => {
+    const effectiveOrigin = resolveRequestSiteUrl(req);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    sendCompressedPayload(
+      req,
+      res,
+      'application/json; charset=utf-8',
+      getBrandFactsJson(effectiveOrigin),
       { cacheControl: 'public, max-age=3600' }
     );
   });
@@ -1383,6 +1470,7 @@ export function createApp(options: CreateAppOptions) {
   app.get('/.well-known/security.txt', (_req, res) => {
     const secTxtPath = path.join(rootDir, 'public', '.well-known', 'security.txt');
     if (fs.existsSync(secTxtPath)) {
+      res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Cache-Control', 'public, max-age=3600');
       res.type('text/plain; charset=utf-8').send(fs.readFileSync(secTxtPath, 'utf-8'));
       return;

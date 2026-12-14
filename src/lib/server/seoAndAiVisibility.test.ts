@@ -15,7 +15,7 @@ import {
   loadOffersFromDisk,
   loadSourceRegistryFromDisk,
 } from '../data/nodeLoader';
-import { SEO_COLLECTIONS } from '../seo/collections';
+import { HOME_FAQ_ITEMS, SEO_COLLECTIONS } from '../seo/collections';
 import { onRequest as pages404Middleware } from '../../../functions/_middleware.js';
 
 const ROOT_DIR = process.cwd();
@@ -569,8 +569,8 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     // SearchAction markup no longer has a valid target.
     assert.ok(!html.includes('SearchAction'));
     assert.ok(
-      html.includes('<link rel="ard" href="/.well-known/ard.json" />'),
-      'Every page should advertise the ARD manifest'
+      html.includes('<link rel="ai-catalog" href="/.well-known/ai-catalog.json" />'),
+      'Every page should advertise the ARD ai-catalog manifest'
     );
     assert.ok(html.includes('<h1>Find more. Spend less. Build anything.</h1>'));
     assert.ok(html.includes('alt="FreeStack verified free developer directory logo"'));
@@ -895,15 +895,50 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const catalogRes = await fetch(`${baseUrl}/.well-known/ai-catalog.json`, { headers });
       assert.equal(catalogRes.status, 200);
       assert.match(catalogRes.headers.get('content-type') ?? '', /application\/json/);
+      // ai-catalog.json is itself a valid ARD 1.0 manifest; custom payload in entry `data`.
+      assert.equal(catalogRes.headers.get('access-control-allow-origin'), '*');
       const catalog = (await catalogRes.json()) as {
-        name: string;
-        sitemap: string;
-        categories: Array<{ url: string; offers: number }>;
+        specVersion: string;
+        entries: Array<{
+          identifier: string;
+          data?: {
+            name: string;
+            description: string;
+            sitemap: string;
+            categories: Array<{ url: string; offers: number }>;
+            collections: Array<{ slug: string }>;
+          };
+        }>;
       };
-      assert.equal(catalog.name, 'FreeStack');
-      assert.ok(catalog.sitemap.endsWith('/sitemap.xml'));
-      assert.ok(catalog.categories.length >= 11, 'AI catalog should enumerate all categories');
-      assert.ok(catalog.categories.every((c) => c.url.startsWith('https://freestack.ai.studio/')));
+      assert.equal(catalog.specVersion, '1.0');
+      assert.ok(!('collections' in catalog), 'ARD root must not carry top-level collections');
+      const entryData = catalog.entries[0]?.data;
+      assert.ok(entryData, 'AI catalog entry should carry the catalog payload in data');
+      assert.equal(entryData.name, 'FreeStack');
+      assert.ok(entryData.sitemap.endsWith('/sitemap.xml'));
+      assert.ok(entryData.categories.length >= 11, 'AI catalog should enumerate all categories');
+      assert.ok(entryData.categories.every((c) => c.url.startsWith('https://freestack.ai.studio/')));
+      assert.ok(entryData.collections.length >= 12, 'AI catalog should enumerate curated collections');
+      assert.ok(
+        catalog.entries[0].identifier.startsWith('urn:air:'),
+        'AI catalog entry identifier should be a domain-anchored URN'
+      );
+
+      // brand-facts.json mirrors site-facts.json descriptions + generated counts
+      const brandRes = await fetch(`${baseUrl}/.well-known/brand-facts.json`, { headers });
+      assert.equal(brandRes.status, 200);
+      assert.equal(brandRes.headers.get('access-control-allow-origin'), '*');
+      const brandFacts = (await brandRes.json()) as {
+        description: string;
+        longDescription: string;
+        counts: { offers: number; verifiedOffers: number };
+      };
+      const siteFactsForBrand = JSON.parse(
+        fs.readFileSync(path.join(ROOT_DIR, 'data', 'site-facts.json'), 'utf-8')
+      ) as { brand: { shortDescription: string; longDescription: string } };
+      assert.equal(brandFacts.description, siteFactsForBrand.brand.shortDescription);
+      assert.equal(brandFacts.longDescription, siteFactsForBrand.brand.longDescription);
+      assert.ok(brandFacts.counts.offers > 0, 'brand-facts should carry generated offer counts');
 
       const fullRes = await fetch(`${baseUrl}/llms-full.txt`, { headers });
       assert.equal(fullRes.status, 200);
@@ -1371,6 +1406,25 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       ) as { catalogMetrics: { totalOffers: number }; brand: { domain: string } };
       assert.equal(siteFacts.brand.domain, 'thefreestack.com');
       assert.equal(siteFacts.catalogMetrics.totalOffers, ALL_OFFERS.length);
+
+      // Canonical descriptions: site-facts.json is the single source, consumed
+      // verbatim by package.json, the Organization JSON-LD, and Home FAQ #1.
+      const brandTyped = siteFacts.brand as unknown as {
+        shortDescription: string;
+        longDescription: string;
+      };
+      assert.ok(brandTyped.shortDescription.length > 80, 'shortDescription should be populated');
+      assert.ok(brandTyped.longDescription.length > 300, 'longDescription should be populated');
+      const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf-8')) as {
+        description: string;
+      };
+      assert.equal(pkg.description, brandTyped.shortDescription);
+      assert.equal(HOME_FAQ_ITEMS[0].answer, brandTyped.shortDescription);
+      const homeMeta = resolveRouteMeta('/', false, 'https://thefreestack.com', offerBySlug, categoryBySlug, ALL_OFFERS);
+      const orgNode = (
+        homeMeta.jsonLd as { '@graph': Array<Record<string, unknown>> }
+      )['@graph'].find((n) => n['@type'] === 'Organization');
+      assert.equal(orgNode?.description, brandTyped.shortDescription);
 
       const headers = { 'X-Forwarded-Host': 'thefreestack.com' };
       const robotsTxt = await (await fetch(`${baseUrl}/robots.txt`, { headers })).text();
