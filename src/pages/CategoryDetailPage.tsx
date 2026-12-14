@@ -21,7 +21,7 @@ import { LIST_PAGE_SIZE, categoryPageCount, categoryPagePath } from '../lib/data
 import type { CategoryFacetSummary } from '../lib/server/offerCatalogIndex';
 import { getBackNavigationMeta } from '../lib/router/navigationHistory';
 import { prefetchRouteWithData } from '../lib/router/routePrefetch';
-import { getCollectionsForCategory } from '../lib/seo/collections';
+import { buildCategoryFaqItems, getCollectionsForCategory } from '../lib/seo/collections';
 import {
   findPrimaryTypeForSubcategory,
   hasMacroTypeGroups,
@@ -217,6 +217,13 @@ export function CategoryDetailPage({
   const categorySummary = category
     ? (facets?.categorySummary ?? cachedSummaryBySlug[category.slug])
     : undefined;
+
+  // Visible FAQs mirror the FAQPage JSON-LD exactly (same builder + counts);
+  // rendered only on the hub page, matching htmlMeta's page-1-only schema.
+  const categoryFaqs = useMemo(() => {
+    if (!category || isPaged || typeof categorySummary?.noCardCount !== 'number') return [];
+    return buildCategoryFaqItems(category, totalInCategoryCount, categorySummary.noCardCount);
+  }, [category, isPaged, categorySummary, totalInCategoryCount]);
 
   const primaryTypeGroups = useMemo(() => {
     if (categorySummary?.primaryTypeGroups) {
@@ -828,14 +835,16 @@ export function CategoryDetailPage({
           <div className="min-w-0 flex flex-col gap-0.5 sm:gap-1">
             <h1 className="font-[var(--font-wallop)] font-extrabold text-[19px] sm:text-[28px] lg:text-[32px] leading-[1.08] tracking-[-0.03em] text-midnight-mouth truncate">
               {category.name}
-              <span className="sr-only">
-                {' — '}
-                {totalInCategoryCount.toLocaleString('en-US')} free &amp; verified options
-                {isPaged ? ` (page ${page})` : ''}
-              </span>
             </h1>
             <p className="font-[var(--font-inter)] text-[12px] sm:text-[14px] leading-[1.35] sm:leading-[1.4] text-ink/85 line-clamp-2 sm:truncate">
               {category.description}
+            </p>
+            <p className="font-[var(--font-inter)] text-[11.5px] sm:text-[12.5px] leading-[1.35] text-ink/75">
+              {totalInCategoryCount.toLocaleString('en-US')} free options
+              {typeof categorySummary?.noCardCount === 'number'
+                ? ` · ${categorySummary.noCardCount.toLocaleString('en-US')} no credit card required`
+                : ''}
+              {isPaged ? ` · page ${page}` : ''}
             </p>
           </div>
         </div>
@@ -947,6 +956,8 @@ export function CategoryDetailPage({
               )}
             </div>
           )}
+
+          <h2 className="sr-only">{category.name} results</h2>
 
           {/* Resource Grid, Skeleton, Error, or Empty State */}
           {isInitialLoading && displayedOffers.length === 0 ? (
@@ -1107,6 +1118,33 @@ export function CategoryDetailPage({
           )}
         </div>
       </div>
+
+      {/* Visible category FAQs — text identical to the FAQPage JSON-LD (hub page only) */}
+      {categoryFaqs.length > 0 && (
+        <section
+          aria-label={`${category.name} frequently asked questions`}
+          className="bg-daylight rounded-[16px] sm:rounded-[24px] p-3.5 sm:p-6 flex flex-col gap-2.5 sm:gap-3"
+        >
+          <h2 className="font-[var(--font-wallop)] font-extrabold text-[16.5px] sm:text-[22px] leading-[1.15] text-midnight-mouth">
+            {category.name} FAQs
+          </h2>
+          <dl className="grid grid-cols-1 lg:grid-cols-3 gap-2 sm:gap-3">
+            {categoryFaqs.map((faq) => (
+              <div
+                key={faq.question}
+                className="bg-paper rounded-[12px] sm:rounded-[16px] p-3 sm:p-4 flex flex-col gap-1"
+              >
+                <dt className="font-[var(--font-wallop)] font-bold text-[12.5px] sm:text-[14px] leading-[1.3] text-midnight-mouth">
+                  {faq.question}
+                </dt>
+                <dd className="font-[var(--font-inter)] text-[12px] sm:text-[13px] leading-[1.48] text-ink/85">
+                  {faq.answer}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       {/* Curated SEO Guides for this Category */}
       {(() => {

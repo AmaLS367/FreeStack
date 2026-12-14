@@ -63,6 +63,15 @@ if (typeof document !== 'undefined') {
   }
 }
 
+// The home SSR aside is injected outside #root for crawlers (htmlMeta.ts).
+// Remove it once this bundle runs so the hydrated DOM carries no duplicate
+// hidden content; React's own home FAQ/sections replace it 1:1.
+if (typeof document !== 'undefined') {
+  document
+    .querySelectorAll('[data-freestack-ssr-context="true"]')
+    .forEach((el) => el.remove());
+}
+
 const normalizedPath = typeof window !== 'undefined' ? window.location.pathname : '/';
 if (
   rootElement.dataset.freestackHomeSsr === 'true' &&

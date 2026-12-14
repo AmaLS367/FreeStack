@@ -48,6 +48,7 @@ export interface CardProjectionMeta {
 
 export interface CategoryFacetSummary {
   totalInCategory: number;
+  noCardCount: number;
   primaryTypeGroups: PopulatedPrimaryTypeGroup[];
   allPopulatedSubcategories: Array<{ slug: string; name: string; count: number }>;
   standardCategoryTagSubtypes: Array<{ tag: string; label: string; count: number }>;
@@ -542,6 +543,9 @@ export class OfferCatalogIndex {
 
     return {
       totalInCategory: catOffers.length,
+      noCardCount: catOffers.filter(
+        (o) => o.access.requirements.card_required === 'not_required'
+      ).length,
       primaryTypeGroups,
       allPopulatedSubcategories,
       standardCategoryTagSubtypes,
