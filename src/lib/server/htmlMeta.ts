@@ -217,6 +217,8 @@ export function resolveRouteMeta(
   if (Object.prototype.hasOwnProperty.call(STATIC_ROUTES, normalizedPath)) {
     const spec = STATIC_ROUTES[normalizedPath];
     const shouldNoIndex = Boolean(spec.noindex) || (normalizedPath === '/explore' && hasQueryParams);
+    const categoryList = Array.from(categoryBySlug.values());
+    const totalOfferCount = offers?.length ?? offerBySlug.size;
     return {
       status: 200,
       title: spec.title,
@@ -245,25 +247,25 @@ export function resolveRouteMeta(
                 toFaqPageNode(HOME_FAQ_ITEMS),
               ],
             }
-          : normalizedPath === '/collections'
+          : normalizedPath === '/explore'
             ? {
                 '@context': 'https://schema.org',
                 '@graph': [
                   {
                     '@type': 'CollectionPage',
-                    name: 'Curated Free Developer Collections — FreeStack',
+                    name: 'Explore Free Developer Tools, AI & APIs — FreeStack',
                     description: spec.description,
-                    url: `${cleanSiteUrl}/collections`,
-                    numberOfItems: SEO_COLLECTIONS.length,
+                    url: `${cleanSiteUrl}/explore`,
+                    ...(totalOfferCount > 0 ? { numberOfItems: totalOfferCount } : {}),
                   },
                   {
                     '@type': 'ItemList',
-                    name: 'Curated Free Developer Stacks',
-                    itemListElement: SEO_COLLECTIONS.map((col, idx) => ({
+                    name: 'Explore FreeStack Categories',
+                    itemListElement: categoryList.map((cat, idx) => ({
                       '@type': 'ListItem',
                       position: idx + 1,
-                      name: col.name,
-                      url: `${cleanSiteUrl}/collections/${col.slug}`,
+                      name: cat.name,
+                      url: `${cleanSiteUrl}/category/${encodeURIComponent(cat.slug)}`,
                     })),
                   },
                   {
@@ -273,28 +275,98 @@ export function resolveRouteMeta(
                       {
                         '@type': 'ListItem',
                         position: 2,
-                        name: 'Curated Collections',
-                        item: `${cleanSiteUrl}/collections`,
+                        name: 'Explore',
+                        item: `${cleanSiteUrl}/explore`,
                       },
                     ],
                   },
                 ],
               }
-            : normalizedPath === '/about'
+            : normalizedPath === '/categories'
               ? {
                   '@context': 'https://schema.org',
-                  '@type': 'WebPage',
-                  name: spec.title,
-                  url: `${cleanSiteUrl}/about`,
-                  dateModified: EDITORIAL_POLICY.lastReviewed,
-                  author: {
-                    '@type': 'Person',
-                    name: EDITORIAL_POLICY.editor.name,
-                    url: EDITORIAL_POLICY.editor.profileUrl,
-                  },
-                  about: { '@type': 'Organization', name: 'FreeStack' },
+                  '@graph': [
+                    {
+                      '@type': 'CollectionPage',
+                      name: 'All Free Developer Tool Categories — FreeStack',
+                      description: spec.description,
+                      url: `${cleanSiteUrl}/categories`,
+                      ...(categoryList.length > 0 ? { numberOfItems: categoryList.length } : {}),
+                    },
+                    {
+                      '@type': 'ItemList',
+                      name: 'FreeStack Developer Tool Categories',
+                      itemListElement: categoryList.map((cat, idx) => ({
+                        '@type': 'ListItem',
+                        position: idx + 1,
+                        name: cat.name,
+                        url: `${cleanSiteUrl}/category/${encodeURIComponent(cat.slug)}`,
+                      })),
+                    },
+                    {
+                      '@type': 'BreadcrumbList',
+                      itemListElement: [
+                        { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
+                        {
+                          '@type': 'ListItem',
+                          position: 2,
+                          name: 'All Categories',
+                          item: `${cleanSiteUrl}/categories`,
+                        },
+                      ],
+                    },
+                  ],
                 }
-              : null,
+              : normalizedPath === '/collections'
+                ? {
+                    '@context': 'https://schema.org',
+                    '@graph': [
+                      {
+                        '@type': 'CollectionPage',
+                        name: 'Curated Free Developer Collections — FreeStack',
+                        description: spec.description,
+                        url: `${cleanSiteUrl}/collections`,
+                        numberOfItems: SEO_COLLECTIONS.length,
+                      },
+                      {
+                        '@type': 'ItemList',
+                        name: 'Curated Free Developer Stacks',
+                        itemListElement: SEO_COLLECTIONS.map((col, idx) => ({
+                          '@type': 'ListItem',
+                          position: idx + 1,
+                          name: col.name,
+                          url: `${cleanSiteUrl}/collections/${col.slug}`,
+                        })),
+                      },
+                      {
+                        '@type': 'BreadcrumbList',
+                        itemListElement: [
+                          { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
+                          {
+                            '@type': 'ListItem',
+                            position: 2,
+                            name: 'Curated Collections',
+                            item: `${cleanSiteUrl}/collections`,
+                          },
+                        ],
+                      },
+                    ],
+                  }
+                : normalizedPath === '/about'
+                  ? {
+                      '@context': 'https://schema.org',
+                      '@type': 'WebPage',
+                      name: spec.title,
+                      url: `${cleanSiteUrl}/about`,
+                      dateModified: EDITORIAL_POLICY.lastReviewed,
+                      author: {
+                        '@type': 'Person',
+                        name: EDITORIAL_POLICY.editor.name,
+                        url: EDITORIAL_POLICY.editor.profileUrl,
+                      },
+                      about: { '@type': 'Organization', name: 'FreeStack' },
+                    }
+                  : null,
     };
   }
 

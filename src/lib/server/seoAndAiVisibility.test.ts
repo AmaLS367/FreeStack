@@ -14,6 +14,7 @@ import {
   loadSourceRegistryFromDisk,
 } from '../data/nodeLoader';
 import { SEO_COLLECTIONS } from '../seo/collections';
+import { onRequest as pages404Middleware } from '../../../functions/_middleware.js';
 
 const CATEGORIES = loadCategoriesFromDisk();
 const ALL_OFFERS = loadOffersFromDisk();
@@ -1078,6 +1079,80 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
           `Expected llms.txt URL for ${host}`
         );
       }
+    });
+
+    it('emits exactly one valid JSON-LD block on /explore and /categories with canonical https://thefreestack.com URLs', async () => {
+      const headers = { 'X-Forwarded-Host': 'thefreestack.com' };
+      for (const route of ['/explore', '/categories'] as const) {
+        const res = await fetch(`${baseUrl}${route}`, { headers });
+        assert.equal(res.status, 200, `${route} should return 200`);
+        const html = await res.text();
+        assert.ok(
+          html.includes(`<link rel="canonical" href="https://thefreestack.com${route}" />`),
+          `${route} missing canonical`
+        );
+        const ldMatches = [
+          ...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi),
+        ];
+        assert.equal(ldMatches.length, 1, `${route} must emit exactly 1 application/ld+json block`);
+        const parsed = JSON.parse(ldMatches[0][1]) as {
+          '@context': string;
+          '@graph': Array<Record<string, unknown>>;
+        };
+        assert.equal(parsed['@context'], 'https://schema.org');
+        const types = parsed['@graph'].map((n) => n['@type']);
+        assert.ok(types.includes('CollectionPage'), `${route} JSON-LD missing CollectionPage`);
+        assert.ok(types.includes('ItemList'), `${route} JSON-LD missing ItemList`);
+        assert.ok(types.includes('BreadcrumbList'), `${route} JSON-LD missing BreadcrumbList`);
+        const collectionNode = parsed['@graph'].find((n) => n['@type'] === 'CollectionPage');
+        assert.equal(collectionNode?.url, `https://thefreestack.com${route}`);
+        const itemListNode = parsed['@graph'].find((n) => n['@type'] === 'ItemList') as
+          | { itemListElement?: Array<{ url: string }> }
+          | undefined;
+        assert.equal(itemListNode?.itemListElement?.length, CATEGORIES.length);
+        assert.ok(
+          itemListNode?.itemListElement?.every((item) =>
+            item.url.startsWith('https://thefreestack.com/category/')
+          )
+        );
+      }
+    });
+
+    it('attaches X-Robots-Tag: noindex, follow only on 404 responses in Cloudflare Pages middleware while preserving existing headers', async () => {
+      const okResponse = new Response('<html>ok</html>', {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'X-Frame-Options': 'DENY',
+          'Content-Security-Policy': "default-src 'self';script-src 'self'",
+        },
+      });
+      const handledOk = await pages404Middleware({ next: async () => okResponse });
+      assert.equal(handledOk, okResponse, '200 response must be returned untouched');
+      assert.equal(handledOk.headers.get('X-Robots-Tag'), null);
+
+      const notFoundResponse = new Response('<html>404</html>', {
+        status: 404,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'X-Frame-Options': 'DENY',
+          'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+          'Content-Security-Policy': "default-src 'self';script-src 'self'",
+        },
+      });
+      const handled404 = await pages404Middleware({ next: async () => notFoundResponse });
+      assert.equal(handled404.status, 404);
+      assert.equal(handled404.headers.get('X-Robots-Tag'), 'noindex, follow');
+      assert.equal(handled404.headers.get('X-Frame-Options'), 'DENY');
+      assert.equal(
+        handled404.headers.get('Strict-Transport-Security'),
+        'max-age=31536000; includeSubDomains; preload'
+      );
+      assert.equal(
+        handled404.headers.get('Content-Security-Policy'),
+        "default-src 'self';script-src 'self'"
+      );
+      assert.equal(await handled404.text(), '<html>404</html>');
     });
   });
 });

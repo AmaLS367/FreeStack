@@ -404,8 +404,37 @@ async function main() {
   // Cloudflare Pages native 404.html
   writeRouteHtml('/404', path.join(OUT_DIR, '404.html'));
 
-  // 6. Write Cloudflare Pages _headers with strict hash-based CSP & edge cache rules
+  // 6. Write Cloudflare Pages _headers with strict hash-based CSP & edge cache rules,
+  //    plus _routes.json so pure static assets bypass Functions while HTML/404 routes
+  //    invoke functions/_middleware.js to attach X-Robots-Tag: noindex, follow on 404s.
   writeFileEnsureDir(path.join(OUT_DIR, '_headers'), buildHeadersFile(baseTemplateHtml));
+  writeFileEnsureDir(
+    path.join(OUT_DIR, '_routes.json'),
+    `${JSON.stringify(
+      {
+        version: 1,
+        include: ['/*'],
+        exclude: [
+          '/assets/*',
+          '/logos/*',
+          '/fonts/*',
+          '/_data/*',
+          '/api/health',
+          '/api/quality-report',
+          '/.well-known/*',
+          '/robots.txt',
+          '/sitemap.xml',
+          '/llms.txt',
+          '/llms-full.txt',
+          '/og-image.png',
+          '/favicon.ico',
+          '/favicon.svg',
+        ],
+      },
+      null,
+      2
+    )}\n`
+  );
 
   // 7. Verify Cloudflare Pages file count & single-file size limits
   const allFiles = walkFiles(OUT_DIR);
@@ -428,6 +457,7 @@ async function main() {
 
   const requiredOutputs = [
     '_headers',
+    '_routes.json',
     'index.html',
     '404.html',
     'robots.txt',
@@ -448,6 +478,9 @@ async function main() {
     if (!fs.existsSync(path.join(OUT_DIR, rel))) {
       throw new Error(`Missing required Cloudflare Pages output file: ${rel}`);
     }
+  }
+  if (!fs.existsSync(path.join(ROOT_DIR, 'functions', '_middleware.js'))) {
+    throw new Error('Missing required Cloudflare Pages Functions middleware: functions/_middleware.js');
   }
 
   if (allFiles.length >= CF_MAX_FILES) {
