@@ -1,6 +1,7 @@
 import { execSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { isExpectedLocalArdCorsAlert } from './zap-scan-alerts';
 
 /**
  * FreeStack ZAP scan script.
@@ -380,12 +381,13 @@ async function main(): Promise<void> {
       ZAP_TARGET_URL
     );
     const isIgnoredLocalAlert = (alert: ZapAlert) =>
-      isLoopbackTarget && (alert.alertRef === '10106' || alert.name === 'HTTP Only Site');
+      (isLoopbackTarget && (alert.alertRef === '10106' || alert.name === 'HTTP Only Site')) ||
+      isExpectedLocalArdCorsAlert(alert, ZAP_TARGET_URL);
     const ignoredLocalAlerts = alerts.filter(isIgnoredLocalAlert);
     if (ignoredLocalAlerts.length > 0) {
       log(
-        `Ignoring ${ignoredLocalAlerts.length} "HTTP Only Site" alert(s) for the loopback target ` +
-          '(TLS terminates at the edge).'
+        `Ignoring ${ignoredLocalAlerts.length} expected alert(s) for the loopback target ` +
+          '(HTTP-only transport and public ARD CORS).'
       );
     }
 
