@@ -323,13 +323,21 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
         <div className="bg-paper rounded-[16px] p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-3 gap-3.5 border border-midnight-mouth/6">
           <div>
             <span className="font-[var(--font-wallop)] font-semibold text-[11px] uppercase tracking-wider text-ink/65">
-              Designated Compliance Role
+              Maintainer &amp; Privacy Contact
             </span>
             <p className="font-[var(--font-wallop)] font-bold text-[13.5px] text-midnight-mouth mt-0.5">
               {currentSpec.officerTitle}
             </p>
+            <p className="font-[var(--font-inter)] text-[12px] text-ink/85 mt-0.5">
+              <a
+                href={`mailto:${currentSpec.officerEmail}?subject=${encodeURIComponent('[Privacy / Grievance Request] FreeStack')}`}
+                className="font-[var(--font-mono)] font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80 break-all"
+              >
+                {currentSpec.officerEmail}
+              </a>
+            </p>
             <p className="font-[var(--font-inter)] text-[12px] text-ink/80 mt-0.5">
-              SLA: {currentSpec.ackWindowHours}h Ack · {currentSpec.resolutionDays}d Resolution
+              Target SLA: {currentSpec.ackWindowHours}h Ack · {currentSpec.resolutionDays}d Resolution
             </p>
           </div>
           <div>
@@ -349,15 +357,6 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
             <p className="font-[var(--font-inter)] font-medium text-[12.5px] text-midnight-mouth mt-0.5">
               {currentSpec.authorityName}
             </p>
-            <a
-              href={currentSpec.authorityUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-1 inline-flex items-center gap-1 font-[var(--font-wallop)] font-semibold text-[11.5px] text-midnight-mouth underline underline-offset-4 hover:opacity-80"
-            >
-              <span>Official Regulator Portal</span>
-              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-            </a>
           </div>
         </div>
       </section>
@@ -555,7 +554,9 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                 </div>
                 <div className="font-[var(--font-inter)] text-[12.5px] leading-[1.45] text-midnight-mouth space-y-2">
                   <p>
-                    <strong>Direct Takedown, Grievance &amp; Legal Email:</strong>
+                    <strong>Maintainer &amp; Grievance Contact:</strong>
+                    <br />
+                    {EDITORIAL_POLICY.editor.name} (Independent Maintainer)
                     <br />
                     <a
                       href={`mailto:${EDITORIAL_POLICY.legalEmail}?subject=${encodeURIComponent('[Takedown / Legal Complaint] FreeStack')}`}
@@ -565,17 +566,17 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                     </a>
                   </p>
                   <p>
-                    <strong>India Grievance Officer (IT Rules &amp; DPDP Act):</strong>
+                    <strong>India (IT Rules &amp; DPDP Act):</strong>
                     <br />
                     Target SLA: 24h Acknowledgement · 15 Days Resolution
                   </p>
                   <p>
-                    <strong>US Privacy &amp; DMCA Compliance:</strong>
+                    <strong>United States (State Privacy &amp; DMCA):</strong>
                     <br />
                     Target SLA: 10 Business Days Ack · 45 Days Resolution
                   </p>
                   <p>
-                    <strong>EU / UK / Global Privacy Compliance:</strong>
+                    <strong>EU / UK / Global Privacy:</strong>
                     <br />
                     Target SLA: 72h Acknowledgement · 30 Days Resolution
                   </p>
@@ -704,7 +705,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                   </span>
                 </span>
                 <span className="font-[var(--font-inter)] text-[12px] text-midnight-mouth/85">
-                  Send DMCA notices, trademark/brand logo removals (48h target), India IT Rules/DPDP grievances (24h ack), or listing takedown complaints privately.
+                  Handled by {EDITORIAL_POLICY.editor.name} (Maintainer &amp; Grievance Contact). Send DMCA notices, trademark/brand logo removals (48h target), India IT Rules/DPDP grievances (24h ack), or listing takedown complaints privately.
                 </span>
               </a>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1010,7 +1011,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                     <strong className="text-midnight-mouth block mb-0.5">
                       1. Users in the Republic of India
                     </strong>
-                    Governed by the laws of the Republic of India (Indian Contract Act, 1872, IT Act, 2000, and DPDP Act, 2023), with statutory access to the India Grievance Officer and Data Protection Board of India.
+                    Governed by the laws of the Republic of India (Indian Contract Act, 1872, IT Act, 2000, and DPDP Act, 2023), with direct grievance contact via the project maintainer ({EDITORIAL_POLICY.editor.name} · {EDITORIAL_POLICY.legalEmail}) and statutory escalation to the Data Protection Board of India.
                   </div>
                   <div className="bg-paper rounded-[12px] p-3">
                     <strong className="text-midnight-mouth block mb-0.5">

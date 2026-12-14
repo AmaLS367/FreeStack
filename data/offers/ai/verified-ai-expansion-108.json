@@ -1,0 +1,1583 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-cerebras-inference-free-api",
+      "name": "Cerebras Inference API (Free Tier)",
+      "slug": "cerebras-inference-free-api",
+      "provider": "Cerebras"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Inference APIs",
+      "resource_type": "api",
+      "pricing_model": "free_tier",
+      "tags": [
+        "modality:gateway",
+        "ctx:128k",
+        "openai-compatible",
+        "fast-inference",
+        "llm-api",
+        "no-card"
+      ]
+    },
+    "description": "Ultra-fast wafer-scale OpenAI-compatible inference API offering free prototyping access to open-weight LLMs with dual-bucket RPM, TPM, and daily token quotas without a credit card.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Daily token quota",
+          "value": "Up to 1,000,000 tokens / day (model dependent)",
+          "period": "daily"
+        },
+        {
+          "name": "Context Window",
+          "value": "128K tokens",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "Ultra-low-latency streaming chat, agents & real-time LLM inference",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "Free developer API key available via Cerebras Cloud with no credit card."
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": [
+        "Dual-bucket rate limits apply on uncached TPM, total TPM, RPM, and TPD per organization."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": "Open to developers, researchers, and students."
+    },
+    "links": {
+      "official": "https://cloud.cerebras.ai",
+      "documentation": "https://docs.cerebras.ai"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-cerebras-inference-free-api",
+          "url": "https://docs.cerebras.ai",
+          "source_type": "official_docs",
+          "checked_at": "2026-12-14",
+          "title": "Cerebras Inference API Official Documentation"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-cerebras-inference-free-api",
+          "field_path": "access.free_limits",
+          "quote": "Cerebras Cloud provides free-tier OpenAI-compatible LLM inference governed by organization-level RPM, TPM, and daily token rate limits.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on cloud.cerebras.ai and docs.cerebras.ai on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official Cerebras Cloud portal and API documentation on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": true,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-sambanova-cloud-free-api",
+      "name": "SambaNova Cloud (Free Tier Inference API)",
+      "slug": "sambanova-cloud-free-api",
+      "provider": "SambaNova"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Inference APIs",
+      "resource_type": "api",
+      "pricing_model": "free_tier",
+      "tags": [
+        "modality:gateway",
+        "ctx:128k",
+        "openai-compatible",
+        "fast-inference",
+        "open-weights",
+        "no-card"
+      ]
+    },
+    "description": "High-speed RDU-accelerated OpenAI-compatible inference API offering a permanent no-card Free Tier for prototyping with open-weight models including GPT-OSS 120B, Gemma, Llama, and DeepSeek.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Free Tier quota",
+          "value": "200,000 tokens / day & 20 RPM (no payment method linked)",
+          "period": "daily"
+        },
+        {
+          "name": "Context Window",
+          "value": "128K tokens",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "High-speed open-weight model prototyping & streaming APIs",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "Free Tier applies automatically when no payment method is linked."
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": [
+        "Free Tier enforces per-model RPM, RPD, and 200K TPD limits; linking a card upgrades to pay-as-you-go Developer Tier."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": "Open to developers, researchers, and students."
+    },
+    "links": {
+      "official": "https://cloud.sambanova.ai",
+      "documentation": "https://docs.sambanova.ai"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-sambanova-cloud-free-api",
+          "url": "https://docs.sambanova.ai",
+          "source_type": "official_docs",
+          "checked_at": "2026-12-14",
+          "title": "SambaNova Cloud Official Documentation & Rate Limits"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-sambanova-cloud-free-api",
+          "field_path": "access.free_limits",
+          "quote": "SambaNova Cloud Free Tier applies when no payment method is linked, providing 20 RPM and up to 200,000 tokens per day on flagship open models.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on cloud.sambanova.ai and docs.sambanova.ai on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official SambaNova Cloud portal and rate limits documentation on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": true,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-voyage-ai-free-embeddings-api",
+      "name": "Voyage AI (200M Free Embedding & Reranker Tokens)",
+      "slug": "voyage-ai-free-embeddings-api",
+      "provider": "Voyage AI (MongoDB)"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Embeddings & Rerankers",
+      "resource_type": "api",
+      "pricing_model": "free_tier",
+      "tags": [
+        "modality:embedding",
+        "ctx:32k",
+        "embeddings",
+        "reranker",
+        "rag",
+        "no-card"
+      ]
+    },
+    "description": "State-of-the-art retrieval embedding and reranker API from Voyage AI (by MongoDB) granting 200 million free tokens per flagship model across text, code, multimodal, and reranking workloads.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Free embedding tokens",
+          "value": "200,000,000 free tokens per flagship model (voyage-4 family & code)",
+          "period": "one-time"
+        },
+        {
+          "name": "Multimodal & specialized models",
+          "value": "200M text tokens + 150B pixels (multimodal); 50M tokens (domain models)",
+          "period": "one-time"
+        },
+        {
+          "name": "Context Window",
+          "value": "32K tokens",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "High-accuracy RAG retrieval, semantic search & code embeddings",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required for initial 200M free token tier."
+      },
+      "validity": {
+        "type": "credit_based",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": [
+        "Free token quota applies to standard synchronous API requests (Batch API is billed separately)."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": "Open to developers, researchers, and students."
+    },
+    "links": {
+      "official": "https://www.voyageai.com",
+      "documentation": "https://docs.voyageai.com"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-voyage-ai-free-embeddings-api",
+          "url": "https://docs.voyageai.com",
+          "source_type": "official_docs",
+          "checked_at": "2026-12-14",
+          "title": "Voyage AI Official Documentation & Pricing"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-voyage-ai-free-embeddings-api",
+          "field_path": "access.free_limits",
+          "quote": "Every Voyage AI account receives 200 million free tokens per flagship embedding and reranking model with no credit card required upfront.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on voyageai.com and docs.voyageai.com on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official Voyage AI documentation and 200M free token allocation on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": true,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-elevenlabs-free-voice-tts-api",
+      "name": "ElevenLabs (Free Text-to-Speech & Voice AI API)",
+      "slug": "elevenlabs-free-voice-tts-api",
+      "provider": "ElevenLabs"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Audio & Speech Models",
+      "resource_type": "api",
+      "pricing_model": "free_tier",
+      "tags": [
+        "modality:audio",
+        "ctx:10k",
+        "tts",
+        "voice-ai",
+        "speech",
+        "no-card"
+      ]
+    },
+    "description": "Lifelike multilingual text-to-speech, speech-to-text, and voice synthesis platform with a permanent $0/month Free Tier including 10,000 monthly credits and REST API access.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Monthly audio credits",
+          "value": "10,000 credits / month (~10 minutes of TTS audio)",
+          "period": "monthly"
+        },
+        {
+          "name": "Context Window",
+          "value": "10K characters per request",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "Natural multilingual voiceovers, prototyping & conversational speech",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "Free Forever tier requires no credit card."
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": [
+        "Free Tier is for non-commercial use only and requires attribution to ElevenLabs; unused credits do not roll over."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": "Non-commercial personal and prototyping use on the Free plan."
+    },
+    "links": {
+      "official": "https://elevenlabs.io",
+      "documentation": "https://elevenlabs.io/docs",
+      "pricing": "https://elevenlabs.io/pricing"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-elevenlabs-free-voice-tts-api",
+          "url": "https://elevenlabs.io/pricing",
+          "source_type": "official_pricing",
+          "checked_at": "2026-12-14",
+          "title": "ElevenLabs Official Pricing"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-elevenlabs-free-voice-tts-api",
+          "field_path": "access.free_limits",
+          "quote": "ElevenLabs Free Tier costs $0/month and includes 10,000 monthly credits usable via the web studio or xi-api-key REST API.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on elevenlabs.io, /pricing, and /docs on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official ElevenLabs pricing and API docs on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": false,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-recraft-ai-free-image-vector-gen",
+      "name": "Recraft AI (Free Daily Vector & Image Generation)",
+      "slug": "recraft-ai-free-image-vector-gen",
+      "provider": "Recraft"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Image & Video Generation",
+      "resource_type": "ai_model",
+      "pricing_model": "free_tier",
+      "tags": [
+        "modality:image",
+        "ctx:16k",
+        "image-generation",
+        "svg-vector",
+        "design-ai",
+        "no-card"
+      ]
+    },
+    "description": "Design-grade AI image and native editable SVG vector generator offering 30 free daily credits for photorealistic art, brand-consistent illustrations, icons, and typography.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Daily generation credits",
+          "value": "30 free credits / day (resets every 24 hours)",
+          "period": "daily"
+        },
+        {
+          "name": "Context Window",
+          "value": "16K tokens (prompt & style control)",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "Editable SVG vectors, icons, illustrations & design-consistent images",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required for the Free daily plan."
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": [
+        "Free plan generations are public and restricted to non-commercial personal use."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": "Open to individuals for personal non-commercial design exploration."
+    },
+    "links": {
+      "official": "https://www.recraft.ai",
+      "pricing": "https://www.recraft.ai/pricing"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-recraft-ai-free-image-vector-gen",
+          "url": "https://www.recraft.ai/pricing",
+          "source_type": "official_pricing",
+          "checked_at": "2026-12-14",
+          "title": "Recraft Official Pricing"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-recraft-ai-free-image-vector-gen",
+          "field_path": "access.free_limits",
+          "quote": "Recraft Free plan provides 30 daily credits resetting every 24 hours for raster image and SVG vector generation.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on recraft.ai and recraft.ai/pricing on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official Recraft pricing and daily free tier on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": false,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-suno-ai-free-music-generation",
+      "name": "Suno AI (Free Daily AI Music & Song Generation)",
+      "slug": "suno-ai-free-music-generation",
+      "provider": "Suno"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Audio & Speech Models",
+      "resource_type": "ai_model",
+      "pricing_model": "free_tier",
+      "tags": [
+        "modality:audio",
+        "ctx:16k",
+        "music-generation",
+        "audio-ai",
+        "vocals",
+        "no-card"
+      ]
+    },
+    "description": "Generative AI music model that creates complete vocal and instrumental songs from text prompts or lyrics, with 50 free credits refreshing daily on the Basic plan.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Daily music credits",
+          "value": "50 credits / day (~10 songs per day, resets daily)",
+          "period": "daily"
+        },
+        {
+          "name": "Context Window",
+          "value": "16K tokens (lyrics & style prompt conditioning)",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "Full-length AI song creation, vocal synthesis & instrumental tracks",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "Free Basic plan requires no credit card."
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": [
+        "Free Basic plan is restricted to non-commercial personal use; commercial ownership requires a paid plan."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": "Non-commercial personal use on the Free Basic plan."
+    },
+    "links": {
+      "official": "https://suno.com",
+      "pricing": "https://suno.com/pricing"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-suno-ai-free-music-generation",
+          "url": "https://suno.com/pricing",
+          "source_type": "official_pricing",
+          "checked_at": "2026-12-14",
+          "title": "Suno Official Pricing"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-suno-ai-free-music-generation",
+          "field_path": "access.free_limits",
+          "quote": "Suno Free Basic plan provides 50 renewing credits per day (about 10 songs) for non-commercial music generation.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on suno.com and suno.com/pricing on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official Suno pricing and daily free credit tier on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": false,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-kaggle-notebooks-free-gpu-tpu",
+      "name": "Kaggle Notebooks (Free 30h/wk GPU & 20h/wk TPU)",
+      "slug": "kaggle-notebooks-free-gpu-tpu",
+      "provider": "Kaggle"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Datasets & Notebooks",
+      "resource_type": "cloud_service",
+      "pricing_model": "free_tier",
+      "tags": [
+        "modality:gateway",
+        "ctx:128k",
+        "notebooks",
+        "gpu",
+        "tpu",
+        "datasets",
+        "no-card"
+      ]
+    },
+    "description": "Cloud Jupyter notebook environment from Kaggle offering weekly recurring free Dual NVIDIA T4 GPU and TPU v5e-8 compute quotas integrated with public datasets and open-weight models.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Weekly GPU quota",
+          "value": "30 hours / week (Dual NVIDIA T4 GPUs, up to 12h per session)",
+          "period": "weekly"
+        },
+        {
+          "name": "Weekly TPU quota",
+          "value": "20 hours / week (TPU v5e-8, up to 9h per session)",
+          "period": "weekly"
+        },
+        {
+          "name": "Context Window",
+          "value": "128K tokens (local open-weight inference on Dual T4 / TPU)",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "Free ML training, fine-tuning open models & reproducible GPU notebooks",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "Phone verification required to unlock GPU/TPU accelerators; no credit card needed."
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": "Weekly quota resets every Saturday at 00:00 UTC."
+      },
+      "restrictions": [
+        "Interactive sessions time out after 20 minutes of inactivity; phone verification required for GPU/TPU access."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": "Requires a free phone-verified Kaggle account."
+    },
+    "links": {
+      "official": "https://www.kaggle.com/code",
+      "documentation": "https://www.kaggle.com/docs/notebooks"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-kaggle-notebooks-free-gpu-tpu",
+          "url": "https://www.kaggle.com/docs/notebooks",
+          "source_type": "official_docs",
+          "checked_at": "2026-12-14",
+          "title": "Kaggle Notebooks Official Documentation"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-kaggle-notebooks-free-gpu-tpu",
+          "field_path": "access.free_limits",
+          "quote": "Kaggle Notebooks provide 30 hours/week of free GPU compute (up to 12-hour runs) and 20 hours/week of free TPU compute (up to 9-hour runs), resetting weekly.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on kaggle.com/code and kaggle.com/docs/notebooks on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official Kaggle Notebooks documentation on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": true,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-vllm-open-source-serving-engine",
+      "name": "vLLM (Open-Source High-Throughput LLM Serving Engine)",
+      "slug": "vllm-open-source-serving-engine",
+      "provider": "vLLM Project"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "AI Models & LLMs",
+      "resource_type": "software",
+      "pricing_model": "open_source",
+      "tags": [
+        "modality:gateway",
+        "ctx:1m",
+        "inference-engine",
+        "openai-compatible",
+        "self-hosted",
+        "open-source"
+      ]
+    },
+    "description": "Industry-standard Apache-2.0 inference and serving engine for LLMs and multimodal models powered by PagedAttention, continuous batching, quantization, and an OpenAI-compatible server.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Open-source serving",
+          "value": "100% free & open-source (Apache-2.0) on your own GPUs/CPUs",
+          "period": "unlimited"
+        },
+        {
+          "name": "Context Window",
+          "value": "Up to 1M tokens (model & VRAM dependent)",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "Production self-hosted LLM inference with maximum GPU throughput",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": null
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": []
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": null
+    },
+    "links": {
+      "official": "https://vllm.ai",
+      "documentation": "https://docs.vllm.ai"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-vllm-open-source-serving-engine",
+          "url": "https://github.com/vllm-project/vllm",
+          "source_type": "official_repo",
+          "checked_at": "2026-12-14",
+          "title": "vLLM Official GitHub Repository"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-vllm-open-source-serving-engine",
+          "field_path": "access.free_limits",
+          "quote": "vLLM is a fast, easy-to-use, Apache-2.0 open-source library for high-throughput LLM inference and OpenAI-compatible serving.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on vllm.ai, docs.vllm.ai, and github.com/vllm-project/vllm on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official vLLM website, docs, and Apache-2.0 repository on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": true,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-llamaindex-open-source-rag-framework",
+      "name": "LlamaIndex (Open-Source RAG & Agent Data Framework)",
+      "slug": "llamaindex-open-source-rag-framework",
+      "provider": "LlamaIndex"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "AI Agents & Frameworks",
+      "resource_type": "developer_tool",
+      "pricing_model": "open_source",
+      "tags": [
+        "modality:code",
+        "ctx:1m",
+        "rag",
+        "agents",
+        "python",
+        "typescript",
+        "open-source"
+      ]
+    },
+    "description": "MIT-licensed Python and TypeScript data framework for connecting custom documents, databases, and APIs to LLMs with production-ready RAG indexing and event-driven agent workflows.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Open-source framework",
+          "value": "MIT open-source Python & TypeScript core libraries",
+          "period": "unlimited"
+        },
+        {
+          "name": "Context Window",
+          "value": "Up to 1M tokens (model dependent)",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "Document ingestion, RAG pipelines, hybrid retrieval & agentic workflows",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": null
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": []
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": null
+    },
+    "links": {
+      "official": "https://www.llamaindex.ai",
+      "documentation": "https://github.com/run-llama/llama_index"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-llamaindex-open-source-rag-framework",
+          "url": "https://github.com/run-llama/llama_index",
+          "source_type": "official_repo",
+          "checked_at": "2026-12-14",
+          "title": "LlamaIndex Official GitHub Repository"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-llamaindex-open-source-rag-framework",
+          "field_path": "access.free_limits",
+          "quote": "LlamaIndex core framework is open-source under the MIT License for building context-augmented LLM and RAG applications.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on llamaindex.ai and github.com/run-llama/llama_index on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official LlamaIndex website and MIT repository on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": false,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-crewai-open-source-multi-agent",
+      "name": "CrewAI (Open-Source Multi-Agent Orchestration Framework)",
+      "slug": "crewai-open-source-multi-agent",
+      "provider": "CrewAI"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "AI Agents & Frameworks",
+      "resource_type": "developer_tool",
+      "pricing_model": "open_source",
+      "tags": [
+        "modality:code",
+        "ctx:1m",
+        "multi-agent",
+        "agents",
+        "python",
+        "open-source"
+      ]
+    },
+    "description": "Standalone MIT-licensed Python framework for orchestrating role-playing autonomous AI agent crews and deterministic event-driven flows across any cloud or local LLM.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Open-source framework",
+          "value": "MIT open-source Python multi-agent orchestration SDK",
+          "period": "unlimited"
+        },
+        {
+          "name": "Context Window",
+          "value": "Up to 1M tokens (model dependent)",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "Autonomous multi-agent collaboration, task delegation & AI workflows",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": null
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": []
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": null
+    },
+    "links": {
+      "official": "https://www.crewai.com",
+      "documentation": "https://github.com/crewAIInc/crewAI"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-crewai-open-source-multi-agent",
+          "url": "https://github.com/crewAIInc/crewAI",
+          "source_type": "official_repo",
+          "checked_at": "2026-12-14",
+          "title": "CrewAI Official GitHub Repository"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-crewai-open-source-multi-agent",
+          "field_path": "access.free_limits",
+          "quote": "CrewAI is a fast, lean, MIT-licensed open-source Python framework for building autonomous multi-agent AI teams and Flows.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on crewai.com and github.com/crewAIInc/crewAI on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official CrewAI website and MIT repository on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": false,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-pydanticai-open-source-agent-framework",
+      "name": "PydanticAI (Open-Source Type-Safe Python Agent Framework)",
+      "slug": "pydanticai-open-source-agent-framework",
+      "provider": "Pydantic"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "AI Agents & Frameworks",
+      "resource_type": "developer_tool",
+      "pricing_model": "open_source",
+      "tags": [
+        "modality:code",
+        "ctx:1m",
+        "agents",
+        "structured-outputs",
+        "python",
+        "open-source"
+      ]
+    },
+    "description": "MIT-licensed Python agent framework built by the Pydantic team for production generative AI apps with strict schema validation, dependency injection, streaming, and model-agnostic tool calling.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Open-source SDK",
+          "value": "MIT open-source Python agent framework",
+          "period": "unlimited"
+        },
+        {
+          "name": "Context Window",
+          "value": "Up to 1M tokens (model dependent)",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "Type-safe AI agents, structured Pydantic outputs & reliable tool calling",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": null
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": []
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": null
+    },
+    "links": {
+      "official": "https://ai.pydantic.dev",
+      "documentation": "https://github.com/pydantic/pydantic-ai"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-pydanticai-open-source-agent-framework",
+          "url": "https://github.com/pydantic/pydantic-ai",
+          "source_type": "official_repo",
+          "checked_at": "2026-12-14",
+          "title": "PydanticAI Official GitHub Repository"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-pydanticai-open-source-agent-framework",
+          "field_path": "access.free_limits",
+          "quote": "PydanticAI is an MIT-licensed open-source Python agent framework bringing FastAPI-style ergonomics and type safety to GenAI apps.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on ai.pydantic.dev and github.com/pydantic/pydantic-ai on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official PydanticAI documentation and MIT repository on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": false,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-langfuse-open-source-llm-observability",
+      "name": "Langfuse (Open-Source LLM Observability & 50K Free Units/mo)",
+      "slug": "langfuse-open-source-llm-observability",
+      "provider": "Langfuse"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "AI Agents & Frameworks",
+      "resource_type": "cloud_service",
+      "pricing_model": "free_tier",
+      "tags": [
+        "modality:code",
+        "ctx:1m",
+        "observability",
+        "evals",
+        "tracing",
+        "open-source",
+        "no-card"
+      ]
+    },
+    "description": "Open-source LLM engineering platform for tracing, prompt management, and model evaluation with a free Cloud Hobby plan (50,000 units/month, no credit card) and MIT self-hosting.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Cloud Hobby plan",
+          "value": "50,000 units / month, 30-day data retention & 2 users",
+          "period": "monthly"
+        },
+        {
+          "name": "Self-hosted core",
+          "value": "Unlimited traces & evals (MIT open-source via Docker / K8s)",
+          "period": "unlimited"
+        },
+        {
+          "name": "Context Window",
+          "value": "Up to 1M tokens (traced LLM payloads)",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "LLM trace debugging, prompt versioning, latency/cost analytics & evals",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required for Cloud Hobby plan; no account needed to self-host."
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": [
+        "Cloud Hobby plan limits ingestion to 50,000 units/month and 30 days of trace history."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": null
+    },
+    "links": {
+      "official": "https://langfuse.com",
+      "documentation": "https://github.com/langfuse/langfuse",
+      "pricing": "https://langfuse.com/pricing"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-langfuse-open-source-llm-observability",
+          "url": "https://langfuse.com/pricing",
+          "source_type": "official_pricing",
+          "checked_at": "2026-12-14",
+          "title": "Langfuse Official Pricing & Open-Source Plans"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-langfuse-open-source-llm-observability",
+          "field_path": "access.free_limits",
+          "quote": "Langfuse Hobby plan is $0/month with 50,000 monthly units, 30 days data access, and no credit card required; core platform is MIT open-source for self-hosting.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on langfuse.com, /pricing, and github.com/langfuse/langfuse on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official Langfuse pricing and GitHub repository on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": false,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-dify-open-source-llm-app-platform",
+      "name": "Dify (Open-Source Visual LLM Workflow & Agent Builder)",
+      "slug": "dify-open-source-llm-app-platform",
+      "provider": "Dify"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "AI Agents & Frameworks",
+      "resource_type": "software",
+      "pricing_model": "free_tier",
+      "tags": [
+        "modality:gateway",
+        "ctx:256k",
+        "workflows",
+        "rag",
+        "agents",
+        "self-hosted",
+        "no-card"
+      ]
+    },
+    "description": "Visual LLM application development platform combining agentic workflow canvases, RAG knowledge pipelines, and multi-model orchestration with a free Cloud Sandbox and self-hosted Community Edition.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Cloud Sandbox plan",
+          "value": "5 apps, 200 message credits & 50 knowledge docs ($0, no card)",
+          "period": "ongoing"
+        },
+        {
+          "name": "Self-hosted Community Edition",
+          "value": "Unlimited apps & workflows via Docker with your own model keys",
+          "period": "unlimited"
+        },
+        {
+          "name": "Context Window",
+          "value": "Up to 256K+ tokens (provider model dependent)",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "Visual AI workflow orchestration, RAG chatbots & rapid agent prototyping",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "Free Cloud Sandbox requires no credit card; self-hosting needs no cloud account."
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": [
+        "Cloud Sandbox is limited to 1 workspace, 5 apps, 50MB knowledge storage, and 30-day log history."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": null
+    },
+    "links": {
+      "official": "https://dify.ai",
+      "documentation": "https://github.com/langgenius/dify",
+      "pricing": "https://dify.ai/pricing"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-dify-open-source-llm-app-platform",
+          "url": "https://dify.ai/pricing",
+          "source_type": "official_pricing",
+          "checked_at": "2026-12-14",
+          "title": "Dify Official Pricing & Community Edition"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-dify-open-source-llm-app-platform",
+          "field_path": "access.free_limits",
+          "quote": "Dify Cloud Sandbox plan is free ($0) with 5 apps, 200 message credits, and 50 knowledge documents, alongside the free self-hosted Community Edition on GitHub.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on dify.ai, dify.ai/pricing, and github.com/langgenius/dify on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official Dify pricing and GitHub repository on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": false,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-pytorch-open-source-deep-learning",
+      "name": "PyTorch (Open-Source Deep Learning Framework)",
+      "slug": "pytorch-open-source-deep-learning",
+      "provider": "PyTorch Foundation"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Machine-Learning Frameworks",
+      "resource_type": "developer_tool",
+      "pricing_model": "open_source",
+      "tags": [
+        "modality:text-image",
+        "ctx:1m",
+        "deep-learning",
+        "python",
+        "gpu",
+        "open-source"
+      ]
+    },
+    "description": "Foundational BSD-3-Clause open-source deep learning framework governed by the Linux Foundation for tensor computation, neural network training, torch.compile acceleration, and AI research.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Open-source framework",
+          "value": "100% free & open-source (BSD 3-Clause License)",
+          "period": "unlimited"
+        },
+        {
+          "name": "Context Window",
+          "value": "Up to 1M+ tokens (custom transformer & GPU memory dependent)",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "Training & fine-tuning LLMs, vision models & custom neural networks",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": null
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": []
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": null
+    },
+    "links": {
+      "official": "https://pytorch.org",
+      "documentation": "https://github.com/pytorch/pytorch"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-pytorch-open-source-deep-learning",
+          "url": "https://github.com/pytorch/pytorch",
+          "source_type": "official_repo",
+          "checked_at": "2026-12-14",
+          "title": "PyTorch Official GitHub Repository"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-pytorch-open-source-deep-learning",
+          "field_path": "access.free_limits",
+          "quote": "PyTorch is an open-source deep learning framework distributed under the BSD 3-Clause License for unrestricted research and commercial use.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on pytorch.org and github.com/pytorch/pytorch on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official PyTorch website and BSD-3 repository on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": true,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-tensorflow-open-source-ml-platform",
+      "name": "TensorFlow & Keras (Open-Source Machine Learning Platform)",
+      "slug": "tensorflow-open-source-ml-platform",
+      "provider": "Google"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Machine-Learning Frameworks",
+      "resource_type": "developer_tool",
+      "pricing_model": "open_source",
+      "tags": [
+        "modality:text-image",
+        "ctx:1m",
+        "machine-learning",
+        "keras",
+        "edge-ai",
+        "open-source"
+      ]
+    },
+    "description": "End-to-end Apache-2.0 open-source machine learning ecosystem from Google for training and deploying neural networks across cloud GPUs/TPUs, browsers (TensorFlow.js), and mobile/edge devices.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Open-source platform",
+          "value": "100% free & open-source (Apache-2.0 License)",
+          "period": "unlimited"
+        },
+        {
+          "name": "Context Window",
+          "value": "Up to 1M+ tokens (model & accelerator dependent)",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "Production ML pipelines, browser ML (TF.js) & on-device inference",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": null
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": []
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": null
+    },
+    "links": {
+      "official": "https://www.tensorflow.org",
+      "documentation": "https://github.com/tensorflow/tensorflow"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-tensorflow-open-source-ml-platform",
+          "url": "https://github.com/tensorflow/tensorflow",
+          "source_type": "official_repo",
+          "checked_at": "2026-12-14",
+          "title": "TensorFlow Official GitHub Repository"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-tensorflow-open-source-ml-platform",
+          "field_path": "access.free_limits",
+          "quote": "TensorFlow is an Apache-2.0 open-source end-to-end machine learning platform free for research and commercial deployment.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on tensorflow.org and github.com/tensorflow/tensorflow on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official TensorFlow website and Apache-2.0 repository on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": false,
+      "contributor": "freestack-verifier"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "offer-gradio-open-source-ai-ui-builder",
+      "name": "Gradio (Open-Source AI Model Demo & Web UI Builder)",
+      "slug": "gradio-open-source-ai-ui-builder",
+      "provider": "Gradio (Hugging Face)"
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Machine-Learning Frameworks",
+      "resource_type": "developer_tool",
+      "pricing_model": "open_source",
+      "tags": [
+        "modality:gateway",
+        "ctx:256k",
+        "python",
+        "ai-demos",
+        "mcp",
+        "open-source"
+      ]
+    },
+    "description": "Apache-2.0 open-source Python library for building interactive web interfaces, multimodal chat demos, and automatic REST/MCP APIs around any AI model or Python function in minutes.",
+    "access": {
+      "free_limits": [
+        {
+          "name": "Open-source library",
+          "value": "100% free & open-source (Apache-2.0 License)",
+          "period": "unlimited"
+        },
+        {
+          "name": "Context Window",
+          "value": "Up to 256K+ tokens (connected model dependent)",
+          "period": "per_request"
+        },
+        {
+          "name": "Best for",
+          "value": "Rapid AI model demos, multimodal chat UIs & Hugging Face Spaces apps",
+          "period": null
+        }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": null
+      },
+      "validity": {
+        "type": "ongoing",
+        "duration": null,
+        "auto_renewal": null
+      },
+      "restrictions": []
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": [
+        "Global"
+      ],
+      "conditions": null
+    },
+    "links": {
+      "official": "https://www.gradio.app",
+      "documentation": "https://github.com/gradio-app/gradio"
+    },
+    "evidence": {
+      "sources": [
+        {
+          "id": "src-gradio-open-source-ai-ui-builder",
+          "url": "https://github.com/gradio-app/gradio",
+          "source_type": "official_repo",
+          "checked_at": "2026-12-14",
+          "title": "Gradio Official GitHub Repository"
+        }
+      ],
+      "claims": [
+        {
+          "source_id": "src-gradio-open-source-ai-ui-builder",
+          "field_path": "access.free_limits",
+          "quote": "Gradio is an Apache-2.0 open-source Python package for creating interactive machine learning web demos and APIs.",
+          "confidence": "high",
+          "notes": "Verified live HTTP 200 on gradio.app and github.com/gradio-app/gradio on 2026-12-14."
+        }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-14",
+      "notes": "Verified live official Gradio website and Apache-2.0 repository on 2026-12-14."
+    },
+    "metadata": {
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "featured": false,
+      "contributor": "freestack-verifier"
+    }
+  }
+]

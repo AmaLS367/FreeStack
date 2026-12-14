@@ -1,3 +1,5 @@
+import { EDITORIAL_POLICY } from '../verification/editorialPolicy';
+
 export type LegalJurisdiction = 'india' | 'usa' | 'eu_uk' | 'global';
 
 export type PrivacyRequestType =
@@ -16,7 +18,6 @@ export interface JurisdictionSpec {
   shortLabel: string;
   primaryLaws: string[];
   authorityName: string;
-  authorityUrl: string;
   ackWindowHours: number;
   resolutionDays: number;
   officerTitle: string;
@@ -56,11 +57,10 @@ export const JURISDICTION_SPECS: Record<LegalJurisdiction, JurisdictionSpec> = {
       'CERT-In Cybersecurity Directions, 2022',
     ],
     authorityName: 'Data Protection Board of India (DPBI) & MeitY Grievance Appellate Committee',
-    authorityUrl: 'https://www.meity.gov.in/',
     ackWindowHours: 24,
     resolutionDays: 15,
-    officerTitle: 'Grievance Officer & Data Protection Officer (India)',
-    officerEmail: 'Privacy Requests Portal (/privacy-requests)',
+    officerTitle: `${EDITORIAL_POLICY.editor.name} — Maintainer & Grievance Contact (India)`,
+    officerEmail: EDITORIAL_POLICY.legalEmail,
   },
   usa: {
     id: 'usa',
@@ -73,11 +73,10 @@ export const JURISDICTION_SPECS: Record<LegalJurisdiction, JurisdictionSpec> = {
       'FTC Act Section 5 (15 U.S.C. § 45)',
     ],
     authorityName: 'California Privacy Protection Agency (CPPA), State Attorneys General & FTC',
-    authorityUrl: 'https://cppa.ca.gov/',
     ackWindowHours: 240, // 10 business days statutory max
     resolutionDays: 45,
-    officerTitle: 'US Privacy Compliance Officer',
-    officerEmail: 'Privacy Requests Portal (/privacy-requests)',
+    officerTitle: `${EDITORIAL_POLICY.editor.name} — Maintainer & Privacy Contact`,
+    officerEmail: EDITORIAL_POLICY.legalEmail,
   },
   eu_uk: {
     id: 'eu_uk',
@@ -90,11 +89,10 @@ export const JURISDICTION_SPECS: Record<LegalJurisdiction, JurisdictionSpec> = {
       'ePrivacy Directive (2002/58/EC)',
     ],
     authorityName: 'European Data Protection Board (EDPB) Supervisory Authorities & UK ICO',
-    authorityUrl: 'https://edpb.europa.eu/',
     ackWindowHours: 72,
     resolutionDays: 30,
-    officerTitle: 'EU / UK Data Protection Officer (DPO)',
-    officerEmail: 'Privacy Requests Portal (/privacy-requests)',
+    officerTitle: `${EDITORIAL_POLICY.editor.name} — Maintainer & Privacy Contact`,
+    officerEmail: EDITORIAL_POLICY.legalEmail,
   },
   global: {
     id: 'global',
@@ -107,11 +105,10 @@ export const JURISDICTION_SPECS: Record<LegalJurisdiction, JurisdictionSpec> = {
       'Australia Privacy Act 1988 (Australian Privacy Principles)',
     ],
     authorityName: 'ANPD (Brazil), OPC (Canada), PDPC (Singapore), OAIC (Australia) & Local Regulators',
-    authorityUrl: 'https://globalprivacyassembly.org/',
     ackWindowHours: 72,
     resolutionDays: 30,
-    officerTitle: 'Global Privacy & Trust Counsel',
-    officerEmail: 'Privacy Requests Portal (/privacy-requests)',
+    officerTitle: `${EDITORIAL_POLICY.editor.name} — Maintainer & Privacy Contact`,
+    officerEmail: EDITORIAL_POLICY.legalEmail,
   },
 };
 
@@ -146,7 +143,7 @@ export const PRIVACY_REQUEST_TYPE_LABELS: Record<
   },
   grievance_redressal: {
     title: 'Formal Grievance Redressal (India IT Rules & DPDP Sec. 13)',
-    subtitle: 'Lodge a formal grievance with the designated Grievance Officer regarding data protection or platform content',
+    subtitle: 'Lodge a formal grievance with the project maintainer & grievance contact regarding data protection or platform content',
     badge: 'Grievance',
   },
   data_portability: {
