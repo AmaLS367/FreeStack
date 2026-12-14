@@ -1626,7 +1626,7 @@ export function createApp(options: CreateAppOptions) {
       getCachedHtmlEntry('/', 'https://freestack.ai.studio');
     }
 
-    app.get('*', (req, res) => {
+    app.get('/{*path}', (req, res) => {
       // Duplicate-URL guard: page routes are canonical WITHOUT a trailing slash, so
       // `/offer/x/` and `/explore/` must 301 rather than serve a second indexable copy.
       if (req.path.length > 1 && req.path.endsWith('/')) {
