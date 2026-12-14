@@ -84,7 +84,7 @@ const STATIC_ROUTES: Record<string, { title: string; description: string; noinde
   '/collections': {
     title: 'Curated Free Developer Stacks & Guides | FreeStack',
     description:
-      'Browse 12 curated free developer collections: no-credit-card tools, no-API-key APIs, CORS APIs, free LLM APIs, official MCP servers, and databases.',
+      'Browse curated free developer collections: no-credit-card tools, no-API-key APIs, CORS APIs, free LLM APIs, official MCP servers, and databases.',
   },
   '/search': {
     title: 'Search Free Developer Resources — FreeStack',

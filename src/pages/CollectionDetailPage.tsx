@@ -16,6 +16,7 @@ import {
   OffersErrorState,
 } from '../components/offers/CardGridSkeleton';
 import { ErrorFallbackPage } from '../components/layout/ErrorFallbackPage';
+import { formatCardRequirement, formatDate } from '../lib/utils/formatters';
 
 interface CollectionDetailPageProps {
   slug: string;
@@ -192,6 +193,65 @@ export function CollectionDetailPage({
           {collection.editorialIntro}
         </p>
       </section>
+
+      {/* Ranked top-10 proof panel (comparison intent for the Best MCP guide) */}
+      {collection.slug === 'best-free-mcp-servers' && items.length > 0 && !debouncedQuery && (
+        <section
+          aria-label="Top 10 free MCP servers ranked"
+          className="bg-daylight rounded-[15px] sm:rounded-[22px] p-3.5 sm:p-6 flex flex-col gap-3"
+        >
+          <h2 className="font-[var(--font-wallop)] font-extrabold text-[17.5px] sm:text-[24px] leading-[1.15] text-midnight-mouth">
+            Top 10 free MCP servers, ranked
+          </h2>
+          <p className="font-[var(--font-inter)] text-[12px] sm:text-[13.5px] leading-[1.5] text-ink/80">
+            Ranked by provider-maintained implementations first, then relevance, no-card access,
+            and verification recency. Install commands and transport details live on each
+            server&apos;s official page — open the listing to inspect before connecting.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[520px] text-left border-collapse">
+              <caption className="sr-only">
+                Top 10 free MCP servers for Claude and Cursor with card rules and verification dates
+              </caption>
+              <thead>
+                <tr className="font-[var(--font-inter)] text-[11px] sm:text-[12px] text-ink/70">
+                  <th scope="col" className="py-1.5 pr-2 font-semibold">#</th>
+                  <th scope="col" className="py-1.5 pr-2 font-semibold">Server</th>
+                  <th scope="col" className="py-1.5 pr-2 font-semibold hidden sm:table-cell">Card rule</th>
+                  <th scope="col" className="py-1.5 font-semibold">Verified</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.slice(0, 10).map((offer, idx) => (
+                  <tr
+                    key={offer.identity.slug}
+                    className="border-t border-midnight-mouth/10 font-[var(--font-inter)] text-[12.5px] sm:text-[13.5px] text-ink"
+                  >
+                    <td className="py-2 pr-2 tabular-nums text-midnight-mouth font-semibold">{idx + 1}</td>
+                    <td className="py-2 pr-2">
+                      <a
+                        href={`/offer/${offer.identity.slug}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate(`/offer/${offer.identity.slug}`);
+                        }}
+                        className="font-semibold text-midnight-mouth hover:underline underline-offset-4"
+                      >
+                        {offer.identity.name}
+                      </a>{' '}
+                      <span className="text-ink/70">by {offer.identity.provider}</span>
+                    </td>
+                    <td className="py-2 pr-2 hidden sm:table-cell">
+                      {formatCardRequirement(offer.access.requirements.card_required)}
+                    </td>
+                    <td className="py-2 tabular-nums">{formatDate(offer.verification.last_verified_at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {/* Live Offers Grid */}
       <section aria-label={`${collection.name} resources`} className="flex flex-col gap-3 sm:gap-5">

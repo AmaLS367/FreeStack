@@ -18,6 +18,7 @@ import {
   computeActiveSlideIndex,
   computeSlideScrollLeft,
 } from '../lib/utils/carousel';
+import { SEO_COLLECTIONS } from '../lib/seo/collections';
 import { SearchBar } from '../components/search/SearchBar';
 import { ResourceCard } from '../components/offers/ResourceCard';
 import { LearningCard } from '../components/offers/LearningCard';
@@ -521,7 +522,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             onPointerDown={() => prefetchRouteWithData('/collections')}
             className="bg-midnight-mouth text-daylight font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[14.5px] rounded-full px-4 sm:px-5 py-1.5 sm:py-2 min-h-[34px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 spring-pill"
           >
-            <span>View all 12 curated guides</span>
+            <span>View all {SEO_COLLECTIONS.length} curated guides</span>
             <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
           </a>
         </div>

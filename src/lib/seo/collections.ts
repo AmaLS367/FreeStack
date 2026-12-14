@@ -258,6 +258,50 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
       (o.classification.tags.includes('official-implementation') || Boolean(o.metadata.featured)),
   },
   {
+    slug: 'best-free-mcp-servers',
+    name: 'Best Free MCP Servers',
+    shortLabel: 'Best Free MCP',
+    title: 'Best Free MCP Servers (2026) | FreeStack',
+    description:
+      'The best free MCP servers for Claude and Cursor in 2026: official implementations, no credit card required, ranked by verification recency and access rules.',
+    heroEyebrow: 'Ranked & Verified',
+    heroHeading: 'Best Free MCP Servers for Claude & Cursor',
+    heroSummary:
+      'Start with the MCP servers developers actually finish setting up: provider-maintained implementations first, no credit card to run them, and every listing rechecked against its official source.',
+    editorialIntro:
+      'Picking an MCP server is mostly about maintenance and access rules, not feature lists. This guide ranks free MCP servers by whether the provider maintains them directly, whether running them needs a payment card or only the underlying service\u2019s own free tier, and how recently each listing was verified against official documentation. Start from the top of the list, check the auth and transport notes on each detail page, and prefer official implementations for tools that can touch your filesystem, credentials, or production data.',
+    apiQueryString: 'category=mcp&sort=relevance',
+    parentCategory: 'mcp',
+    accentColor: 'grass-green',
+    keywords: [
+      'best free MCP servers',
+      'best MCP servers 2026',
+      'top MCP servers for Claude',
+      'MCP servers for Cursor',
+      'free MCP servers no credit card',
+    ],
+    relatedSlugs: ['official-mcp-servers', 'typescript-mcp-servers', 'python-mcp-servers', 'local-mcp-servers'],
+    faqs: [
+      {
+        question: 'What are the best free MCP servers in 2026?',
+        answer:
+          'The strongest free MCP servers are the ones maintained by the platform they connect to — provider-maintained implementations stay current with the underlying API and tool schemas. This list ranks verified servers by official-implementation status, card requirements, and verification recency, so the top entries are the safest starting points for Claude Desktop, Claude Code, and Cursor.',
+      },
+      {
+        question: 'Do these MCP servers really need no credit card?',
+        answer:
+          'Each listing shows its payment card rule explicitly. Servers that are open-source and run locally need no card at all; servers that proxy a hosted SaaS inherit that service\u2019s free-tier and card rules, which are recorded on the detail page — unknown rules are labeled unknown, never guessed.',
+      },
+      {
+        question: 'How does FreeStack rank these MCP servers?',
+        answer:
+          'Ranking combines provider-maintained (official) implementations first, then relevance to developer workflows, no-card access, and how recently the listing was checked against official HTTPS documentation. Sponsored placement is never sold, and every server links to its official source so you can audit the claim yourself.',
+      },
+    ],
+    matchesOffer: (o) =>
+      o.classification.category === 'mcp' && o.verification.status === 'verified',
+  },
+  {
     slug: 'typescript-mcp-servers',
     name: 'Free TypeScript MCP Servers',
     shortLabel: 'TypeScript MCP',
