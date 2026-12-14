@@ -58,7 +58,7 @@ async function startServer() {
     app.use(vite.middlewares);
 
     const devIndexHtmlPath = path.join(ROOT_DIR, 'index.html');
-    app.get('*', async (req: Request, res: Response, next: NextFunction) => {
+    app.get('/{*path}', async (req: Request, res: Response, next: NextFunction) => {
       try {
         const rawHtml = fs.readFileSync(devIndexHtmlPath, 'utf-8');
         const transformed = await vite.transformIndexHtml('/', rawHtml);
