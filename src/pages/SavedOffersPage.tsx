@@ -40,7 +40,7 @@ export function SavedOffersPage({
     const origin =
       typeof window !== 'undefined' && window.location?.origin
         ? window.location.origin
-        : 'https://freestack.dev';
+        : 'https://thefreestack.com';
     const summaryLines = savedOffers.map(
       (o, idx) =>
         `${idx + 1}. ${o.identity.name} (${o.identity.provider}) — ${origin}/offer/${o.identity.slug}`

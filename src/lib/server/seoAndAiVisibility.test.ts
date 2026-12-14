@@ -1049,5 +1049,35 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       );
       assert.ok(JSON.stringify(offerMeta.jsonLd).includes('FAQPage'), 'Offer must include FAQPage JSON-LD');
     });
+
+    it('resolves canonical URLs, robots.txt, sitemap.xml, and llms.txt to https://thefreestack.com for apex and www hosts', async () => {
+      for (const host of ['thefreestack.com', 'www.thefreestack.com']) {
+        const headers = { 'X-Forwarded-Host': host };
+        const [homeRes, robotsRes, sitemapRes, llmsRes] = await Promise.all([
+          fetch(`${baseUrl}/`, { headers }),
+          fetch(`${baseUrl}/robots.txt`, { headers }),
+          fetch(`${baseUrl}/sitemap.xml`, { headers }),
+          fetch(`${baseUrl}/llms.txt`, { headers }),
+        ]);
+        assert.equal(homeRes.status, 200);
+        const homeHtml = await homeRes.text();
+        assert.ok(
+          homeHtml.includes('<link rel="canonical" href="https://thefreestack.com/" />'),
+          `Expected canonical https://thefreestack.com/ for ${host}`
+        );
+        assert.ok(
+          (await robotsRes.text()).includes('Sitemap: https://thefreestack.com/sitemap.xml'),
+          `Expected robots.txt sitemap for ${host}`
+        );
+        assert.ok(
+          (await sitemapRes.text()).includes('<loc>https://thefreestack.com/</loc>'),
+          `Expected sitemap.xml root URL for ${host}`
+        );
+        assert.ok(
+          (await llmsRes.text()).includes('https://thefreestack.com/category/ai-ml'),
+          `Expected llms.txt URL for ${host}`
+        );
+      }
+    });
   });
 });

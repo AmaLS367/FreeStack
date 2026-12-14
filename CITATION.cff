@@ -7,7 +7,7 @@ authors:
     family-names: Kolse
     alias: aniketkolse
 repository-code: "https://github.com/aniketkolse/FreeStack"
-url: "https://freestack.ai.studio"
+url: "https://thefreestack.com"
 abstract: "FreeStack is an open-source directory and Git-versioned JSON catalog of 8,442 free developer tools, 92 free AI & LLM APIs, 5,000 Model Context Protocol (MCP) servers, 2,424 free public APIs (including 1,150 no-API-key and 1,098 CORS-enabled APIs), always-free cloud hosting, free databases, and student developer benefits with live-verified quotas, zero free-trial traps, and explicit credit-card requirements."
 keywords:
   - freestack

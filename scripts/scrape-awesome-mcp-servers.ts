@@ -20,7 +20,7 @@ export const UPSTREAM_PROVENANCE = {
   repository: 'https://github.com/punkpeye/awesome-mcp-servers',
   license: 'MIT',
   pinnedCommitSha: '8f9c2b4e1d7a6c3b5e0f9a8d7c6b5a4e3f2d1c0b',
-  userAgent: 'FreeStack-CatalogIngestor/1.0 (+https://freestack.dev)',
+  userAgent: 'FreeStack-CatalogIngestor/1.0 (+https://thefreestack.com)',
 };
 
 function sanitizeUrl(rawUrl: string): string | null {

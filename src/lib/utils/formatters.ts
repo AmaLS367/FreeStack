@@ -385,7 +385,17 @@ export function getCompactLimitPair(offer: Offer): { label: string; value: strin
   };
 }
 
-export function getSafeGoUrl(slug: string, officialUrl: string | null | undefined): string | null {
+const IS_STATIC_PAGES =
+  typeof import.meta !== 'undefined' &&
+  Boolean((import.meta as { env?: Record<string, string | undefined> }).env?.VITE_STATIC_PAGES);
+
+export function getSafeGoUrl(
+  slug: string,
+  officialUrl: string | null | undefined,
+  target?: 'signup' | 'pricing' | 'docs'
+): string | null {
   if (!isSafeHttpsUrl(officialUrl)) return null;
-  return `/go/${encodeURIComponent(slug)}`;
+  if (IS_STATIC_PAGES) return officialUrl!.trim();
+  const base = `/go/${encodeURIComponent(slug)}`;
+  return target ? `${base}?target=${target}` : base;
 }

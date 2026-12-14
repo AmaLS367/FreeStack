@@ -396,6 +396,8 @@ export function createApp(options: CreateAppOptions) {
     strictSiteUrl
   );
   const ALLOWED_PUBLIC_CUSTOM_HOST_CANONICAL = new Map<string, string>([
+    ['thefreestack.com', 'https://thefreestack.com'],
+    ['www.thefreestack.com', 'https://thefreestack.com'],
     ['freestack.ai.studio', 'https://freestack.ai.studio'],
     ['www.freestack.ai.studio', 'https://freestack.ai.studio'],
     ['freestack.io', 'https://freestack.io'],

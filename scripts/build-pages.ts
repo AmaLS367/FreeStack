@@ -1,0 +1,466 @@
+import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import type { AddressInfo } from 'node:net';
+import path from 'node:path';
+import {
+  loadCategoriesFromDisk,
+  loadOffersFromDisk,
+  loadSourceRegistryFromDisk,
+} from '../src/lib/data/nodeLoader.ts';
+import {
+  LIST_PAGE_SIZE,
+  categoryPageCount,
+  categoryPagePath,
+  parseCategoryPagePath,
+} from '../src/lib/data/pagination.ts';
+import { getStaticDetailBucketId } from '../src/lib/data/staticCatalogFallback.ts';
+import { SEO_COLLECTIONS, getSeoCollectionBySlug } from '../src/lib/seo/collections.ts';
+import {
+  buildContentSecurityPolicy,
+  extractInlineCspHashes,
+} from '../src/lib/server/contentSecurityPolicy.ts';
+import { createApp } from '../src/lib/server/createApp.ts';
+import { injectHtmlMeta, resolveRouteMeta } from '../src/lib/server/htmlMeta.ts';
+import { OfferCatalogIndex, toCardOffer } from '../src/lib/server/offerCatalogIndex.ts';
+import {
+  buildRouteBootstrap,
+  runOffersListQuery,
+  serializeRouteBootstrap,
+} from '../src/lib/server/routeBootstrap.ts';
+import { buildHomeSsrAsideHtml, buildRouteSsrSnapshot } from '../src/lib/server/ssrSnapshot.ts';
+import type { CategorySlug, Offer } from '../src/types/resource.ts';
+
+const ROOT_DIR = process.cwd();
+const OUT_DIR = path.join(ROOT_DIR, 'dist-pages');
+const SITE_URL = (process.env.SITE_URL || 'https://thefreestack.com').trim().replace(/\/+$/, '');
+
+// Cloudflare Pages hard deployment limits
+const CF_MAX_FILES = 20_000;
+const CF_MAX_FILE_BYTES = 25 * 1024 * 1024;
+
+function ensureDir(dirPath: string): void {
+  if (!fs.existsSync(dirPath)) {
+    fs.mkdirSync(dirPath, { recursive: true });
+  }
+}
+
+function writeFileEnsureDir(filePath: string, content: string | Buffer): void {
+  ensureDir(path.dirname(filePath));
+  fs.writeFileSync(filePath, content);
+}
+
+function walkFiles(dir: string, acc: Array<{ path: string; size: number }> = []): Array<{ path: string; size: number }> {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkFiles(full, acc);
+    } else if (entry.isFile()) {
+      acc.push({ path: full, size: fs.statSync(full).size });
+    }
+  }
+  return acc;
+}
+
+async function emitServerDiscoveryEndpoints(
+  offers: Offer[],
+  categories: ReturnType<typeof loadCategoriesFromDisk>,
+  sourceRegistry: ReturnType<typeof loadSourceRegistryFromDisk>
+): Promise<void> {
+  const { app } = createApp({
+    rootDir: ROOT_DIR,
+    isProduction: true,
+    siteUrl: SITE_URL,
+    strictSiteUrl: false,
+    denyFraming: true,
+    offers,
+    categories,
+    sourceRegistry,
+    enableRateLimits: false,
+  });
+
+  const server = await new Promise<ReturnType<typeof app.listen>>((resolve) => {
+    const s = app.listen(0, '127.0.0.1', () => resolve(s));
+  });
+
+  try {
+    const addr = server.address() as AddressInfo;
+    const baseUrl = `http://127.0.0.1:${addr.port}`;
+    const endpoints: Array<{ urlPath: string; outPath: string }> = [
+      { urlPath: '/robots.txt', outPath: 'robots.txt' },
+      { urlPath: '/sitemap.xml', outPath: 'sitemap.xml' },
+      { urlPath: '/llms.txt', outPath: 'llms.txt' },
+      { urlPath: '/llms-full.txt', outPath: 'llms-full.txt' },
+      { urlPath: '/.well-known/ai-catalog.json', outPath: '.well-known/ai-catalog.json' },
+      { urlPath: '/.well-known/ard.json', outPath: '.well-known/ard.json' },
+      { urlPath: '/api/health', outPath: 'api/health' },
+      { urlPath: '/api/quality-report', outPath: 'api/quality-report' },
+    ];
+
+    for (const ep of endpoints) {
+      const res = await fetch(`${baseUrl}${ep.urlPath}`, {
+        headers: { 'Accept-Encoding': 'identity' },
+      });
+      if (!res.ok) {
+        throw new Error(`Failed to generate static endpoint ${ep.urlPath}: HTTP ${res.status}`);
+      }
+      const body = Buffer.from(await res.arrayBuffer());
+      writeFileEnsureDir(path.join(OUT_DIR, ep.outPath), body);
+    }
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+}
+
+function buildHeadersFile(baseHtml: string): string {
+  const { styleHashes } = extractInlineCspHashes(baseHtml);
+  const csp = buildContentSecurityPolicy({
+    isProduction: true,
+    denyFraming: true,
+    scriptHashes: [],
+    styleHashes,
+  });
+
+  return [
+    '# FreeStack — Cloudflare Pages Security, SEO & Edge Caching Headers',
+    '# Generated automatically by scripts/build-pages.ts (zero unsafe-inline script CSP)',
+    '',
+    '/*',
+    `  Content-Security-Policy: ${csp}`,
+    '  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload',
+    '  X-Content-Type-Options: nosniff',
+    '  X-Frame-Options: DENY',
+    '  Referrer-Policy: strict-origin-when-cross-origin',
+    '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+    '  Cross-Origin-Opener-Policy: same-origin',
+    '  Cross-Origin-Resource-Policy: same-origin',
+    '  Cache-Control: public, max-age=0, must-revalidate',
+    '',
+    '/assets/*',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '',
+    '/logos/*',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '',
+    '/fonts/*',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '',
+    '/_data/*',
+    '  Cache-Control: public, max-age=3600, stale-while-revalidate=86400',
+    '  Content-Type: application/json; charset=utf-8',
+    '  X-Robots-Tag: noindex, nofollow',
+    '',
+    '/search',
+    '  X-Robots-Tag: noindex, follow',
+    '',
+    '/search/*',
+    '  X-Robots-Tag: noindex, follow',
+    '',
+    '/saved',
+    '  X-Robots-Tag: noindex, follow',
+    '',
+    '/saved/*',
+    '  X-Robots-Tag: noindex, follow',
+    '',
+    '/404.html',
+    '  X-Robots-Tag: noindex, follow',
+    '',
+    '/api/health',
+    '  Content-Type: application/json; charset=utf-8',
+    '  Cache-Control: no-store',
+    '  X-Robots-Tag: noindex, nofollow',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
+    '',
+    '/api/quality-report',
+    '  Content-Type: application/json; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
+    '  X-Robots-Tag: noindex, nofollow',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
+    '',
+    '/.well-known/ai-catalog.json',
+    '  Content-Type: application/json; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
+    '',
+    '/.well-known/ard.json',
+    '  Content-Type: application/json; charset=utf-8',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
+    '  Cache-Control: public, max-age=3600',
+    '',
+    '/robots.txt',
+    '  Cache-Control: public, max-age=3600',
+    '',
+    '/sitemap.xml',
+    '  Cache-Control: public, max-age=3600',
+    '',
+    '/llms.txt',
+    '  Cache-Control: public, max-age=3600',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
+    '',
+    '/llms-full.txt',
+    '  Cache-Control: public, max-age=3600',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
+    '',
+  ].join('\n');
+}
+
+async function main() {
+  const startedAt = Date.now();
+  console.log(`[build:pages] Starting Cloudflare Pages static build (SITE_URL=${SITE_URL})...`);
+
+  // 1. Clean output directory and run bootstrap + home SSR + Vite static client build
+  fs.rmSync(OUT_DIR, { recursive: true, force: true });
+
+  const buildEnv: NodeJS.ProcessEnv = {
+    ...process.env,
+    NODE_ENV: 'production',
+    VITE_STATIC_PAGES: 'true',
+  };
+
+  execSync('npx tsx scripts/build-bootstrap.ts', { stdio: 'inherit', env: buildEnv });
+  execSync('npx tsx scripts/build-home-ssr.ts', { stdio: 'inherit', env: buildEnv });
+  execSync('npx vite build --outDir dist-pages', { stdio: 'inherit', env: buildEnv });
+
+  // 2. Load catalog and build index
+  const categories = loadCategoriesFromDisk(ROOT_DIR);
+  const sourceRegistry = loadSourceRegistryFromDisk(ROOT_DIR);
+  const offers = loadOffersFromDisk(ROOT_DIR);
+  const catalogIndex = new OfferCatalogIndex(offers, categories);
+  const offerBySlug = catalogIndex.fullBySlug;
+  const categoryBySlug = catalogIndex.categoryBySlug;
+
+  const baseTemplatePath = path.join(OUT_DIR, 'index.html');
+  const baseTemplateHtml = fs.readFileSync(baseTemplatePath, 'utf-8');
+  const homeSsrBodyPath = path.join(ROOT_DIR, 'src', 'lib', 'server', 'homeSsrBody.html');
+  const homeSsrBody = fs.existsSync(homeSsrBodyPath)
+    ? fs.readFileSync(homeSsrBodyPath, 'utf-8').trim()
+    : '';
+  const homeSsrAside = buildHomeSsrAsideHtml({
+    categories,
+    offers: catalogIndex.fullOffers,
+  });
+
+  // 3. Emit exact Express-parity discovery & JSON metadata endpoints
+  await emitServerDiscoveryEndpoints(offers, categories, sourceRegistry);
+
+  // 4. Emit static client catalog index + 200 hash-sharded offer detail buckets
+  const dataDir = path.join(OUT_DIR, '_data');
+  const detailsDir = path.join(dataDir, 'details');
+  ensureDir(detailsDir);
+
+  const indexOffers: Offer[] = offers.map((offer) => {
+    const projected = toCardOffer(offer);
+    const { _card: _omitCard, ...offerWithoutCardMeta } = projected;
+    // Preserve full classification.tags & eligibility.regions so client-side
+    // OfferCatalogIndex runs identical MCP, AI, API, and collection filters.
+    return {
+      ...offerWithoutCardMeta,
+      classification: {
+        ...offerWithoutCardMeta.classification,
+        tags: offer.classification.tags,
+      },
+      eligibility: {
+        ...offerWithoutCardMeta.eligibility,
+        regions: offer.eligibility.regions,
+      },
+    };
+  });
+  writeFileEnsureDir(path.join(dataDir, 'catalog-index.json'), JSON.stringify(indexOffers));
+
+  const detailBuckets = new Map<string, Record<string, { offer: Offer; related: Offer[] }>>();
+  for (const offer of offers) {
+    const slug = offer.identity.slug;
+    const detail = catalogIndex.getOfferDetail(slug, 3);
+    if (!detail) continue;
+    const bucketId = getStaticDetailBucketId(slug);
+    let bucket = detailBuckets.get(bucketId);
+    if (!bucket) {
+      bucket = {};
+      detailBuckets.set(bucketId, bucket);
+    }
+    bucket[slug] = detail;
+  }
+  for (const [bucketId, bucketObj] of detailBuckets.entries()) {
+    writeFileEnsureDir(path.join(detailsDir, `${bucketId}.json`), JSON.stringify(bucketObj));
+  }
+
+  // 5. Pre-render every canonical route with full SEO meta, JSON-LD, SSR snapshot, and route bootstrap
+  const renderRoute = (pathname: string): string => {
+    const meta = resolveRouteMeta(
+      pathname,
+      false,
+      SITE_URL,
+      offerBySlug,
+      categoryBySlug,
+      catalogIndex.fullOffers
+    );
+
+    const bootstrap = buildRouteBootstrap({ pathname, offerBySlug, catalogIndex });
+    const routeDataJson = bootstrap ? serializeRouteBootstrap(bootstrap) : null;
+
+    let pageOffers: Offer[] | undefined;
+    const categoryLocation = parseCategoryPagePath(pathname);
+    if (categoryLocation && categoryBySlug.has(categoryLocation.slug as CategorySlug)) {
+      const window = runOffersListQuery(catalogIndex, {
+        queryString: `category=${categoryLocation.slug}&sort=relevance`,
+        limit: LIST_PAGE_SIZE,
+        offset: (Math.max(1, categoryLocation.page) - 1) * LIST_PAGE_SIZE,
+      });
+      if (window) pageOffers = window.items;
+    } else if (pathname.startsWith('/collections/')) {
+      const colSlug = pathname.slice('/collections/'.length).replace(/\/+$/, '');
+      const col = getSeoCollectionBySlug(colSlug);
+      if (col) {
+        const window = runOffersListQuery(catalogIndex, {
+          queryString: col.apiQueryString,
+          limit: 24,
+          offset: 0,
+        });
+        if (window) pageOffers = window.items;
+      }
+    }
+
+    if (pathname === '/' && homeSsrBody) {
+      return injectHtmlMeta(baseTemplateHtml, meta, homeSsrBody, {
+        isHomeSsr: true,
+        ssrAsideHtml: homeSsrAside,
+        ...(routeDataJson ? { routeDataJson } : {}),
+      });
+    }
+
+    const ssrSnapshot = buildRouteSsrSnapshot({
+      pathname,
+      categories,
+      offers: catalogIndex.fullOffers,
+      offerBySlug,
+      categoryBySlug,
+      categoryCounts: catalogIndex.categoryCounts,
+      ...(pageOffers ? { pageOffers } : {}),
+    });
+
+    return injectHtmlMeta(baseTemplateHtml, meta, ssrSnapshot, {
+      ...(routeDataJson ? { routeDataJson } : {}),
+    });
+  };
+
+  let htmlCount = 0;
+  const writeRouteHtml = (routePath: string, customOutputFile?: string) => {
+    const html = renderRoute(routePath);
+    const outFile =
+      customOutputFile ??
+      (routePath === '/'
+        ? path.join(OUT_DIR, 'index.html')
+        : path.join(OUT_DIR, routePath.replace(/^\/+/, ''), 'index.html'));
+    writeFileEnsureDir(outFile, html);
+    htmlCount += 1;
+  };
+
+  // Static app routes
+  const staticRoutes = [
+    '/',
+    '/explore',
+    '/collections',
+    '/categories',
+    '/learning',
+    '/students',
+    '/about',
+    '/privacy',
+    '/privacy-requests',
+    '/terms',
+    '/design-system',
+    '/search',
+    '/saved',
+  ];
+  for (const route of staticRoutes) {
+    writeRouteHtml(route);
+  }
+
+  // 12 Curated SEO Collections
+  for (const col of SEO_COLLECTIONS) {
+    writeRouteHtml(`/collections/${col.slug}`);
+  }
+
+  // 11 Categories + all crawlable paginated pages
+  for (const cat of categories) {
+    writeRouteHtml(`/category/${cat.slug}`);
+    const count = catalogIndex.categoryCounts[cat.slug] ?? 0;
+    const totalPages = categoryPageCount(count);
+    for (let page = 2; page <= totalPages; page += 1) {
+      writeRouteHtml(categoryPagePath(cat.slug, page));
+    }
+  }
+
+  // All offers
+  for (const offer of offers) {
+    if (!/^[a-z0-9-]+$/.test(offer.identity.slug)) continue;
+    writeRouteHtml(`/offer/${offer.identity.slug}`);
+  }
+
+  // Cloudflare Pages native 404.html
+  writeRouteHtml('/404', path.join(OUT_DIR, '404.html'));
+
+  // 6. Write Cloudflare Pages _headers with strict hash-based CSP & edge cache rules
+  writeFileEnsureDir(path.join(OUT_DIR, '_headers'), buildHeadersFile(baseTemplateHtml));
+
+  // 7. Verify Cloudflare Pages file count & single-file size limits
+  const allFiles = walkFiles(OUT_DIR);
+  let largestFile = { path: '', size: 0 };
+  let totalBytes = 0;
+  for (const f of allFiles) {
+    totalBytes += f.size;
+    if (f.size > largestFile.size) largestFile = f;
+  }
+
+  const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(1);
+  console.log('\n=== FreeStack Cloudflare Pages Build Summary ===');
+  console.log(`  Site URL:          ${SITE_URL}`);
+  console.log(`  Pre-rendered HTML: ${htmlCount.toLocaleString('en-US')} pages`);
+  console.log(`  Detail shards:     ${detailBuckets.size} buckets`);
+  console.log(`  Total files:       ${allFiles.length.toLocaleString('en-US')} / ${CF_MAX_FILES.toLocaleString('en-US')} (Cloudflare Pages limit)`);
+  console.log(`  Largest file:      ${(largestFile.size / 1048576).toFixed(2)} MB (${path.relative(OUT_DIR, largestFile.path)}) / 25.00 MB limit`);
+  console.log(`  Total output size: ${(totalBytes / 1048576).toFixed(1)} MB`);
+  console.log(`  Elapsed time:      ${elapsedSec}s`);
+
+  const requiredOutputs = [
+    '_headers',
+    'index.html',
+    '404.html',
+    'robots.txt',
+    'sitemap.xml',
+    'llms.txt',
+    'llms-full.txt',
+    'og-image.png',
+    'favicon.svg',
+    'favicon.ico',
+    '.well-known/security.txt',
+    '.well-known/ai-catalog.json',
+    '.well-known/ard.json',
+    'api/health',
+    'api/quality-report',
+    '_data/catalog-index.json',
+  ];
+  for (const rel of requiredOutputs) {
+    if (!fs.existsSync(path.join(OUT_DIR, rel))) {
+      throw new Error(`Missing required Cloudflare Pages output file: ${rel}`);
+    }
+  }
+
+  if (allFiles.length >= CF_MAX_FILES) {
+    throw new Error(`Exceeded Cloudflare Pages 20,000-file limit (${allFiles.length} files).`);
+  }
+  if (largestFile.size >= CF_MAX_FILE_BYTES) {
+    throw new Error(`Exceeded Cloudflare Pages 25 MB per-file limit (${largestFile.path}).`);
+  }
+
+  console.log('[build:pages] READY for Cloudflare Pages deployment (dist-pages/).');
+}
+
+main().catch((err) => {
+  console.error('[build:pages] Failed:', err);
+  process.exit(1);
+});

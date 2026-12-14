@@ -7,7 +7,7 @@ import { isSafeHttpsUrl } from '../src/lib/validation/offerValidator';
 const TIMEOUT_MS = 8_000;
 const CONCURRENCY = 5;
 const MAX_REDIRECT_HOPS = 5;
-const USER_AGENT = 'FreeStack-LinkChecker/1.0 (+https://freestack.dev/about)';
+const USER_AGENT = 'FreeStack-LinkChecker/1.0 (+https://thefreestack.com/about)';
 
 function isPrivateOrReservedIp(ip: string): boolean {
   const version = net.isIP(ip);

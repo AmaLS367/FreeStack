@@ -154,13 +154,13 @@ export function OfferDetailPage({
 
   const goOfficial = getSafeGoUrl(offer.identity.slug, offer.links.official);
   const goSignup = offer.links.signup
-    ? getSafeGoUrl(`${offer.identity.slug}?target=signup`, offer.links.signup)
+    ? getSafeGoUrl(offer.identity.slug, offer.links.signup, 'signup')
     : null;
   const goDocs = offer.links.documentation
-    ? getSafeGoUrl(`${offer.identity.slug}?target=docs`, offer.links.documentation)
+    ? getSafeGoUrl(offer.identity.slug, offer.links.documentation, 'docs')
     : null;
   const goPricing = offer.links.pricing
-    ? getSafeGoUrl(`${offer.identity.slug}?target=pricing`, offer.links.pricing)
+    ? getSafeGoUrl(offer.identity.slug, offer.links.pricing, 'pricing')
     : null;
 
   return (
@@ -681,11 +681,11 @@ export function OfferDetailPage({
               </p>
             )}
 
-            {/* Safe /go/:slug Outbound Redirect Links */}
+            {/* Safe Outbound Links (/go/:slug on Express, verified HTTPS on Cloudflare Pages) */}
             <div className="flex flex-col gap-1.5 sm:gap-2 pt-0.5 sm:pt-1">
               {goOfficial && (
                 <a
-                  href={`/go/${encodeURIComponent(offer.identity.slug)}`}
+                  href={goOfficial}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-midnight-mouth text-daylight font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[14px] rounded-full px-4 sm:px-5 py-2 sm:py-2.5 min-h-[36px] sm:min-h-[40px] inline-flex items-center justify-center gap-1.5 spring-pill"
@@ -696,7 +696,7 @@ export function OfferDetailPage({
               )}
               {goSignup && (
                 <a
-                  href={`/go/${encodeURIComponent(offer.identity.slug)}?target=signup`}
+                  href={goSignup}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-paper text-midnight-mouth font-[var(--font-wallop)] font-semibold text-[12px] sm:text-[13.5px] rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 min-h-[34px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 spring-pill"
@@ -707,7 +707,7 @@ export function OfferDetailPage({
               )}
               {goPricing && (
                 <a
-                  href={`/go/${encodeURIComponent(offer.identity.slug)}?target=pricing`}
+                  href={goPricing}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-paper text-midnight-mouth font-[var(--font-wallop)] font-semibold text-[12px] sm:text-[13.5px] rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 min-h-[34px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 spring-pill"
@@ -718,7 +718,7 @@ export function OfferDetailPage({
               )}
               {goDocs && (
                 <a
-                  href={`/go/${encodeURIComponent(offer.identity.slug)}?target=docs`}
+                  href={goDocs}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-paper text-midnight-mouth font-[var(--font-wallop)] font-semibold text-[12px] sm:text-[13.5px] rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 min-h-[34px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 spring-pill"

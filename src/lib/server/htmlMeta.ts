@@ -540,7 +540,7 @@ export function injectHtmlMeta(
   const safeRobotsAttr = escapeHtmlAttr(meta.robots);
   const canonicalOrigin = meta.canonicalUrl
     ? new URL(meta.canonicalUrl).origin
-    : 'https://freestack.ai.studio';
+    : 'https://thefreestack.com';
   const safeOgImageAttr = escapeHtmlAttr(`${canonicalOrigin}/og-image.png`);
 
   let html = rawHtml

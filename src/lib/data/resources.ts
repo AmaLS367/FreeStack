@@ -245,6 +245,10 @@ function waitWithSignal<T>(promise: Promise<T>, signal?: AbortSignal): Promise<T
   });
 }
 
+const IS_STATIC_PAGES =
+  typeof import.meta !== 'undefined' &&
+  Boolean((import.meta as { env?: Record<string, string | undefined> }).env?.VITE_STATIC_PAGES);
+
 export async function fetchOffersApi(
   queryString: string,
   externalSignal?: AbortSignal,
@@ -259,6 +263,22 @@ export async function fetchOffersApi(
   const existing = inFlightQueryPromises.get(queryString);
   if (existing) {
     return waitWithSignal(existing, externalSignal);
+  }
+
+  if (IS_STATIC_PAGES) {
+    const reqPromise = (async () => {
+      try {
+        const { queryStaticOffers } = await import('./staticCatalogFallback');
+        const data = await queryStaticOffers(queryString);
+        registerClientOffers(data.items);
+        queryResponseCache.set(queryString, data);
+        return data;
+      } finally {
+        inFlightQueryPromises.delete(queryString);
+      }
+    })();
+    inFlightQueryPromises.set(queryString, reqPromise);
+    return waitWithSignal(reqPromise, externalSignal);
   }
 
   const controller = new AbortController();
@@ -302,6 +322,22 @@ export async function fetchOfferDetailApi(
   const existing = inFlightDetailPromises.get(slug);
   if (existing) {
     return waitWithSignal(existing, externalSignal);
+  }
+
+  if (IS_STATIC_PAGES) {
+    const reqPromise = (async () => {
+      try {
+        const { fetchStaticOfferDetail } = await import('./staticCatalogFallback');
+        const data = await fetchStaticOfferDetail(slug);
+        registerClientOfferDetail(data.offer, data.related);
+        detailResponseCache.set(slug, data);
+        return data;
+      } finally {
+        inFlightDetailPromises.delete(slug);
+      }
+    })();
+    inFlightDetailPromises.set(slug, reqPromise);
+    return waitWithSignal(reqPromise, externalSignal);
   }
 
   const controller = new AbortController();

@@ -2,7 +2,7 @@
   "name": "freestack",
   "description": "FreeStack — Open-source directory of 8,442 free developer tools, 92 free AI & LLM APIs, 5,000 MCP servers, 2,424 free public APIs, always-free cloud hosting, and free databases with no credit card.",
   "author": "Aniket Kolse",
-  "homepage": "https://freestack.ai.studio",
+  "homepage": "https://thefreestack.com",
   "repository": {
     "type": "git",
     "url": "https://github.com/aniketkolse/FreeStack.git"
@@ -42,8 +42,9 @@
     "start": "node server.ts",
     "start:prod": "node dist-server/server.js",
     "build": "tsx scripts/build-bootstrap.ts && tsx scripts/build-home-ssr.ts && vite build && esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/server.js && tsx scripts/precompress-dist.ts",
+    "build:pages": "tsx scripts/build-pages.ts",
     "preview": "vite preview",
-    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true});fs.rmSync('dist-server',{recursive:true,force:true});fs.rmSync('server.js',{force:true})\"",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true});fs.rmSync('dist-server',{recursive:true,force:true});fs.rmSync('dist-pages',{recursive:true,force:true});fs.rmSync('server.js',{force:true})\"",
     "lint": "tsc --noEmit",
     "validate:data": "tsx scripts/validate-data.ts",
     "check:links": "tsx scripts/check-links.ts",
@@ -51,7 +52,7 @@
     "export:reports": "tsx scripts/export-reports.ts",
     "perf:check": "tsx scripts/perf-check.ts",
     "test:e2e": "tsx scripts/e2e-verify.ts",
-    "test": "tsx --test src/lib/ai/aiModelMetadata.test.ts src/lib/data/dataParity.test.ts src/lib/errors/errorClassification.test.ts src/lib/filters/categoryGroups.test.ts src/lib/filters/filterOffers.test.ts src/lib/legal/privacyRequests.test.ts src/lib/offers/offerLogos.test.ts src/lib/router/navigationHistory.test.ts src/lib/router/routePrefetch.test.ts src/lib/saved/savedOffers.test.ts src/lib/search/searchOffers.test.ts src/lib/server/seoAndAiVisibility.test.ts src/lib/server/server.test.ts src/lib/validation/offerValidator.test.ts src/lib/verification/changeDetector.test.ts",
+    "test": "tsx --test src/lib/ai/aiModelMetadata.test.ts src/lib/data/dataParity.test.ts src/lib/data/staticCatalogFallback.test.ts src/lib/errors/errorClassification.test.ts src/lib/filters/categoryGroups.test.ts src/lib/filters/filterOffers.test.ts src/lib/legal/privacyRequests.test.ts src/lib/offers/offerLogos.test.ts src/lib/router/navigationHistory.test.ts src/lib/router/routePrefetch.test.ts src/lib/saved/savedOffers.test.ts src/lib/search/searchOffers.test.ts src/lib/server/seoAndAiVisibility.test.ts src/lib/server/server.test.ts src/lib/validation/offerValidator.test.ts src/lib/verification/changeDetector.test.ts",
     "verify": "npm run lint && npm test && npm run validate:data && npm run build && npm run perf:check",
     "audit:prod": "npm audit --omit=dev --audit-level=high"
   },

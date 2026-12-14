@@ -2,7 +2,7 @@
 
 **Last Updated:** December 10, 2026
 
-FreeStack (`https://freestack.ai.studio`) is an independent, open-source informational directory of free developer tools, AI/LLM APIs, Model Context Protocol (MCP) servers, public APIs, cloud tiers, databases, learning resources, and student benefits.
+FreeStack (`https://thefreestack.com`) is an independent, open-source informational directory of free developer tools, AI/LLM APIs, Model Context Protocol (MCP) servers, public APIs, cloud tiers, databases, learning resources, and student benefits.
 
 ---
 

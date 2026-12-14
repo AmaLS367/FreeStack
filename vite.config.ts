@@ -49,8 +49,14 @@ export default defineConfig(({ command }) => {
     process.env.NODE_ENV = 'production';
   }
 
+  const isStaticPagesBuild = process.env.VITE_STATIC_PAGES === 'true';
+
   return {
-    plugins: [react(), tailwindcss(), inlineBuiltCssPlugin()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      ...(isStaticPagesBuild ? [] : [inlineBuiltCssPlugin()]),
+    ],
     define:
       command === 'build'
         ? {

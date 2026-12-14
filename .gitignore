@@ -6,6 +6,7 @@ bun.lockb
 # Build & compilation outputs
 dist/
 dist-server/
+dist-pages/
 server.js
 *.tsbuildinfo
 

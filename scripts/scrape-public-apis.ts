@@ -20,7 +20,7 @@ export const UPSTREAM_PROVENANCE = {
   repository: 'https://github.com/public-apis/public-apis',
   license: 'MIT',
   pinnedCommitSha: '413d3f9c6e2b8a1d5c7f0e9b8a7d6c5b4a3f2e1d',
-  userAgent: 'FreeStack-CatalogIngestor/1.0 (+https://freestack.dev)',
+  userAgent: 'FreeStack-CatalogIngestor/1.0 (+https://thefreestack.com)',
 };
 
 function sanitizeUrl(rawUrl: string): string | null {

@@ -63,7 +63,7 @@ export function toggleSavedSlug(
  */
 export function buildSharePayload(
   offer: Offer,
-  origin = 'https://freestack.dev'
+  origin = 'https://thefreestack.com'
 ): { title: string; text: string; url: string } {
   const cleanOrigin = origin.replace(/\/$/, '');
   const url = `${cleanOrigin}/offer/${encodeURIComponent(offer.identity.slug)}`;
@@ -152,7 +152,7 @@ export async function shareOrCopyOffer(
   const origin =
     typeof window !== 'undefined' && window.location?.origin
       ? window.location.origin
-      : 'https://freestack.dev';
+      : 'https://thefreestack.com';
   const payload = buildSharePayload(offer, origin);
 
   if (
