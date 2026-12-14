@@ -312,6 +312,8 @@ function buildSitemapXml(
     '/learning',
     '/students',
     '/about',
+    '/data',
+    '/contact',
     '/privacy',
     '/privacy-requests',
     '/terms',
@@ -352,6 +354,8 @@ function buildSitemapXml(
   // rather than inheriting an unrelated catalog-wide date.
   const staticLastmod: Record<string, string> = {
     '/about': EDITORIAL_POLICY.lastReviewed,
+    '/data': EDITORIAL_POLICY.lastReviewed,
+    '/contact': EDITORIAL_POLICY.lastReviewed,
   };
   for (const route of staticRoutes) {
     const routeDate = staticLastmod[route];
@@ -920,6 +924,8 @@ export function createApp(options: CreateAppOptions) {
       lower === '/.well-known/security.txt' ||
       lower === '/.well-known/ai-catalog.json' ||
       lower === '/.well-known/ard.json';
+    // The public /data dataset landing page is HTML, not the source data/ dir.
+    const isDataPagePath = lower === '/data' || lower === '/data/';
     const isViteDevDep = !isProd && lower.startsWith('/node_modules/.vite/');
     const isViteDevDataImport =
       !isProd &&
@@ -938,7 +944,9 @@ export function createApp(options: CreateAppOptions) {
       lower === '/tsconfig.json' ||
       lower === '/vite.config.ts' ||
       lower.startsWith('/data/reports') ||
-      (!isViteDevDataImport && (lower.startsWith('/data/') || lower === '/data')) ||
+      (!isViteDevDataImport &&
+        !isDataPagePath &&
+        (lower.startsWith('/data/') || lower === '/data')) ||
       lower.startsWith('/scripts/') ||
       lower === '/scripts' ||
       lower.startsWith('/schema/') ||

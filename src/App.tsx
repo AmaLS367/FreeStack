@@ -78,6 +78,12 @@ const SavedOffersPage = lazyWithRetry(() =>
 const AboutPage = lazyWithRetry(() =>
   import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
 );
+const DataPage = lazyWithRetry(() =>
+  import('./pages/DataPage').then((m) => ({ default: m.DataPage }))
+);
+const ContactPage = lazyWithRetry(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
 const DesignSystemPage = lazyWithRetry(() =>
   import('./pages/DesignSystemPage').then((m) => ({ default: m.DesignSystemPage }))
 );
@@ -247,6 +253,8 @@ export default function App() {
     else if (pathname === '/students') title = 'Free Student Dev Packs & Cloud Credits | FreeStack';
     else if (pathname === '/saved') title = 'Saved Free Developer Stack — FreeStack';
     else if (pathname === '/about') title = 'About FreeStack & Verification Policy — FreeStack';
+    else if (pathname === '/data') title = 'Open Dataset of Free Tools & APIs (JSON) | FreeStack';
+    else if (pathname === '/contact') title = 'Contact FreeStack — Support, Legal & Security | FreeStack';
     else if (pathname === '/privacy') title = 'Privacy Policy (GDPR, CCPA & DPDP) — FreeStack';
     else if (pathname === '/privacy-requests') title = 'Privacy Requests & Data Controls — FreeStack';
     else if (pathname === '/terms') title = 'Terms of Service & Disclaimers — FreeStack';
@@ -379,6 +387,12 @@ export default function App() {
     }
     if (pathname === '/about') {
       return <AboutPage onNavigate={handleNavigate} />;
+    }
+    if (pathname === '/data') {
+      return <DataPage onNavigate={handleNavigate} />;
+    }
+    if (pathname === '/contact') {
+      return <ContactPage onNavigate={handleNavigate} />;
     }
     if (pathname === '/privacy') {
       return <LegalCenterPage activeTab="privacy" onNavigate={handleNavigate} />;

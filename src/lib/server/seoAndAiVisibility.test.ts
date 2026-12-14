@@ -77,6 +77,8 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       '/learning',
       '/students',
       '/about',
+      '/data',
+      '/contact',
       '/privacy',
       '/privacy-requests',
       '/terms',
@@ -388,6 +390,59 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     assert.ok(types.includes('BreadcrumbList'), '/about graph should include BreadcrumbList');
     const orgNode = aboutGraph.find((n) => n['@type'] === 'Organization');
     assert.equal(orgNode?.['@id'], `${origin}/#organization`);
+  });
+
+  it('publishes /data as a Dataset with distributions and /contact with support/legal/security points', () => {
+    const origin = 'https://freestack.ai.studio';
+    const dataMeta = resolveRouteMeta('/data', false, origin, offerBySlug, categoryBySlug, ALL_OFFERS);
+    assert.equal(dataMeta.status, 200);
+    assert.equal(dataMeta.robots, 'index, follow');
+    const dataJson = JSON.stringify(dataMeta.jsonLd);
+    assert.ok(dataJson.includes('"@type":"Dataset"'), '/data should emit Dataset JSON-LD');
+    assert.ok(dataJson.includes('AGPL-3.0-only'), '/data Dataset should carry the license');
+    assert.ok(
+      dataJson.includes(`${origin}/.well-known/ai-catalog.json`),
+      '/data distributions should include ai-catalog.json'
+    );
+    assert.ok(
+      dataJson.includes(`${origin}/_data/catalog-index.json`),
+      '/data distributions should include catalog-index.json'
+    );
+
+    const contactMeta = resolveRouteMeta(
+      '/contact',
+      false,
+      origin,
+      offerBySlug,
+      categoryBySlug,
+      ALL_OFFERS
+    );
+    assert.equal(contactMeta.status, 200);
+    assert.equal(contactMeta.robots, 'index, follow');
+    const contactJson = JSON.stringify(contactMeta.jsonLd);
+    assert.ok(contactJson.includes('"@type":"ContactPage"'), '/contact should emit ContactPage JSON-LD');
+    for (const email of ['support@thefreestack.com', 'legal@thefreestack.com', 'security@thefreestack.com']) {
+      assert.ok(contactJson.includes(email), `/contact JSON-LD should include ${email}`);
+    }
+
+    for (const [route, marker] of [
+      ['/data', 'FreeStack Open Dataset'],
+      ['/contact', 'Contact FreeStack'],
+    ] as const) {
+      const snapshot = buildRouteSsrSnapshot({
+        pathname: route,
+        categories: CATEGORIES,
+        offers: ALL_OFFERS,
+        offerBySlug,
+        categoryBySlug,
+      });
+      assert.ok(snapshot.includes(marker), `${route} snapshot should contain its H1 topic`);
+      assert.equal(
+        snapshot.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi)?.length,
+        1,
+        `${route} snapshot must have exactly 1 H1`
+      );
+    }
   });
 
   it('generates exact 1 H1, 300+ words, and rich internal links in SSR semantic snapshots', () => {
@@ -755,7 +810,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const entries = xml.split('<url>').slice(1);
       const entryFor = (route: string) =>
         entries.find((e) => e.includes(`<loc>https://freestack.ai.studio${route}</loc>`));
-      for (const route of ['/', '/categories', '/category/ai-ml', '/about']) {
+      for (const route of ['/', '/categories', '/category/ai-ml', '/about', '/data', '/contact']) {
         const entry = entryFor(route);
         assert.ok(entry, `Sitemap should contain ${route}`);
       }
