@@ -47,8 +47,6 @@ brag-todo.md
 
 # Security & pentest scan outputs (never publish raw findings)
 strix_runs/
-zap-reports/
-tools/zap/
 SECURITY_AUDIT_REPORT.md
 
 # Generated media / launch-video scratch output
