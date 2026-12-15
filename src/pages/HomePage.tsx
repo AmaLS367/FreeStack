@@ -233,6 +233,30 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
         {/* Search Bar directly above Popular Categories */}
         <SearchBar onSubmitQuery={handleSearch} showSuggestions={false} />
+
+        {/* Above-fold proof strip + primary CTA (counts derived from catalog bootstrap) */}
+        <div
+          data-testid="home-proof-strip"
+          className="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
+        >
+          <p className="font-[var(--font-inter)] text-[12px] sm:text-[13px] leading-[1.4] text-ink/80 tabular-nums">
+            {TOTAL_OFFERS_COUNT.toLocaleString('en-US')} tools ·{' '}
+            {VERIFIED_OFFERS_COUNT.toLocaleString('en-US')} link-checked against official
+            sources ({formatDate(EDITORIAL_POLICY.lastReviewed)}) ·{' '}
+            {NO_CREDIT_CARD_OFFERS_COUNT.toLocaleString('en-US')} need no credit card
+          </p>
+          <a
+            href="/explore"
+            onClick={(e) => go(e, '/explore')}
+            onMouseEnter={() => prefetchRouteWithData('/explore')}
+            onFocus={() => prefetchRouteWithData('/explore')}
+            onPointerDown={() => prefetchRouteWithData('/explore')}
+            className="bg-midnight-mouth text-daylight font-[var(--font-wallop)] font-semibold text-[13px] sm:text-[14px] rounded-full px-4 sm:px-5 min-h-[44px] inline-flex items-center justify-center gap-1.5 sm:gap-2 spring-pill"
+          >
+            <span>Browse free tools</span>
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+          </a>
+        </div>
       </section>
 
       {/* 3. Popular Categories directly under Search Bar */}
