@@ -64,7 +64,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const title = resolveRouteMeta(
         `/offer/${offer.identity.slug}`,
         false,
-        'https://freestack.ai.studio',
+        'https://thefreestack.com',
         offerBySlug,
         categoryBySlug
       ).title;
@@ -101,7 +101,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const meta = resolveRouteMeta(
         route,
         false,
-        'https://freestack.ai.studio',
+        'https://thefreestack.com',
         offerBySlug,
         categoryBySlug,
         ALL_OFFERS
@@ -116,8 +116,8 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         `Description for ${route} should be 60..160 chars, got ${meta.description.length}: "${meta.description}"`
       );
       assert.ok(
-        meta.canonicalUrl.startsWith('https://freestack.ai.studio'),
-        `Canonical for ${route} should use https://freestack.ai.studio`
+        meta.canonicalUrl.startsWith('https://thefreestack.com'),
+        `Canonical for ${route} should use https://thefreestack.com`
       );
     }
   });
@@ -127,7 +127,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const meta = resolveRouteMeta(
         `/category/${cat.slug}`,
         false,
-        'https://freestack.ai.studio',
+        'https://thefreestack.com',
         offerBySlug,
         categoryBySlug,
         ALL_OFFERS
@@ -138,7 +138,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const meta = resolveRouteMeta(
         `/offer/${offer.identity.slug}`,
         false,
-        'https://freestack.ai.studio',
+        'https://thefreestack.com',
         offerBySlug,
         categoryBySlug,
         ALL_OFFERS
@@ -155,7 +155,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     const meta = resolveRouteMeta(
       '/design-system',
       false,
-      'https://freestack.ai.studio',
+      'https://thefreestack.com',
       offerBySlug,
       categoryBySlug
     );
@@ -167,7 +167,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const meta = resolveRouteMeta(
         `/offer/${offer.identity.slug}`,
         false,
-        'https://freestack.ai.studio',
+        'https://thefreestack.com',
         offerBySlug,
         categoryBySlug
       );
@@ -207,7 +207,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     const meta = resolveRouteMeta(
       '/about',
       false,
-      'https://freestack.ai.studio',
+      'https://thefreestack.com',
       offerBySlug,
       categoryBySlug
     );
@@ -230,7 +230,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       snapshot.includes('https://github.com/aniketkolse'),
       'About page should link the responsible editor’s public profile'
     );
-    const meta = resolveRouteMeta('/about', false, 'https://freestack.ai.studio', offerBySlug, categoryBySlug);
+    const meta = resolveRouteMeta('/about', false, 'https://thefreestack.com', offerBySlug, categoryBySlug);
     assert.ok(JSON.stringify(meta.jsonLd).includes('"@type":"Person"'), 'About JSON-LD should name the editor');
   });
 
@@ -318,7 +318,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     const meta = resolveRouteMeta(
       '/this-page-does-not-exist',
       false,
-      'https://freestack.ai.studio',
+      'https://thefreestack.com',
       offerBySlug,
       categoryBySlug
     );
@@ -336,7 +336,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     const offerMeta = resolveRouteMeta(
       `/offer/${offer.identity.slug}`,
       false,
-      'https://freestack.ai.studio',
+      'https://thefreestack.com',
       offerBySlug,
       categoryBySlug
     );
@@ -348,7 +348,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     const catMeta = resolveRouteMeta(
       '/category/mcp',
       false,
-      'https://freestack.ai.studio',
+      'https://thefreestack.com',
       offerBySlug,
       categoryBySlug,
       ALL_OFFERS
@@ -364,7 +364,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
   });
 
   it('exposes offer ItemLists via CollectionPage mainEntity (category, collection, learning, students)', () => {
-    const origin = 'https://freestack.ai.studio';
+    const origin = 'https://thefreestack.com';
     const cases: Array<{ route: string; expected: typeof ALL_OFFERS }> = [
       {
         route: '/category/mcp',
@@ -457,7 +457,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const meta = resolveRouteMeta(
         `/category/${cat.slug}`,
         false,
-        'https://freestack.ai.studio',
+        'https://thefreestack.com',
         offerBySlug,
         categoryBySlug,
         ALL_OFFERS
@@ -589,7 +589,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     const meta = resolveRouteMeta(
       '/',
       false,
-      'https://freestack.ai.studio',
+      'https://thefreestack.com',
       offerBySlug,
       categoryBySlug
     );
@@ -603,14 +603,14 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     const html = injectHtmlMeta(template, meta, snapshot);
     assert.ok(html.includes('<meta property="og:site_name" content="FreeStack" />'));
     assert.ok(
-      html.includes('<meta property="og:image" content="https://freestack.ai.studio/og-image.png" />')
+      html.includes('<meta property="og:image" content="https://thefreestack.com/og-image.png" />')
     );
     assert.ok(html.includes('<meta property="og:image:width" content="1200" />'));
     assert.ok(html.includes('<meta property="og:image:height" content="630" />'));
     assert.ok(html.includes('<meta name="twitter:title"'));
     assert.ok(html.includes('<meta name="twitter:description"'));
     assert.ok(
-      html.includes('<meta name="twitter:image" content="https://freestack.ai.studio/og-image.png" />')
+      html.includes('<meta name="twitter:image" content="https://thefreestack.com/og-image.png" />')
     );
     assert.ok(html.includes('application/ld+json'));
     // Google retired the sitelinks searchbox, and /search is noindex, so the
@@ -633,7 +633,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const prevSiteUrl = process.env.SITE_URL;
       const prevAppUrl = process.env.APP_URL;
       delete process.env.SITE_URL;
-      process.env.APP_URL = 'https://freestack-fallback.asia-east1.run.app';
+      process.env.APP_URL = 'https://thefreestack.com';
 
       const { app } = createApp({
         isProduction: true,
@@ -669,7 +669,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
 
     it('allows all 15 AI bots in /robots.txt without Disallow restrictions and serves /llms.txt', async () => {
       const res = await fetch(`${baseUrl}/robots.txt`, {
-        headers: { 'X-Forwarded-Host': 'freestack.ai.studio' },
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
       });
       assert.equal(res.status, 200);
       const txt = await res.text();
@@ -693,33 +693,33 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       ]) {
         assert.ok(txt.includes(`User-agent: ${bot}`), `Missing explicit rule for ${bot}`);
       }
-      assert.ok(txt.includes('Sitemap: https://freestack.ai.studio/sitemap.xml'));
+      assert.ok(txt.includes('Sitemap: https://thefreestack.com/sitemap.xml'));
       assert.ok(
         (txt.match(/Content-Signal: search=yes, ai-input=yes, ai-train=no/g) ?? []).length >= 16,
         'Content-Signal must be declared in the wildcard group and every named bot group'
       );
 
       const llmsRes = await fetch(`${baseUrl}/llms.txt`, {
-        headers: { 'X-Forwarded-Host': 'freestack.ai.studio' },
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
       });
       assert.equal(llmsRes.status, 200);
       const llmsTxt = await llmsRes.text();
       assert.ok(llmsTxt.includes('# FreeStack'));
-      assert.ok(llmsTxt.includes('https://freestack.ai.studio/category/ai-ml'));
-      assert.ok(llmsTxt.includes('https://freestack.ai.studio/sitemap.xml'));
+      assert.ok(llmsTxt.includes('https://thefreestack.com/category/ai-ml'));
+      assert.ok(llmsTxt.includes('https://thefreestack.com/sitemap.xml'));
       assert.ok(
-        llmsTxt.includes('https://freestack.ai.studio/llms-full.txt'),
+        llmsTxt.includes('https://thefreestack.com/llms-full.txt'),
         'llms.txt should link to llms-full.txt'
       );
       assert.ok(
-        llmsTxt.includes('https://freestack.ai.studio/.well-known/ai-catalog.json'),
+        llmsTxt.includes('https://thefreestack.com/.well-known/ai-catalog.json'),
         'llms.txt should link to the machine-readable catalog'
       );
     });
 
-    it('uses freestack.ai.studio canonical for allowlisted host while rejecting untrusted Host headers', async () => {
+    it('uses thefreestack.com canonical for allowlisted host while rejecting untrusted Host headers', async () => {
       const okRes = await fetch(`${baseUrl}/`, {
-        headers: { 'X-Forwarded-Host': 'freestack.ai.studio' },
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
       });
       assert.equal(okRes.status, 200);
       assert.ok(
@@ -727,7 +727,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         'Public Home HTML should be edge-cacheable with s-maxage'
       );
       const okHtml = await okRes.text();
-      assert.ok(okHtml.includes('<link rel="canonical" href="https://freestack.ai.studio/" />'));
+      assert.ok(okHtml.includes('<link rel="canonical" href="https://thefreestack.com/" />'));
       assert.ok(okHtml.includes('data-freestack-home-ssr="true"'));
       const h1Matches = okHtml.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi) ?? [];
       assert.equal(h1Matches.length, 1, 'Expected exactly 1 <h1> in rendered Home HTML');
@@ -749,7 +749,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
             port,
             path: '/',
             method: 'GET',
-            headers: { Host: 'freestack.ai.studio' },
+            headers: { Host: 'thefreestack.com' },
           },
           (res) => {
             let body = '';
@@ -764,7 +764,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         req.end();
       });
       assert.ok(
-        rawHostHtml.includes('<link rel="canonical" href="https://freestack.ai.studio/" />')
+        rawHostHtml.includes('<link rel="canonical" href="https://thefreestack.com/" />')
       );
 
       const evilRes = await fetch(`${baseUrl}/`, {
@@ -774,7 +774,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const evilHtml = await evilRes.text();
       assert.ok(!evilHtml.includes('evil-attacker.example.org'));
       assert.ok(
-        evilHtml.includes('https://freestack-fallback.asia-east1.run.app/')
+        evilHtml.includes('https://thefreestack.com/')
       );
     });
 
@@ -785,7 +785,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     });
 
     it('inlines the route data payload so the first client render has content', async () => {
-      const headers = { 'X-Forwarded-Host': 'freestack.ai.studio' };
+      const headers = { 'X-Forwarded-Host': 'thefreestack.com' };
       const offerSlug = ALL_OFFERS[0].identity.slug;
 
       const offerRes = await fetch(`${baseUrl}/offer/${offerSlug}`, { headers });
@@ -851,13 +851,13 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
 
     it('includes lastmod on core and category sitemap entries but excludes noindex pages', async () => {
       const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`, {
-        headers: { 'X-Forwarded-Host': 'freestack.ai.studio' },
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
       });
       assert.equal(sitemapRes.status, 200);
       const xml = await sitemapRes.text();
       const entries = xml.split('<url>').slice(1);
       const entryFor = (route: string) =>
-        entries.find((e) => e.includes(`<loc>https://freestack.ai.studio${route}</loc>`));
+        entries.find((e) => e.includes(`<loc>https://thefreestack.com${route}</loc>`));
       for (const route of ['/categories', '/category/ai-ml', '/about']) {
         const entry = entryFor(route);
         assert.ok(entry, `Sitemap should contain ${route}`);
@@ -900,7 +900,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     });
 
     it('serves a valid ARD manifest that Lighthouse can accept', async () => {
-      const headers = { 'X-Forwarded-Host': 'freestack.ai.studio' };
+      const headers = { 'X-Forwarded-Host': 'thefreestack.com' };
       const res = await fetch(`${baseUrl}/.well-known/ard.json`, { headers });
       assert.equal(res.status, 200);
       assert.equal(res.headers.get('access-control-allow-origin'), '*');
@@ -949,7 +949,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     });
 
     it('serves a machine-readable AI catalog and an llms-full.txt', async () => {
-      const headers = { 'X-Forwarded-Host': 'freestack.ai.studio' };
+      const headers = { 'X-Forwarded-Host': 'thefreestack.com' };
       const catalogRes = await fetch(`${baseUrl}/.well-known/ai-catalog.json`, { headers });
       assert.equal(catalogRes.status, 200);
       assert.match(catalogRes.headers.get('content-type') ?? '', /application\/json/);
@@ -975,7 +975,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.equal(entryData.name, 'FreeStack');
       assert.ok(entryData.sitemap.endsWith('/sitemap.xml'));
       assert.ok(entryData.categories.length >= 11, 'AI catalog should enumerate all categories');
-      assert.ok(entryData.categories.every((c) => c.url.startsWith('https://freestack.ai.studio/')));
+      assert.ok(entryData.categories.every((c) => c.url.startsWith('https://thefreestack.com/')));
       assert.ok(entryData.collections.length >= 12, 'AI catalog should enumerate curated collections');
       assert.ok(
         catalog.entries[0].identifier.startsWith('urn:air:'),
@@ -1002,8 +1002,8 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.equal(fullRes.status, 200);
       const fullTxt = await fullRes.text();
       assert.ok(fullTxt.includes('# FreeStack'));
-      assert.ok(fullTxt.includes('https://freestack.ai.studio/category/mcp'));
-      assert.ok(fullTxt.includes('https://freestack.ai.studio/sitemap.xml'));
+      assert.ok(fullTxt.includes('https://thefreestack.com/category/mcp'));
+      assert.ok(fullTxt.includes('https://thefreestack.com/sitemap.xml'));
     });
 
     it('sets X-Robots-Tag: noindex, nofollow on /api/* responses and serves /sitemap.xml', async () => {
@@ -1012,13 +1012,13 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.equal(apiRes.headers.get('x-robots-tag'), 'noindex, nofollow');
 
       const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`, {
-        headers: { 'X-Forwarded-Host': 'freestack.ai.studio' },
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
       });
       assert.equal(sitemapRes.status, 200);
       const sitemapXml = await sitemapRes.text();
       assert.ok(sitemapXml.includes('<urlset'));
-      assert.ok(sitemapXml.includes('https://freestack.ai.studio/'));
-      assert.ok(sitemapXml.includes('https://freestack.ai.studio/category/ai-ml'));
+      assert.ok(sitemapXml.includes('https://thefreestack.com/'));
+      assert.ok(sitemapXml.includes('https://thefreestack.com/category/ai-ml'));
     });
 
     it('301-redirects /category/:slug/page/1 to the hub', async () => {
@@ -1031,12 +1031,12 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
   describe('Crawlable category pagination', () => {
     let server: Server;
     let baseUrl: string;
-    const headers = { 'X-Forwarded-Host': 'freestack.ai.studio' };
+    const headers = { 'X-Forwarded-Host': 'thefreestack.com' };
 
     before(async () => {
       const prevAppUrl = process.env.APP_URL;
       // Full catalog: category page depth depends on real per-category offer counts.
-      process.env.APP_URL = 'https://freestack-fallback.asia-east1.run.app';
+      process.env.APP_URL = 'https://thefreestack.com';
       const { app } = createApp({
         isProduction: true,
         offers: ALL_OFFERS,
@@ -1067,10 +1067,10 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.equal(res.status, 200);
       const html = await res.text();
       assert.ok(
-        html.includes('<link rel="canonical" href="https://freestack.ai.studio/category/mcp" />')
+        html.includes('<link rel="canonical" href="https://thefreestack.com/category/mcp" />')
       );
       assert.ok(
-        html.includes('<link rel="next" href="https://freestack.ai.studio/category/mcp/page/2" />'),
+        html.includes('<link rel="next" href="https://thefreestack.com/category/mcp/page/2" />'),
         'Page 1 must advertise page 2 so crawlers can walk the sequence'
       );
       assert.ok(html.includes('href="/category/mcp/page/2"'), 'Page 2 must be a real anchor');
@@ -1083,14 +1083,14 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const html = await res.text();
       assert.ok(html.includes('<meta name="robots" content="index, follow" />'));
       assert.ok(
-        html.includes('<link rel="canonical" href="https://freestack.ai.studio/category/mcp/page/2" />')
+        html.includes('<link rel="canonical" href="https://thefreestack.com/category/mcp/page/2" />')
       );
       assert.ok(
-        html.includes('<link rel="prev" href="https://freestack.ai.studio/category/mcp" />'),
+        html.includes('<link rel="prev" href="https://thefreestack.com/category/mcp" />'),
         'Page 2 prev must be the hub (page 1 canonical)'
       );
       assert.ok(
-        html.includes('<link rel="next" href="https://freestack.ai.studio/category/mcp/page/3" />')
+        html.includes('<link rel="next" href="https://thefreestack.com/category/mcp/page/3" />')
       );
 
       const pageOffers = [...html.matchAll(/href="(\/offer\/[a-z0-9-]+)"/g)].map((m) => m[1]);
@@ -1133,8 +1133,8 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
 
       const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`, { headers });
       const xml = await sitemapRes.text();
-      assert.ok(xml.includes('<loc>https://freestack.ai.studio/category/mcp/page/2</loc>'));
-      assert.ok(xml.includes(`<loc>https://freestack.ai.studio/category/mcp/page/${lastMcpPage}</loc>`));
+      assert.ok(xml.includes('<loc>https://thefreestack.com/category/mcp/page/2</loc>'));
+      assert.ok(xml.includes(`<loc>https://thefreestack.com/category/mcp/page/${lastMcpPage}</loc>`));
       assert.ok(!xml.includes('/category/mcp/page/1</loc>'), 'Page 1 duplicates the hub');
       assert.ok(!xml.includes(`/category/mcp/page/${beyondMcpPage}</loc>`), 'Sitemap must not invent pages');
 
@@ -1179,21 +1179,21 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       }
     });
 
-    it('serves indexable curated SEO collections with FAQPage schema, zero-CLS bootstrap, tag filtering, and freestack.io host support', async () => {
-      const ioHeaders = { 'X-Forwarded-Host': 'freestack.io' };
+    it('serves indexable curated SEO collections with FAQPage schema, zero-CLS bootstrap, tag filtering, and thefreestack.com host support', async () => {
+      const ioHeaders = { 'X-Forwarded-Host': 'thefreestack.com' };
 
       // Verify /collections index and every curated collection route
       const indexRes = await fetch(`${baseUrl}/collections`, { headers: ioHeaders });
       assert.equal(indexRes.status, 200);
       const indexHtml = await indexRes.text();
-      assert.ok(indexHtml.includes('<link rel="canonical" href="https://freestack.io/collections" />'));
+      assert.ok(indexHtml.includes('<link rel="canonical" href="https://thefreestack.com/collections" />'));
       assert.ok(indexHtml.includes('ItemList'));
 
       for (const col of SEO_COLLECTIONS) {
         const meta = resolveRouteMeta(
           `/collections/${col.slug}`,
           false,
-          'https://freestack.io',
+          'https://thefreestack.com',
           offerBySlug,
           categoryBySlug,
           ALL_OFFERS
@@ -1230,7 +1230,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.equal(noKeyRes.status, 200);
       const noKeyHtml = await noKeyRes.text();
       assert.ok(
-        noKeyHtml.includes('<link rel="canonical" href="https://freestack.io/collections/no-api-key-apis" />')
+        noKeyHtml.includes('<link rel="canonical" href="https://thefreestack.com/collections/no-api-key-apis" />')
       );
       const payloadMatch =
         /<script type="application\/json" id="freestack-route-data">([\s\S]*?)<\/script>/.exec(noKeyHtml);
@@ -1248,19 +1248,19 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.equal(apiRes.status, 200);
       assert.deepEqual(payload.data, await apiRes.json());
 
-      // Verify sitemap, llms.txt, and ai-catalog.json include curated collections on freestack.io
+      // Verify sitemap, llms.txt, and ai-catalog.json include curated collections on thefreestack.com
       const [sitemapRes, llmsRes, aiCatalogRes] = await Promise.all([
         fetch(`${baseUrl}/sitemap.xml`, { headers: ioHeaders }),
         fetch(`${baseUrl}/llms.txt`, { headers: ioHeaders }),
         fetch(`${baseUrl}/.well-known/ai-catalog.json`, { headers: ioHeaders }),
       ]);
       const sitemapXml = await sitemapRes.text();
-      assert.ok(sitemapXml.includes('<loc>https://freestack.io/collections</loc>'));
-      assert.ok(sitemapXml.includes('<loc>https://freestack.io/collections/no-credit-card</loc>'));
-      assert.ok(sitemapXml.includes('<loc>https://freestack.io/collections/free-llm-apis</loc>'));
+      assert.ok(sitemapXml.includes('<loc>https://thefreestack.com/collections</loc>'));
+      assert.ok(sitemapXml.includes('<loc>https://thefreestack.com/collections/no-credit-card</loc>'));
+      assert.ok(sitemapXml.includes('<loc>https://thefreestack.com/collections/free-llm-apis</loc>'));
 
       const llmsTxt = await llmsRes.text();
-      assert.ok(llmsTxt.includes('https://freestack.io/collections/no-api-key-apis'));
+      assert.ok(llmsTxt.includes('https://thefreestack.com/collections/no-api-key-apis'));
 
       const aiCatalog = (await aiCatalogRes.json()) as {
         entries: Array<{
@@ -1273,17 +1273,17 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const catalogData = aiCatalog.entries[0]?.data;
       assert.ok(catalogData, 'ai-catalog entry data should be present');
       assert.equal(catalogData.counts.collections, SEO_COLLECTIONS.length);
-      assert.ok(catalogData.collections.every((c) => c.url.startsWith('https://freestack.io/collections/')));
+      assert.ok(catalogData.collections.every((c) => c.url.startsWith('https://thefreestack.com/collections/')));
 
       // Verify FAQPage structured data is emitted on Home, Category, and Offer routes
-      const homeMeta = resolveRouteMeta('/', false, 'https://freestack.io', offerBySlug, categoryBySlug, ALL_OFFERS);
+      const homeMeta = resolveRouteMeta('/', false, 'https://thefreestack.com', offerBySlug, categoryBySlug, ALL_OFFERS);
       assert.ok(JSON.stringify(homeMeta.jsonLd).includes('FAQPage'), 'Home must include FAQPage JSON-LD');
       const verifiedOffer =
         ALL_OFFERS.find((o) => o.verification.status === 'verified') ?? ALL_OFFERS[0];
       const offerMeta = resolveRouteMeta(
         `/offer/${verifiedOffer.identity.slug}`,
         false,
-        'https://freestack.io',
+        'https://thefreestack.com',
         offerBySlug,
         categoryBySlug,
         ALL_OFFERS
@@ -1297,8 +1297,8 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       );
     });
 
-    it('resolves canonical URLs, robots.txt, sitemap.xml, and llms.txt to https://thefreestack.com for apex and www hosts', async () => {
-      for (const host of ['thefreestack.com', 'www.thefreestack.com']) {
+    it('resolves canonical URLs, robots.txt, sitemap.xml, and llms.txt to https://thefreestack.com for the apex host', async () => {
+      for (const host of ['thefreestack.com']) {
         const headers = { 'X-Forwarded-Host': host };
         const [homeRes, robotsRes, sitemapRes, llmsRes] = await Promise.all([
           fetch(`${baseUrl}/`, { headers }),
@@ -1323,6 +1323,29 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         assert.ok(
           (await llmsRes.text()).includes('https://thefreestack.com/category/ai-ml'),
           `Expected llms.txt URL for ${host}`
+        );
+      }
+    });
+
+    it('301-redirects www and every legacy production host to the apex canonical origin, preserving path and query', async () => {
+      for (const host of [
+        'www.thefreestack.com',
+        'freestack.ai.studio',
+        'www.freestack.ai.studio',
+        'freestack.io',
+        'www.freestack.io',
+        'freestack.dev',
+        'www.freestack.dev',
+      ]) {
+        const res = await fetch(`${baseUrl}/category/mcp/page/2?sort=name`, {
+          headers: { 'X-Forwarded-Host': host },
+          redirect: 'manual',
+        });
+        assert.equal(res.status, 301, `${host} must 301 to the apex, not serve a duplicate 200`);
+        assert.equal(
+          res.headers.get('location'),
+          'https://thefreestack.com/category/mcp/page/2?sort=name',
+          `${host} redirect must preserve path and query string`
         );
       }
     });
@@ -1415,6 +1438,21 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         'Query-string HTML variants must be noindexed on Pages (Express parity)'
       );
       assert.equal(await handledQuery.text(), '<html>filtered</html>');
+
+      // Single-origin consolidation: www/legacy hosts 301 to the apex before
+      // the downstream handler runs, preserving path + query string.
+      for (const legacyHost of ['www.thefreestack.com', 'freestack.ai.studio', 'freestack.io', 'freestack.dev']) {
+        const handledLegacy = await pages404Middleware({
+          next: async () => new Response('<html>must not run</html>', { status: 200 }),
+          request: new Request(`https://${legacyHost}/category/mcp/page/2?sort=name`),
+        });
+        assert.equal(handledLegacy.status, 301, `${legacyHost} must 301 to the apex on Pages`);
+        assert.equal(
+          handledLegacy.headers.get('location'),
+          'https://thefreestack.com/category/mcp/page/2?sort=name',
+          `${legacyHost} redirect must preserve path and query string`
+        );
+      }
     });
 
     it('marks non-verified offers noindex without FAQ schema assertions', () => {

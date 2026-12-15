@@ -68,6 +68,36 @@ function walkFiles(dir: string, acc: Array<{ path: string; size: number }> = [])
   return acc;
 }
 
+/**
+ * Single-origin guard: every <loc> in the emitted sitemap (index children
+ * included) must live on the canonical SITE_URL origin. Fails the build if a
+ * future change starts emitting a second origin (host split-brain).
+ */
+function assertSitemapSingleOrigin(): number {
+  const readLocs = (xml: string): string[] =>
+    [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+  const indexPath = path.join(OUT_DIR, 'sitemap.xml');
+  const indexXml = fs.readFileSync(indexPath, 'utf-8');
+  let locs: string[];
+  if (indexXml.includes('<sitemapindex')) {
+    locs = [];
+    for (const childLoc of readLocs(indexXml)) {
+      if (!childLoc.startsWith(SITE_URL)) {
+        throw new Error(`Sitemap index child off-origin: ${childLoc} (expected ${SITE_URL})`);
+      }
+      const childRel = childLoc.slice(SITE_URL.length).replace(/^\/+/, '');
+      locs.push(...readLocs(fs.readFileSync(path.join(OUT_DIR, childRel), 'utf-8')));
+    }
+  } else {
+    locs = readLocs(indexXml);
+  }
+  const offOrigin = locs.find((loc) => loc !== SITE_URL && !loc.startsWith(`${SITE_URL}/`));
+  if (offOrigin) {
+    throw new Error(`Sitemap URL off-origin: ${offOrigin} (expected ${SITE_URL})`);
+  }
+  return locs.length;
+}
+
 async function emitServerDiscoveryEndpoints(
   offers: Offer[],
   categories: ReturnType<typeof loadCategoriesFromDisk>,
@@ -278,6 +308,8 @@ async function main() {
 
   // 3. Emit exact Express-parity discovery & JSON metadata endpoints
   await emitServerDiscoveryEndpoints(offers, categories, sourceRegistry);
+  const sitemapUrlCount = assertSitemapSingleOrigin();
+  console.log(`[build:pages] Sitemap single-origin check passed (${sitemapUrlCount} URLs on ${SITE_URL}).`);
 
   // 4. Emit static client catalog index + 200 hash-sharded offer detail buckets
   const dataDir = path.join(OUT_DIR, '_data');
@@ -382,6 +414,17 @@ async function main() {
   let htmlCount = 0;
   const writeRouteHtml = (routePath: string, customOutputFile?: string) => {
     const html = renderRoute(routePath);
+    // Single-origin guard: a pre-rendered canonical on any other origin would
+    // split indexing signals across hosts. Fail the build instead of shipping it.
+    const canonicalMatch = /<link rel="canonical" href="([^"]+)"/.exec(html);
+    if (canonicalMatch) {
+      const href = canonicalMatch[1];
+      if (href !== SITE_URL && !href.startsWith(`${SITE_URL}/`)) {
+        throw new Error(
+          `Pre-rendered canonical off-origin for ${routePath}: ${href} (expected ${SITE_URL})`
+        );
+      }
+    }
     const outFile =
       customOutputFile ??
       (routePath === '/'

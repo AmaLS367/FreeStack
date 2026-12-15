@@ -46,6 +46,9 @@ Running `npm run build:pages` executes [`scripts/build-pages.ts`](./scripts/buil
 4. Go to **`thefreestack.com` → Rules → Redirect Rules → Create rule** (`Redirect www to apex`):
    - **Match:** `Hostname` `equals` `www.thefreestack.com`
    - **URL redirect:** Dynamic → `concat("https://thefreestack.com", http.request.uri.path)`, Status **`301`**, check **Preserve query string** → **Deploy**.
+5. **Legacy domains collapse to the apex too** (single-origin policy — the Express app and the Pages `_middleware.js` Function 301 these hosts in code, but a dashboard Redirect Rule per host is the reliable edge guarantee; simplest of all is to detach them):
+   - Repeat the rule above for `freestack.ai.studio`, `www.freestack.ai.studio`, `freestack.io`, `www.freestack.io`, `freestack.dev`, `www.freestack.dev` **if** those domains remain attached to any FreeStack project. Prefer detaching them entirely — an unresolving legacy domain cannot serve duplicate content.
+   - The canonical origin is never derived from the request `Host`: in Express mode set `SITE_URL=https://thefreestack.com` and `STRICT_SITE_URL=true` for `start:prod` so a missing/mis-set origin fails fast instead of silently canonicalizing elsewhere.
 
 ### Step 3: Cloudflare SSL/TLS & Speed Settings
 1. **SSL/TLS → Overview:** Set encryption mode to **Full (strict)**.
@@ -90,3 +93,8 @@ Applied automatically by Cloudflare Pages on every deploy—no manual Cache Rule
    ```bash
    npm run verify && npm run check:internal-links && npm run build:pages
    ```
+5. **Canonical Host Matrix (after the Cloudflare Access lock is deleted):**
+   ```bash
+   npm run check:canonical-hosts
+   ```
+   Expects: apex `200` with apex canonicals; `www` + every legacy host `301` → `https://thefreestack.com` (path + query preserved); a forged `Host` header never reflected. Detached legacy domains that no longer resolve report `WARN`, not `FAIL`.

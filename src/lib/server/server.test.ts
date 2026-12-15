@@ -213,6 +213,31 @@ describe('FreeStack Server Security & API Hardening (Phase 2 & 6)', () => {
     assert.ok(!html.includes('evil-attacker.example.org'));
   });
 
+  it('301-redirects www/legacy production hosts to the configured canonical origin', async () => {
+    for (const host of ['www.thefreestack.com', 'freestack.ai.studio', 'freestack.io', 'freestack.dev']) {
+      const res = await fetch(`${baseUrl}/collections?x=1`, {
+        redirect: 'manual',
+        headers: { 'X-Forwarded-Host': host },
+      });
+      assert.equal(res.status, 301, `${host} must 301 to the configured canonical origin`);
+      assert.equal(
+        res.headers.get('location'),
+        'https://freestack.example.com/collections?x=1',
+        `${host} redirect must preserve path and query string`
+      );
+    }
+
+    // The apex host itself serves 200, canonicalized to the configured origin
+    // (the validated SITE_URL always wins over any request Host).
+    const apexRes = await fetch(`${baseUrl}/`, {
+      headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+    });
+    assert.equal(apexRes.status, 200);
+    const apexHtml = await apexRes.text();
+    assert.ok(apexHtml.includes('href="https://freestack.example.com/"'));
+    assert.ok(!apexHtml.includes('https://thefreestack.com/'));
+  });
+
   it('escapes </script> in JSON-LD and sets noindex on search/saved/filtered/404 routes', async () => {
     const maliciousPayload = {
       name: '</script><script>alert("xss")</script>',

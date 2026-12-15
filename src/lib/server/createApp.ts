@@ -405,39 +405,41 @@ export function createApp(options: CreateAppOptions) {
   const isProd = options.isProduction ?? process.env.NODE_ENV === 'production';
   const strictSiteUrl = options.strictSiteUrl ?? process.env.STRICT_SITE_URL === 'true';
   const denyFraming = options.denyFraming ?? process.env.DENY_FRAMING === 'true';
-  const explicitSiteUrl = Boolean(
-    (options.siteUrl && options.siteUrl.trim()) ||
-      (process.env.SITE_URL && process.env.SITE_URL.trim())
-  );
   const siteUrl = validateSiteUrl(
     options.siteUrl ?? process.env.SITE_URL ?? process.env.APP_URL,
     isProd,
     strictSiteUrl
   );
-  const ALLOWED_PUBLIC_CUSTOM_HOST_CANONICAL = new Map<string, string>([
-    ['thefreestack.com', 'https://thefreestack.com'],
-    ['www.thefreestack.com', 'https://thefreestack.com'],
-    ['freestack.ai.studio', 'https://freestack.ai.studio'],
-    ['www.freestack.ai.studio', 'https://freestack.ai.studio'],
-    ['freestack.io', 'https://freestack.io'],
-    ['www.freestack.io', 'https://freestack.io'],
-    ['freestack.dev', 'https://freestack.dev'],
-    ['www.freestack.dev', 'https://freestack.dev'],
+  // Single-origin canonicalization: the validated SITE_URL is the ONLY origin
+  // ever emitted in canonicals, robots.txt, sitemap, or discovery documents.
+  // The request Host is never trusted for origin resolution (host-poisoning
+  // defence), and the known legacy/www production hosts below 301 to the
+  // canonical origin instead of serving duplicate 200 copies. In production
+  // with no SITE_URL configured, validateSiteUrl defaults to the apex
+  // https://thefreestack.com, so legacy hosts collapse onto the apex.
+  const NON_CANONICAL_PRODUCTION_HOSTS = new Set([
+    'www.thefreestack.com',
+    'freestack.ai.studio',
+    'www.freestack.ai.studio',
+    'freestack.io',
+    'www.freestack.io',
+    'freestack.dev',
+    'www.freestack.dev',
   ]);
-  const resolveRequestSiteUrl = (req: Request): string => {
-    if (!explicitSiteUrl) {
-      const rawHost = String(req.headers['x-forwarded-host'] ?? req.headers.host ?? '')
-        .split(',')[0]
-        .trim()
-        .toLowerCase()
-        .replace(/:\d+$/, '');
-      const canonical = ALLOWED_PUBLIC_CUSTOM_HOST_CANONICAL.get(rawHost);
-      if (canonical) {
-        return canonical;
-      }
+  const canonicalHost = (() => {
+    try {
+      return new URL(siteUrl).host.toLowerCase();
+    } catch {
+      return '';
     }
-    return siteUrl;
-  };
+  })();
+  const getRequestPublicHost = (req: Request): string =>
+    String(req.headers['x-forwarded-host'] ?? req.headers.host ?? '')
+      .split(',')[0]
+      .trim()
+      .toLowerCase()
+      .replace(/:\d+$/, '');
+  const resolveRequestSiteUrl = (_req: Request): string => siteUrl;
   const reportsPath =
     options.reportsPath ??
     process.env.REPORTS_PATH ??
@@ -894,6 +896,32 @@ export function createApp(options: CreateAppOptions) {
   }
 
   app.set('trust proxy', trustProxyVal);
+
+  // Single-origin host consolidation (production only): requests arriving on a
+  // known www/legacy production host 301 to the canonical origin, preserving
+  // path and query string. Unknown hosts are NOT redirected and never trusted:
+  // they are served with the canonical origin (see resolveRequestSiteUrl).
+  if (isProd) {
+    app.use((req, res, next) => {
+      const publicHost = getRequestPublicHost(req);
+      if (publicHost && publicHost !== canonicalHost && NON_CANONICAL_PRODUCTION_HOSTS.has(publicHost)) {
+        let redirectTarget = `${siteUrl}/`;
+        try {
+          if (req.originalUrl.startsWith('/') && !req.originalUrl.startsWith('//') && !req.originalUrl.startsWith('/\\')) {
+            const candidate = new URL(req.originalUrl, siteUrl);
+            if (candidate.origin === siteUrl) {
+              redirectTarget = `${siteUrl}${candidate.pathname}${candidate.search}`;
+            }
+          }
+        } catch {
+          redirectTarget = `${siteUrl}/`;
+        }
+        res.redirect(301, redirectTarget);
+        return;
+      }
+      next();
+    });
+  }
 
   // Enforce HTTPS redirect in production when behind a TLS-terminating proxy
   if (isProd) {
@@ -1781,11 +1809,9 @@ export function createApp(options: CreateAppOptions) {
       return entry;
     };
 
-    // Pre-warm Home HTML + precompressed buffers at startup so the first request pays 0ms compute
+    // Pre-warm Home HTML + precompressed buffers at startup so the first request pays 0ms compute.
+    // Canonical origin is always the validated siteUrl (single-origin policy above).
     getCachedHtmlEntry('/', siteUrl);
-    if (!explicitSiteUrl && siteUrl !== 'https://freestack.ai.studio') {
-      getCachedHtmlEntry('/', 'https://freestack.ai.studio');
-    }
 
     app.get('/{*path}', (req, res) => {
       // Duplicate-URL guard: page routes are canonical WITHOUT a trailing slash, so

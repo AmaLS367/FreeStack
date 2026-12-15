@@ -49,6 +49,7 @@
     "validate:data": "tsx scripts/validate-data.ts",
     "check:links": "tsx scripts/check-links.ts",
     "check:internal-links": "tsx scripts/check-internal-links.ts",
+    "check:canonical-hosts": "tsx scripts/check-canonical-hosts.ts",
     "export:reports": "tsx scripts/export-reports.ts",
     "perf:check": "tsx scripts/perf-check.ts",
     "perf:pages": "tsx scripts/perf-check.ts --pages",

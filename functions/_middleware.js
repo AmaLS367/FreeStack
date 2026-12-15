@@ -10,7 +10,35 @@
  * /_data/*, /api/* and discovery files bypass Functions via _routes.json and
  * carry their own _headers rules, so they are never touched here.
  */
+const CANONICAL_ORIGIN = 'https://thefreestack.com';
+// Known www/legacy production hosts that must never serve duplicate 200 copies
+// of the apex site. Mirrors NON_CANONICAL_PRODUCTION_HOSTS in
+// src/lib/server/createApp.ts (Express parity); the baked-in canonicals in the
+// static HTML already point at the apex, so these hosts consolidate with a 301.
+const NON_CANONICAL_HOSTS = new Set([
+  'www.thefreestack.com',
+  'freestack.ai.studio',
+  'www.freestack.ai.studio',
+  'freestack.io',
+  'www.freestack.io',
+  'freestack.dev',
+  'www.freestack.dev',
+]);
+
 export async function onRequest(context) {
+  // Single-origin consolidation: redirect www/legacy hosts to the apex,
+  // preserving path + query string. Best-effort: any URL parse failure falls
+  // through to the normal downstream handling below.
+  try {
+    const requestUrl = new URL(context.request.url);
+    const hostname = requestUrl.hostname.toLowerCase();
+    if (NON_CANONICAL_HOSTS.has(hostname)) {
+      return Response.redirect(`${CANONICAL_ORIGIN}${requestUrl.pathname}${requestUrl.search}`, 301);
+    }
+  } catch {
+    // No usable request URL (e.g. unit-test contexts) — continue untouched.
+  }
+
   const response = await context.next();
 
   if (response.status === 404) {
