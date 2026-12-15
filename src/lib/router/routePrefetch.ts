@@ -18,8 +18,6 @@ export interface PrefetchPlan {
     | 'students'
     | 'saved'
     | 'about'
-    | 'data'
-    | 'contact'
     | 'legal'
     | null;
   offersQuery?: string;
@@ -112,14 +110,6 @@ export function resolvePrefetchPlan(rawPath: string): PrefetchPlan {
     return { routeKey: 'about' };
   }
 
-  if (pathname === '/data') {
-    return { routeKey: 'data' };
-  }
-
-  if (pathname === '/contact') {
-    return { routeKey: 'contact' };
-  }
-
   if (pathname === '/privacy' || pathname === '/privacy-requests' || pathname === '/terms') {
     return { routeKey: 'legal' };
   }
@@ -181,16 +171,6 @@ export function prefetchRouteChunk(routeKey: PrefetchPlan['routeKey']): void {
       break;
     case 'about':
       void import('../../pages/AboutPage').catch(() => {
-        warmedChunks.delete(routeKey);
-      });
-      break;
-    case 'data':
-      void import('../../pages/DataPage').catch(() => {
-        warmedChunks.delete(routeKey);
-      });
-      break;
-    case 'contact':
-      void import('../../pages/ContactPage').catch(() => {
         warmedChunks.delete(routeKey);
       });
       break;

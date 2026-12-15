@@ -42,11 +42,11 @@ import {
   parseCategoryPagePath,
 } from '../data/pagination.ts';
 import { SEO_COLLECTIONS, getSeoCollectionBySlug } from '../seo/collections.ts';
-import { EDITORIAL_POLICY } from '../verification/editorialPolicy.ts';
 import {
   BRAND_LONG_DESCRIPTION,
   BRAND_SHORT_DESCRIPTION,
-} from '../verification/brandDescription.ts';
+  EDITORIAL_POLICY,
+} from '../verification/editorialPolicy.ts';
 
 export interface CreateAppOptions {
   rootDir?: string;
@@ -316,8 +316,6 @@ function buildSitemapXml(
     '/learning',
     '/students',
     '/about',
-    '/data',
-    '/contact',
     '/privacy',
     '/privacy-requests',
     '/terms',
@@ -358,8 +356,6 @@ function buildSitemapXml(
   // rather than inheriting an unrelated catalog-wide date.
   const staticLastmod: Record<string, string> = {
     '/about': EDITORIAL_POLICY.lastReviewed,
-    '/data': EDITORIAL_POLICY.lastReviewed,
-    '/contact': EDITORIAL_POLICY.lastReviewed,
   };
   for (const route of staticRoutes) {
     const routeDate = staticLastmod[route];
@@ -562,8 +558,6 @@ export function createApp(options: CreateAppOptions) {
         `- [Free Learning Hub](${origin}/learning)`,
         `- [Student Benefits & Packs](${origin}/students)`,
         `- [About & Verification Policy](${origin}/about)`,
-        `- [Open Dataset](${origin}/data)`,
-        `- [Contact](${origin}/contact)`,
         `- [Full Category & Subcategory Map](${origin}/llms-full.txt)`,
         `- [Machine-readable catalog](${origin}/.well-known/ai-catalog.json)`,
         `- [Brand facts (JSON)](${origin}/.well-known/brand-facts.json)`,
@@ -626,7 +620,6 @@ export function createApp(options: CreateAppOptions) {
               llmsFull: `${origin}/llms-full.txt`,
               qualityReport: `${origin}/api/quality-report`,
               brandFacts: `${origin}/.well-known/brand-facts.json`,
-              dataset: `${origin}/data`,
               counts: {
                 offers: offers.length,
                 verifiedOffers: verifiedCount,
@@ -715,7 +708,6 @@ export function createApp(options: CreateAppOptions) {
           aiCatalog: `${origin}/.well-known/ai-catalog.json`,
           ard: `${origin}/.well-known/ard.json`,
           brandFacts: `${origin}/.well-known/brand-facts.json`,
-          dataset: `${origin}/data`,
           qualityReport: `${origin}/api/quality-report`,
           health: `${origin}/api/health`,
         },
@@ -777,8 +769,6 @@ export function createApp(options: CreateAppOptions) {
         `- [Curated Free Collections](${origin}/collections)`,
         `- [All Categories](${origin}/categories)`,
         `- [About & Verification Policy](${origin}/about)`,
-        `- [Open Dataset](${origin}/data)`,
-        `- [Contact](${origin}/contact)`,
         `- [Machine-readable catalog](${origin}/.well-known/ai-catalog.json)`,
         `- [Brand facts (JSON)](${origin}/.well-known/brand-facts.json)`,
         `- [XML Sitemap](${origin}/sitemap.xml)`,
@@ -996,8 +986,6 @@ export function createApp(options: CreateAppOptions) {
       lower === '/.well-known/ai-catalog.json' ||
       lower === '/.well-known/ard.json' ||
       lower === '/.well-known/brand-facts.json';
-    // The public /data dataset landing page is HTML, not the source data/ dir.
-    const isDataPagePath = lower === '/data' || lower === '/data/';
     const isViteDevDep = !isProd && lower.startsWith('/node_modules/.vite/');
     const isViteDevDataImport =
       !isProd &&
@@ -1017,7 +1005,6 @@ export function createApp(options: CreateAppOptions) {
       lower === '/vite.config.ts' ||
       lower.startsWith('/data/reports') ||
       (!isViteDevDataImport &&
-        !isDataPagePath &&
         (lower.startsWith('/data/') || lower === '/data')) ||
       lower.startsWith('/scripts/') ||
       lower === '/scripts' ||

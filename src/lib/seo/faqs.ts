@@ -1,5 +1,95 @@
-import type { Category, Offer } from '../../types/resource';
-import { BRAND_SHORT_DESCRIPTION } from '../verification/brandDescription';
+import type { Category, Offer } from '../../types/resource.ts';
+import { BRAND_SHORT_DESCRIPTION } from '../verification/editorialPolicy.ts';
+
+export function clampText(raw: string, maxLen = 156): string {
+  const clean = raw.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const slice = clean.slice(0, Math.max(1, maxLen - 1));
+  const lastSpace = slice.lastIndexOf(' ');
+  const cut = lastSpace >= Math.floor(maxLen * 0.6) ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[.,;:!?\s—–-]+$/u, '')}…`;
+}
+
+export function buildClampedTitle(prefix: string, suffix: string, maxLen = 60): string {
+  const cleanPrefix = prefix.replace(/\s+/g, ' ').trim();
+  const combined = `${cleanPrefix}${suffix}`;
+  if (combined.length <= maxLen) return combined;
+  const available = maxLen - suffix.length;
+  if (available <= 4) return clampText(cleanPrefix, maxLen);
+  return `${clampText(cleanPrefix, available)}${suffix}`;
+}
+
+export function buildCategoryTitle(categoryName: string, page = 1): string {
+  const clean = categoryName.replace(/\s+/g, ' ').trim();
+  const candidates =
+    page <= 1
+      ? [
+          `Free ${clean} Resources & Limits | FreeStack`,
+          `Free ${clean} — Limits | FreeStack`,
+          `Free ${clean} | FreeStack`,
+          `${clean} | FreeStack`,
+        ]
+      : [
+          `Free ${clean} Resources (Page ${page}) | FreeStack`,
+          `Free ${clean} (Page ${page}) | FreeStack`,
+          `${clean} (Page ${page}) | FreeStack`,
+        ];
+
+  for (const candidate of candidates) {
+    if (candidate.length >= 30 && candidate.length <= 60) {
+      return candidate;
+    }
+  }
+  return clampText(candidates[candidates.length - 1], 60);
+}
+
+const AMBIGUOUS_PAREN_PREFIXES = new Set([
+  'cloudflare free plan',
+  'exercism',
+  'mitmproxy',
+  'overthewire wargames',
+  'seaweedfs',
+  'snyk free developer plan',
+  'tldraw',
+  'transport for switzerland api',
+]);
+
+export function buildOfferTitle(offerName: string): string {
+  const cleanName = offerName.replace(/\s+/g, ' ').trim();
+  const strippedParen = cleanName.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  const baseName =
+    cleanName.length > 60 &&
+    strippedParen.length >= 3 &&
+    strippedParen.length <= 60 &&
+    strippedParen !== cleanName &&
+    !AMBIGUOUS_PAREN_PREFIXES.has(strippedParen.toLowerCase())
+      ? strippedParen
+      : cleanName;
+
+  const hasFree = /\bfree\b/i.test(cleanName);
+  const candidates = hasFree
+    ? [
+        `${baseName} — Verified Tier & Card Rules | FreeStack`,
+        `${baseName} — Limits & Rules | FreeStack`,
+        `${baseName} — Rules | FreeStack`,
+        `${baseName} | FreeStack`,
+      ]
+    : [
+        `${baseName} — Free Tier Limits & Rules | FreeStack`,
+        `${baseName} — Free Limits & Rules | FreeStack`,
+        `${baseName} — Free Limits | FreeStack`,
+        `${baseName} — Free Tier | FreeStack`,
+        `${baseName} — Free | FreeStack`,
+        `${baseName} | FreeStack`,
+      ];
+
+  for (const candidate of candidates) {
+    if (candidate.length >= 30 && candidate.length <= 60) {
+      return candidate;
+    }
+  }
+  return baseName;
+}
 
 export interface SeoFaqItem {
   question: string;

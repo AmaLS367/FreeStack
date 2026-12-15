@@ -4,14 +4,10 @@ import {
   escapeHtmlText,
   safeJsonLdSerialize,
 } from './securityUtils.ts';
-import { EDITORIAL_POLICY } from '../verification/editorialPolicy.ts';
-import { BRAND_SHORT_DESCRIPTION } from '../verification/brandDescription.ts';
 import {
-  buildCategoryTitle,
-  buildClampedTitle,
-  buildOfferTitle,
-  clampText,
-} from '../seo/titles.ts';
+  BRAND_SHORT_DESCRIPTION,
+  EDITORIAL_POLICY,
+} from '../verification/editorialPolicy.ts';
 import {
   LIST_PAGE_SIZE,
   categoryPageCount,
@@ -26,6 +22,11 @@ import {
   getSeoCollectionBySlug,
   type SeoFaqItem,
 } from '../seo/collections.ts';
+import {
+  buildCategoryTitle,
+  buildOfferTitle,
+  clampText,
+} from '../seo/faqs.ts';
 
 function toOfferItemList(
   cleanSiteUrl: string,
@@ -123,16 +124,6 @@ const STATIC_ROUTES: Record<string, { title: string; description: string; noinde
     title: 'About FreeStack & Verification Policy — FreeStack',
     description:
       'Learn how FreeStack reviews 8,400+ free developer tools, usage quotas, payment card rules, and official HTTPS documentation sources.',
-  },
-  '/data': {
-    title: 'Open Dataset of Free Tools & APIs (JSON) | FreeStack',
-    description:
-      'Download the open FreeStack dataset: every verified free tool, AI API, MCP server, and public API with limits, card rules, and official sources in JSON.',
-  },
-  '/contact': {
-    title: 'Contact FreeStack — Support, Legal & Security | FreeStack',
-    description:
-      'Contact FreeStack: support and corrections, legal and trademark requests, and security reports — routed to the right inbox, answered in the open.',
   },
   '/privacy': {
     title: 'Privacy Policy (GDPR, CCPA & DPDP) — FreeStack',
@@ -464,121 +455,7 @@ export function resolveRouteMeta(
                             },
                           ],
                         }
-                      : normalizedPath === '/data'
-                        ? {
-                            '@context': 'https://schema.org',
-                            '@graph': [
-                              {
-                                '@type': 'Dataset',
-                                '@id': `${cleanSiteUrl}/data#dataset`,
-                                name: 'FreeStack Verified Free Developer Tools Catalog',
-                                description: spec.description,
-                                url: `${cleanSiteUrl}/data`,
-                                inLanguage: 'en',
-                                license: 'AGPL-3.0-only',
-                                creator: { '@id': `${cleanSiteUrl}/#organization` },
-                                publisher: { '@id': `${cleanSiteUrl}/#organization` },
-                                dateModified: EDITORIAL_POLICY.lastReviewed,
-                                distribution: [
-                                  {
-                                    '@type': 'DataDownload',
-                                    name: 'Machine-readable catalog (ai-catalog.json)',
-                                    encodingFormat: 'application/json',
-                                    contentUrl: `${cleanSiteUrl}/.well-known/ai-catalog.json`,
-                                  },
-                                  {
-                                    '@type': 'DataDownload',
-                                    name: 'Static catalog index (JSON)',
-                                    encodingFormat: 'application/json',
-                                    contentUrl: `${cleanSiteUrl}/_data/catalog-index.json`,
-                                  },
-                                  {
-                                    '@type': 'DataDownload',
-                                    name: 'Full category map (llms-full.txt)',
-                                    encodingFormat: 'text/plain',
-                                    contentUrl: `${cleanSiteUrl}/llms-full.txt`,
-                                  },
-                                ],
-                              },
-                              {
-                                '@type': 'BreadcrumbList',
-                                itemListElement: [
-                                  {
-                                    '@type': 'ListItem',
-                                    position: 1,
-                                    name: 'Home',
-                                    item: `${cleanSiteUrl}/`,
-                                  },
-                                  {
-                                    '@type': 'ListItem',
-                                    position: 2,
-                                    name: 'Open Dataset',
-                                    item: `${cleanSiteUrl}/data`,
-                                  },
-                                ],
-                              },
-                            ],
-                          }
-                        : normalizedPath === '/contact'
-                          ? {
-                              '@context': 'https://schema.org',
-                              '@graph': [
-                                {
-                                  '@type': 'ContactPage',
-                                  '@id': `${cleanSiteUrl}/contact#webpage`,
-                                  name: spec.title,
-                                  description: spec.description,
-                                  url: `${cleanSiteUrl}/contact`,
-                                  inLanguage: 'en',
-                                  isPartOf: { '@id': `${cleanSiteUrl}/#website` },
-                                  publisher: { '@id': `${cleanSiteUrl}/#organization` },
-                                  mainEntity: {
-                                    '@type': 'Organization',
-                                    '@id': `${cleanSiteUrl}/#organization`,
-                                    name: 'FreeStack',
-                                    email: EDITORIAL_POLICY.supportEmail,
-                                    contactPoint: [
-                                      {
-                                        '@type': 'ContactPoint',
-                                        contactType: 'customer support',
-                                        email: EDITORIAL_POLICY.supportEmail,
-                                        availableLanguage: 'English',
-                                      },
-                                      {
-                                        '@type': 'ContactPoint',
-                                        contactType: 'legal',
-                                        email: EDITORIAL_POLICY.legalEmail,
-                                        availableLanguage: 'English',
-                                      },
-                                      {
-                                        '@type': 'ContactPoint',
-                                        contactType: 'security',
-                                        email: EDITORIAL_POLICY.securityEmail,
-                                        availableLanguage: 'English',
-                                      },
-                                    ],
-                                  },
-                                },
-                                {
-                                  '@type': 'BreadcrumbList',
-                                  itemListElement: [
-                                    {
-                                      '@type': 'ListItem',
-                                      position: 1,
-                                      name: 'Home',
-                                      item: `${cleanSiteUrl}/`,
-                                    },
-                                    {
-                                      '@type': 'ListItem',
-                                      position: 2,
-                                      name: 'Contact FreeStack',
-                                      item: `${cleanSiteUrl}/contact`,
-                                    },
-                                  ],
-                                },
-                              ],
-                            }
-                          : null,
+                      : null,
     };
   }
 

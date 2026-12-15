@@ -388,8 +388,6 @@ async function main() {
     '/learning',
     '/students',
     '/about',
-    '/data',
-    '/contact',
     '/privacy',
     '/privacy-requests',
     '/terms',

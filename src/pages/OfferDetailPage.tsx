@@ -170,7 +170,7 @@ export function OfferDetailPage({
   const offerFaqs = buildOfferFaqItems(offer, category);
 
   return (
-    <div className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 pt-2 sm:pt-5 pb-24 sm:pb-12 flex flex-col gap-3.5 sm:gap-7">
+    <div className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 pt-2 sm:pt-5 pb-8 sm:pb-12 flex flex-col gap-3.5 sm:gap-7">
       {/* Top Back & Breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
@@ -817,37 +817,6 @@ export function OfferDetailPage({
             ))}
           </div>
         </section>
-      )}
-      {/* Sticky Mobile CTA Bar (safe-area aware, mobile only) */}
-      {goOfficial && (
-        <div
-          data-testid="offer-sticky-mobile-cta"
-          className="sm:hidden fixed inset-x-0 bottom-0 z-30 bg-paper/95 backdrop-blur-md border-t border-midnight-mouth/12 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(16,16,20,0.08)]"
-        >
-          <div className="flex items-center gap-2 max-w-[1360px] mx-auto">
-            <a
-              href={goOfficial}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 bg-midnight-mouth text-daylight font-[var(--font-wallop)] font-semibold text-[13px] rounded-full px-4 py-2.5 min-h-[48px] inline-flex items-center justify-center gap-1.5 spring-pill"
-            >
-              <span>Visit official site</span>
-              <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </a>
-            <button
-              type="button"
-              aria-pressed={saved}
-              aria-label={saved ? 'Remove from saved stack' : 'Save tool to stack'}
-              onClick={() => toggleSave(offer.identity.slug)}
-              className={`font-[var(--font-wallop)] font-semibold text-[12.5px] rounded-full px-3.5 py-2.5 min-h-[48px] inline-flex items-center justify-center gap-1.5 cursor-pointer spring-pill border border-midnight-mouth/12 ${
-                saved ? 'bg-sunshine-yellow text-[#101014]' : 'bg-daylight text-midnight-mouth'
-              }`}
-            >
-              <Bookmark className={`w-3.5 h-3.5 ${saved ? 'fill-current' : ''}`} aria-hidden="true" />
-              <span>{saved ? 'Saved' : 'Save'}</span>
-            </button>
-          </div>
-        </div>
       )}
     </div>
   );
