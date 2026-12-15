@@ -850,7 +850,19 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     });
 
     it('includes lastmod on core and category sitemap entries but excludes noindex pages', async () => {
-      const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`, {
+      const indexRes = await fetch(`${baseUrl}/sitemap.xml`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      assert.equal(indexRes.status, 200);
+      const indexXml = await indexRes.text();
+      assert.ok(indexXml.includes('<sitemapindex'), 'GET /sitemap.xml must serve a sitemap index');
+      assert.deepEqual(
+        [...indexXml.matchAll(/<loc>https:\/\/thefreestack\.com\/sitemaps\/([a-z-]+)\.xml<\/loc>/g)].map((m) => m[1]),
+        ['pages', 'offers-mcp', 'offers-apis', 'offers-rest'],
+        'Sitemap index must list the four child sitemaps in order'
+      );
+
+      const sitemapRes = await fetch(`${baseUrl}/sitemaps/pages.xml`, {
         headers: { 'X-Forwarded-Host': 'thefreestack.com' },
       });
       assert.equal(sitemapRes.status, 200);
@@ -896,6 +908,19 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
           !xml.includes(`/offer/${needsReviewOffer.identity.slug}</loc>`),
           'Sitemap must exclude needs_review offers'
         );
+        // ...and from every offers child (the partition must not leak it).
+        for (const childId of ['offers-mcp', 'offers-apis', 'offers-rest']) {
+          const childRes = await fetch(`${baseUrl}/sitemaps/${childId}.xml`, {
+            headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+          });
+          assert.equal(childRes.status, 200, `/sitemaps/${childId}.xml should serve`);
+          const childXml = await childRes.text();
+          assert.ok(childXml.includes('<urlset'), `/sitemaps/${childId}.xml must be a urlset`);
+          assert.ok(
+            !childXml.includes(`/offer/${needsReviewOffer.identity.slug}</loc>`),
+            `/sitemaps/${childId}.xml must exclude needs_review offers`
+          );
+        }
       }
     });
 
@@ -1016,9 +1041,17 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       });
       assert.equal(sitemapRes.status, 200);
       const sitemapXml = await sitemapRes.text();
-      assert.ok(sitemapXml.includes('<urlset'));
-      assert.ok(sitemapXml.includes('https://thefreestack.com/'));
-      assert.ok(sitemapXml.includes('https://thefreestack.com/category/ai-ml'));
+      assert.ok(sitemapXml.includes('<sitemapindex'), '/sitemap.xml must be a sitemap index');
+      assert.ok(sitemapXml.includes('<loc>https://thefreestack.com/sitemaps/pages.xml</loc>'));
+
+      const pagesXml = await (
+        await fetch(`${baseUrl}/sitemaps/pages.xml`, {
+          headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+        })
+      ).text();
+      assert.ok(pagesXml.includes('<urlset'));
+      assert.ok(pagesXml.includes('https://thefreestack.com/'));
+      assert.ok(pagesXml.includes('https://thefreestack.com/category/ai-ml'));
     });
 
     it('301-redirects /category/:slug/page/1 to the hub', async () => {
@@ -1131,7 +1164,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const lastMcpPage = Math.ceil(mcpCount / 48);
       const beyondMcpPage = lastMcpPage + 1;
 
-      const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`, { headers });
+      const sitemapRes = await fetch(`${baseUrl}/sitemaps/pages.xml`, { headers });
       const xml = await sitemapRes.text();
       assert.ok(xml.includes('<loc>https://thefreestack.com/category/mcp/page/2</loc>'));
       assert.ok(xml.includes(`<loc>https://thefreestack.com/category/mcp/page/${lastMcpPage}</loc>`));
@@ -1148,6 +1181,89 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const beyondHtml = await beyondRes.text();
       assert.ok(beyondHtml.includes('noindex, follow'));
       assert.ok(!beyondHtml.includes('<link rel="canonical"'));
+    });
+
+    it('partitions verified offers across sitemap index children, freshest first, with honest child lastmods', async () => {
+      const indexRes = await fetch(`${baseUrl}/sitemap.xml`, { headers });
+      assert.equal(indexRes.status, 200);
+      const indexXml = await indexRes.text();
+      const indexEntries = [
+        ...indexXml.matchAll(/<sitemap><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/sitemap>/g),
+      ].map((m) => ({ loc: m[1], lastmod: m[2] as string | undefined }));
+      assert.deepEqual(
+        indexEntries.map((e) => e.loc),
+        [
+          'https://thefreestack.com/sitemaps/pages.xml',
+          'https://thefreestack.com/sitemaps/offers-mcp.xml',
+          'https://thefreestack.com/sitemaps/offers-apis.xml',
+          'https://thefreestack.com/sitemaps/offers-rest.xml',
+        ],
+        'Sitemap index must list pages, offers-mcp, offers-apis, offers-rest in order'
+      );
+
+      const parseEntries = (xml: string) =>
+        [...xml.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)].map((m) => ({
+          loc: m[1],
+          lastmod: m[2] as string | undefined,
+        }));
+
+      const childXml = new Map<string, string>();
+      for (const childId of ['pages', 'offers-mcp', 'offers-apis', 'offers-rest']) {
+        const res = await fetch(`${baseUrl}/sitemaps/${childId}.xml`, { headers });
+        assert.equal(res.status, 200, `/sitemaps/${childId}.xml should serve`);
+        childXml.set(childId, await res.text());
+      }
+
+      // Index <lastmod> must equal the newest real date inside each child.
+      for (const entry of indexEntries) {
+        const childId = entry.loc.split('/sitemaps/')[1].replace(/\.xml$/, '');
+        const childDates = parseEntries(childXml.get(childId) ?? '')
+          .map((e) => e.lastmod)
+          .filter((d): d is string => Boolean(d))
+          .sort();
+        const newest = childDates[childDates.length - 1];
+        if (newest) {
+          assert.equal(entry.lastmod, newest, `Index lastmod for ${childId} must be its newest entry date`);
+        }
+      }
+
+      // Offers children partition exactly the verified offer URL set.
+      const slugCategory = new Map(ALL_OFFERS.map((o) => [o.identity.slug, o.classification.category]));
+      const expectedVerified = new Set(
+        ALL_OFFERS.filter(
+          (o) => o.verification.status === 'verified' && /^[a-z0-9-]+$/.test(o.identity.slug)
+        ).map((o) => o.identity.slug)
+      );
+      const seen = new Set<string>();
+      let totalOfferEntries = 0;
+      for (const childId of ['offers-mcp', 'offers-apis', 'offers-rest']) {
+        const entries = parseEntries(childXml.get(childId) ?? '');
+        for (const entry of entries) {
+          const slug = /\/offer\/([a-z0-9-]+)$/.exec(entry.loc)?.[1];
+          assert.ok(slug, `${childId} entry must be an offer URL: ${entry.loc}`);
+          assert.ok(!seen.has(slug), `Offer ${slug} appears in two sitemap children`);
+          seen.add(slug);
+          totalOfferEntries += 1;
+          const category = slugCategory.get(slug);
+          if (childId === 'offers-mcp') {
+            assert.equal(category, 'mcp', `offers-mcp must only contain mcp offers (${slug})`);
+          } else if (childId === 'offers-apis') {
+            assert.equal(category, 'apis-integrations', `offers-apis must only contain apis-integrations offers (${slug})`);
+          } else {
+            assert.ok(
+              category !== 'mcp' && category !== 'apis-integrations',
+              `offers-rest must not contain mcp/apis offers (${slug})`
+            );
+          }
+        }
+        // Freshest first: dated entries must be in non-increasing date order.
+        const dates = entries.map((e) => e.lastmod).filter((d): d is string => Boolean(d));
+        for (let i = 1; i < dates.length; i += 1) {
+          assert.ok(dates[i - 1] >= dates[i], `${childId} must be sorted freshest-first (${dates[i - 1]} before ${dates[i]})`);
+        }
+      }
+      assert.equal(totalOfferEntries, expectedVerified.size, 'Offers children must cover every verified offer exactly once');
+      assert.deepEqual([...seen].sort(), [...expectedVerified].sort(), 'Offers children must partition the verified set');
     });
 
     it('covers every offer in a category across its page window, once', async () => {
@@ -1250,7 +1366,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
 
       // Verify sitemap, llms.txt, and ai-catalog.json include curated collections on thefreestack.com
       const [sitemapRes, llmsRes, aiCatalogRes] = await Promise.all([
-        fetch(`${baseUrl}/sitemap.xml`, { headers: ioHeaders }),
+        fetch(`${baseUrl}/sitemaps/pages.xml`, { headers: ioHeaders }),
         fetch(`${baseUrl}/llms.txt`, { headers: ioHeaders }),
         fetch(`${baseUrl}/.well-known/ai-catalog.json`, { headers: ioHeaders }),
       ]);
@@ -1317,8 +1433,8 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
           `Expected robots.txt sitemap for ${host}`
         );
         assert.ok(
-          (await sitemapRes.text()).includes('<loc>https://thefreestack.com/</loc>'),
-          `Expected sitemap.xml root URL for ${host}`
+          (await sitemapRes.text()).includes('<loc>https://thefreestack.com/sitemaps/pages.xml</loc>'),
+          `Expected sitemap index pages child for ${host}`
         );
         assert.ok(
           (await llmsRes.text()).includes('https://thefreestack.com/category/ai-ml'),

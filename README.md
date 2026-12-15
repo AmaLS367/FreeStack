@@ -191,7 +191,7 @@ console.log(`FreeStack indexes ${catalog.counts.offers} free tools across ${cata
 | `GET /llms.txt` & `GET /llms-full.txt` | AI-friendly plain-text catalog index and curated stack summaries for LLM agents & AI search |
 | `GET /.well-known/ai-catalog.json` | Machine-readable JSON catalog manifest for AI harnesses and crawlers |
 | `GET /.well-known/ard.json` | CORS-enabled Agent Registry Discovery manifest (`Access-Control-Allow-Origin: *`) |
-| `GET /sitemap.xml` & `GET /robots.txt` | Complete SEO sitemap covering home, 13 collections, 11 categories, pagination & all `8,459` offers |
+| `GET /sitemap.xml` & `GET /robots.txt` | Sitemap index over per-section children (`/sitemaps/pages.xml`, `offers-mcp.xml`, `offers-apis.xml`, `offers-rest.xml`) covering home, 13 collections, 11 categories, pagination & all verified offers |
 | [`data/site-facts.json`](./data/site-facts.json) | Canonical machine-readable brand, license, privacy & catalog facts sheet |
 | [`docs/seo/`](./docs/seo/AUDIT-REPORT.md) | Search Visibility (SEO/GEO/AEO/AIO/SXO) audit, competitor research, keyword map & launch runbook |
 

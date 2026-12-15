@@ -302,11 +302,41 @@ function resolveClientIpFromRequest(req: Request): string {
   return net.isIP(peer) ? peer : '127.0.0.1';
 }
 
-function buildSitemapXml(
+type SitemapChildId = 'pages' | 'offers-mcp' | 'offers-apis' | 'offers-rest';
+
+const SITEMAP_CHILD_IDS: SitemapChildId[] = ['pages', 'offers-mcp', 'offers-apis', 'offers-rest'];
+
+function isIsoDateString(value: string | null | undefined): value is string {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
+}
+
+function offerEffectiveDate(o: Offer): string | undefined {
+  const verifiedAt = o.verification?.last_verified_at;
+  if (isIsoDateString(verifiedAt)) return verifiedAt;
+  const updatedAt = o.metadata?.updated_at;
+  return isIsoDateString(updatedAt) ? updatedAt : undefined;
+}
+
+function maxOfferEffectiveDate(list: Offer[]): string | undefined {
+  return list.map(offerEffectiveDate).filter(isIsoDateString).sort().pop();
+}
+
+function sitemapUrlSetXml(urls: string[]): string {
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join(
+    '\n'
+  )}\n</urlset>`;
+}
+
+/**
+ * pages.xml — static hubs, curated collections, category hubs and every
+ * crawlable paginated page. Its index lastmod is the newest traceable date
+ * among its dated entries (never a fabricated catalog-wide date).
+ */
+function buildSitemapPagesXml(
   siteUrl: string,
   categories: Category[],
   offers: Offer[]
-): string {
+): { xml: string; lastmod?: string } {
   const cleanSiteUrl = siteUrl.replace(/\/+$/, '');
   const staticRoutes = [
     '/',
@@ -320,20 +350,9 @@ function buildSitemapXml(
     '/privacy-requests',
     '/terms',
   ];
-  const isIsoDate = (value: string | null | undefined): value is string =>
-    typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
-  const effectiveDate = (o: Offer): string | undefined => {
-    const verifiedAt = o.verification?.last_verified_at;
-    if (isIsoDate(verifiedAt)) return verifiedAt;
-    const updatedAt = o.metadata?.updated_at;
-    return isIsoDate(updatedAt) ? updatedAt : undefined;
-  };
-  const maxEffectiveDate = (list: Offer[]): string | undefined =>
-    list.map(effectiveDate).filter(isIsoDate).sort().pop();
-  const latestUpdate = maxEffectiveDate(offers);
   const categoryLastmod = new Map<string, string>();
   for (const o of offers) {
-    const updated = effectiveDate(o);
+    const updated = offerEffectiveDate(o);
     if (!updated) continue;
     const slug = o.classification.category;
     const previous = categoryLastmod.get(slug);
@@ -352,6 +371,7 @@ function buildSitemapXml(
   }
 
   const urls: string[] = [];
+  const dated: string[] = [];
   // Only routes with a traceable own-edit/review date carry a lastmod; the rest omit it
   // rather than inheriting an unrelated catalog-wide date.
   const staticLastmod: Record<string, string> = {
@@ -359,11 +379,13 @@ function buildSitemapXml(
   };
   for (const route of staticRoutes) {
     const routeDate = staticLastmod[route];
+    if (routeDate) dated.push(routeDate);
     const lastmod = routeDate ? `<lastmod>${escapeXml(routeDate)}</lastmod>` : '';
     urls.push(`  <url><loc>${escapeXml(`${cleanSiteUrl}${route}`)}</loc>${lastmod}</url>`);
   }
   for (const col of SEO_COLLECTIONS) {
-    const updated = maxEffectiveDate(offers.filter((o) => col.matchesOffer(o)));
+    const updated = maxOfferEffectiveDate(offers.filter((o) => col.matchesOffer(o)));
+    if (updated) dated.push(updated);
     const lastmod = updated ? `<lastmod>${escapeXml(updated)}</lastmod>` : '';
     urls.push(
       `  <url><loc>${escapeXml(`${cleanSiteUrl}/collections/${encodeURIComponent(col.slug)}`)}</loc>${lastmod}</url>`
@@ -371,6 +393,7 @@ function buildSitemapXml(
   }
   for (const { path, slug } of categoryRoutes) {
     const updated = categoryLastmod.get(slug);
+    if (updated) dated.push(updated);
     const lastmod = updated ? `<lastmod>${escapeXml(updated)}</lastmod>` : '';
     urls.push(`  <url><loc>${escapeXml(`${cleanSiteUrl}${path}`)}</loc>${lastmod}</url>`);
     const pageCount = categoryPageCount(categoryOfferCounts.get(slug) ?? 0);
@@ -381,23 +404,90 @@ function buildSitemapXml(
     }
   }
 
+  return { xml: sitemapUrlSetXml(urls), lastmod: dated.sort().pop() };
+}
+
+/**
+ * Partition verified offers into sitemap children. The two giant categories
+ * (mcp ~5,000 offers / ~105 pages at 48/page, apis-integrations ~2,400) get
+ * their own files so crawlers can prioritize and change-detect per section;
+ * everything else lands in offers-rest. needs_review/unverified offers are
+ * never submitted (their pages carry noindex — see htmlMeta).
+ */
+function partitionVerifiedOffersBySitemapChild(
+  offers: Offer[]
+): Record<Exclude<SitemapChildId, 'pages'>, Offer[]> {
+  const partitions: Record<Exclude<SitemapChildId, 'pages'>, Offer[]> = {
+    'offers-mcp': [],
+    'offers-apis': [],
+    'offers-rest': [],
+  };
   const seenOfferSlugs = new Set<string>();
   for (const o of offers) {
-    // Only verified offers are submitted for indexing; needs_review/unverified
-    // offer pages carry noindex (see htmlMeta) and must not appear here.
     if (o.verification?.status !== 'verified') continue;
     if (!/^[a-z0-9-]+$/.test(o.identity.slug)) continue;
     if (seenOfferSlugs.has(o.identity.slug)) continue;
     seenOfferSlugs.add(o.identity.slug);
-    const loc = escapeXml(`${cleanSiteUrl}/offer/${encodeURIComponent(o.identity.slug)}`);
-    const updated = effectiveDate(o);
-    const lastmod = updated ? `<lastmod>${escapeXml(updated)}</lastmod>` : '';
-    urls.push(`  <url><loc>${loc}</loc>${lastmod}</url>`);
+    const category = o.classification.category;
+    if (category === 'mcp') partitions['offers-mcp'].push(o);
+    else if (category === 'apis-integrations') partitions['offers-apis'].push(o);
+    else partitions['offers-rest'].push(o);
   }
+  return partitions;
+}
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join(
+/**
+ * offers-*.xml — one partition, freshest first (effective date descending,
+ * undated last, slug tie-break) so limited crawl budget reaches the most
+ * recently re-verified listings first.
+ */
+function buildSitemapOffersXml(
+  siteUrl: string,
+  childOffers: Offer[]
+): { xml: string; lastmod?: string } {
+  const cleanSiteUrl = siteUrl.replace(/\/+$/, '');
+  const sorted = [...childOffers].sort((a, b) => {
+    const dateA = offerEffectiveDate(a);
+    const dateB = offerEffectiveDate(b);
+    if (dateA && dateB && dateA !== dateB) return dateA < dateB ? 1 : -1;
+    if (dateA && !dateB) return -1;
+    if (!dateA && dateB) return 1;
+    return a.identity.slug.localeCompare(b.identity.slug);
+  });
+  const urls = sorted.map((o) => {
+    const loc = escapeXml(`${cleanSiteUrl}/offer/${encodeURIComponent(o.identity.slug)}`);
+    const updated = offerEffectiveDate(o);
+    const lastmod = updated ? `<lastmod>${escapeXml(updated)}</lastmod>` : '';
+    return `  <url><loc>${loc}</loc>${lastmod}</url>`;
+  });
+  return { xml: sitemapUrlSetXml(urls), lastmod: maxOfferEffectiveDate(childOffers) };
+}
+
+function buildSitemapChildXml(
+  siteUrl: string,
+  categories: Category[],
+  offers: Offer[],
+  childId: SitemapChildId
+): { xml: string; lastmod?: string } {
+  if (childId === 'pages') return buildSitemapPagesXml(siteUrl, categories, offers);
+  return buildSitemapOffersXml(siteUrl, partitionVerifiedOffersBySitemapChild(offers)[childId]);
+}
+
+/**
+ * /sitemap.xml — a sitemap index over the four child urlsets. Each child's
+ * <lastmod> is the newest real date inside that child (traceable, never
+ * fabricated); a child with no dated entries omits it.
+ */
+function buildSitemapIndexXml(siteUrl: string, categories: Category[], offers: Offer[]): string {
+  const cleanSiteUrl = siteUrl.replace(/\/+$/, '');
+  const entries = SITEMAP_CHILD_IDS.map((childId) => {
+    const { lastmod } = buildSitemapChildXml(siteUrl, categories, offers, childId);
+    const lastmodTag = lastmod ? `<lastmod>${escapeXml(lastmod)}</lastmod>` : '';
+    return `  <sitemap><loc>${escapeXml(`${cleanSiteUrl}/sitemaps/${childId}.xml`)}</loc>${lastmodTag}</sitemap>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join(
     '\n'
-  )}\n</urlset>`;
+  )}\n</sitemapindex>`;
 }
 
 export function createApp(options: CreateAppOptions) {
@@ -458,12 +548,22 @@ export function createApp(options: CreateAppOptions) {
     }
     return cachedQualityReport;
   };
-  const cachedSitemapByOrigin = new Map<string, string>();
-  const getSitemapXml = (origin: string) => {
-    let xml = cachedSitemapByOrigin.get(origin);
+  const cachedSitemapIndexByOrigin = new Map<string, string>();
+  const getSitemapIndexXml = (origin: string) => {
+    let xml = cachedSitemapIndexByOrigin.get(origin);
     if (!xml) {
-      xml = buildSitemapXml(origin, categories, offers);
-      cachedSitemapByOrigin.set(origin, xml);
+      xml = buildSitemapIndexXml(origin, categories, offers);
+      cachedSitemapIndexByOrigin.set(origin, xml);
+    }
+    return xml;
+  };
+  const cachedSitemapChildByOrigin = new Map<string, string>();
+  const getSitemapChildXml = (origin: string, childId: SitemapChildId) => {
+    const cacheKey = `${origin}|${childId}`;
+    let xml = cachedSitemapChildByOrigin.get(cacheKey);
+    if (!xml) {
+      xml = buildSitemapChildXml(origin, categories, offers, childId).xml;
+      cachedSitemapChildByOrigin.set(cacheKey, xml);
     }
     return xml;
   };
@@ -1485,12 +1585,27 @@ export function createApp(options: CreateAppOptions) {
     );
   });
 
+  // /sitemap.xml is a sitemap INDEX pointing at per-section child urlsets
+  // (/sitemaps/pages.xml, offers-mcp.xml, offers-apis.xml, offers-rest.xml).
   app.get('/sitemap.xml', (req, res) => {
     const effectiveOrigin = resolveRequestSiteUrl(req);
-    sendCompressedPayload(req, res, 'application/xml; charset=utf-8', getSitemapXml(effectiveOrigin), {
+    sendCompressedPayload(req, res, 'application/xml; charset=utf-8', getSitemapIndexXml(effectiveOrigin), {
       cacheControl: 'public, max-age=3600',
     });
   });
+
+  for (const childId of SITEMAP_CHILD_IDS) {
+    app.get(`/sitemaps/${childId}.xml`, (req, res) => {
+      const effectiveOrigin = resolveRequestSiteUrl(req);
+      sendCompressedPayload(
+        req,
+        res,
+        'application/xml; charset=utf-8',
+        getSitemapChildXml(effectiveOrigin, childId),
+        { cacheControl: 'public, max-age=3600' }
+      );
+    });
+  }
 
   // Serve /.well-known/security.txt
   app.get('/.well-known/security.txt', (_req, res) => {

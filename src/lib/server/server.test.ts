@@ -188,7 +188,16 @@ describe('FreeStack Server Security & API Hardening (Phase 2 & 6)', () => {
       headers: { Host: 'evil-attacker.example.org' },
     });
     assert.equal(resSitemap.status, 200);
-    const xml = await resSitemap.text();
+    const indexXml = await resSitemap.text();
+    assert.ok(indexXml.includes('<sitemapindex'), '/sitemap.xml must serve a sitemap index');
+    assert.ok(indexXml.includes('<loc>https://freestack.example.com/sitemaps/pages.xml</loc>'));
+    assert.ok(!indexXml.includes('evil-attacker.example.org'));
+
+    const resPages = await fetch(`${baseUrl}/sitemaps/pages.xml`, {
+      headers: { Host: 'evil-attacker.example.org' },
+    });
+    assert.equal(resPages.status, 200);
+    const xml = await resPages.text();
     assert.ok(xml.includes('https://freestack.example.com/collections'));
     assert.ok(
       !xml.includes('https://freestack.example.com/explore</loc>'),
