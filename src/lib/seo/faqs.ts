@@ -1,5 +1,6 @@
 import type { Category, Offer } from '../../types/resource.ts';
 import { BRAND_SHORT_DESCRIPTION } from '../verification/editorialPolicy.ts';
+import { CATALOG_NO_CARD_OFFERS, formatCatalogCount } from './catalogStats.ts';
 
 export function clampText(raw: string, maxLen = 156): string {
   const clean = raw.replace(/\s+/g, ' ').trim();
@@ -108,8 +109,9 @@ export const HOME_FAQ_ITEMS: readonly SeoFaqItem[] = [
   },
   {
     question: 'Do FreeStack developer tools require a credit card?',
-    answer:
-      'Over 99% of listings in FreeStack (8,430 tools, MCP servers, and public APIs) require no credit card. You can browse all no-card options directly in our No-Credit-Card collection or filter any category by payment card requirement.',
+    answer: `Over 99% of listings in FreeStack (${formatCatalogCount(
+      CATALOG_NO_CARD_OFFERS
+    )} tools, MCP servers, and public APIs) require no credit card. You can browse all no-card options directly in our No-Credit-Card collection or filter any category by payment card requirement.`,
   },
   {
     question: 'How is FreeStack better than static lists like free-for.dev or public-apis?',

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, ArrowRight, Layers, Sparkles } from 'lucide-react';
 import { SEO_COLLECTIONS } from '../lib/seo/collections';
+import { CATALOG_TOTAL_OFFERS, formatCatalogCount } from '../lib/seo/catalogStats';
 import { getCategoryBySlug } from '../lib/data/resources';
 import { prefetchRouteWithData } from '../lib/router/routePrefetch';
 import { getCategoryBgClass } from '../components/illustrations/TocaStickers';
@@ -125,7 +126,9 @@ export function CollectionsIndexPage({ onNavigate, onBack }: CollectionsIndexPag
             Want to combine your own custom filters?
           </h2>
           <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[14.5px] text-ink/80 mt-1">
-            Use the full FreeStack explorer to filter 8,400+ offers by category, payment card rule, pricing model, MCP runtime, AI modality, or student verification.
+            Use the full FreeStack explorer to filter{' '}
+            {formatCatalogCount(CATALOG_TOTAL_OFFERS)} offers by category, payment card rule,
+            pricing model, MCP runtime, AI modality, or student verification.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">

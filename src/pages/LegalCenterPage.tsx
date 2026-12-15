@@ -22,6 +22,7 @@ import {
   type LocalStorageExportEntry,
 } from '../lib/legal/privacyPdfExport';
 import { EDITORIAL_POLICY } from '../lib/verification/editorialPolicy';
+import { CATALOG_TOTAL_OFFERS, formatCatalogCount } from '../lib/seo/catalogStats';
 import type { NavigateOptions } from '../lib/router/useRouter';
 
 export type LegalTab = 'privacy' | 'privacy-requests' | 'terms';
@@ -374,7 +375,9 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
             {[
               {
                 title: 'Zero Accounts or Cookies',
-                desc: 'Browse all 8,400+ developer offers, quotas, and source citations publicly without signing up. Server guardrails strip accidental Set-Cookie headers so 0 cookies are ever set.',
+                desc: `Browse all ${formatCatalogCount(
+                  CATALOG_TOTAL_OFFERS
+                )} developer offers, quotas, and source citations publicly without signing up. Server guardrails strip accidental Set-Cookie headers so 0 cookies are ever set.`,
               },
               {
                 title: 'Zero Third-Party Trackers',

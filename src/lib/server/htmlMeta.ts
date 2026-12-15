@@ -27,6 +27,14 @@ import {
   buildOfferTitle,
   clampText,
 } from '../seo/faqs.ts';
+import {
+  CATALOG_TOTAL_OFFERS,
+  EXPLORE_DESCRIPTION,
+  EXPLORE_TITLE,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  formatCatalogCount,
+} from '../seo/catalogStats.ts';
 
 function toOfferItemList(
   cleanSiteUrl: string,
@@ -99,18 +107,20 @@ function resolveCategoryOgImagePath(categorySlug: string | undefined): string {
   return '/og-image.png';
 }
 
-const STATIC_ROUTES: Record<string, { title: string; description: string; noindex?: boolean }> = {
+/** Route metadata table, exported so SEO regression tests can assert sitemap parity. */
+export const STATIC_ROUTES: Record<
+  string,
+  { title: string; description: string; noindex?: boolean }
+> = {
   '/': {
-    title: 'FreeStack — 8,400+ Free Dev Tools, AI, MCP & APIs',
-    description:
-      'Discover 8,400+ free AI APIs, MCP servers, public APIs, cloud tiers, and databases with no credit card required, clear limits, and official docs.',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
   },
   '/explore': {
     // Utility/filter surface, not a landing page: home owns the head term and
     // /collections/no-credit-card owns the constraint phrase (DECISIONS.md).
-    title: 'Explore 8,400+ Free Dev Tools, AI & APIs | FreeStack',
-    description:
-      'Filter 8,400+ free AI APIs, MCP servers, public APIs, cloud tiers, and databases by no-credit-card rules, pricing model, and verified limits.',
+    title: EXPLORE_TITLE,
+    description: EXPLORE_DESCRIPTION,
     noindex: true,
   },
   '/collections': {
@@ -147,8 +157,9 @@ const STATIC_ROUTES: Record<string, { title: string; description: string; noinde
   },
   '/about': {
     title: 'About FreeStack & Verification Policy — FreeStack',
-    description:
-      'Learn how FreeStack reviews 8,400+ free developer tools, usage quotas, payment card rules, and official HTTPS documentation sources.',
+    description: `Learn how FreeStack reviews ${formatCatalogCount(
+      CATALOG_TOTAL_OFFERS
+    )} free developer tools, usage quotas, payment card rules, and official HTTPS documentation sources.`,
   },
   '/privacy': {
     title: 'Privacy Policy (GDPR, CCPA & DPDP) — FreeStack',
@@ -239,6 +250,15 @@ export function resolveRouteMeta(
                     height: 512,
                   },
                   sameAs: ['https://github.com/aniketkolse/FreeStack'],
+                  ...(categoryList.length > 0
+                    ? { knowsAbout: categoryList.map((cat) => cat.name) }
+                    : {}),
+                  contactPoint: {
+                    '@type': 'ContactPoint',
+                    contactType: 'customer support',
+                    email: EDITORIAL_POLICY.supportEmail,
+                    url: `${cleanSiteUrl}/about`,
+                  },
                 },
                 toFaqPageNode(HOME_FAQ_ITEMS),
               ],

@@ -4,6 +4,7 @@ import { getBackNavigationMeta } from './lib/router/navigationHistory';
 import { getCategoryBySlug, getOfferBySlug } from './lib/data/resources';
 import { parseCategoryPagePath } from './lib/data/pagination';
 import { getSeoCollectionBySlug } from './lib/seo/collections';
+import { EXPLORE_TITLE, HOME_TITLE } from './lib/seo/catalogStats';
 import { buildCategoryTitle, buildOfferTitle } from './lib/seo/faqs';
 import { isLikelyNetworkOrLoadMessage } from './lib/errors/errorClassification';
 import { SiteHeader } from './components/layout/SiteHeader';
@@ -220,8 +221,8 @@ export default function App() {
       return;
     }
 
-    let title = 'FreeStack — 8,400+ Free Dev Tools, AI, MCP & APIs';
-    if (pathname === '/explore') title = 'Explore 8,400+ Free Dev Tools, AI & APIs | FreeStack';
+    let title = HOME_TITLE;
+    if (pathname === '/explore') title = EXPLORE_TITLE;
     else if (pathname === '/collections') title = 'Curated Free Developer Stacks & Guides | FreeStack';
     else if (pathname.startsWith('/collections/')) {
       const colSlug = pathname.replace('/collections/', '').replace(/\/$/, '');
