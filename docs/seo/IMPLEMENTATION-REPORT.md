@@ -110,6 +110,14 @@ H1 is name-only with the counts as a visible line beneath it.
 `build:pages` 8,670 pages · `perf:pages` + `perf:check` pass (entry JS
 115.25/150 KB gz, route HTML max 21.4/25 KB gz, 0 over).
 
+**Addendum 2026-12-15 (post-PR #21):** upstream merge `e8241b4` removed the
+`/data` and `/contact` pages, IndexNow script/key, shared `titles.ts`,
+`brandDescription.ts`, `DECISIONS.md`/`FINAL-REPORT.md`, and the P0-7 home
+proof strip. Launch-day re-audit found no dead `/data`/`/contact` links left
+behind; the proof strip + CTA (P0-7 launch gate) was restored. ARD-shaped
+ai-catalog, `brand-facts.json`, `_redirects`, ItemLists, category intros,
+and the 13th collection all survived the merge.
+
 **Not yet done (honest list):** P0-9a full catalog-index sharding / Web
 Worker parse (P1 remainder; interim guards shipped) · §6.1.2
 `/alternatives/[slug]` template (deliberately not rushed; needs its own
