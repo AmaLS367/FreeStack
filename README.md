@@ -35,7 +35,7 @@
 
 ## ✨ What's New: December 2026 Catalog Audit & Platform Upgrades
 
-- **97.7% Live HTTP-200 Verification Audit (`Dec 14, 2026`)**: Checked every official and secondary documentation/pricing link across the entire directory — **`8,263 / 8,459` offers confirmed live**, `179` dead links removed, `43` moved URLs repaired, and `196` WAF/bot-protected sites honestly flagged `needs_review` instead of faking verification.
+- **97.7% Live HTTP-200 Verification Audit (`Dec 14, 2026`)**: Checked every official and secondary documentation/pricing link across the entire directory — **`8,265 / 8,459` offers confirmed live**, `179` dead links removed, `43` moved URLs repaired, and `194` WAF/bot-protected sites honestly flagged `needs_review` instead of faking verification.
 - **Zero Free-Trial Traps**: Removed all `8` time-limited `free_trial`-only listings so FreeStack exclusively catalogs ongoing free tiers, completely free tools, open-source software, and student developer perks.
 - **763 Newly Live-Verified 2026 Resources Added**: Added `16` verified AI APIs & ML frameworks (expanding AI Models to **`108`**), `30` flagship 2026 AI, MCP & dev tools (with verified official brand logos), `297` newly verified public APIs, and `420` newly verified open-source MCP servers — hitting **exactly `5,000` MCP servers** with the addition of **[Official MCP Inspector](https://thefreestack.com/offer/official-mcp-inspector)**.
 - **Refreshed Homepage Experience**: Updated **Recently Verified** picks (**NVIDIA Build Models NIM API**, **Supabase Free Plan**, **Cloudflare Free Plan**, **Figma Starter Plan**), compact Toca-style **Popular Free Developer Stacks** cards, and psychology-balanced category color architecture tailored for mobile and desktop viewports.
@@ -51,7 +51,7 @@ Developers searching Google or GitHub for **free developer tools**, **free AI & 
 
 | Capability | **FreeStack ([thefreestack.com](https://thefreestack.com))** | Static Lists (`free-for.dev` / `public-apis`) |
 | :--- | :--- | :--- |
-| **Live Link Health** | **`8,263 / 8,459` (`97.7%`) live HTTP-200 verified** (`Dec 2026`); dead URLs purged | Frequent 404s, dead Heroku apps & stale links |
+| **Live Link Health** | **`8,265 / 8,459` (`97.7%`) live HTTP-200 verified** (`Dec 2026`); dead URLs purged | Frequent 404s, dead Heroku apps & stale links |
 | **Zero Free-Trial Bait** | **`0` trial-only listings** — permanent free tiers, OSS & student perks only | Mixes expiring 7–30 day trials with free tiers |
 | **Credit Card Filter** | Explicit `No Card Required` (**`8,431`** tools) filter across the entire catalog | Hidden until after signup |
 | **Free AI & LLM APIs** | **`108`** AI models, inference APIs & frameworks filterable by modality & context window | Scattered across Gists & spreadsheets |
@@ -167,7 +167,7 @@ Combine live-verified, no-credit-card building blocks straight from FreeStack:
 FreeStack is deployed on **Cloudflare Pages** as **8,669 pre-rendered static HTML pages** plus fast, globally cached JSON and AI discovery feeds you can query directly from scripts, CLIs, or LLM agents:
 
 ```bash
-# Fetch live catalog verification & quality metrics (8,263/8,459 verified)
+# Fetch live catalog verification & quality metrics (8,265/8,459 verified)
 curl -s "https://thefreestack.com/api/quality-report"
 
 # Fetch machine-readable AI catalog manifest (categories, collections, counts)
@@ -187,7 +187,7 @@ console.log(`FreeStack indexes ${catalog.counts.offers} free tools across ${cata
 | Endpoint | Purpose |
 | :--- | :--- |
 | `GET /api/health` | Live catalog readiness JSON with total offer (`8,459`) and category (`11`) counts |
-| `GET /api/quality-report` | Live verification breakdown (`8,263` verified, `196` needs_review, `0` unverified) & claim coverage |
+| `GET /api/quality-report` | Live verification breakdown (`8,265` verified, `196` needs_review, `0` unverified) & claim coverage |
 | `GET /llms.txt` & `GET /llms-full.txt` | AI-friendly plain-text catalog index and curated stack summaries for LLM agents & AI search |
 | `GET /.well-known/ai-catalog.json` | Machine-readable JSON catalog manifest for AI harnesses and crawlers |
 | `GET /.well-known/ard.json` | CORS-enabled Agent Registry Discovery manifest (`Access-Control-Allow-Origin: *`) |
@@ -205,7 +205,7 @@ console.log(`FreeStack indexes ${catalog.counts.offers} free tools across ${cata
 FreeStack is an open-source web directory ([thefreestack.com](https://thefreestack.com)) and Git-versioned JSON catalog of **`8,459` free developer tools**, **`108` free AI & LLM APIs**, **`5,000` Model Context Protocol (MCP) servers**, **`2,424` free public APIs**, **always-free cloud hosting**, **databases**, **security tools**, and **student developer packs** — with verified quotas, official source citations, and explicit credit-card requirements.
 
 **Are the links and offers on FreeStack actually verified?**
-Yes. **`8,263` of `8,459` (`97.7%`)** listings were live HTTP-200 verified against their official websites or GitHub repositories (`Dec 2026`), with `179` confirmed dead links removed and the remaining `196` WAF/bot-protected sites honestly marked `needs_review` instead of faking verification.
+Yes. **`8,265` of `8,459` (`97.7%`)** listings were live HTTP-200 verified against their official websites or GitHub repositories (`Dec 2026`), with `179` confirmed dead links removed and the remaining `194` WAF/bot-protected sites honestly marked `needs_review` instead of faking verification.
 
 **Does FreeStack include expiring free trials or hidden credit-card walls?**
 No. All time-limited `free_trial`-only offers have been removed from the catalog (`0` trial-only listings), and **`8,431` (`99.7%`)** listings are explicitly verified as **`No Credit Card Required`** ([browse No-Card Resources](https://thefreestack.com/collections/no-credit-card)).
@@ -254,9 +254,9 @@ See [**DEPLOY.md**](./DEPLOY.md) for the exact Cloudflare Pages Git settings, `t
 | `npm run build:pages` | Builds the complete Cloudflare Pages static site (`dist-pages/`): `8,669` pre-rendered SEO HTML pages, static search index, 200 detail shards, `sitemap.xml`, `llms.txt` & strict CSP `_headers` |
 | `npm run build` | Builds the local Node/Express production bundle (`dist/`, `dist-server/server.js`) & Brotli/Gzip companions |
 | `npm run start:prod` | Runs the compiled local Node server (`node dist-server/server.js`) |
-| `npm run verify` | Full release gate: `lint` + `test` (`136` tests) + `validate:data` (`8,459` offers) + `build` + `perf:check` |
+| `npm run verify` | Full release gate: `lint` + `test` (`139` tests) + `validate:data` (`8,459` offers) + `build` + `perf:check` |
 | `npm run lint` | Runs strict TypeScript compiler checks (`tsc --noEmit`) |
-| `npm test` | Executes unit, catalog parity, Cloudflare Pages shard, logo, SEO, AI visibility & server security tests (`136` tests) |
+| `npm test` | Executes unit, catalog parity, Cloudflare Pages shard, logo, SEO, AI visibility & server security tests (`139` tests) |
 | `npm run validate:data` | Validates all `8,459` offers against schema, HTTPS, provider-evidence & XSS/URL safety rules |
 | `npm run check:internal-links` | Verifies all `8,459` offer pages have internal SSR crawl paths with zero orphan pages |
 | `npm run perf:check` | Enforces JS (`<= 150 KB` gzip), CSS, font (`<= 100 KB`), bootstrap payload & logo (`<= 5 KB`) performance budgets |
@@ -286,7 +286,7 @@ Before opening a Pull Request:
 ## 🔒 Security, Performance, Privacy & Cloudflare Pages Edge Hosting
 
 - **Cloudflare Pages Global Edge Delivery (`dist-pages/`)**: Pre-renders all `8,669` canonical HTML pages with `FAQPage` + `BreadcrumbList` JSON-LD, zero-CLS inlined route data, `X-Robots-Tag` crawl controls, and 1-year immutable edge caching on `/assets/*`, `/logos/*`, and `/fonts/*` (`0` cold starts, unlimited free bandwidth).
-- **Automated Security Pipeline (4 GitHub Actions Workflows)**: Continuous `CI` (lint, `136` tests, catalog validation, orphan-link check, build, perf budgets, npm audit), **CodeQL Static Analysis**, **Gitleaks Secret Scanning**, and scheduled **Link Checks**.
+- **Automated Security Pipeline (4 GitHub Actions Workflows)**: Continuous `CI` (lint, `139` tests, catalog validation, orphan-link check, build, perf budgets, npm audit), **CodeQL Static Analysis**, **Gitleaks Secret Scanning**, and scheduled **Link Checks**.
 - **Strict Performance Budgets**: `109 KB` gzip first-load JS (`< 150 KB` budget), `2.85 KB` gzip home data bootstrap payload, `0` third-party network requests, and every provider logo in `public/logos/` kept strictly `<= 5 KB`.
 - **Zero Cookies, Zero Trackers & Zero-`unsafe-inline` CSP**: Variable fonts (`@fontsource-variable/*`) and all `1,408` logos (`/logos/*`) are self-hosted on-origin under a strict hash-based Content Security Policy (`default-src 'self'`, `script-src 'self'`, `img-src 'self' data: blob:`, `frame-ancestors 'none'`), `HSTS preload`, and `X-Frame-Options: DENY` enforced via generated `dist-pages/_headers`.
 - **Global Privacy Alignment**: Zero-PII architecture with self-service local storage inspector, one-click erasure, PDF portability export, and permanently enforced Global Privacy Control (`Sec-GPC: 1`) aligned with India DPDP Act 2023, US CCPA/CPRA & state laws, and EU/UK GDPR — visit [`/privacy`](https://thefreestack.com/privacy) and [`/privacy-requests`](https://thefreestack.com/privacy-requests). See [**DEPLOY.md**](./DEPLOY.md) and [**SECURITY.md**](./SECURITY.md).

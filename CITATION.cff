@@ -8,7 +8,7 @@ authors:
     alias: aniketkolse
 repository-code: "https://github.com/aniketkolse/FreeStack"
 url: "https://thefreestack.com"
-abstract: "FreeStack is an open-source directory and Git-versioned JSON catalog of 8,459 free developer tools (8,263 link-checked against official HTTPS sources, 196 flagged needs_review), 108 free AI & LLM APIs, 5,000 Model Context Protocol (MCP) servers, 2,424 free public APIs (including 1,150 no-API-key and 1,098 CORS-enabled APIs), always-free cloud hosting, free databases, and student developer benefits with source-cited quotas, zero free-trial traps, and explicit credit-card requirements."
+abstract: "FreeStack is an open-source directory and Git-versioned JSON catalog of 8,459 free developer tools (8,265 link-checked against official HTTPS sources, 194 flagged needs_review), 108 free AI & LLM APIs, 5,000 Model Context Protocol (MCP) servers, 2,424 free public APIs (including 1,150 no-API-key and 1,098 CORS-enabled APIs), always-free cloud hosting, free databases, and student developer benefits with source-cited quotas, zero free-trial traps, and explicit credit-card requirements."
 keywords:
   - freestack
   - free-developer-tools

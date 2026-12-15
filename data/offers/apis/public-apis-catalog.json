@@ -1303,7 +1303,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -2815,7 +2815,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -3005,7 +3005,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -3195,7 +3195,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -3283,7 +3283,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -4595,7 +4595,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -5601,7 +5601,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -5791,7 +5791,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -5981,7 +5981,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -6374,7 +6374,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -9827,7 +9827,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -14092,7 +14092,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -16730,7 +16730,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -16818,7 +16818,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -16906,7 +16906,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -16994,7 +16994,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -17082,7 +17082,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -17170,7 +17170,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -21131,7 +21131,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -21729,7 +21729,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -23142,7 +23142,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -23230,7 +23230,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -23318,7 +23318,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -23508,7 +23508,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -23596,7 +23596,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -24500,7 +24500,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -25098,7 +25098,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -25492,7 +25492,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -26294,7 +26294,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -26790,7 +26790,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -26878,7 +26878,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -26966,7 +26966,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -27258,7 +27258,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -27957,7 +27957,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -29268,7 +29268,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -29560,7 +29560,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -29648,7 +29648,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -29736,7 +29736,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -30028,7 +30028,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -30728,7 +30728,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -33977,7 +33977,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -34065,7 +34065,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -37621,7 +37621,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -39035,7 +39035,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -40039,7 +40039,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -40330,7 +40330,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -41029,7 +41029,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -41831,7 +41831,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -42327,7 +42327,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -43231,7 +43231,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -46174,7 +46174,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -47179,7 +47179,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -47980,7 +47980,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -48272,7 +48272,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -54376,7 +54376,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -58033,7 +58033,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -59038,7 +59038,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -64021,7 +64021,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -64313,7 +64313,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -65115,7 +65115,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -66325,7 +66325,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -69065,7 +69065,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -72313,7 +72313,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -73726,7 +73726,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -74018,7 +74018,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -76655,7 +76655,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -79701,7 +79701,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -81013,7 +81013,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -83141,7 +83141,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -83739,7 +83739,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -84439,7 +84439,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -86567,7 +86567,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -86859,7 +86859,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -88069,7 +88069,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -88462,7 +88462,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -88550,7 +88550,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -89963,7 +89963,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -90457,7 +90457,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -90953,7 +90953,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -92469,7 +92469,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -92659,7 +92659,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -92849,7 +92849,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -93344,7 +93344,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -94959,7 +94959,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -95236,6 +95236,13 @@
           "source_type": "official_repo",
           "checked_at": "2026-11-13",
           "title": "Public APIs GitHub Repository — Games & Comics"
+        },
+        {
+          "id": "src-live-mmo-games-games-comics-api",
+          "url": "https://www.mmobomb.com/api",
+          "source_type": "official_docs",
+          "checked_at": "2026-12-15",
+          "title": "MMO Games API — Live-verified official page"
         }
       ],
       "claims": [
@@ -95245,18 +95252,25 @@
           "source_id": "src-public-apis-repo",
           "confidence": "low",
           "notes": "Verified working HTTPS endpoint in public-apis/public-apis."
+        },
+        {
+          "source_id": "src-live-mmo-games-games-comics-api",
+          "field_path": "access.free_limits",
+          "quote": "It is free to use without restrictions; please credit MMOBomb.com as the source of the data.",
+          "confidence": "high",
+          "notes": "Provider official page explicitly states free access (verbatim quote). Fetched 2026-12-15 during the needs_review promotion audit (docs/seo/needs-review-audit.json); curated-list provenance retained as secondary evidence."
         }
       ]
     },
     "verification": {
-      "status": "needs_review",
-      "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "status": "verified",
+      "last_verified_at": "2026-12-15",
+      "notes": "Verified 2026-12-15 against the provider's official page (explicit free-access statement quoted in evidence)."
     },
     "metadata": {
       "featured": false,
       "created_at": "2026-11-13",
-      "updated_at": "2026-11-13"
+      "updated_at": "2026-12-15"
     }
   },
   {
@@ -96562,7 +96576,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -100827,7 +100841,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -101323,7 +101337,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -102430,7 +102444,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -103741,7 +103755,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -103829,7 +103843,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -105141,7 +105155,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -105739,7 +105753,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -108682,7 +108696,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -110707,7 +110721,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -111611,7 +111625,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -111699,7 +111713,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -111991,7 +112005,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -112181,7 +112195,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -112269,7 +112283,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -114192,7 +114206,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -114280,7 +114294,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -114878,7 +114892,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -115068,7 +115082,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -115564,7 +115578,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -115754,7 +115768,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -116352,7 +116366,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -117154,7 +117168,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -117344,7 +117358,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -117534,7 +117548,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -117826,7 +117840,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -118016,7 +118030,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -118104,7 +118118,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -119212,7 +119226,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -120116,7 +120130,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -123263,7 +123277,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -123351,7 +123365,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -125068,7 +125082,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -126380,7 +126394,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -129834,7 +129848,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -130024,7 +130038,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -130214,7 +130228,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -130914,7 +130928,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -131104,7 +131118,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -131498,7 +131512,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -131790,7 +131804,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -132592,7 +132606,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -134720,7 +134734,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -135114,7 +135128,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -135814,7 +135828,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -137738,7 +137752,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -138029,7 +138043,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -138728,7 +138742,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -139428,7 +139442,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -140230,7 +140244,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -143373,7 +143387,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: candidate quote on the official page describes a different service (recherche-entreprises), not this provider — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -144379,7 +144393,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -144569,7 +144583,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -145677,7 +145691,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -148110,7 +148124,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -149422,7 +149436,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -151751,7 +151765,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -152552,7 +152566,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -153252,7 +153266,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -154560,7 +154574,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -154750,7 +154764,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -158100,7 +158114,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -158290,7 +158304,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -159295,7 +159309,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -159383,7 +159397,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -160899,7 +160913,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -160987,7 +161001,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -162093,7 +162107,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -164321,7 +164335,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -165122,7 +165136,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -167553,7 +167567,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -170289,7 +170303,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -171294,7 +171308,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -172198,7 +172212,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -173102,7 +173116,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -173190,7 +173204,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -173278,7 +173292,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -175813,7 +175827,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -176716,7 +176730,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -179047,7 +179061,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -179543,7 +179557,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -180957,7 +180971,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -181045,7 +181059,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -181541,7 +181555,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -182241,7 +182255,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -184980,7 +184994,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -188536,7 +188550,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -191990,7 +192004,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -192894,7 +192908,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -193900,7 +193914,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -195109,7 +195123,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -197644,7 +197658,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -198241,7 +198255,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -198431,7 +198445,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -198621,7 +198635,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -199117,7 +199131,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -200326,7 +200340,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -200516,7 +200530,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -200706,7 +200720,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -200895,7 +200909,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -201289,7 +201303,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -202294,7 +202308,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -202382,7 +202396,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -203796,7 +203810,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -204394,7 +204408,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -206006,7 +206020,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -206603,7 +206617,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -207812,7 +207826,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,
@@ -210551,7 +210565,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-13",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis. Audit 2026-12-15: provider official page(s) unreachable or blocked to the audit fetcher (see docs/seo/needs-review-audit.json) — remains needs_review."
     },
     "metadata": {
       "featured": false,

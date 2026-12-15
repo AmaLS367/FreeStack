@@ -16,7 +16,7 @@
 | **Production Hosting** | Cloudflare Pages static edge (`dist-pages/`) | `8,669` pre-rendered static HTML files, zero cold starts, HTTPS + HSTS preload |
 | **Server-Side / Static HTML** | `scripts/build-pages.ts` + `src/lib/server/htmlMeta.ts` + `src/lib/server/ssrSnapshot.ts` | Every indexable route emits full semantic HTML (`<h1>`, copy, internal links, JSON-LD, route bootstrap JSON) before JS executes |
 | **Dynamic Server Mode** | `server.ts` + `src/lib/server/createApp.ts` (Express 5) | Exact route, metadata, `robots.txt`, `sitemap.xml`, `llms.txt` parity with Cloudflare Pages |
-| **Data Store** | Git-versioned JSON (`data/offers/<category>/*.json`, `data/categories.json`) | `8,459` offers across `11` categories + `13` curated collections; `8,263` (`97.7%`) live HTTP-200 verified |
+| **Data Store** | Git-versioned JSON (`data/offers/<category>/*.json`, `data/categories.json`) | `8,459` offers across `11` categories + `13` curated collections; `8,265` (`97.7%`) live HTTP-200 verified |
 
 ---
 

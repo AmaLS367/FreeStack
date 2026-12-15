@@ -1,0 +1,2840 @@
+{
+  "generatedAt": "2026-12-15T18:28:12.092Z",
+  "checkedDate": "2026-12-15",
+  "total": 196,
+  "summary": {
+    "promote": 3,
+    "no_statement": 38,
+    "fetch_failed": 155
+  },
+  "results": [
+    {
+      "slug": "aether-x-port-congestion-transportation-api",
+      "name": "Aether-X Port Congestion API",
+      "category": "apis-integrations",
+      "subcategory": "Transportation",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://aether-x-oracle-production.up.railway.app/docs",
+          "error": "This operation was aborted"
+        }
+      ]
+    },
+    {
+      "slug": "aftership-tracking-api",
+      "name": "Aftership API",
+      "category": "apis-integrations",
+      "subcategory": "Tracking",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://developers.aftership.com/reference/quick-start",
+          "status": 403,
+          "finalUrl": "https://www.aftership.com/docs/aftership",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "ai-law-tracker-government-api",
+      "name": "AI Law Tracker API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://ai-law-tracker.com/developers",
+          "status": 503,
+          "finalUrl": "https://ai-law-tracker.com/developers",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "airtel-ip-geocoding-api",
+      "name": "Airtel IP API",
+      "category": "apis-integrations",
+      "subcategory": "Geocoding",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://sys.airtel.lv/ip2country/1.1.1.1/?full=true",
+          "status": 403,
+          "finalUrl": "https://sys.airtel.lv/ip2country/1.1.1.1/?full=true",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "am-thyste-art-design-api",
+      "name": "Améthyste API",
+      "category": "apis-integrations",
+      "subcategory": "Art & Design",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://api.amethyste.moe/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "amiiboapi-games-comics-api",
+      "name": "AmiiboAPI",
+      "category": "apis-integrations",
+      "subcategory": "Games & Comics",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://amiiboapi.com/",
+          "status": 200,
+          "finalUrl": "https://amiiboapi.com/",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "animenewsnetwork-anime-api",
+      "name": "AnimeNewsNetwork API",
+      "category": "apis-integrations",
+      "subcategory": "Anime",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://www.animenewsnetwork.com/encyclopedia/api.php",
+          "status": 200,
+          "finalUrl": "https://www.animenewsnetwork.com/encyclopedia/api.php",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "api-gr-tis-development-api",
+      "name": "API Grátis",
+      "category": "apis-integrations",
+      "subcategory": "Development",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://apigratis.com.br/",
+          "status": 429,
+          "finalUrl": "https://apigratis.com.br/",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "api-football-sports-fitness-api",
+      "name": "API-FOOTBALL",
+      "category": "apis-integrations",
+      "subcategory": "Sports & Fitness",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.api-football.com/documentation-v3",
+          "status": 403,
+          "finalUrl": "https://www.api-football.com/documentation-v3",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "apimedic-sports-fitness-api",
+      "name": "ApiMedic",
+      "category": "apis-integrations",
+      "subcategory": "Sports & Fitness",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://apimedic.com/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "auregistre-open-data-api",
+      "name": "Auregistre API",
+      "category": "apis-integrations",
+      "subcategory": "Open Data",
+      "outcome": "promote",
+      "matchedUrl": "https://auregistre.fr/api",
+      "matchedSentence": "If you need to resolve a name to a SIREN, the French government publishes a free API for exactly that, and it is a better tool for the job than anything we would build: recherche-entreprises (nouvel onglet) .",
+      "matchedPattern": "free API",
+      "attempts": [
+        {
+          "url": "https://auregistre.fr/api",
+          "status": 200,
+          "finalUrl": "https://auregistre.fr/api",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "auto-body-shop-directory-vehicle-api",
+      "name": "Auto Body Shop Directory API",
+      "category": "apis-integrations",
+      "subcategory": "Vehicle",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://autobodyshopnear.com/developers/body-shop-api",
+          "status": 403,
+          "finalUrl": "https://autobodyshopnear.com/developers/body-shop-api",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "az511-transportation-api",
+      "name": "AZ511 API",
+      "category": "apis-integrations",
+      "subcategory": "Transportation",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://www.az511.com/developers/doc",
+          "status": 200,
+          "finalUrl": "https://www.az511.com/developers/doc",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "banco-do-brasil-finance-api",
+      "name": "Banco do Brasil API",
+      "category": "apis-integrations",
+      "subcategory": "Finance",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://developers.bb.com.br/home",
+          "status": 403,
+          "finalUrl": "https://developers.bb.com.br/home",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "bing-maps-geocoding-api",
+      "name": "Bing Maps API",
+      "category": "apis-integrations",
+      "subcategory": "Geocoding",
+      "outcome": "fetch_failed",
+      "attempts": []
+    },
+    {
+      "slug": "biriyani-as-a-service-personality-api",
+      "name": "Biriyani As A Service API",
+      "category": "apis-integrations",
+      "subcategory": "Personality",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://biriyani.anoram.com/",
+          "status": 403,
+          "finalUrl": "https://biriyani.anoram.com/",
+          "contentType": "text/html; charset=iso-8859-1"
+        }
+      ]
+    },
+    {
+      "slug": "bitcambio-cryptocurrency-api",
+      "name": "Bitcambio API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://nova.bitcambio.com.br/api/v3/docs#a-public",
+          "status": 403,
+          "finalUrl": "https://nova.bitcambio.com.br/api/v3/docs",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "bitcoinaverage-cryptocurrency-api",
+      "name": "BitcoinAverage API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://apiv2.bitcoinaverage.com/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "bitcoincharts-cryptocurrency-api",
+      "name": "BitcoinCharts API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://bitcoincharts.com/about/exchanges/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "bitcoinyield-cryptocurrency-api",
+      "name": "BitcoinYield API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://bitcoinyield.co/docs",
+          "status": 503,
+          "finalUrl": "https://bitcoinyield.co/docs",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "bitculator-cryptocurrency-api",
+      "name": "Bitculator API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://bitculator.com/en/documentation/api/v1",
+          "status": 403,
+          "finalUrl": "https://bitculator.com/en/documentation/api/v1",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "board-game-geek-games-comics-api",
+      "name": "Board Game Geek API",
+      "category": "apis-integrations",
+      "subcategory": "Games & Comics",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://boardgamegeek.com/wiki/page/BGG_XML_API2",
+          "status": 403,
+          "finalUrl": "https://boardgamegeek.com/wiki/page/BGG_XML_API2",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "bob-s-burgers-video-api",
+      "name": "Bob's Burgers API",
+      "category": "apis-integrations",
+      "subcategory": "Video",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://bobs-burgers-api-ui.herokuapp.com",
+          "status": 503,
+          "finalUrl": "https://bobs-burgers-api-ui.herokuapp.com/",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "boxerbook-sports-fitness-api",
+      "name": "Boxerbook API",
+      "category": "apis-integrations",
+      "subcategory": "Sports & Fitness",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://boxerbook.com/developers",
+          "status": 200,
+          "finalUrl": "https://boxerbook.com/developers",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "brainshop-ai-development-api",
+      "name": "Brainshop.ai API",
+      "category": "apis-integrations",
+      "subcategory": "Development",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://brainshop.ai/",
+          "status": 403,
+          "finalUrl": "https://www.atom.com/name/brainshop.ai",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "brave-newcoin-cryptocurrency-api",
+      "name": "Brave NewCoin API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://bravenewcoin.com/developers",
+          "status": 200,
+          "finalUrl": "https://bravenewcoin.com/contact",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "brazilian-chamber-of-deputies-open-data-government-api",
+      "name": "Brazilian Chamber of Deputies Open Data API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://dadosabertos.camara.leg.br/swagger/api.html",
+          "status": 200,
+          "finalUrl": "https://dadosabertos.camara.leg.br/swagger/api.html",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "bureau-of-labor-statistics-government-api",
+      "name": "Bureau of Labor Statistics API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://www.bls.gov/developers/",
+          "status": 200,
+          "finalUrl": "https://www.bls.gov/developers/",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "chess-com-games-comics-api",
+      "name": "Chess.com API",
+      "category": "apis-integrations",
+      "subcategory": "Games & Comics",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://www.chess.com/news/view/published-data-api",
+          "status": 200,
+          "finalUrl": "https://www.chess.com/news/view/published-data-api",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "city-berlin-government-api",
+      "name": "City, Berlin API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://daten.berlin.de/",
+          "status": 403,
+          "finalUrl": "https://daten.berlin.de/",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "city-helsinki-government-api",
+      "name": "City, Helsinki API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://hri.fi/en_gb/",
+          "status": 403,
+          "finalUrl": "https://hri.fi/en_gb/",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "city-lviv-government-api",
+      "name": "City, Lviv API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://opendata.city-adm.lviv.ua/",
+          "status": 403,
+          "finalUrl": "https://opendata.city-adm.lviv.ua/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "cleanuri-url-shorteners-api",
+      "name": "CleanURI API",
+      "category": "apis-integrations",
+      "subcategory": "URL Shorteners",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://cleanuri.com/docs",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "close-knit-open-data-api",
+      "name": "Close Knit API",
+      "category": "apis-integrations",
+      "subcategory": "Open Data",
+      "outcome": "fetch_failed",
+      "attempts": []
+    },
+    {
+      "slug": "cms-gov-health-api",
+      "name": "CMS.gov API",
+      "category": "apis-integrations",
+      "subcategory": "Health",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://data.cms.gov/provider-data/",
+          "status": 200,
+          "finalUrl": "https://data.cms.gov/provider-data/",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "codeberg-development-api",
+      "name": "Codeberg API",
+      "category": "apis-integrations",
+      "subcategory": "Development",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://codeberg.org/api/swagger",
+          "status": 200,
+          "finalUrl": "https://codeberg.org/api/swagger",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "codeforces-programming-api",
+      "name": "Codeforces API",
+      "category": "apis-integrations",
+      "subcategory": "Programming",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://codeforces.com/apiHelp",
+          "status": 403,
+          "finalUrl": "https://codeforces.com/apiHelp",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "coinbase-cryptocurrency-api",
+      "name": "Coinbase API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://developers.coinbase.com",
+          "status": 403,
+          "finalUrl": "https://developers.coinbase.com/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "coinigy-cryptocurrency-api",
+      "name": "Coinigy API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://coinigy.docs.apiary.io",
+          "status": 403,
+          "finalUrl": "https://coinigy.docs.apiary.io/",
+          "contentType": "text/plain"
+        }
+      ]
+    },
+    {
+      "slug": "coinremitter-cryptocurrency-api",
+      "name": "Coinremitter API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://coinremitter.com/docs",
+          "status": 403,
+          "finalUrl": "https://coinremitter.com/docs",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "collegescorecard-ed-gov-open-data-api",
+      "name": "CollegeScoreCard.ed.gov API",
+      "category": "apis-integrations",
+      "subcategory": "Open Data",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://collegescorecard.ed.gov/data/",
+          "status": 200,
+          "finalUrl": "https://collegescorecard.ed.gov/data/",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "collins-dictionaries-api",
+      "name": "Collins API",
+      "category": "apis-integrations",
+      "subcategory": "Dictionaries",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://api.collinsdictionary.com/api/v1/documentation/html/",
+          "status": 403,
+          "finalUrl": "https://api.collinsdictionary.com/api/v1/documentation/html/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "contentful-images-development-api",
+      "name": "Contentful Images API",
+      "category": "apis-integrations",
+      "subcategory": "Development",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.contentful.com/developers/docs/references/images-api/",
+          "status": 429,
+          "finalUrl": "https://www.contentful.com/developers/docs/references/images-api/",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "contextfetch-machine-learning-api",
+      "name": "ContextFetch API",
+      "category": "apis-integrations",
+      "subcategory": "Machine Learning",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://contextfetch.dev/docs",
+          "status": 503,
+          "finalUrl": "https://contextfetch.dev/docs",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "cooper-hewitt-art-design-api",
+      "name": "Cooper Hewitt API",
+      "category": "apis-integrations",
+      "subcategory": "Art & Design",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://collection.cooperhewitt.org/api",
+          "status": 403,
+          "finalUrl": "https://www.si.edu/collections/cooper-hewitt",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "coronavirus-health-api",
+      "name": "Coronavirus API",
+      "category": "apis-integrations",
+      "subcategory": "Health",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://pipedream.com/@pravin/http-api-for-latest-wuhan-coronavirus-data-2019-ncov-p_G6CLVM/readme",
+          "status": 503,
+          "finalUrl": "https://pipedream.com/@pravin/http-api-for-latest-wuhan-coronavirus-data-2019-ncov-p_G6CLVM/readme",
+          "contentType": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "cryptingup-cryptocurrency-api",
+      "name": "CryptingUp API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.cryptingup.com/apidoc/#introduction",
+          "status": 403,
+          "finalUrl": "https://www.hugedomains.com/domain_profile.cfm?d=cryptingup.com",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "crypto-vision-cryptocurrency-api",
+      "name": "Crypto Vision API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://cryptocurrency.cv/developers",
+          "status": 503,
+          "finalUrl": "https://cryptocurrency.cv/developers",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "cryptocompare-cryptocurrency-api",
+      "name": "CryptoCompare API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.cryptocompare.com/api#",
+          "status": 429,
+          "finalUrl": "https://www.coindesk.com/",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "danbooru-anime-anime-api",
+      "name": "Danbooru Anime API",
+      "category": "apis-integrations",
+      "subcategory": "Anime",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://danbooru.donmai.us/wiki_pages/help:api",
+          "status": 200,
+          "finalUrl": "https://danbooru.donmai.us/wiki_pages/help:api",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "defillama-cryptocurrency-api",
+      "name": "DefiLlama API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://defillama.com/docs/api",
+          "status": 403,
+          "finalUrl": "https://defillama.com/docs/api",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "diagrams-so-development-api",
+      "name": "Diagrams.so API",
+      "category": "apis-integrations",
+      "subcategory": "Development",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://diagrams.so/developers",
+          "status": 403,
+          "finalUrl": "https://diagrams.so/developers",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "digi-key-shopping-api",
+      "name": "Digi-Key API",
+      "category": "apis-integrations",
+      "subcategory": "Shopping",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.digikey.com/en/resources/api-solutions",
+          "status": 403,
+          "finalUrl": "https://www.digikey.com/en/resources/api-solutions",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "discgolf-sports-fitness-api",
+      "name": "DiscGolf API",
+      "category": "apis-integrations",
+      "subcategory": "Sports & Fitness",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://discgolfapi.com/docs/",
+          "status": 200,
+          "finalUrl": "https://discgolfapi.com/docs/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "discogs-music-api",
+      "name": "Discogs API",
+      "category": "apis-integrations",
+      "subcategory": "Music",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.discogs.com/developers/",
+          "status": 403,
+          "finalUrl": "https://www.discogs.com/developers/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "downstatus-development-api",
+      "name": "DownStatus API",
+      "category": "apis-integrations",
+      "subcategory": "Development",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://isitdownstatus.com",
+          "status": 429,
+          "finalUrl": "https://isitdownstatus.com/",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "drupal-org-open-source-projects-api",
+      "name": "Drupal.org API",
+      "category": "apis-integrations",
+      "subcategory": "Open Source Projects",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://www.drupal.org/drupalorg/docs/api",
+          "status": 200,
+          "finalUrl": "https://www.drupal.org/drupalorg/docs/apis/rest-and-other-apis",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "epo-patent-api",
+      "name": "EPO API",
+      "category": "apis-integrations",
+      "subcategory": "Patent",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://developers.epo.org/",
+          "status": 403,
+          "finalUrl": "https://developers.epo.org/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "erstat-health-api",
+      "name": "ERstat API",
+      "category": "apis-integrations",
+      "subcategory": "Health",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://erstat.ca/developers",
+          "status": 403,
+          "finalUrl": "https://erstat.ca/developers",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "etherscan-blockchain-api",
+      "name": "Etherscan API",
+      "category": "apis-integrations",
+      "subcategory": "Blockchain",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://etherscan.io/apis",
+          "status": 200,
+          "finalUrl": "https://etherscan.io/api/pricing",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "europe-pmc-science-math-api",
+      "name": "Europe PMC API",
+      "category": "apis-integrations",
+      "subcategory": "Science & Math",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://europepmc.org/RestfulWebService",
+          "status": 403,
+          "finalUrl": "https://europepmc.org/RestfulWebService",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "europeana-art-design-api",
+      "name": "Europeana API",
+      "category": "apis-integrations",
+      "subcategory": "Art & Design",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://pro.europeana.eu/resources/apis/search",
+          "status": 403,
+          "finalUrl": "https://pro.europeana.eu/resources/apis/search",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "facebook-social-api",
+      "name": "Facebook API",
+      "category": "apis-integrations",
+      "subcategory": "Social",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://developers.facebook.com/",
+          "status": 200,
+          "finalUrl": "https://developers.facebook.com/",
+          "contentType": "text/html; charset=\"utf-8\""
+        }
+      ]
+    },
+    {
+      "slug": "fastdol-government-api",
+      "name": "FastDOL API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.fastdol.com/docs",
+          "status": 402,
+          "finalUrl": "https://www.fastdol.com/docs",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "fbi-wanted-government-api",
+      "name": "FBI Wanted API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.fbi.gov/wanted/api",
+          "status": 403,
+          "finalUrl": "https://www.fbi.gov/wanted/api",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "fifa-ultimate-team-games-comics-api",
+      "name": "FIFA Ultimate Team API",
+      "category": "apis-integrations",
+      "subcategory": "Games & Comics",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.easports.com/fifa/ultimate-team/api/fut/item",
+          "status": 503,
+          "finalUrl": "https://www.easports.com/fifa/ultimate-team/api/fut/item",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "flyitalyadsb-transportation-api",
+      "name": "FlyItalyADSB API",
+      "category": "apis-integrations",
+      "subcategory": "Transportation",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://flyitalyadsb.com/en/data/api/docs/",
+          "status": 403,
+          "finalUrl": "https://flyitalyadsb.com/en/data/api/docs/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "food-info-food-drink-api",
+      "name": "Food Info API",
+      "category": "apis-integrations",
+      "subcategory": "Food & Drink",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://food-info.org/developer",
+          "status": 403,
+          "finalUrl": "https://food-info.org/developer",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "fortnite-games-comics-api",
+      "name": "Fortnite API",
+      "category": "apis-integrations",
+      "subcategory": "Games & Comics",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://fortnitetracker.com/site-api",
+          "status": 403,
+          "finalUrl": "https://fortnitetracker.com/site-api",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "framejet-development-api",
+      "name": "Framejet API",
+      "category": "apis-integrations",
+      "subcategory": "Development",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://framejet.dev/docs",
+          "status": 402,
+          "finalUrl": "https://framejet.dev/docs",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "fred-finance-api",
+      "name": "FRED API",
+      "category": "apis-integrations",
+      "subcategory": "Finance",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://fred.stlouisfed.org/docs/api/fred/",
+          "status": 200,
+          "finalUrl": "https://fred.stlouisfed.org/docs/api/fred/",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "free-url-shortener-url-shorteners-api",
+      "name": "Free Url Shortener API",
+      "category": "apis-integrations",
+      "subcategory": "URL Shorteners",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://ulvis.net/developer.html",
+          "status": 403,
+          "finalUrl": "https://ulvis.net/developer.html",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "freeforexapi-currency-exchange-api",
+      "name": "FreeForexAPI",
+      "category": "apis-integrations",
+      "subcategory": "Currency Exchange",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://freeforexapi.com/Home/Api",
+          "error": "This operation was aborted"
+        }
+      ]
+    },
+    {
+      "slug": "fullhunt-security-api",
+      "name": "FullHunt API",
+      "category": "apis-integrations",
+      "subcategory": "Security",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://api-docs.fullhunt.io/#introduction",
+          "status": 403,
+          "finalUrl": "https://docs.fullhunt.io/docs/",
+          "contentType": "application/xml"
+        }
+      ]
+    },
+    {
+      "slug": "fulusly-currency-exchange-api",
+      "name": "Fulusly API",
+      "category": "apis-integrations",
+      "subcategory": "Currency Exchange",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://fulusly.soft9.us/developers",
+          "status": 503,
+          "finalUrl": "https://fulusly.soft9.us/developers",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "funding-signals-business-api",
+      "name": "Funding Signals API",
+      "category": "apis-integrations",
+      "subcategory": "Business",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://fundingsignals.net/docs",
+          "status": 503,
+          "finalUrl": "https://fundingsignals.net/docs",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "funtranslations-games-comics-api",
+      "name": "FunTranslations API",
+      "category": "apis-integrations",
+      "subcategory": "Games & Comics",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://api.funtranslations.com/",
+          "status": 403,
+          "finalUrl": "https://api.funtranslations.com/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "gateio-cryptocurrency-api",
+      "name": "Gateio API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.gate.io/api2",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "gazette-data-uk-government-api",
+      "name": "Gazette Data, UK API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://www.thegazette.co.uk/data",
+          "status": 200,
+          "finalUrl": "https://www.thegazette.co.uk/data",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "gbif-science-math-api",
+      "name": "GBIF API",
+      "category": "apis-integrations",
+      "subcategory": "Science & Math",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.gbif.org/developer/summary",
+          "status": 403,
+          "finalUrl": "https://www.gbif.org/developer/summary",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "genius-music-api",
+      "name": "Genius API",
+      "category": "apis-integrations",
+      "subcategory": "Music",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://docs.genius.com/",
+          "status": 403,
+          "finalUrl": "https://docs.genius.com/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "geodata-gov-gr-geocoding-api",
+      "name": "Geodata.gov.gr API",
+      "category": "apis-integrations",
+      "subcategory": "Geocoding",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://geodata.gov.gr/en/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "giant-bomb-games-comics-api",
+      "name": "Giant Bomb API",
+      "category": "apis-integrations",
+      "subcategory": "Games & Comics",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.giantbomb.com/api/documentation",
+          "status": 403,
+          "finalUrl": "https://giantbomb.com/api/documentation",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "glitterly-development-api",
+      "name": "Glitterly API",
+      "category": "apis-integrations",
+      "subcategory": "Development",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://developers.glitterly.app",
+          "status": 525,
+          "finalUrl": "https://glitterly.app/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "gun-policy-government-api",
+      "name": "Gun Policy API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.gunpolicy.org/api",
+          "status": 401,
+          "finalUrl": "https://gunpolicy.org/api",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "hexplace-open-data-api",
+      "name": "hexplace API",
+      "category": "apis-integrations",
+      "subcategory": "Open Data",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://hexplace.org/developers/",
+          "status": 403,
+          "finalUrl": "https://hexplace.org/developers/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "hong-kong-geodata-store-geocoding-api",
+      "name": "Hong Kong GeoData Store API",
+      "category": "apis-integrations",
+      "subcategory": "Geocoding",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://geodata.gov.hk/gs/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "ibge-geocoding-api",
+      "name": "IBGE API",
+      "category": "apis-integrations",
+      "subcategory": "Geocoding",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://servicodados.ibge.gov.br/api/docs/",
+          "status": 403,
+          "finalUrl": "https://servicodados.ibge.gov.br/api/docs/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "iex-cloud-finance-api",
+      "name": "IEX Cloud API",
+      "category": "apis-integrations",
+      "subcategory": "Finance",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://iexcloud.io/docs/api/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "instagram-social-api",
+      "name": "Instagram API",
+      "category": "apis-integrations",
+      "subcategory": "Social",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://www.instagram.com/developer/",
+          "status": 200,
+          "finalUrl": "https://developers.facebook.com/documentation/instagram-platform",
+          "contentType": "text/markdown; charset=utf-8",
+          "error": "unsupported content-type text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "ipfind-io-development-api",
+      "name": "ipfind.io API",
+      "category": "apis-integrations",
+      "subcategory": "Development",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://ipfind.io",
+          "status": 403,
+          "finalUrl": "https://ipfind.io/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "ipinfodb-geocoding-api",
+      "name": "IPInfoDB API",
+      "category": "apis-integrations",
+      "subcategory": "Geocoding",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.ipinfodb.com/api",
+          "status": 403,
+          "finalUrl": "https://www.ipinfodb.com/api",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "ipwhois-net-blacklist-anti-malware-api",
+      "name": "IPWhois.net Blacklist API",
+      "category": "apis-integrations",
+      "subcategory": "Anti-Malware",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://ipwhois.net/blacklist/docs",
+          "status": 200,
+          "finalUrl": "https://ipwhois.net/blacklist/docs",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "iqair-environment-api",
+      "name": "IQAir API",
+      "category": "apis-integrations",
+      "subcategory": "Environment",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.iqair.com/air-pollution-data-api",
+          "status": 429,
+          "finalUrl": "https://www.iqair.com/air-pollution-data-api",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "istanbul-i-bb-open-data-government-api",
+      "name": "Istanbul (İBB) Open Data API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://data.ibb.gov.tr",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "itsthisforthat-test-data-api",
+      "name": "ItsThisForThat API",
+      "category": "apis-integrations",
+      "subcategory": "Test Data",
+      "outcome": "fetch_failed",
+      "attempts": []
+    },
+    {
+      "slug": "iucn-animals-api",
+      "name": "IUCN API",
+      "category": "apis-integrations",
+      "subcategory": "Animals",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.iucnredlist.org/en",
+          "status": 403,
+          "finalUrl": "https://www.iucnredlist.org/en",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "jooble-jobs-api",
+      "name": "Jooble API",
+      "category": "apis-integrations",
+      "subcategory": "Jobs",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://jooble.org/api/about",
+          "status": 403,
+          "finalUrl": "https://jooble.org/api/about",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "keyvalue-development-api",
+      "name": "Keyvalue API",
+      "category": "apis-integrations",
+      "subcategory": "Development",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://keyvalue.immanuel.co/",
+          "status": 200,
+          "finalUrl": "https://keyvalue.immanuel.co/",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "kiprio-uk-postcode-geocoding-api",
+      "name": "Kiprio UK Postcode API",
+      "category": "apis-integrations",
+      "subcategory": "Geocoding",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://kiprio.com/v1/postcode",
+          "status": 400,
+          "finalUrl": "https://kiprio.com/v1/postcode/",
+          "contentType": "application/json; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "kitsu-anime-api",
+      "name": "Kitsu API",
+      "category": "apis-integrations",
+      "subcategory": "Anime",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://kitsu.docs.apiary.io/",
+          "status": 403,
+          "finalUrl": "https://kitsu.docs.apiary.io/",
+          "contentType": "text/plain"
+        }
+      ]
+    },
+    {
+      "slug": "kroger-food-drink-api",
+      "name": "Kroger API",
+      "category": "apis-integrations",
+      "subcategory": "Food & Drink",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://developer.kroger.com/reference",
+          "status": 200,
+          "finalUrl": "https://developer.kroger.com/reference",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "level-jobs-api",
+      "name": "Level API",
+      "category": "apis-integrations",
+      "subcategory": "Jobs",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://jobsbylevel.com/developers",
+          "status": 200,
+          "finalUrl": "https://jobsbylevel.com/developers",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "lichess-games-comics-api",
+      "name": "Lichess API",
+      "category": "apis-integrations",
+      "subcategory": "Games & Comics",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://lichess.org/api",
+          "status": 403,
+          "finalUrl": "https://lichess.org/api",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "localgov-jp-government-api",
+      "name": "LocalGov.jp API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://localgov.jp/",
+          "status": 503,
+          "finalUrl": "https://localgov.jp/",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "lyrics-ovh-music-api",
+      "name": "Lyrics.ovh API",
+      "category": "apis-integrations",
+      "subcategory": "Music",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://lyricsovh.docs.apiary.io",
+          "status": 403,
+          "finalUrl": "https://lyricsovh.docs.apiary.io/",
+          "contentType": "text/plain"
+        }
+      ]
+    },
+    {
+      "slug": "mac-address-vendor-lookup-development-api",
+      "name": "MAC address vendor lookup API",
+      "category": "apis-integrations",
+      "subcategory": "Development",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://macaddress.io/api",
+          "error": "This operation was aborted"
+        }
+      ]
+    },
+    {
+      "slug": "madeonsol-cryptocurrency-api",
+      "name": "MadeOnSol API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://madeonsol.com/developer",
+          "status": 200,
+          "finalUrl": "https://madeonsol.com/developer",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "mailrambo-email-api",
+      "name": "MailRambo API",
+      "category": "apis-integrations",
+      "subcategory": "Email",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.mailrambo.com/developers",
+          "status": 402,
+          "finalUrl": "https://www.mailrambo.com/developers",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "mangadex-anime-api",
+      "name": "MangaDex API",
+      "category": "apis-integrations",
+      "subcategory": "Anime",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://api.mangadex.org/docs/",
+          "status": 200,
+          "finalUrl": "https://api.mangadex.org/docs/",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "mathjs-science-math-api",
+      "name": "MathJS API",
+      "category": "apis-integrations",
+      "subcategory": "Science & Math",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://api.mathjs.org/",
+          "status": 200,
+          "finalUrl": "https://api.mathjs.org/",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "meltema-weather-api",
+      "name": "Meltema API",
+      "category": "apis-integrations",
+      "subcategory": "Weather",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://meltema.com/docs",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "mercadobitcoin-cryptocurrency-api",
+      "name": "MercadoBitcoin API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.mercadobitcoin.com.br/api-doc/",
+          "status": 403,
+          "finalUrl": "https://www.mercadobitcoin.com.br/api-doc/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "messari-cryptocurrency-api",
+      "name": "Messari API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://messari.io/api",
+          "status": 429,
+          "finalUrl": "https://app.blockworks.com/api",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "mexc-cryptocurrency-api",
+      "name": "Mexc API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.mexc.com/api-docs",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "micro-saas-ai-suite-development-api",
+      "name": "Micro-SaaS AI Suite API",
+      "category": "apis-integrations",
+      "subcategory": "Development",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://microsaas-agent-api.vercel.app/openapi.json",
+          "status": 403,
+          "finalUrl": "https://microsaas-agent-api.vercel.app/openapi.json",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "mistral-codestral-2508-free",
+      "name": "Mistral Codestral (256K Code Generation API)",
+      "category": "ai-ml",
+      "subcategory": "Code & Agentic Models",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://console.mistral.ai",
+          "status": 401,
+          "finalUrl": "https://console.mistral.ai/",
+          "contentType": "application/json"
+        },
+        {
+          "url": "https://docs.mistral.ai/capabilities/code_generation/",
+          "status": 200,
+          "finalUrl": "https://docs.mistral.ai/api/endpoint/fim",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "mistral-large-3-ministral-la-plateforme",
+      "name": "Mistral Large 3, Ministral 14B & Mistral Nemo (Free API)",
+      "category": "ai-ml",
+      "subcategory": "Text & Reasoning LLMs",
+      "outcome": "promote",
+      "matchedUrl": "https://mistral.ai/pricing/",
+      "matchedSentence": "Yes, Mistral’s Free plan provides limited access to Vibe , including our latest models, chat, search, creation, and Vibe for code for agentic coding in your terminal.",
+      "matchedPattern": "Free plan",
+      "attempts": [
+        {
+          "url": "https://console.mistral.ai",
+          "status": 401,
+          "finalUrl": "https://console.mistral.ai/",
+          "contentType": "application/json"
+        },
+        {
+          "url": "https://mistral.ai/pricing",
+          "status": 200,
+          "finalUrl": "https://mistral.ai/pricing/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "mmo-games-games-comics-api",
+      "name": "MMO Games API",
+      "category": "apis-integrations",
+      "subcategory": "Games & Comics",
+      "outcome": "promote",
+      "matchedUrl": "https://www.mmobomb.com/api",
+      "matchedSentence": "It is free to use without restrictions; please credit MMOBomb.com as the source of the data.",
+      "matchedPattern": "free to use",
+      "attempts": [
+        {
+          "url": "https://www.mmobomb.com/api",
+          "status": 200,
+          "finalUrl": "https://www.mmobomb.com/api",
+          "contentType": "text/html;charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "mycelium-environment-api",
+      "name": "Mycelium API",
+      "category": "apis-integrations",
+      "subcategory": "Environment",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://api.mycelium.global/docs/v1",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "nhs-health-a-z-health-api",
+      "name": "NHS Health A-Z API",
+      "category": "apis-integrations",
+      "subcategory": "Health",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://digital.nhs.uk/developer/api-catalogue/health-a-to-z",
+          "status": 403,
+          "finalUrl": "https://digital.nhs.uk/developer/api-catalogue/health-a-to-z",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "nlp-cloud-machine-learning-api",
+      "name": "NLP Cloud API",
+      "category": "apis-integrations",
+      "subcategory": "Machine Learning",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://nlpcloud.io",
+          "status": 403,
+          "finalUrl": "https://nlpcloud.com/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "noms-food-drink-api",
+      "name": "Noms API",
+      "category": "apis-integrations",
+      "subcategory": "Food & Drink",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://noms.sh/docs",
+          "status": 503,
+          "finalUrl": "https://noms.sh/docs",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "novadax-cryptocurrency-api",
+      "name": "NovaDax API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://doc.novadax.com/en-US/#introduction",
+          "status": 403,
+          "finalUrl": "https://doc.novadax.com/en-US/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "nuvinty-shopping-api",
+      "name": "Nuvinty API",
+      "category": "apis-integrations",
+      "subcategory": "Shopping",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://nuvinty.com/api-docs",
+          "status": 200,
+          "finalUrl": "https://nuvinty.com/api-docs",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "octopart-shopping-api",
+      "name": "Octopart API",
+      "category": "apis-integrations",
+      "subcategory": "Shopping",
+      "outcome": "fetch_failed",
+      "attempts": []
+    },
+    {
+      "slug": "olx-poland-shopping-api",
+      "name": "OLX Poland API",
+      "category": "apis-integrations",
+      "subcategory": "Shopping",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://developer.olx.pl/api/doc#section/",
+          "status": 403,
+          "finalUrl": "https://developer.olx.pl/api/doc",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "open-government-argentina-government-api",
+      "name": "Open Government, Argentina API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://datos.gob.ar/",
+          "error": "This operation was aborted"
+        }
+      ]
+    },
+    {
+      "slug": "open-government-finland-government-api",
+      "name": "Open Government, Finland API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.avoindata.fi/en",
+          "status": 403,
+          "finalUrl": "https://www.avoindata.fi/en",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "open-government-germany-government-api",
+      "name": "Open Government, Germany API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://www.govdata.de/daten/-/details/govdata-metadatenkatalog",
+          "status": 200,
+          "finalUrl": "https://www.govdata.de/suche/daten/govdata-metadatenkatalog",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "open-government-india-government-api",
+      "name": "Open Government, India API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.data.gov.in/",
+          "status": 403,
+          "finalUrl": "https://www.data.gov.in/",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "open-government-italy-government-api",
+      "name": "Open Government, Italy API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://www.dati.gov.it/",
+          "status": 200,
+          "finalUrl": "https://www.dati.gov.it/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "open-government-lithuania-government-api",
+      "name": "Open Government, Lithuania API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://data.gov.lt/public/api/1",
+          "status": 500,
+          "finalUrl": "https://data.gov.lt/public/api/1",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "open-government-luxembourg-government-api",
+      "name": "Open Government, Luxembourg API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://data.public.lu",
+          "status": 200,
+          "finalUrl": "https://data.public.lu/fr/",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "open-government-saudi-arabia-government-api",
+      "name": "Open Government, Saudi Arabia API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://data.gov.sa",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "open-government-thailand-government-api",
+      "name": "Open Government, Thailand API",
+      "category": "apis-integrations",
+      "subcategory": "Government",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://data.go.th/",
+          "status": 403,
+          "finalUrl": "https://data.go.th/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "openafrica-open-data-api",
+      "name": "openAFRICA API",
+      "category": "apis-integrations",
+      "subcategory": "Open Data",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://africaopendata.org/",
+          "status": 403,
+          "finalUrl": "https://open.africa/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "opensubtitles-video-api",
+      "name": "OpenSubtitles API",
+      "category": "apis-integrations",
+      "subcategory": "Video",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.opensubtitles.com/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "openvisionapi-machine-learning-api",
+      "name": "OpenVisionAPI",
+      "category": "apis-integrations",
+      "subcategory": "Machine Learning",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://openvisionapi.com",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "padel-snipe-sports-fitness-api",
+      "name": "Padel Snipe API",
+      "category": "apis-integrations",
+      "subcategory": "Sports & Fitness",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://padelsnipe.com/fr/world/api",
+          "status": 429,
+          "finalUrl": "https://padelsnipe.com/fr/world/api",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "pantry-cloud-storage-file-sharing-api",
+      "name": "Pantry API",
+      "category": "apis-integrations",
+      "subcategory": "Cloud Storage & File Sharing",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://getpantry.cloud/",
+          "status": 503,
+          "finalUrl": "https://getpantry.cloud/",
+          "contentType": "text/html; charset=iso-8859-1"
+        }
+      ]
+    },
+    {
+      "slug": "pdffleet-documents-productivity-api",
+      "name": "PDFFleet API",
+      "category": "apis-integrations",
+      "subcategory": "Documents & Productivity",
+      "outcome": "fetch_failed",
+      "attempts": []
+    },
+    {
+      "slug": "pexels-photography-api",
+      "name": "Pexels API",
+      "category": "apis-integrations",
+      "subcategory": "Photography",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.pexels.com/api/",
+          "status": 403,
+          "finalUrl": "https://www.pexels.com/api/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "pit-financial-state-finance-api",
+      "name": "PIT Financial State API",
+      "category": "apis-integrations",
+      "subcategory": "Finance",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://agent-economy-pit-evaluation.onrender.com/docs",
+          "status": 503,
+          "finalUrl": "https://agent-economy-pit-evaluation.onrender.com/docs",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "pixabay-photography-api",
+      "name": "Pixabay API",
+      "category": "apis-integrations",
+      "subcategory": "Photography",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://pixabay.com/sk/service/about/api/",
+          "status": 403,
+          "finalUrl": "https://pixabay.com/sk/service/about/api/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "pocket-documents-productivity-api",
+      "name": "Pocket API",
+      "category": "apis-integrations",
+      "subcategory": "Documents & Productivity",
+      "outcome": "fetch_failed",
+      "attempts": []
+    },
+    {
+      "slug": "present-of-ai-jobs-api",
+      "name": "Present of AI API",
+      "category": "apis-integrations",
+      "subcategory": "Jobs",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://presentofai.com/developers",
+          "status": 403,
+          "finalUrl": "https://presentofai.com/developers",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "psychonauts-games-comics-api",
+      "name": "Psychonauts API",
+      "category": "apis-integrations",
+      "subcategory": "Games & Comics",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://psychonauts-api.netlify.app/",
+          "status": 401,
+          "finalUrl": "https://psychonauts-api.netlify.app/",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "roadgoat-cities-geocoding-api",
+      "name": "RoadGoat Cities API",
+      "category": "apis-integrations",
+      "subcategory": "Geocoding",
+      "outcome": "fetch_failed",
+      "attempts": []
+    },
+    {
+      "slug": "roboflow-universe-machine-learning-api",
+      "name": "Roboflow Universe API",
+      "category": "apis-integrations",
+      "subcategory": "Machine Learning",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://universe.roboflow.com",
+          "status": 403,
+          "finalUrl": "https://universe.roboflow.com/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "runconvert-documents-productivity-api",
+      "name": "RunConvert API",
+      "category": "apis-integrations",
+      "subcategory": "Documents & Productivity",
+      "outcome": "fetch_failed",
+      "attempts": []
+    },
+    {
+      "slug": "salvagealert-vehicle-api",
+      "name": "SalvageAlert API",
+      "category": "apis-integrations",
+      "subcategory": "Vehicle",
+      "outcome": "fetch_failed",
+      "attempts": []
+    },
+    {
+      "slug": "sec-edgar-data-finance-api",
+      "name": "SEC EDGAR Data API",
+      "category": "apis-integrations",
+      "subcategory": "Finance",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://www.sec.gov/edgar/sec-api-documentation",
+          "status": 200,
+          "finalUrl": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "securitytrails-security-api",
+      "name": "SecurityTrails API",
+      "category": "apis-integrations",
+      "subcategory": "Security",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://securitytrails.com/corp/apidocs",
+          "status": 404,
+          "finalUrl": "https://securitytrails.com/corp/apidocs",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "serialif-color-development-api",
+      "name": "Serialif Color API",
+      "category": "apis-integrations",
+      "subcategory": "Development",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://color.serialif.com/",
+          "status": 200,
+          "finalUrl": "https://color.serialif.com/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "simkl-video-api",
+      "name": "Simkl API",
+      "category": "apis-integrations",
+      "subcategory": "Video",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://simkl.docs.apiary.io",
+          "status": 403,
+          "finalUrl": "https://simkl.docs.apiary.io/",
+          "contentType": "text/plain"
+        }
+      ]
+    },
+    {
+      "slug": "solana-json-rpc-cryptocurrency-api",
+      "name": "Solana JSON RPC API",
+      "category": "apis-integrations",
+      "subcategory": "Cryptocurrency",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://docs.solana.com/developing/clients/jsonrpc-api",
+          "status": 429,
+          "finalUrl": "https://solana.com/docs/rpc",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "songkick-music-api",
+      "name": "Songkick API",
+      "category": "apis-integrations",
+      "subcategory": "Music",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://www.songkick.com/developer/",
+          "status": 200,
+          "finalUrl": "https://www.songkick.com/developer/",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "spacex-science-math-api-2",
+      "name": "SpaceX API (api.spacex.land)",
+      "category": "apis-integrations",
+      "subcategory": "Science & Math",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://api.spacex.land/graphql/",
+          "status": 403,
+          "finalUrl": "https://spacex.land/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "stackrates-open-data-api",
+      "name": "StackRates API",
+      "category": "apis-integrations",
+      "subcategory": "Open Data",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://stackrates.ai/ask/",
+          "status": 200,
+          "finalUrl": "https://stackrates.ai/finder/",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "styvio-finance-api",
+      "name": "Styvio API",
+      "category": "apis-integrations",
+      "subcategory": "Finance",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.Styvio.com",
+          "status": 403,
+          "finalUrl": "https://www.hugedomains.com/domain_profile.cfm?d=styvio.com",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "swiftkanban-business-api",
+      "name": "SwiftKanban API",
+      "category": "apis-integrations",
+      "subcategory": "Business",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.digite.com/knowledge-base/swiftkanban/article/api-for-swift-kanban-web-services/#restapi",
+          "status": 403,
+          "finalUrl": "https://www.nimblework.com/knowledge-base/swiftkanban/article/api-for-swift-kanban-web-services/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "tamtam-social-api",
+      "name": "TamTam API",
+      "category": "apis-integrations",
+      "subcategory": "Social",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://dev.tamtam.chat/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "tastedive-entertainment-api",
+      "name": "TasteDive API",
+      "category": "apis-integrations",
+      "subcategory": "Entertainment",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://tastedive.com/read/api",
+          "status": 403,
+          "finalUrl": "https://tastedive.com/read/api",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "tenders-in-hungary-business-api",
+      "name": "Tenders in Hungary API",
+      "category": "apis-integrations",
+      "subcategory": "Business",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://tenders.guru/hu/api",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "tenders-in-poland-business-api",
+      "name": "Tenders in Poland API",
+      "category": "apis-integrations",
+      "subcategory": "Business",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://tenders.guru/pl/api",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "tenders-in-romania-business-api",
+      "name": "Tenders in Romania API",
+      "category": "apis-integrations",
+      "subcategory": "Business",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://tenders.guru/ro/api",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "tenders-in-spain-business-api",
+      "name": "Tenders in Spain API",
+      "category": "apis-integrations",
+      "subcategory": "Business",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://tenders.guru/es/api",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "tenders-in-ukraine-business-api",
+      "name": "Tenders in Ukraine API",
+      "category": "apis-integrations",
+      "subcategory": "Business",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://tenders.guru/ua/api",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "the-muse-jobs-api",
+      "name": "The Muse API",
+      "category": "apis-integrations",
+      "subcategory": "Jobs",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.themuse.com/developers/api/v2",
+          "status": 403,
+          "finalUrl": "https://www.themuse.com/developers/api/v2",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "the-null-pointer-cloud-storage-file-sharing-api",
+      "name": "The Null Pointer API",
+      "category": "apis-integrations",
+      "subcategory": "Cloud Storage & File Sharing",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://0x0.st",
+          "status": 500,
+          "finalUrl": "https://0x0.st/",
+          "contentType": "text/plain"
+        }
+      ]
+    },
+    {
+      "slug": "they-said-so-quotes-personality-api",
+      "name": "They Said So Quotes API",
+      "category": "apis-integrations",
+      "subcategory": "Personality",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://theysaidso.com/api/",
+          "error": "This operation was aborted"
+        }
+      ]
+    },
+    {
+      "slug": "trakt-video-api",
+      "name": "Trakt API",
+      "category": "apis-integrations",
+      "subcategory": "Video",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://trakt.docs.apiary.io/",
+          "status": 403,
+          "finalUrl": "https://trakt.docs.apiary.io/",
+          "contentType": "text/plain"
+        }
+      ]
+    },
+    {
+      "slug": "transitland-transportation-api",
+      "name": "TransitLand API",
+      "category": "apis-integrations",
+      "subcategory": "Transportation",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.transit.land/documentation/datastore/api-endpoints.html",
+          "status": 403,
+          "finalUrl": "https://www.transit.land/documentation/datastore/api-endpoints.html",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "transport-for-budapest-hungary-transportation-api",
+      "name": "Transport for Budapest, Hungary API",
+      "category": "apis-integrations",
+      "subcategory": "Transportation",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://bkkfutar.docs.apiary.io",
+          "status": 403,
+          "finalUrl": "https://bkkfutar.docs.apiary.io/",
+          "contentType": "text/plain"
+        }
+      ]
+    },
+    {
+      "slug": "transport-for-finland-transportation-api",
+      "name": "Transport for Finland API",
+      "category": "apis-integrations",
+      "subcategory": "Transportation",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://digitransit.fi/en/developers/",
+          "status": 403,
+          "finalUrl": "https://digitransit.fi/en/developers/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "transport-for-lisbon-portugal-transportation-api",
+      "name": "Transport for Lisbon, Portugal API",
+      "category": "apis-integrations",
+      "subcategory": "Transportation",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://emel.city-platform.com/opendata/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "transport-for-ottawa-canada-transportation-api",
+      "name": "Transport for Ottawa, Canada API",
+      "category": "apis-integrations",
+      "subcategory": "Transportation",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.octranspo.com/en/plan-your-trip/travel-tools/developers",
+          "status": 403,
+          "finalUrl": "https://www.octranspo.com/en/plan-your-trip/travel-tools/developers",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "trash-nothing-social-api",
+      "name": "Trash Nothing API",
+      "category": "apis-integrations",
+      "subcategory": "Social",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://trashnothing.com/developer",
+          "status": 200,
+          "finalUrl": "https://trashnothing.com/developer",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "tripadvisor-transportation-api",
+      "name": "Tripadvisor API",
+      "category": "apis-integrations",
+      "subcategory": "Transportation",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://developer-tripadvisor.com/home/",
+          "status": 403,
+          "finalUrl": "https://developer-tripadvisor.com/home/",
+          "contentType": "application/xml"
+        }
+      ]
+    },
+    {
+      "slug": "udemy-instructor-personality-api",
+      "name": "Udemy(instructor) API",
+      "category": "apis-integrations",
+      "subcategory": "Personality",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.udemy.com/developers/instructor/",
+          "status": 403,
+          "finalUrl": "https://www.udemy.com/developers/instructor/",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "upwork-jobs-api",
+      "name": "Upwork API",
+      "category": "apis-integrations",
+      "subcategory": "Jobs",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://developers.upwork.com/",
+          "status": 403,
+          "finalUrl": "https://www.upwork.com/developer/documentation/graphql/api/docs/index.html",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "urlbae-url-shorteners-api",
+      "name": "UrlBae API",
+      "category": "apis-integrations",
+      "subcategory": "URL Shorteners",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://urlbae.com/developers",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "usgs-water-services-science-math-api",
+      "name": "USGS Water Services API",
+      "category": "apis-integrations",
+      "subcategory": "Science & Math",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://waterservices.usgs.gov/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "vagalume-music-api",
+      "name": "Vagalume API",
+      "category": "apis-integrations",
+      "subcategory": "Music",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://api.vagalume.com.br/docs/",
+          "status": 503,
+          "finalUrl": "https://api.vagalume.com.br/docs/",
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "slug": "velib-metropolis-paris-france-transportation-api",
+      "name": "Velib metropolis, Paris, France API",
+      "category": "apis-integrations",
+      "subcategory": "Transportation",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.velib-metropole.fr/donnees-open-data-gbfs-du-service-velib-metropole",
+          "status": 403,
+          "finalUrl": "https://www.velib-metropole.fr/donnees-open-data-gbfs-du-service-velib-metropole",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "vuldb-security-api",
+      "name": "VulDB API",
+      "category": "apis-integrations",
+      "subcategory": "Security",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://vuldb.com/?doc.api",
+          "status": 403,
+          "finalUrl": "https://vuldb.com/?doc.api",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "w3c-validator-development-api",
+      "name": "W3C Validator API",
+      "category": "apis-integrations",
+      "subcategory": "Development",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://validator.w3.org/docs/api.html",
+          "status": 200,
+          "finalUrl": "https://validator.w3.org/docs/api.html",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "web-of-trust-anti-malware-api",
+      "name": "Web of Trust API",
+      "category": "apis-integrations",
+      "subcategory": "Anti-Malware",
+      "outcome": "fetch_failed",
+      "attempts": []
+    },
+    {
+      "slug": "webdam-photography-api",
+      "name": "Webdam API",
+      "category": "apis-integrations",
+      "subcategory": "Photography",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.damsuccess.com/hc/en-us/articles/202134055-REST-API",
+          "status": 403,
+          "finalUrl": "https://www.damsuccess.com/hc/en-us/articles/202134055-REST-API",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "windsock-transportation-api",
+      "name": "Windsock API",
+      "category": "apis-integrations",
+      "subcategory": "Transportation",
+      "outcome": "no_statement",
+      "attempts": [
+        {
+          "url": "https://windsock.ai/app/docs",
+          "status": 200,
+          "finalUrl": "https://windsock.ai/app/docs",
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "slug": "working-student-jobs-jobs-api",
+      "name": "Working Student Jobs API",
+      "category": "apis-integrations",
+      "subcategory": "Jobs",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.workingstudentjobs.de/developers",
+          "status": 403,
+          "finalUrl": "https://www.workingstudentjobs.de/developers",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "yahoo-finance-finance-api",
+      "name": "Yahoo Finance API",
+      "category": "apis-integrations",
+      "subcategory": "Finance",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.yahoofinanceapi.com/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "zero-retention-pdf-documents-productivity-api",
+      "name": "Zero Retention PDF API",
+      "category": "apis-integrations",
+      "subcategory": "Documents & Productivity",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://xeropdf.com",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "slug": "ziprecruiter-jobs-api",
+      "name": "ZipRecruiter API",
+      "category": "apis-integrations",
+      "subcategory": "Jobs",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.ziprecruiter.com/publishers",
+          "status": 403,
+          "finalUrl": "https://www.ziprecruiter.com/publishers",
+          "contentType": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "slug": "zoho-books-finance-api",
+      "name": "Zoho Books API",
+      "category": "apis-integrations",
+      "subcategory": "Finance",
+      "outcome": "fetch_failed",
+      "attempts": [
+        {
+          "url": "https://www.zoho.com/books/api/v3/",
+          "status": 403,
+          "finalUrl": "https://www.zoho.com/books/api/v3/",
+          "contentType": "text/html"
+        }
+      ]
+    }
+  ]
+}

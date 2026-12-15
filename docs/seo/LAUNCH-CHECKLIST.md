@@ -75,7 +75,7 @@ Apply these exact settings in GitHub Repository → **About (gear icon)**, **Set
 5. **Publish Release `v1.0.0` at Launch (16 Dec, 2:30 PM IST):**
    - Tag: `v1.0.0`
    - Title: `FreeStack v1.0.0 — 8,459 Verified Free Dev Tools, 108 Free AI APIs, 5,000 MCP Servers & 2,424 Public APIs`
-   - Body: Highlight 97.7% live HTTP-200 verification (`8,263/8,459`), zero trial-only bait, `8,431` no-card tools, zero cookies/trackers, and link to `https://thefreestack.com` + `/llms.txt` + `/.well-known/ai-catalog.json`.
+   - Body: Highlight 97.7% live HTTP-200 verification (`8,265/8,459`), zero trial-only bait, `8,431` no-card tools, zero cookies/trackers, and link to `https://thefreestack.com` + `/llms.txt` + `/.well-known/ai-catalog.json`.
 6. **Enable GitHub Discussions** (optional): Add categories `Tool Suggestions` and `Show Your $0 Stack` to encourage community submissions and organic GitHub search signals.
 7. **Enable `Package` / `Citation`**: Already have `LICENSE`, `NOTICE`, `TRADEMARKS.md`, `CONTRIBUTING.md`, `SECURITY.md` — verify all Community Health files show green in Repository → **Insights → Community Standards**.
 

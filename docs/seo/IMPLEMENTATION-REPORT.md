@@ -13,7 +13,7 @@
 | `public/favicon.ico`, `favicon-32x32.png`, `favicon-48x48.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Replaced renamed-PNG `.ico` with true multi-resolution ICO (`16/32/48`) and generated full PNG icon suite (`32`, `48`, `180`, `192`, `512`). |
 | `public/manifest.webmanifest` | Created Web App Manifest referencing `/icon-192.png` and `/icon-512.png`. |
 | `index.html` | Fixed icon `<link>` tags (`favicon.ico`, `favicon.svg`, `32x32`, `48x48`, `180x180` PNG `apple-touch-icon`, `manifest.webmanifest`). |
-| `data/site-facts.json` | Added canonical machine-readable single source of truth for brand identity, launch date, verified counts (`8,459` / `8,263` / `8,431`), endpoints, and privacy guarantees. |
+| `data/site-facts.json` | Added canonical machine-readable single source of truth for brand identity, launch date, verified counts (`8,459` / `8,265` / `8,431`), endpoints, and privacy guarantees. |
 | `src/lib/verification/editorialPolicy.ts` | Updated `EDITORIAL_POLICY.lastReviewed` from `2026-11-25` to `2026-12-14`. |
 | `src/lib/server/createApp.ts` | Added explicit `Googlebot`, `Bingbot`, `Applebot`, `Claude-SearchBot`, and `Claude-User` allow blocks to `robots.txt` (keeping `Content-Signal` and zero `Disallow:` lines); enriched `/llms.txt` and `/.well-known/ai-catalog.json` with canonical brand & verification facts. |
 | `src/lib/server/htmlMeta.ts` | Upgraded `Organization` JSON-LD (`@id`, square `icon-512.png` `ImageObject` logo, `founder`, `email`, `description`), linked `WebSite.publisher` → `@id`, upgraded `/about` to `AboutPage`, and added `CollectionPage` + `BreadcrumbList` JSON-LD to `/learning` and `/students`. |
@@ -52,7 +52,7 @@ Spec: `FREESTACK-SEARCH-VISIBILITY-SPEC.md` (merged 15 Dec 2026). Decisions:
 | P0-3 category FAQ visible | `src/pages/CategoryDetailPage.tsx`, `offerCatalogIndex.ts` (`noCardCount` facet) | FAQs rendered 1:1 from `buildCategoryFaqItems` (hub page only); visible counts line replaces sr-only H1 suffix; sr-only results H2 before grid |
 | P0-4 needs_review policy (option b) | `createApp.ts` (sitemap allowlist), `htmlMeta.ts` (noindex, no FAQ schema) | Test: needs_review slug absent from sitemap; offer meta `noindex, follow`, no `FAQPage` |
 | P0-5 offer schema | `htmlMeta.ts` | `SoftwareApplication`/`Offer` node + category map removed → `WebPage` + provider `Organization` (`links.official/pricing/documentation`); test asserts absence/presence; `/explore` `numberOfItems` = category count; descriptions enriched from top limit + card fact, no stock CTA suffix |
-| P0-6 ownership + verified labelling | `htmlMeta.ts` (`/explore` noindex), `createApp.ts` (sitemap exclusion), `DECISIONS.md` D2/D5, `build-bootstrap.ts` counts | Recount 2026-12-15: 8,459 / 8,263 verified / 196 needs_review / 8,431 no-card — matches `site-facts.json` exactly; llms/ai-catalog emit per-category verified counts + dated `verification` block; llms-full emits all subcategories |
+| P0-6 ownership + verified labelling | `htmlMeta.ts` (`/explore` noindex), `createApp.ts` (sitemap exclusion), `DECISIONS.md` D2/D5, `build-bootstrap.ts` counts | Recount 2026-12-15: 8,459 / 8,265 verified / 194 needs_review / 8,431 no-card — matches `site-facts.json` exactly; llms/ai-catalog emit per-category verified counts + dated `verification` block; llms-full emits all subcategories |
 | P0-7 proof strip + chips | `HomePage.tsx`, `scripts/build-bootstrap.ts`, `resources.ts`, `ResourceCard.tsx` | Strip counts generated from bootstrap (`VERIFIED_OFFERS_COUNT` etc.), CTA “Browse free tools” `min-h-[44px]`; card chips (No card / No API key / CORS / Official) from the same predicates as collections |
 | P0-8 lastmod honesty + AI policy | `createApp.ts`, `DECISIONS.md` D3/D6 | Sitemap test: `/about` + category hubs carry traceable dates, `/` omits fabricated lastmod, collections = max over `matchesOffer`, paginated omit |
 | P0-10 contrast + touch | `SearchBar.tsx`, `HomePage.tsx` dots, `ReportIssueModal.tsx`, `SiteHeader.tsx` | Placeholder `ink/55→/65`, border `/12→/45` (+`/55` focus), dots `/25→/60`, modal placeholder `/45→/70`; above-fold controls ≥44px mobile (search submit/clear, header Saved/GitHub/menu/logo, carousel dots). WCAG minimums: ≥4.5:1 normal / ≥3:1 large/UI |
@@ -90,11 +90,11 @@ H1 is name-only with the counts as a visible line beneath it.
 | §6.2 `/data` Dataset page | `DataPage.tsx`, `App.tsx`, `htmlMeta.ts`, `createApp.ts` (sitemap + `/data` guard exemption), `build-pages.ts`, `ssrSnapshot.ts`, `routePrefetch.ts` | Dataset JSON-LD with AGPL + 3 distributions; snapshot test; sitemap contains `/data`; generated HTML spot-check |
 | §6.2 `/contact` page | `ContactPage.tsx`, same wiring | ContactPage JSON-LD with support/legal/security contactPoints; snapshot test |
 | §6.3 canonical descriptions | `site-facts.json`, `brandDescription.ts`, `faqs.ts`, `htmlMeta.ts`, `createApp.ts`, `package.json` | Test: llms/ai-catalog/Organization/Home-FAQ + `package.json` description all equal `siteFacts.brand.shortDescription` verbatim |
-| §6.3/§6.4 `brand-facts.json` | `createApp.ts` (generator + route + guard allowlist), `build-pages.ts` (emitter, `_headers`, requiredOutputs) | Fetch test: descriptions match site-facts, generated counts; generated file spot-check (8,459/8,263/196/8,431/11/13) |
+| §6.3/§6.4 `brand-facts.json` | `createApp.ts` (generator + route + guard allowlist), `build-pages.ts` (emitter, `_headers`, requiredOutputs) | Fetch test: descriptions match site-facts, generated counts; generated file spot-check (8,459/8,265/194/8,431/11/13) |
 | §6.4 ARD fix | `createApp.ts`, `htmlMeta.ts` | `ai-catalog.json` is now ARD 1.0 (`specVersion`, `urn:air:<host>:catalog`, entry `data` payload, no top-level `collections`); `ard.json` aliases it; `<link rel="ai-catalog">`; ARD-shape + catalog tests pass |
 | §6.4 llms-full parity + CORS | `createApp.ts`, `build-pages.ts` | Long description + verification block prepended; subcategories Markdown-linked, all emitted; ACAO `*` on llms/llms-full/ai-catalog/security.txt (Express + Pages `_headers`) |
 | §6.6 `_redirects` + strict SITE_URL | `build-pages.ts` | Generated `_redirects` (`/index.html / 301`, 11× category page/1→hub) in requiredOutputs; `validateSiteUrl(..., strict)` when `SITE_URL` set; generated-file spot-check |
-| §6.6 IndexNow | `public/<key>.txt`, `scripts/submit-indexnow.ts`, `package.json` | Dry-run: 8,466 canonical locs from sitemap (8,663 − 196 needs_review − `/explore`), key discovery self-validates. Live submit runs post-unlock (human/CI) |
+| §6.6 IndexNow | `public/<key>.txt`, `scripts/submit-indexnow.ts`, `package.json` | Dry-run: 8,466 canonical locs from sitemap (8,663 − 194 needs_review − `/explore`), key discovery self-validates. Live submit runs post-unlock (human/CI) |
 | §6.2 footer H2 + links | `SiteFooter.tsx` | 4 column `<h2>`→`<p>`; Open Dataset/Contact/GitHub links; render test asserts no `<h2>` in footer |
 | §6.2 About editor/methodology | `AboutPage.tsx` | Editor name/role/GitHub + review cadence visible; cadence/corrections paragraph added |
 | §6.2 category intros + last-updated | `collections.ts` (`buildCategoryIntro`), `offerCatalogIndex.ts` (`lastVerifiedAt`), `CategoryDetailPage.tsx`, `ssrSnapshot.ts`, `htmlMeta.ts` | Test: every category intro 120–180 words; schema `dateModified` = max `last_verified_at`; snapshot carries same intro text |
@@ -106,7 +106,7 @@ H1 is name-only with the counts as a visible line beneath it.
 | §6.7 title parity | `src/lib/seo/titles.ts`, `htmlMeta.ts`, `App.tsx` | `buildOfferTitle`/`buildCategoryTitle` extracted to one shared module; parity test vs SSR titles. `metadata.json` (AI-Studio leftover, unreferenced) deleted |
 
 **Final gate 2026-12-15:** `npm run lint` clean · **`npm test` 132/132** ·
-`validate:data` pass (8,459 files; 8,263 verified / 196 needs_review) ·
+`validate:data` pass (8,459 files; 8,265 verified / 194 needs_review) ·
 `build:pages` 8,670 pages · `perf:pages` + `perf:check` pass (entry JS
 115.25/150 KB gz, route HTML max 21.4/25 KB gz, 0 over).
 

@@ -43,7 +43,7 @@ FreeStack should **NOT** compete as a generic "browser PDF converter" (`free.too
 2. **Zero Free-Trial Bait & Explicit Credit-Card Transparency**:
    - Unlike `freestack.tools` (which explicitly includes free trials) and commercial directories (`aitoptools.com`), FreeStack has **`0` trial-only listings** and explicitly marks **`8,431` (`99.7%`)** no-credit-card tools with verbatim official pricing quotes.
 3. **Radical Technical & Trust Advantage (GEO / AIO / E-E-A-T)**:
-   - Open-source **AGPL-3.0** dataset on GitHub (`github.com/aniketkolse/FreeStack`) with public HTTP-200 verification telemetry (`/api/quality-report`: `8,263 / 8,459` = `97.7%` verified).
+   - Open-source **AGPL-3.0** dataset on GitHub (`github.com/aniketkolse/FreeStack`) with public HTTP-200 verification telemetry (`/api/quality-report`: `8,265 / 8,459` = `97.7%` verified).
    - Full machine-readable AI discovery stack: `/llms.txt`, `/llms-full.txt`, `/.well-known/ai-catalog.json`, `/.well-known/ard.json`, plus visible FAQs matching `FAQPage` JSON-LD 1:1.
    - **0 cookies, 0 third-party trackers, 0 paid placements**, `~109 KB` gzip JS, `8,669` edge-cached static HTML pages.
 

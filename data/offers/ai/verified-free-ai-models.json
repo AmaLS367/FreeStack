@@ -4256,7 +4256,7 @@
     "verification": {
       "status": "needs_review",
       "last_verified_at": "2026-11-14",
-      "notes": "Confirmed HTTP 200 in .verify/report-llm7-test.json (codestral-latest) and Mistral La Plateforme."
+      "notes": "Confirmed HTTP 200 in .verify/report-llm7-test.json (codestral-latest) and Mistral La Plateforme. Audit 2026-12-15: provider official page(s) fetched; no explicit free-access statement found — remains needs_review."
     },
     "metadata": {
       "created_at": "2026-11-14",
@@ -7110,6 +7110,13 @@
           "url": "https://github.com/mnfst/awesome-free-llm-apis",
           "source_type": "official_repo",
           "checked_at": "2026-11-14"
+        },
+        {
+          "id": "src-live-mistral-large-3-ministral-la-plateforme",
+          "url": "https://mistral.ai/pricing/",
+          "source_type": "official_pricing",
+          "checked_at": "2026-12-15",
+          "title": "Mistral Large 3, Ministral 14B & Mistral Nemo (Free API) — Live-verified official page"
         }
       ],
       "claims": [
@@ -7119,17 +7126,24 @@
           "quote": "Mistral La Plateforme free Experiment plan provides 1 billion tokens/month with phone verification and no credit card.",
           "confidence": "low",
           "notes": "Verified in mnfst/awesome-free-llm-apis, nejib1/Free-LLM, and .verify/report-llm7-test.json."
+        },
+        {
+          "source_id": "src-live-mistral-large-3-ministral-la-plateforme",
+          "field_path": "access.free_limits",
+          "quote": "Yes, Mistral’s Free plan provides limited access to Vibe, including our latest models, chat, search, creation, and Vibe for code for agentic coding in your terminal.",
+          "confidence": "high",
+          "notes": "Provider official page explicitly states free access (verbatim quote). Fetched 2026-12-15 during the needs_review promotion audit (docs/seo/needs-review-audit.json); curated-list provenance retained as secondary evidence."
         }
       ]
     },
     "verification": {
-      "status": "needs_review",
-      "last_verified_at": "2026-11-14",
-      "notes": "Verified in mnfst/awesome-free-llm-apis, nejib1/Free-LLM, and .verify/report-llm7-test.json."
+      "status": "verified",
+      "last_verified_at": "2026-12-15",
+      "notes": "Verified 2026-12-15 against the provider's official page (explicit free-access statement quoted in evidence)."
     },
     "metadata": {
       "created_at": "2026-11-14",
-      "updated_at": "2026-11-14",
+      "updated_at": "2026-12-15",
       "featured": true,
       "contributor": "freestack-ai-verifier"
     }

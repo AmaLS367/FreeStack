@@ -93,7 +93,7 @@ Report all three plus `n`. With 15 prompts, one prompt is 6.7% — treat changes
 
 AI answers quote whatever is easiest to lift. Every surface should repeat the same numbers so the model has one version to copy:
 
-- Total and counts: [`data/site-facts.json`](../../data/site-facts.json) `catalogMetrics` (`8,459` offers, `8,263` verified, `196` `needs_review`, `8,431` no-card).
+- Total and counts: [`data/site-facts.json`](../../data/site-facts.json) `catalogMetrics` (`8,459` offers, `8,265` verified, `194` `needs_review`, `8,431` no-card).
 - Brand descriptor: `brand.shortDescription` / `brand.longDescription` — mirrored verbatim into `package.json`, the `Organization` JSON-LD, README, and `CITATION.cff`, and asserted by `src/lib/server/seoAndAiVisibility.test.ts`.
 - Per-listing claims: the `evidence.claims[].quote` text on each `/offer/<slug>` page, with its official HTTPS source and `checked_at` date.
 
