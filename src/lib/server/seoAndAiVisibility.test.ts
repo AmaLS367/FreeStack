@@ -8,7 +8,7 @@ import { renderToString } from 'react-dom/server';
 import App from '../../App.tsx';
 import { escapeHtmlText } from './securityUtils.ts';
 import { createApp } from './createApp';
-import { resolveRouteMeta, injectHtmlMeta } from './htmlMeta';
+import { STATIC_ROUTES, resolveRouteMeta, injectHtmlMeta } from './htmlMeta';
 import { buildRouteSsrSnapshot } from './ssrSnapshot';
 import {
   loadCategoriesFromDisk,
@@ -17,6 +17,13 @@ import {
 } from '../data/nodeLoader';
 import { HOME_FAQ_ITEMS, SEO_COLLECTIONS, buildCategoryIntro } from '../seo/collections';
 import { buildCategoryTitle, buildOfferTitle } from '../seo/faqs';
+import {
+  CATALOG_NEEDS_REVIEW_OFFERS,
+  CATALOG_NO_CARD_OFFERS,
+  CATALOG_TOTAL_OFFERS,
+  CATALOG_VERIFIED_OFFERS,
+  formatCatalogCount,
+} from '../seo/catalogStats';
 import { onRequest as pages404Middleware } from '../../../functions/_middleware.js';
 
 const ROOT_DIR = process.cwd();
@@ -851,9 +858,19 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const entries = xml.split('<url>').slice(1);
       const entryFor = (route: string) =>
         entries.find((e) => e.includes(`<loc>https://freestack.ai.studio${route}</loc>`));
-      for (const route of ['/', '/categories', '/category/ai-ml', '/about']) {
+      for (const route of ['/categories', '/category/ai-ml', '/about']) {
         const entry = entryFor(route);
         assert.ok(entry, `Sitemap should contain ${route}`);
+      }
+      // Full route-policy parity: every indexable static route is listed and
+      // every noindex static route stays out of the sitemap.
+      for (const [route, spec] of Object.entries(STATIC_ROUTES)) {
+        const entry = entryFor(route);
+        if (spec.noindex) {
+          assert.ok(!entry, `Sitemap must not contain noindex route ${route}`);
+        } else {
+          assert.ok(entry, `Sitemap must contain indexable route ${route}`);
+        }
       }
       // /about carries its traceable review date; static routes without their own
       // edit date omit lastmod instead of inheriting a catalog-wide date. (This
@@ -1552,6 +1569,147 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         ),
         'Category page should emit og:image:secure_url'
       );
+    });
+  });
+
+  describe('Catalog copy and discovery parity', () => {
+    it('keeps every quoted catalog count in sync with the data and site-facts.json', () => {
+      const siteFacts = JSON.parse(
+        fs.readFileSync(path.join(ROOT_DIR, 'data', 'site-facts.json'), 'utf-8')
+      ) as {
+        brand: { oneLineSummary: string };
+        catalogMetrics: {
+          totalOffers: number;
+          verifiedOffers: number;
+          needsReviewOffers: number;
+          noCreditCardOffers: number;
+        };
+      };
+      const verified = ALL_OFFERS.filter((o) => o.verification.status === 'verified').length;
+      const needsReview = ALL_OFFERS.filter(
+        (o) => o.verification.status === 'needs_review'
+      ).length;
+      const noCard = ALL_OFFERS.filter(
+        (o) => o.access.requirements.card_required === 'not_required'
+      ).length;
+
+      assert.equal(CATALOG_TOTAL_OFFERS, ALL_OFFERS.length, 'total constant vs catalog');
+      assert.equal(CATALOG_VERIFIED_OFFERS, verified, 'verified constant vs catalog');
+      assert.equal(
+        CATALOG_NEEDS_REVIEW_OFFERS,
+        needsReview,
+        'needs_review constant vs catalog'
+      );
+      assert.equal(CATALOG_NO_CARD_OFFERS, noCard, 'no-card constant vs catalog');
+
+      assert.equal(siteFacts.catalogMetrics.totalOffers, ALL_OFFERS.length);
+      assert.equal(siteFacts.catalogMetrics.verifiedOffers, verified);
+      assert.equal(siteFacts.catalogMetrics.needsReviewOffers, needsReview);
+      assert.equal(siteFacts.catalogMetrics.noCreditCardOffers, noCard);
+      assert.ok(
+        siteFacts.brand.oneLineSummary.includes(formatCatalogCount(ALL_OFFERS.length)),
+        'site-facts oneLineSummary must quote the current offer total'
+      );
+
+      // The static shell is the pre-hydration document for any un-pre-rendered
+      // route, so it must not advertise a rounded, stale total either.
+      const shell = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf-8');
+      assert.ok(
+        shell.includes(formatCatalogCount(ALL_OFFERS.length)),
+        'index.html shell should quote the current offer total'
+      );
+      assert.ok(!shell.includes('8,400+'), 'index.html shell still has the stale 8,400+ total');
+    });
+
+    it('quotes the current catalog total in home, explore and about metadata', () => {
+      const expected = formatCatalogCount(CATALOG_TOTAL_OFFERS);
+      const origin = 'https://thefreestack.com';
+      const home = resolveRouteMeta('/', false, origin, offerBySlug, categoryBySlug, ALL_OFFERS);
+      const explore = resolveRouteMeta(
+        '/explore',
+        false,
+        origin,
+        offerBySlug,
+        categoryBySlug,
+        ALL_OFFERS
+      );
+      const about = resolveRouteMeta(
+        '/about',
+        false,
+        origin,
+        offerBySlug,
+        categoryBySlug,
+        ALL_OFFERS
+      );
+
+      assert.ok(home.title.includes(expected), `Home title should quote ${expected}`);
+      assert.ok(home.description.includes(expected), `Home description should quote ${expected}`);
+      assert.ok(explore.title.includes(expected), `Explore title should quote ${expected}`);
+      assert.ok(
+        explore.description.includes(expected),
+        `Explore description should quote ${expected}`
+      );
+      assert.ok(about.description.includes(expected), `About description should quote ${expected}`);
+
+      for (const [name, meta] of Object.entries({ home, explore, about })) {
+        const stale = (meta.title + ' ' + meta.description).match(/8,4\d{2}\+?/g) ?? [];
+        assert.deepEqual(
+          stale.filter((value) => value !== expected),
+          [],
+          `${name} metadata still quotes a stale total: ${stale.join(', ')}`
+        );
+      }
+    });
+
+    it('emits a unique title and description for every indexable static, category and collection route', () => {
+      const routes = [
+        ...Object.entries(STATIC_ROUTES)
+          .filter(([, spec]) => !spec.noindex)
+          .map(([route]) => route),
+        ...CATEGORIES.map((category) => `/category/${category.slug}`),
+        ...SEO_COLLECTIONS.map((collection) => `/collections/${collection.slug}`),
+      ];
+      const titles = new Map<string, string>();
+      const descriptions = new Map<string, string>();
+
+      for (const route of routes) {
+        const meta = resolveRouteMeta(
+          route,
+          false,
+          'https://thefreestack.com',
+          offerBySlug,
+          categoryBySlug,
+          ALL_OFFERS
+        );
+        assert.equal(meta.status, 200, `${route} should resolve`);
+        const titleKey = meta.title.toLowerCase();
+        const descriptionKey = meta.description.toLowerCase();
+        assert.ok(
+          !titles.has(titleKey),
+          `Duplicate title "${meta.title}" on ${route} and ${titles.get(titleKey)}`
+        );
+        assert.ok(
+          !descriptions.has(descriptionKey),
+          `Duplicate description on ${route} and ${descriptions.get(descriptionKey)}`
+        );
+        titles.set(titleKey, route);
+        descriptions.set(descriptionKey, route);
+      }
+    });
+
+    it('does not emit FAQPage markup on legal pages without visible FAQs', () => {
+      for (const route of ['/about', '/privacy', '/terms']) {
+        const meta = resolveRouteMeta(
+          route,
+          false,
+          'https://thefreestack.com',
+          offerBySlug,
+          categoryBySlug,
+          ALL_OFFERS
+        );
+        const json = JSON.stringify(meta.jsonLd);
+        assert.ok(!json.includes('FAQPage'), `${route} must not claim FAQ rich results`);
+      }
     });
   });
 });
