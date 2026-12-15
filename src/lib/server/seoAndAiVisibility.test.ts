@@ -1497,5 +1497,61 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const aboutHtml = await (await fetch(`${baseUrl}/about`, { headers })).text();
       assert.ok(aboutHtml.includes('"@type":"AboutPage"'), '/about should emit AboutPage JSON-LD');
     });
+
+    it('serves <=100KB category-tailored OG preview cards with secure_url and image/png meta for category and offer pages', async () => {
+      const publicDir = path.join(ROOT_DIR, 'public');
+      for (const cat of CATEGORIES) {
+        const catOgPath = path.join(publicDir, 'og', 'category', `${cat.slug}.png`);
+        assert.ok(fs.existsSync(catOgPath), `Missing category OG preview card: ${cat.slug}.png`);
+        const stats = fs.statSync(catOgPath);
+        assert.ok(
+          stats.size > 0 && stats.size <= 100 * 1024,
+          `Category OG image ${cat.slug}.png must be <= 100 KB, got ${stats.size} bytes`
+        );
+      }
+
+      const headers = { 'X-Forwarded-Host': 'thefreestack.com' };
+      const offerHtml = await (
+        await fetch(`${baseUrl}/offer/google-ai-studio-gemini-free`, { headers })
+      ).text();
+      assert.ok(
+        offerHtml.includes(
+          '<meta property="og:image" content="https://thefreestack.com/og/category/ai-ml.png" />'
+        ),
+        'Offer page should emit category-specific og:image URL'
+      );
+      assert.ok(
+        offerHtml.includes(
+          '<meta property="og:image:secure_url" content="https://thefreestack.com/og/category/ai-ml.png" />'
+        ),
+        'Offer page should emit og:image:secure_url for WhatsApp preview reliability'
+      );
+      assert.ok(
+        offerHtml.includes('<meta property="og:image:type" content="image/png" />'),
+        'Offer page should declare og:image:type="image/png"'
+      );
+      assert.ok(
+        offerHtml.includes(
+          '<meta name="twitter:image" content="https://thefreestack.com/og/category/ai-ml.png" />'
+        ),
+        'Offer page should mirror category-specific twitter:image'
+      );
+
+      const categoryHtml = await (
+        await fetch(`${baseUrl}/category/mcp`, { headers })
+      ).text();
+      assert.ok(
+        categoryHtml.includes(
+          '<meta property="og:image" content="https://thefreestack.com/og/category/mcp.png" />'
+        ),
+        'Category page should emit its own category og:image URL'
+      );
+      assert.ok(
+        categoryHtml.includes(
+          '<meta property="og:image:secure_url" content="https://thefreestack.com/og/category/mcp.png" />'
+        ),
+        'Category page should emit og:image:secure_url'
+      );
+    });
   });
 });

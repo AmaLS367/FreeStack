@@ -72,6 +72,31 @@ export interface RouteMetaResult {
   prevUrl?: string;
   /** `<link rel="next">` target for paginated collection pages. */
   nextUrl?: string;
+  /** Site-relative OpenGraph preview image path (defaults to `/og-image.png`). */
+  ogImagePath?: string;
+  /** Accessible alt text for the OpenGraph/Twitter preview card image. */
+  ogImageAlt?: string;
+}
+
+const CATEGORY_OG_IMAGE_SLUGS = new Set<string>([
+  'ai-ml',
+  'mcp',
+  'apis-integrations',
+  'design-creative',
+  'cloud-hosting',
+  'databases-backend',
+  'developer-tools',
+  'learning',
+  'student-benefits',
+  'security-networking',
+  'productivity-collaboration',
+]);
+
+function resolveCategoryOgImagePath(categorySlug: string | undefined): string {
+  if (categorySlug && CATEGORY_OG_IMAGE_SLUGS.has(categorySlug)) {
+    return `/og/category/${categorySlug}.png`;
+  }
+  return '/og-image.png';
 }
 
 const STATIC_ROUTES: Record<string, { title: string; description: string; noindex?: boolean }> = {
@@ -170,6 +195,17 @@ export function resolveRouteMeta(
       description: spec.description,
       canonicalUrl: `${cleanSiteUrl}${normalizedPath}`,
       robots: shouldNoIndex ? 'noindex, follow' : 'index, follow',
+      ...(normalizedPath === '/learning'
+        ? {
+            ogImagePath: '/og/category/learning.png',
+            ogImageAlt: 'Free Coding Courses, Books & Study Materials — FreeStack',
+          }
+        : normalizedPath === '/students'
+          ? {
+              ogImagePath: '/og/category/student-benefits.png',
+              ogImageAlt: 'Free Student Developer Packs & Cloud Credits — FreeStack',
+            }
+          : {}),
       jsonLd:
         normalizedPath === '/'
           ? {
@@ -602,6 +638,8 @@ export function resolveRouteMeta(
           description,
           canonicalUrl,
           robots: hasQueryParams ? 'noindex, follow' : 'index, follow',
+          ogImagePath: resolveCategoryOgImagePath(cat.slug),
+          ogImageAlt: `${cat.name} — Verified Free Developer Tools on FreeStack`,
           ...(page > 1 ? { prevUrl: `${cleanSiteUrl}${categoryPagePath(cat.slug, page - 1)}` } : {}),
           ...(page < totalPages
             ? { nextUrl: `${cleanSiteUrl}${categoryPagePath(cat.slug, page + 1)}` }
@@ -656,6 +694,8 @@ export function resolveRouteMeta(
           title,
           description,
           canonicalUrl,
+          ogImagePath: resolveCategoryOgImagePath(offer.classification.category),
+          ogImageAlt: `${offer.identity.name} by ${offer.identity.provider} — FreeStack`,
           // needs_review/unverified offers stay out of the index until their
           // limits are human-verified (sitemap mirrors this allowlist).
           robots: hasQueryParams || !isVerified ? 'noindex, follow' : 'index, follow',
@@ -739,7 +779,10 @@ export function injectHtmlMeta(
   const canonicalOrigin = meta.canonicalUrl
     ? new URL(meta.canonicalUrl).origin
     : 'https://thefreestack.com';
-  const safeOgImageAttr = escapeHtmlAttr(`${canonicalOrigin}/og-image.png`);
+  const resolvedOgPath =
+    meta.ogImagePath && meta.ogImagePath.startsWith('/') ? meta.ogImagePath : '/og-image.png';
+  const safeOgImageAttr = escapeHtmlAttr(`${canonicalOrigin}${resolvedOgPath}`);
+  const safeOgAltAttr = escapeHtmlAttr(meta.ogImageAlt ?? meta.title);
 
   let html = rawHtml
     .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${safeTitle}</title>`)
@@ -760,8 +803,16 @@ export function injectHtmlMeta(
       () => `<meta property="og:image" content="${safeOgImageAttr}" />`
     )
     .replace(
+      /<meta\s+property="og:image:secure_url"\s+content="[^"]*"\s*\/?>/i,
+      () => `<meta property="og:image:secure_url" content="${safeOgImageAttr}" />`
+    )
+    .replace(
+      /<meta\s+property="og:image:type"\s+content="[^"]*"\s*\/?>/i,
+      () => `<meta property="og:image:type" content="image/png" />`
+    )
+    .replace(
       /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/i,
-      () => `<meta property="og:image:alt" content="${safeTitleAttr}" />`
+      () => `<meta property="og:image:alt" content="${safeOgAltAttr}" />`
     )
     .replace(
       /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
@@ -777,7 +828,7 @@ export function injectHtmlMeta(
     )
     .replace(
       /<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/?>/i,
-      () => `<meta name="twitter:image:alt" content="${safeTitleAttr}" />`
+      () => `<meta name="twitter:image:alt" content="${safeOgAltAttr}" />`
     );
 
   const extraTags = [`<meta name="robots" content="${safeRobotsAttr}" />`];
@@ -806,9 +857,18 @@ export function injectHtmlMeta(
   }
   if (!/property="og:image"/i.test(html)) {
     extraTags.push(`<meta property="og:image" content="${safeOgImageAttr}" />`);
+    extraTags.push(`<meta property="og:image:secure_url" content="${safeOgImageAttr}" />`);
+    extraTags.push(`<meta property="og:image:type" content="image/png" />`);
     extraTags.push(`<meta property="og:image:width" content="1200" />`);
     extraTags.push(`<meta property="og:image:height" content="630" />`);
-    extraTags.push(`<meta property="og:image:alt" content="${safeTitleAttr}" />`);
+    extraTags.push(`<meta property="og:image:alt" content="${safeOgAltAttr}" />`);
+  } else {
+    if (!/property="og:image:secure_url"/i.test(html)) {
+      extraTags.push(`<meta property="og:image:secure_url" content="${safeOgImageAttr}" />`);
+    }
+    if (!/property="og:image:type"/i.test(html)) {
+      extraTags.push(`<meta property="og:image:type" content="image/png" />`);
+    }
   }
   if (!/name="twitter:card"/i.test(html)) {
     extraTags.push(`<meta name="twitter:card" content="summary_large_image" />`);
@@ -821,7 +881,7 @@ export function injectHtmlMeta(
   }
   if (!/name="twitter:image"/i.test(html)) {
     extraTags.push(`<meta name="twitter:image" content="${safeOgImageAttr}" />`);
-    extraTags.push(`<meta name="twitter:image:alt" content="${safeTitleAttr}" />`);
+    extraTags.push(`<meta name="twitter:image:alt" content="${safeOgAltAttr}" />`);
   }
 
   if (meta.jsonLd) {

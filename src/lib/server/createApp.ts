@@ -956,6 +956,15 @@ export function createApp(options: CreateAppOptions) {
     next();
   });
 
+  // Allow social link-preview crawlers (WhatsApp, Telegram, X, LinkedIn, Slack) to fetch OG images cross-origin
+  app.use((req, res, next) => {
+    if (req.path === '/og-image.png' || req.path.startsWith('/og/')) {
+      res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+      res.setHeader('Access-Control-Allow-Origin', '*');
+    }
+    next();
+  });
+
   // Explicit Permissions-Policy header
   app.use((_req, res, next) => {
     res.setHeader(
@@ -1037,6 +1046,8 @@ export function createApp(options: CreateAppOptions) {
       req.path.startsWith('/logos/') ||
       req.path.startsWith('/fonts/') ||
       req.path.startsWith('/assets/') ||
+      req.path === '/og-image.png' ||
+      req.path.startsWith('/og/') ||
       (!isProd &&
         (req.path.startsWith('/src/') ||
           req.path.startsWith('/node_modules/') ||

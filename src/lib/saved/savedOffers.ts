@@ -144,7 +144,8 @@ export function useSavedOffers() {
 }
 
 /**
- * Shares an offer via Web Share API when requested or copies its canonical link + summary to clipboard.
+ * Shares an offer's clean canonical link via Web Share API on mobile or copies the URL to clipboard
+ * so messaging apps (WhatsApp, Telegram, Slack, X) render a clean OpenGraph preview card.
  */
 export async function shareOrCopyOffer(
   offer: Offer
@@ -155,22 +156,28 @@ export async function shareOrCopyOffer(
       : 'https://thefreestack.com';
   const payload = buildSharePayload(offer, origin);
 
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      await navigator.share({
+        title: payload.title,
+        url: payload.url,
+      });
+      return 'shared';
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        return 'failed';
+      }
+      // Fall through to clean URL clipboard copy below
+    }
+  }
+
   if (
     typeof navigator !== 'undefined' &&
     typeof navigator.clipboard?.writeText === 'function'
   ) {
     try {
-      await navigator.clipboard.writeText(`${payload.title}\n${payload.text}\n${payload.url}`);
+      await navigator.clipboard.writeText(payload.url);
       return 'copied';
-    } catch {
-      // Fallback to navigator.share or textarea copy below
-    }
-  }
-
-  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-    try {
-      await navigator.share(payload);
-      return 'shared';
     } catch {
       // Fall through to execCommand fallback
     }
@@ -179,7 +186,7 @@ export async function shareOrCopyOffer(
   if (typeof document !== 'undefined') {
     try {
       const textarea = document.createElement('textarea');
-      textarea.value = `${payload.title}\n${payload.text}\n${payload.url}`;
+      textarea.value = payload.url;
       textarea.setAttribute('readonly', 'true');
       textarea.style.position = 'fixed';
       textarea.style.opacity = '0';
