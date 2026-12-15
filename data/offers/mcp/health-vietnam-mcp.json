@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "identity": {
+    "id": "offer-health-vietnam-mcp",
+    "name": "Health Vietnam Medical MCP & Clinical API",
+    "slug": "health-vietnam-mcp",
+    "provider": "Health Vietnam",
+    "logo_url": null
+  },
+  "classification": {
+    "category": "mcp",
+    "subcategory": "Remote & Edge MCP",
+    "resource_type": "mcp_server",
+    "pricing_model": "completely_free",
+    "tags": [
+      "mcp",
+      "remote-mcp",
+      "healthcare",
+      "openapi",
+      "clinical-calculators",
+      "multilingual",
+      "no-auth"
+    ]
+  },
+  "description": "Zero-auth Streamable HTTP Remote MCP server and OpenAPI 3.1 REST API providing 5 read-only clinical and medical knowledge tools, 37 stateless medical calculators, and an 8-language evidence-based health reference directory (informational, non-diagnostic).",
+  "access": {
+    "free_limits": [
+      {
+        "name": "Remote MCP & OpenAPI 3.1 Access",
+        "value": "Free public access (CC BY 4.0, rate-limited fair use)",
+        "period": "ongoing"
+      },
+      {
+        "name": "Browser-Private Clinical Tools",
+        "value": "41 interactive calculators & screeners",
+        "period": "ongoing"
+      }
+    ],
+    "requirements": {
+      "account_required": "not_required",
+      "card_required": "not_required",
+      "payment_method_notes": "Public zero-auth Remote MCP endpoint and OpenAPI 3.1 JSON APIs require no signup, no API key, and no payment card."
+    },
+    "validity": {
+      "type": "ongoing",
+      "duration": null,
+      "auto_renewal": "Ongoing free public access under CC BY 4.0."
+    },
+    "restrictions": [
+      "Informational and non-diagnostic reference tools; subject to fair-use rate limiting."
+    ]
+  },
+  "eligibility": {
+    "student_access": "eligible",
+    "regions": [
+      "Global"
+    ],
+    "conditions": "Open to all developers, AI agents, researchers, and students without registration."
+  },
+  "links": {
+    "official": "https://github.com/healthvietnam/healthvietnam.com",
+    "signup": null,
+    "documentation": "https://healthvietnam.com/en/ai-agent",
+    "pricing": "https://healthvietnam.com/en/tools"
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "src-hv-repo",
+        "url": "https://github.com/healthvietnam/healthvietnam.com",
+        "source_type": "official_repo",
+        "checked_at": "2026-12-15"
+      },
+      {
+        "id": "src-hv-docs",
+        "url": "https://healthvietnam.com/en/ai-agent",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-15"
+      }
+    ],
+    "claims": [
+      {
+        "source_id": "src-hv-repo",
+        "field_path": "classification.pricing_model",
+        "quote": "Public read-only Streamable HTTP server (https://healthvietnam.com/mcp) with 5 clinical & knowledge tools \u2014 no API key required.",
+        "confidence": "high",
+        "notes": "Verified from official Health Vietnam GitHub repository README and MCP endpoint."
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "last_verified_at": "2026-12-15",
+    "notes": "Verified live Streamable HTTP MCP tools/list JSON-RPC response and public repository under CC BY 4.0."
+  },
+  "metadata": {
+    "created_at": "2026-12-15",
+    "updated_at": "2026-12-15",
+    "featured": false,
+    "contributor": "claude"
+  }
+}
