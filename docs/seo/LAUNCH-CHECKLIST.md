@@ -15,7 +15,7 @@ SITE_URL=https://thefreestack.com npm run build:pages
 ```
 
 Confirm all checks pass:
-- `0` TypeScript lint errors, `125 / 125` tests passing, `8,458 / 8,458` offers valid, `0` orphan internal links.
+- `0` TypeScript lint errors, `136 / 136` tests passing, `8,459 / 8,459` offers valid, `0` orphan internal links.
 - First-load JS `< 150 KB` gzip, `og-image.png <= 100 KB`, `dist-pages/` `< 20,000` files.
 - Spot-check deployed URLs immediately after Cloudflare Pages deploy:
   - `https://thefreestack.com/` → `200`, `<link rel="canonical" href="https://thefreestack.com/" />`
@@ -67,15 +67,15 @@ Confirm all checks pass:
 Apply these exact settings in GitHub Repository → **About (gear icon)**, **Settings**, and **Releases**:
 
 1. **Repository Description (About):**
-   > Open-source directory of 8,458 verified free developer tools, 108 free AI & LLM APIs, 5,000 MCP servers & 2,424 public APIs — no credit card traps, zero free trials.
+   > Open-source directory of 8,459 verified free developer tools, 108 free AI & LLM APIs, 5,000 MCP servers & 2,424 public APIs — no credit card traps, zero free trials.
 2. **Website URL:** `https://thefreestack.com`
 3. **GitHub Topics (add up to 20):**
    `freestack`, `free-developer-tools`, `free-ai-tools`, `free-llm-api`, `free-apis`, `public-apis`, `no-api-key`, `cors`, `mcp`, `mcp-servers`, `model-context-protocol`, `no-credit-card`, `free-tier`, `always-free`, `free-databases`, `student-developer-pack`, `awesome-list`, `developer-tools`, `open-source`, `cloudflare-pages`
 4. **Social Preview Image:** Repository → Settings → General → Social Preview → Upload a clean `1280×640` banner (or export from `public/og-image.png` scaled to `1280×640`).
 5. **Publish Release `v1.0.0` at Launch (16 Dec, 2:30 PM IST):**
    - Tag: `v1.0.0`
-   - Title: `FreeStack v1.0.0 — 8,458 Verified Free Dev Tools, 108 Free AI APIs, 5,000 MCP Servers & 2,424 Public APIs`
-   - Body: Highlight 97.7% live HTTP-200 verification (`8,262/8,458`), zero trial-only bait, `8,430` no-card tools, zero cookies/trackers, and link to `https://thefreestack.com` + `/llms.txt` + `/.well-known/ai-catalog.json`.
+   - Title: `FreeStack v1.0.0 — 8,459 Verified Free Dev Tools, 108 Free AI APIs, 5,000 MCP Servers & 2,424 Public APIs`
+   - Body: Highlight 97.7% live HTTP-200 verification (`8,263/8,459`), zero trial-only bait, `8,431` no-card tools, zero cookies/trackers, and link to `https://thefreestack.com` + `/llms.txt` + `/.well-known/ai-catalog.json`.
 6. **Enable GitHub Discussions** (optional): Add categories `Tool Suggestions` and `Show Your $0 Stack` to encourage community submissions and organic GitHub search signals.
 7. **Enable `Package` / `Citation`**: Already have `LICENSE`, `NOTICE`, `TRADEMARKS.md`, `CONTRIBUTING.md`, `SECURITY.md` — verify all Community Health files show green in Repository → **Insights → Community Standards**.
 

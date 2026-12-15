@@ -28,7 +28,7 @@
 | `lucide-react` | Client bundle | Tree-shaken inline SVG icons | Low — individual icons imported, zero icon font download |
 | `@fontsource-variable/plus-jakarta-sans`, `inter`, `jetbrains-mono` | Build-time static assets (`/fonts/*`) | Self-hosted WOFF2 variable fonts (`73.83 KB` total `< 100 KB` budget) | Positive — eliminates third-party DNS/TLS font blocking & CLS |
 | `express`, `helmet`, `express-rate-limit`, `dotenv` | Optional self-hosted Node server only (`server.ts`) | Never bundled into client JS | None on browser Core Web Vitals |
-| `zod` | Build/validation & server | Schema validation for `8,458` offers | Never shipped to browser critical path |
+| `zod` | Build/validation & server | Schema validation for `8,459` offers | Never shipped to browser critical path |
 
 ---
 

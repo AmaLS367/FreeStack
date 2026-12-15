@@ -11,12 +11,12 @@
 - **Technical Indexing:** Complete GSC + Bing Webmaster Tools verification, submit `sitemap.xml`, enable Cloudflare Crawler Hints (IndexNow), request indexing for the 10 core hubs.
 - **GitHub `v1.0.0` Release:** Publish tagged release with full metrics & live links (`thefreestack.com`).
 - **Community Showcases (Value-First, Transparent, Zero Spam):**
-  - **Hacker News (`Show HN`):** Focus on engineering craft — *"Show HN: FreeStack – Open-source directory of 8,458 free dev tools, 5,000 MCP servers & 108 free AI APIs (97.7% live-verified, 0 cookies, 0 trial bait)"*. Share the verification audit methodology and how `8,667` pages ship as static HTML on Cloudflare Pages.
+  - **Hacker News (`Show HN`):** Focus on engineering craft — *"Show HN: FreeStack – Open-source directory of 8,459 free dev tools, 5,000 MCP servers & 108 free AI APIs (97.7% live-verified, 0 cookies, 0 trial bait)"*. Share the verification audit methodology and how `8,669` pages ship as static HTML on Cloudflare Pages.
   - **Reddit (tailored per subreddit rules — never cross-post identical ads):**
     - `r/webdev` / `r/SideProject` / `r/opensource`: Share the engineering story, open AGPL-3.0 dataset, and zero-cookie/zero-trial design.
     - `r/ClaudeAI` / `r/mcp` / `r/LocalLLaMA`: Share the filtered **5,000 Free MCP Servers** hub (`/category/mcp`) and **108 Free AI & LLM APIs** hub (`/collections/free-llm-apis`) with real RPM/context limits.
     - `r/developersIndia` / `r/learnprogramming`: Share **No-Credit-Card tools** (`/collections/no-credit-card`), **Student Dev Tools (No `.edu`)** (`/collections/student-no-edu`), and **Free Learning Hub** (`/learning`).
-  - **Product Hunt & Dev Communities:** Launch on Product Hunt, publish a transparent technical breakdown on **Dev.to** and **Hashnode** (*"How we HTTP-verified 8,458 free developer tools and removed 179 dead links"*).
+  - **Product Hunt & Dev Communities:** Launch on Product Hunt, publish a transparent technical breakdown on **Dev.to** and **Hashnode** (*"How we HTTP-verified 8,459 free developer tools and removed 179 dead links"*).
 
 ### Weeks 2–4: High-Signal Backlinks & Directory Citations
 - Submit PRs to relevant **GitHub Awesome Lists** (`awesome-mcp-servers`, `awesome-free-apps`, `awesome-public-apis`, `awesome-ai-devtools`) strictly where FreeStack genuinely fits contributor guidelines.

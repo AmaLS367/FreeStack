@@ -15,7 +15,7 @@
 | **`aitoptools.com/`** | 200 | `AITopTools \| AI Tools Directory \| AI Tools Updated Daily` | `Find the Best AI Tools.` | Yes | `WebPage`, `BreadcrumbList`, `WebSite`, `Organization`, `FAQPage` | 1,932 | Yes / Yes | **No** | Commercial AI tools aggregator; broad consumer + business AI listings |
 | **`mrfreetools.com/`** | 200 | `Mr. Free Tools - The Best Free Tools & Resources` | `Achieve More With Less` | Yes | `Person/Organization`, `WebSite`, `ImageObject`, `WebPage`, `Article` | 1,322 | Yes / Yes | **No** | Curated general free web tools & resources blog/directory |
 | **`free.tools/`** | 200 | `Free.Tools - Online Developer & Utility Tools` | `Your Ultimate Collection of Free Online Tools` | **Missing** | **None** | 342 | Yes / Yes | **No** | Client-side online browser utilities (encoding, image, network tools) |
-| **FreeStack (`thefreestack.com`)** | **200** | **`FreeStack — 8,400+ Free Dev Tools, AI, MCP & APIs`** | **`Find more. Spend less. Build anything.`** | **Yes** | **`WebSite`, `Organization`, `CollectionPage`, `ItemList`, `SoftwareApplication`, `BreadcrumbList`, `FAQPage`, `AboutPage`** | **8,667 static HTML pages** | **Yes / Yes** | **Yes (+ `llms-full.txt`, `ai-catalog.json`, `ard.json`)** | **Open-source (AGPL-3.0) developer directory: 8,458 free tools, 108 AI/LLM APIs, 5,000 MCP servers, 2,424 public APIs; 0 trials, 0 cookies** |
+| **FreeStack (`thefreestack.com`)** | **200** | **`FreeStack — 8,459 Free Dev Tools, AI, MCP & APIs`** | **`Find more. Spend less. Build anything.`** | **Yes** | **`WebSite`, `Organization`, `CollectionPage`, `ItemList`, `WebPage`, `BreadcrumbList`, `FAQPage`, `AboutPage`** | **8,669 static HTML pages** | **Yes / Yes** | **Yes (+ `llms-full.txt`, `ai-catalog.json`, `ard.json`)** | **Open-source (AGPL-3.0) developer directory: 8,459 free tools, 108 AI/LLM APIs, 5,000 MCP servers, 2,424 public APIs; 0 trials, 0 cookies** |
 
 ---
 
@@ -41,11 +41,11 @@ FreeStack should **NOT** compete as a generic "browser PDF converter" (`free.too
    - **`2,424` Free Public APIs** filterable by **`no-api-key` (`1,150`)** and **`cors-enabled` (`1,098`)**.
    - **`108` Free AI & LLM APIs** (NVIDIA NIM, Gemini, Groq, Cerebras, OpenRouter, SambaNova, Voyage AI, Colab/Kaggle GPUs) filterable by modality & context window — targeting developers building apps, not casual prompt wrappers.
 2. **Zero Free-Trial Bait & Explicit Credit-Card Transparency**:
-   - Unlike `freestack.tools` (which explicitly includes free trials) and commercial directories (`aitoptools.com`), FreeStack has **`0` trial-only listings** and explicitly marks **`8,430` (`99.7%`)** no-credit-card tools with verbatim official pricing quotes.
+   - Unlike `freestack.tools` (which explicitly includes free trials) and commercial directories (`aitoptools.com`), FreeStack has **`0` trial-only listings** and explicitly marks **`8,431` (`99.7%`)** no-credit-card tools with verbatim official pricing quotes.
 3. **Radical Technical & Trust Advantage (GEO / AIO / E-E-A-T)**:
-   - Open-source **AGPL-3.0** dataset on GitHub (`github.com/aniketkolse/FreeStack`) with public HTTP-200 verification telemetry (`/api/quality-report`: `8,262 / 8,458` = `97.7%` verified).
+   - Open-source **AGPL-3.0** dataset on GitHub (`github.com/aniketkolse/FreeStack`) with public HTTP-200 verification telemetry (`/api/quality-report`: `8,263 / 8,459` = `97.7%` verified).
    - Full machine-readable AI discovery stack: `/llms.txt`, `/llms-full.txt`, `/.well-known/ai-catalog.json`, `/.well-known/ard.json`, plus visible FAQs matching `FAQPage` JSON-LD 1:1.
-   - **0 cookies, 0 third-party trackers, 0 paid placements**, `~109 KB` gzip JS, `8,667` edge-cached static HTML pages.
+   - **0 cookies, 0 third-party trackers, 0 paid placements**, `~109 KB` gzip JS, `8,669` edge-cached static HTML pages.
 
 ---
 
@@ -53,6 +53,6 @@ FreeStack should **NOT** compete as a generic "browser PDF converter" (`free.too
 
 To ensure Google, Bing, ChatGPT, Perplexity, and Claude accurately distinguish **FreeStack (`thefreestack.com`)** from `freestack.co.uk` and `freestack.tools`:
 
-1. **Consistent Canonical Entity Description Everywhere**: Use the exact brand descriptor from `data/site-facts.json` across `thefreestack.com`, `README.md`, GitHub About, `/llms.txt`, `Organization` JSON-LD, and launch posts: *"FreeStack (`thefreestack.com`) — open-source directory of 8,458 free developer tools, 108 free AI & LLM APIs, 5,000 MCP servers, and 2,424 free public APIs with no credit card."*
+1. **Consistent Canonical Entity Description Everywhere**: Use the exact brand descriptor from `data/site-facts.json` across `thefreestack.com`, `README.md`, GitHub About, `/llms.txt`, `Organization` JSON-LD, and launch posts: *"FreeStack (`thefreestack.com`) — open-source directory of 8,459 free developer tools, 108 free AI & LLM APIs, 5,000 MCP servers, and 2,424 free public APIs with no credit card."*
 2. **Strong `sameAs` & Official Links**: Link `Organization` JSON-LD on `thefreestack.com` ↔ GitHub repository `https://github.com/aniketkolse/FreeStack` ↔ maintainer profile `https://github.com/aniketkolse`.
-3. **Win Non-Brand Constraint Queries First**: Capture high-intent developer searches (*"free LLM API no credit card"*, *"free public APIs no API key"*, *"CORS enabled public APIs"*, *"official MCP servers directory"*, *"always free PostgreSQL no credit card"*) via the 12 curated `/collections/*` landing pages.
+3. **Win Non-Brand Constraint Queries First**: Capture high-intent developer searches (*"free LLM API no credit card"*, *"free public APIs no API key"*, *"CORS enabled public APIs"*, *"official MCP servers directory"*, *"always free PostgreSQL no credit card"*) via the 13 curated `/collections/*` landing pages.

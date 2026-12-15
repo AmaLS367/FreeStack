@@ -19,7 +19,7 @@
 | **Free Databases** | `free PostgreSQL database no credit card`, `free serverless database`, `Supabase vs Neon free tier limits` | Architecture / Comparison | `/collections/free-databases-no-card` & `/category/databases-backend` | Offer pages (Supabase, Neon, Turso, MongoDB Atlas M0, Upstash) |
 | **Always-Free Cloud** | `always free cloud hosting`, `free static site hosting`, `free serverless hosting no credit card` | Deployment | `/collections/always-free-cloud` & `/category/cloud-hosting` | Offer pages (Cloudflare Pages, Vercel Hobby, Render, Oracle Always Free) |
 | **Student Perks & Learning** | `free student developer packs`, `student developer tools without edu email`, `free computer science courses` | Educational / Eligibility | `/students`, `/collections/student-no-edu`, `/learning` | `/category/student-benefits`, `/category/learning` |
-| **Per-Tool Limit Queries (Long-Tail)** | `"[Tool Name] free tier limits"`, `"is [Tool Name] free without credit card"`, `"does [Tool Name] free tier expire"` | Question / Zero-Click AEO | `/offer/:slug` (`8,458` pages) | Parent `/category/:slug` + matching `/collections/*` |
+| **Per-Tool Limit Queries (Long-Tail)** | `"[Tool Name] free tier limits"`, `"is [Tool Name] free without credit card"`, `"does [Tool Name] free tier expire"` | Question / Zero-Click AEO | `/offer/:slug` (`8,459` pages) | Parent `/category/:slug` + matching `/collections/*` |
 | **Brand & Disambiguation** | `FreeStack`, `thefreestack`, `FreeStack GitHub`, `FreeStack MCP directory`, `FreeStack free AI APIs` | Navigational | `/` & `/about` & `github.com/aniketkolse/FreeStack` | `/collections`, `/llms.txt` |
 
 ---
