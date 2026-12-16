@@ -3,9 +3,11 @@ import { FreeStackLogo } from '../illustrations/TocaStickers';
 import { EDITORIAL_POLICY } from '../../lib/verification/editorialPolicy';
 
 /**
- * Contact channels shown in the footer, in priority order. Rendered as plain
- * text with `mailto:`/`https:` links so search engines and AI crawlers reading
- * the server HTML (without JavaScript) can reach the team. Addresses come from
+ * Contact channels shown in the footer, ordered for its two-column layout —
+ * left: Support & corrections, then Public issue tracker; right: Security
+ * disclosures, then Legal & takedowns. Rendered as plain text with
+ * `mailto:`/`https:` links so search engines and AI crawlers reading the server
+ * HTML (without JavaScript) can reach the team. Addresses come from
  * EDITORIAL_POLICY — the same source the Organization JSON-LD and the legal
  * pages use — so they cannot drift apart.
  *
@@ -20,12 +22,6 @@ const CONTACT_CHANNELS = [
     external: false,
   },
   {
-    label: 'Legal & takedowns',
-    text: EDITORIAL_POLICY.legalEmail,
-    href: `mailto:${EDITORIAL_POLICY.legalEmail}?subject=%5BFreeStack%5D%20Takedown%20or%20legal%20notice`,
-    external: false,
-  },
-  {
     label: 'Security disclosures',
     text: EDITORIAL_POLICY.securityEmail,
     href: `mailto:${EDITORIAL_POLICY.securityEmail}?subject=%5BFreeStack%5D%20Security%20disclosure`,
@@ -36,6 +32,12 @@ const CONTACT_CHANNELS = [
     text: EDITORIAL_POLICY.issuesUrl.replace(/^https?:\/\//, ''),
     href: EDITORIAL_POLICY.issuesUrl,
     external: true,
+  },
+  {
+    label: 'Legal & takedowns',
+    text: EDITORIAL_POLICY.legalEmail,
+    href: `mailto:${EDITORIAL_POLICY.legalEmail}?subject=%5BFreeStack%5D%20Takedown%20or%20legal%20notice`,
+    external: false,
   },
 ] as const;
 
