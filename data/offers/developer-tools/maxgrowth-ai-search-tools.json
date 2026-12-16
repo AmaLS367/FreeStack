@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "identity": {
+    "id": "maxgrowth-ai-search-tools",
+    "name": "MaxGrowth AI Crawler Checker & Visibility Test",
+    "slug": "maxgrowth-ai-search-tools",
+    "provider": "MaxGrowth",
+    "logo_url": null
+  },
+  "classification": {
+    "category": "developer-tools",
+    "subcategory": "SEO & AI Search Diagnostics",
+    "resource_type": "developer_tool",
+    "pricing_model": "free_tier",
+    "tags": [
+      "SEO",
+      "AI Search",
+      "GEO",
+      "Robots.txt",
+      "AI Crawlers",
+      "Brand Monitoring"
+    ]
+  },
+  "description": "No-login technical GEO diagnostic suite from MaxGrowth: test robots.txt and live HTTP/WAF responses against 22 AI crawlers (including OAI-SearchBot, GPTBot, ClaudeBot and PerplexityBot) and run a free 6-engine AI visibility check across ChatGPT, Perplexity, Gemini, Qwen, Doubao and DeepSeek.",
+  "access": {
+    "free_limits": [
+      {
+        "name": "AI Crawler Checker (22 AI bots + live WAF/JS fetch)",
+        "value": "Free on-demand checks",
+        "period": "ongoing"
+      },
+      {
+        "name": "6-Engine AI Visibility Test (5 buyer prompts per run)",
+        "value": 2,
+        "period": "tests per day"
+      },
+      {
+        "name": "llms.txt Generator & Checker",
+        "value": "Free on-demand use",
+        "period": "ongoing"
+      }
+    ],
+    "requirements": {
+      "account_required": "not_required",
+      "card_required": "not_required",
+      "payment_method_notes": "No account or payment card is required for the free crawler checker, llms.txt generator, or daily AI visibility snapshots."
+    },
+    "validity": {
+      "type": "ongoing",
+      "duration": null,
+      "auto_renewal": "None; free diagnostic tools require no account or subscription. Paid weekly monitoring starts at $99/month."
+    },
+    "restrictions": [
+      "Free AI Visibility Test is rate-limited to 2 runs per day (5 buyer prompts across 6 AI assistants per run).",
+      "Ongoing automated weekly tracking and managed GEO services require a paid plan."
+    ]
+  },
+  "eligibility": {
+    "student_access": "eligible",
+    "regions": [
+      "Global"
+    ],
+    "conditions": "Publicly accessible web tools with no sign-up required."
+  },
+  "links": {
+    "official": "https://maxgrowth.ai/en/services/geo.html",
+    "signup": "https://maxgrowth.ai/en/research/ai-visibility-test.html",
+    "documentation": "https://maxgrowth.ai/en/research/best-ai-brand-monitoring-tools.html",
+    "pricing": "https://maxgrowth.ai/en/services/pricing.html"
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "maxgrowth-crawler-checker",
+        "url": "https://maxgrowth.ai/en/research/ai-crawler-checker.html",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-16"
+      },
+      {
+        "id": "maxgrowth-visibility-test",
+        "url": "https://maxgrowth.ai/en/research/ai-visibility-test.html",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-16"
+      },
+      {
+        "id": "maxgrowth-pricing",
+        "url": "https://maxgrowth.ai/en/services/pricing.html",
+        "source_type": "official_pricing",
+        "checked_at": "2026-12-16"
+      }
+    ],
+    "claims": [
+      {
+        "source_id": "maxgrowth-crawler-checker",
+        "field_path": "access.free_limits",
+        "quote": "Test robots.txt against 22 AI bots including OAI-SearchBot and ClaudeBot, plus live fetches for WAF or JS blocks.",
+        "confidence": "high",
+        "notes": null
+      },
+      {
+        "source_id": "maxgrowth-visibility-test",
+        "field_path": "access.free_limits",
+        "quote": "Ask ChatGPT, Perplexity, Gemini, Qwen, Doubao, and DeepSeek 5 buyer questions to see mentions, peers, and sources. Free snapshot, two tests per day.",
+        "confidence": "high",
+        "notes": null
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "last_verified_at": "2026-12-16",
+    "notes": "Live HTTP 200 verified on 2026-12-16 across all four links and evidence URLs."
+  },
+  "metadata": {
+    "created_at": "2026-12-16",
+    "updated_at": "2026-12-16",
+    "featured": false,
+    "contributor": "Pocketaigc"
+  }
+}
