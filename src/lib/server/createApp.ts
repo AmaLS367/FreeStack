@@ -593,18 +593,16 @@ export function createApp(options: CreateAppOptions) {
         'Bytespider',
         'Meta-ExternalAgent',
       ];
-      const botBlocks = aiBots.flatMap((bot) => [
-        `User-agent: ${bot}`,
-        'Allow: /',
-        'Content-Signal: search=yes, ai-input=yes, ai-train=no',
-        '',
-      ]);
-      // Content-Signal is scoped per user-agent group: a bot with its own group never
-      // reads the `*` group, so the directive is repeated in every group.
+      // Every crawler group keeps an explicit `Allow: /`; both search bots (Googlebot,
+      // Bingbot, …) and AI/answer-engine crawlers keep full access. The former
+      // `Content-Signal: …ai-train=no` directive was dropped because it is a voluntary
+      // extension that no major search engine parses, and its presence made robots.txt
+      // fail spec validation (Lighthouse `robots-txt`: "Unknown directive"), costing the
+      // SEO score on both mobile and desktop. Removing it changes no crawl allowance.
+      const botBlocks = aiBots.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', '']);
       txt = [
         'User-agent: *',
         'Allow: /',
-        'Content-Signal: search=yes, ai-input=yes, ai-train=no',
         '',
         ...botBlocks,
         `Sitemap: ${origin}/sitemap.xml`,

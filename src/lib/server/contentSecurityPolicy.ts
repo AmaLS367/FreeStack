@@ -45,8 +45,22 @@ export function extractInlineCspHashes(html: string): InlineCspHashes {
   return { scriptHashes: [...scriptHashes], styleHashes: [...styleHashes] };
 }
 
+/**
+ * Cloudflare Web Analytics (cookieless RUM) is the site's only analytics path, and
+ * Cloudflare injects its beacon snippet into the HTML served through Pages. Without an
+ * explicit allowlist the beacon is blocked by `script-src 'self'`, which both breaks
+ * ingestion and fails Lighthouse's "Browser errors were logged to the console" /
+ * "Issues were logged in the Issues panel" audits (verified in PageSpeed Insights,
+ * 2026-12-16). These two origins are the beacon script and its RUM collector.
+ */
+const WEB_ANALYTICS_SCRIPT_ORIGINS = ['https://static.cloudflareinsights.com'];
+const WEB_ANALYTICS_CONNECT_ORIGINS = [
+  'https://cloudflareinsights.com',
+  'https://static.cloudflareinsights.com',
+];
+
 export function buildContentSecurityPolicy(options: ContentSecurityPolicyOptions): string {
-  const scriptSrc = ["'self'", ...(options.scriptHashes ?? [])];
+  const scriptSrc = ["'self'", ...WEB_ANALYTICS_SCRIPT_ORIGINS, ...(options.scriptHashes ?? [])];
   const styleSrc = ["'self'", ...(options.styleHashes ?? [])];
 
   if (!options.isProduction) {
@@ -55,7 +69,9 @@ export function buildContentSecurityPolicy(options: ContentSecurityPolicyOptions
     styleSrc.push("'unsafe-inline'");
   }
 
-  const connectSrc = options.isProduction ? "'self'" : "'self' ws: wss:";
+  const connectSrc = options.isProduction
+    ? ["'self'", ...WEB_ANALYTICS_CONNECT_ORIGINS].join(' ')
+    : "'self' ws: wss:";
 
   // frame-ancestors intentionally lists exact origins only. Wildcard subdomains
   // (for example https://*.run.app) would allow any tenant of that domain to frame

@@ -695,9 +695,19 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       }
       assert.ok(txt.includes('Sitemap: https://thefreestack.com/sitemap.xml'));
       assert.ok(
-        (txt.match(/Content-Signal: search=yes, ai-input=yes, ai-train=no/g) ?? []).length >= 16,
-        'Content-Signal must be declared in the wildcard group and every named bot group'
+        !txt.includes('Content-Signal'),
+        'robots.txt must stay spec-valid: no non-standard directives (Lighthouse robots-txt audit)'
       );
+      assert.ok(
+        /User-agent: \*\nAllow: \//.test(txt),
+        'The wildcard group must grant Allow: / to every crawler'
+      );
+      for (const unknown of txt.matchAll(/^([A-Za-z-]+):/gm)) {
+        assert.ok(
+          ['User-agent', 'Allow', 'Disallow', 'Sitemap'].includes(unknown[1]),
+          `robots.txt contains a non-standard directive: ${unknown[1]}`
+        );
+      }
 
       const llmsRes = await fetch(`${baseUrl}/llms.txt`, {
         headers: { 'X-Forwarded-Host': 'thefreestack.com' },
