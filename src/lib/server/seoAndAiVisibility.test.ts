@@ -1557,7 +1557,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
 
       // Single-origin consolidation: www/legacy hosts 301 to the apex before
       // the downstream handler runs, preserving path + query string.
-      for (const legacyHost of ['www.thefreestack.com', 'freestack.ai.studio', 'freestack.io', 'freestack.dev']) {
+      for (const legacyHost of ['www.thefreestack.com', 'freestack.ai.studio', 'freestack.io', 'freestack.dev', 'freestack.pages.dev']) {
         const handledLegacy = await pages404Middleware({
           next: async () => new Response('<html>must not run</html>', { status: 200 }),
           request: new Request(`https://${legacyHost}/category/mcp/page/2?sort=name`),
