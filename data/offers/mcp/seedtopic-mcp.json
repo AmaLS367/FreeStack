@@ -22,11 +22,11 @@
       "ai-agent"
     ]
   },
-  "description": "Zero-dependency Python 3.10+ stdio MCP server (MIT license, v0.1.1) wrapping the SeedTopic Customer REST API (/api/client/v1). Exposes 7 official tools for account lookup, subreddit rule catalog discovery, zero-credit order and risk previews, idempotent Reddit post/comment/OP-reply creation with 48h/7d/14d/30d retention warranties, and logged-out public visibility verification. Runs via uvx from GitHub or the included non-root Dockerfile.",
+  "description": "Zero-dependency Python 3.10+ stdio MCP server (MIT license, v0.2.0) wrapping the SeedTopic Customer REST API (/api/client/v1). Exposes 7 official tools for account lookup, subreddit rule catalog discovery, zero-credit order and risk previews, idempotent Reddit post/comment/OP-reply creation with 48h/7d/14d/30d retention warranties, and logged-out public visibility verification. Runs via uvx from GitHub or the included non-root Dockerfile.",
   "access": {
     "free_limits": [
       {
-        "name": "Open-source MIT MCP server (v0.1.1, Python 3.10+ stdlib)",
+        "name": "Open-source MIT MCP server (v0.2.0, Python 3.10+ stdlib)",
         "value": "Free",
         "period": "ongoing"
       },
@@ -97,7 +97,7 @@
         "field_path": "classification.pricing_model",
         "quote": "MIT License; zero third-party runtime dependencies on Python 3.10+ stdlib, runs via uvx from GitHub or non-root Dockerfile.",
         "confidence": "high",
-        "notes": "Verified from Pocketaigc/seedtopic-mcp v0.1.1 release and LICENSE."
+        "notes": "Verified from Pocketaigc/seedtopic-mcp v0.2.0 release and LICENSE."
       },
       {
         "source_id": "src-seedtopic-api-docs",
@@ -118,7 +118,7 @@
   "verification": {
     "status": "verified",
     "last_verified_at": "2026-12-16",
-    "notes": "Live HTTP 200 verified across GitHub v0.1.1 release, Official MCP Registry, Glama Grade A page, and SeedTopic API/pricing docs on 2026-12-16."
+    "notes": "Live HTTP 200 verified across GitHub v0.2.0 release, Official MCP Registry, Glama Grade A page, and SeedTopic API/pricing docs on 2026-12-16."
   },
   "metadata": {
     "created_at": "2026-12-16",

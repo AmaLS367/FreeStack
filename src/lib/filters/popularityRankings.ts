@@ -177,6 +177,7 @@ export const CATEGORY_POPULARITY_SEQUENCES: Record<CategorySlug, readonly string
     'mcp-alchemy-alchemy-mcp-server',
     'mcp-victoriametrics-community-mcp-victoriametrics',
     'mcp-victoriametrics-community-mcp-victorialogs',
+    'seedtopic-mcp',
   ],
 
   'apis-integrations': [
