@@ -120,9 +120,9 @@
     ]
   },
   "verification": {
-    "status": "verified",
+    "status": "needs_review",
     "last_verified_at": "2026-12-16",
-    "notes": "Live HTTP 200 verified across GitHub repository, Hugging Face dataset, and MeetNewAI pricing and free-tokens pages on 2026-12-16."
+    "notes": "GitHub repository and Hugging Face dataset return HTTP 200; meetnewai.com/free-tokens is fetchable, but meetnewai.com/models/pricing (the official_pricing source for the price claims) sits behind a Cloudflare bot/WAF challenge - HTTP 403 to ordinary clients, 200 only to crawler user-agents - so it cannot be re-checked by the standard link check. Numeric claims match the published dataset files exactly (410 pricing rows: 382 subscription + 28 metered, 101 model IDs, 21 vendors; 29 credit providers: 14 global + 15 mainland China; 3 official context-window records). Flagged needs_review per the project's WAF/bot-protected policy until the pricing source is fetchable by ordinary clients or a plain-fetchable provider-official alternative is cited."
   },
   "metadata": {
     "created_at": "2026-12-16",

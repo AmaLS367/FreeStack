@@ -12,7 +12,7 @@ Running `npm run build:pages` executes [`scripts/build-pages.ts`](./scripts/buil
   - `/` (Homepage), `/explore`, `/categories`, `/collections`, `/learning`, `/students`, `/about`, `/privacy`, `/privacy-requests`, `/terms`, `/design-system`, `/search`, `/saved`, and native `/404.html`
   - All **13 Curated Collections** (`/collections/<slug>`)
   - All **11 Categories** (`/category/<slug>`) plus all crawlable paginated pages (`/category/<slug>/page/<n>`)
-  - All **8,463 Offers** (`/offer/<slug>`; 8,269 verified = indexable, 194 `needs_review` pre-rendered but `noindex, follow` and excluded from the sitemap)
+  - All **8,463 Offers** (`/offer/<slug>`; 8,268 verified = indexable, 195 `needs_review` pre-rendered but `noindex, follow` and excluded from the sitemap)
 - **Zero-API-Latency Client Search & Sharded Details (`/_data/`)**:
   - `/_data/catalog-index.json` (lazy-loaded once when filtering/searching in SPA mode, running the exact `OfferCatalogIndex` engine client-side)
   - `/_data/details/000.json`..`199.json` (200 deterministic FNV-1a shards so SPA offer-detail clicks fetch ~35 KB gzip from Cloudflare's edge)
@@ -81,7 +81,7 @@ Applied automatically by Cloudflare Pages on every deploy—no manual Cache Rule
    - `https://www.thefreestack.com/` (redirects `301` → `https://thefreestack.com/`)
    - `https://thefreestack.com/explore`, `/category/mcp`, `/collections/free-llm-apis`, `/offer/supabase-free-plan`
    - `https://thefreestack.com/robots.txt` (`Allow: /` + 15 AI bots + `Sitemap: https://thefreestack.com/sitemap.xml`)
-   - `https://thefreestack.com/sitemap.xml` (sitemap **index** over `sitemaps/pages.xml`, `sitemaps/offers-mcp.xml`, `sitemaps/offers-apis.xml`, `sitemaps/offers-rest.xml` - 8,474 URLs total, offers freshest-first per child)
+   - `https://thefreestack.com/sitemap.xml` (sitemap **index** over `sitemaps/pages.xml`, `sitemaps/offers-mcp.xml`, `sitemaps/offers-apis.xml`, `sitemaps/offers-rest.xml` - 8,473 URLs total, offers freshest-first per child)
    - `https://thefreestack.com/llms.txt` & `https://thefreestack.com/.well-known/ai-catalog.json`
    - `https://thefreestack.com/nonexistent-page-check` (returns real HTTP `404`)
 2. **Submit Sitemaps to Search Engines:**
