@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "identity": {
+    "id": "meetnewai-llm-pricing-dataset",
+    "name": "MeetNewAI LLM API Pricing & Free Credits Dataset",
+    "slug": "meetnewai-llm-pricing-dataset",
+    "provider": "MeetNewAI",
+    "logo_url": null
+  },
+  "classification": {
+    "category": "apis-integrations",
+    "subcategory": "Open Data",
+    "resource_type": "dataset",
+    "pricing_model": "open_source",
+    "tags": [
+      "llm-pricing",
+      "free-api-credits",
+      "open-data",
+      "cc-by-4.0",
+      "datasets",
+      "finops"
+    ]
+  },
+  "description": "Open CC BY 4.0 and MIT-attributed dataset of 410 normalized LLM API and coding subscription pricing rows (101 model IDs, 21 vendors), 3 official context-window records, and 29 verified free AI API credit providers (14 global, 15 China mainland), published on GitHub and Hugging Face alongside live comparison tables on MeetNewAI.",
+  "access": {
+    "free_limits": [
+      {
+        "name": "LLM API & Subscription Pricing (llm-pricing/)",
+        "value": "410",
+        "period": "rows (101 model IDs, 21 vendors)"
+      },
+      {
+        "name": "Free AI API Credits (free-api-credits/)",
+        "value": "29",
+        "period": "verified providers (14 global, 15 mainland China)"
+      },
+      {
+        "name": "Official Context Windows",
+        "value": "3",
+        "period": "model records"
+      }
+    ],
+    "requirements": {
+      "account_required": "not_required",
+      "card_required": "not_required",
+      "payment_method_notes": "Public JSON, JSONL, and CSV dataset files on GitHub and Hugging Face require no account or payment card."
+    },
+    "validity": {
+      "type": "ongoing",
+      "duration": null,
+      "auto_renewal": "None; open dataset licensed under CC BY 4.0 (first-party) and MIT (upstream pricing rows)."
+    },
+    "restrictions": [
+      "Attribution required under CC BY 4.0 for MeetNewAI datasets and MIT notice for upstream Fei2411/real-api-pricing rows.",
+      "Third-party benchmark leaderboards and unlicensed media articles are excluded."
+    ]
+  },
+  "eligibility": {
+    "student_access": "eligible",
+    "regions": [
+      "Global"
+    ],
+    "conditions": "Publicly accessible open data under CC BY 4.0 and MIT attribution terms."
+  },
+  "links": {
+    "official": "https://github.com/meetnewai/data",
+    "signup": "https://huggingface.co/datasets/jqzdev/meetnewai-llm-api-pricing",
+    "documentation": "https://meetnewai.com/free-tokens",
+    "pricing": "https://meetnewai.com/models/pricing"
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "meetnewai-data-repo",
+        "url": "https://github.com/meetnewai/data",
+        "source_type": "official_repo",
+        "checked_at": "2026-12-16"
+      },
+      {
+        "id": "meetnewai-hf-dataset",
+        "url": "https://huggingface.co/datasets/jqzdev/meetnewai-llm-api-pricing",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-16"
+      },
+      {
+        "id": "meetnewai-pricing-page",
+        "url": "https://meetnewai.com/models/pricing",
+        "source_type": "official_pricing",
+        "checked_at": "2026-12-16"
+      },
+      {
+        "id": "meetnewai-free-tokens",
+        "url": "https://meetnewai.com/free-tokens",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-16"
+      }
+    ],
+    "claims": [
+      {
+        "source_id": "meetnewai-data-repo",
+        "field_path": "access.free_limits",
+        "quote": "410 normalized LLM pricing rows (382 subscription + 28 metered) across 101 model IDs and 21 vendors with MeetNewAI's fresh-3% cache-pool normalization, plus 3 official context-window records.",
+        "confidence": "high",
+        "notes": null
+      },
+      {
+        "source_id": "meetnewai-data-repo",
+        "field_path": "access.free_limits",
+        "quote": "29 verified API providers (14 global, 15 China mainland) offering standing free tiers or credit grants (as_of: 2026-12-06, reviewed_on: 2026-12-15).",
+        "confidence": "high",
+        "notes": null
+      },
+      {
+        "source_id": "meetnewai-pricing-page",
+        "field_path": "links.pricing",
+        "quote": "Official API list prices per million tokens for 44 models from 12 developers, with the cheapest model of each. Prices as of Dec 8, 2026.",
+        "confidence": "high",
+        "notes": null
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "last_verified_at": "2026-12-16",
+    "notes": "Live HTTP 200 verified across GitHub repository, Hugging Face dataset, and MeetNewAI pricing and free-tokens pages on 2026-12-16."
+  },
+  "metadata": {
+    "created_at": "2026-12-16",
+    "updated_at": "2026-12-16",
+    "featured": false,
+    "contributor": "jiangqizheng"
+  }
+}
