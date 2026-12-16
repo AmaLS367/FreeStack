@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0.0",
+  "identity": {
+    "id": "offer-hookcut-mcp",
+    "name": "Hookcut MCP Server",
+    "slug": "hookcut-mcp",
+    "provider": "CancelYourSaaS",
+    "logo_url": null
+  },
+  "classification": {
+    "category": "mcp",
+    "subcategory": "Multimedia Process",
+    "resource_type": "mcp_server",
+    "pricing_model": "open_source",
+    "tags": [
+      "mcp",
+      "video",
+      "shorts",
+      "captions",
+      "video-editing",
+      "content-repurposing",
+      "ai-assistant"
+    ]
+  },
+  "description": "Open-source MCP server that turns long videos such as podcasts, interviews, talks, streams and product demos into captioned, branded vertical clips. An AI assistant reads the transcript and picks the moments, and Hookcut edits them locally on your machine: word-accurate cuts, pause and filler tightening, per-shot auto-reframe, animated captions, brand kits and export to 9:16, 4:5, 1:1 or 16:9 with no upload, watermark or per-minute billing.",
+  "access": {
+    "free_limits": [
+      {
+        "name": "Open-source MCP server (MIT license)",
+        "value": "Free",
+        "period": "ongoing"
+      },
+      {
+        "name": "Local editing and rendering",
+        "value": "No credits, per-minute billing, upload or watermark",
+        "period": "ongoing"
+      }
+    ],
+    "requirements": {
+      "account_required": "not_required",
+      "card_required": "not_required",
+      "payment_method_notes": "No account or payment card is required for the core server; an optional generate_shot tool calls fal.ai and needs a FAL_KEY."
+    },
+    "validity": {
+      "type": "ongoing",
+      "duration": null,
+      "auto_renewal": "None; free and open-source software with no subscription."
+    },
+    "restrictions": [
+      "Requires Node.js/npx, uv, and ffmpeg with libass on PATH to run locally.",
+      "The optional generate_shot tool uses fal.ai and costs money (about $0.20-0.40 per 5 s shot).",
+      "No publishing or scheduling; rendered clips are saved as local files."
+    ]
+  },
+  "eligibility": {
+    "student_access": "eligible",
+    "regions": [
+      "Global"
+    ],
+    "conditions": "Open to anyone; no account required."
+  },
+  "links": {
+    "official": "https://github.com/CancelYourSaas/hookcut-mcp",
+    "signup": null,
+    "documentation": "https://cancelyoursaas.com/mcp/hookcut-mcp",
+    "pricing": null
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "src-hookcut-mcp-repo",
+        "url": "https://github.com/CancelYourSaas/hookcut-mcp",
+        "source_type": "official_repo",
+        "checked_at": "2026-12-15"
+      },
+      {
+        "id": "src-hookcut-mcp-site",
+        "url": "https://cancelyoursaas.com/mcp/hookcut-mcp",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-15"
+      }
+    ],
+    "claims": [
+      {
+        "source_id": "src-hookcut-mcp-repo",
+        "field_path": "description",
+        "quote": "hookcut-mcp is an MCP server that turns long videos (podcasts, interviews, talks, streams, product demos) into captioned, branded vertical clips. Claude reads the transcript and chooses the moments. Hookcut does the editing on your own machine: no credits, no per-minute billing, no upload, no watermark.",
+        "confidence": "high",
+        "notes": "Quoted from the README introduction."
+      },
+      {
+        "source_id": "src-hookcut-mcp-repo",
+        "field_path": "classification.pricing_model",
+        "quote": "Free to use, change and share.",
+        "confidence": "high",
+        "notes": "README License section lists the MIT license."
+      },
+      {
+        "source_id": "src-hookcut-mcp-repo",
+        "field_path": "access.restrictions",
+        "quote": "Costs money (about $0.20-0.40 per 5 s shot) and takes 1-5 minutes.",
+        "confidence": "high",
+        "notes": "From the generate_shot row in the README tools table; applies only to the optional AI wow shot tool."
+      },
+      {
+        "source_id": "src-hookcut-mcp-repo",
+        "field_path": "access.restrictions",
+        "quote": "No publishing or scheduling. Outputs are local files.",
+        "confidence": "high",
+        "notes": "From the README Limits section."
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "last_verified_at": "2026-12-15",
+    "notes": "Verified against the official hookcut-mcp GitHub repository README on 2026-12-15."
+  },
+  "metadata": {
+    "created_at": "2026-12-15",
+    "updated_at": "2026-12-15",
+    "featured": false,
+    "contributor": "CJinTheLoop"
+  }
+}
