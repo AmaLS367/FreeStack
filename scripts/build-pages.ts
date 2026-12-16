@@ -495,14 +495,23 @@ async function main() {
   writeRouteHtml('/404', path.join(OUT_DIR, '404.html'));
 
   // 6. Write Cloudflare Pages _headers with strict hash-based CSP & edge cache rules,
-  //    plus _routes.json so pure static assets bypass Functions while HTML/404 routes
-  //    invoke functions/_middleware.js to attach X-Robots-Tag: noindex, follow on 404s.
+  //    plus _routes.json. Every route is excluded from Functions, so the whole site is
+  //    served as static assets. On the Workers Free plan, Pages Functions share the
+  //    100,000 requests/day quota, and crawler traffic (~50k requests/day observed in
+  //    the first 3 days) was routing every HTML page through functions/_middleware.js.
   //
-  //    Only binary/asset paths and the two static API JSON files are excluded here.
-  //    Discovery documents (robots.txt, sitemaps, llms*.txt, .well-known/*, OG cards,
-  //    favicons) are intentionally left inside Functions scope: the middleware must
-  //    see them so the non-canonical-host 301 (www, legacy domains, *.pages.dev)
-  //    covers them too, instead of leaking 200 duplicate documents on that host.
+  //    Host consolidation no longer depends on the middleware:
+  //      - www -> apex is a zone-level Redirect Rule (301) that runs before Pages.
+  //      - freestack.pages.dev is intercepted by Cloudflare Access (302 deny redirect).
+  //      - freestack.ai.studio / freestack.io / freestack.dev are not custom domains.
+  //    Dropping the middleware's X-Robots-Tag: noindex on 404s and on ?query variants is
+  //    SEO-neutral: 404 responses are not indexed, and every page ships a clean
+  //    <link rel="canonical"> so parameterised URLs consolidate to the canonical page.
+  //
+  //    functions/_middleware.js stays in the repo (unit-tested for dev/Express parity)
+  //    but `exclude: ['/*']` means it is never invoked in production. In _routes.json,
+  //    `exclude` always takes priority over `include`, and at least one include rule
+  //    is still required by the schema.
   writeFileEnsureDir(path.join(OUT_DIR, '_headers'), buildHeadersFile(baseTemplateHtml));
   writeFileEnsureDir(
     path.join(OUT_DIR, '_routes.json'),
@@ -510,14 +519,7 @@ async function main() {
       {
         version: 1,
         include: ['/*'],
-        exclude: [
-          '/assets/*',
-          '/logos/*',
-          '/fonts/*',
-          '/_data/*',
-          '/api/health',
-          '/api/quality-report',
-        ],
+        exclude: ['/*'],
       },
       null,
       2
