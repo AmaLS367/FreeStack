@@ -18,9 +18,9 @@
 
 [![GitHub Stars](https://img.shields.io/github/stars/aniketkolse/FreeStack?style=for-the-badge&color=FFE359&labelColor=101014)](https://github.com/aniketkolse/FreeStack/stargazers)
 [![Live Directory](https://img.shields.io/badge/Live_App-thefreestack.com-FFE359?style=for-the-badge&labelColor=101014)](https://thefreestack.com)
-[![Live Verified](https://img.shields.io/badge/Live_Verified-8%2C266_%2F_8%2C460_(97.7%25)-62D962?style=for-the-badge&labelColor=101014)](https://thefreestack.com/explore)
-[![MCP Servers](https://img.shields.io/badge/MCP_Servers-5%2C000-59ACFF?style=for-the-badge&labelColor=101014)](https://thefreestack.com/category/mcp)
-[![No Card Required](https://img.shields.io/badge/No_Credit_Card-8%2C432_Tools-FF8CBC?style=for-the-badge&labelColor=101014)](https://thefreestack.com/collections/no-credit-card)
+[![Live Verified](https://img.shields.io/badge/Live_Verified-8%2C200%2B_%2F_8%2C400%2B_(97.7%25)-62D962?style=for-the-badge&labelColor=101014)](https://thefreestack.com/explore)
+[![MCP Servers](https://img.shields.io/badge/MCP_Servers-5%2C000%2B-59ACFF?style=for-the-badge&labelColor=101014)](https://thefreestack.com/category/mcp)
+[![No Card Required](https://img.shields.io/badge/No_Credit_Card-8%2C400%2B_Tools-FF8CBC?style=for-the-badge&labelColor=101014)](https://thefreestack.com/collections/no-credit-card)
 
 [![CI](https://github.com/aniketkolse/FreeStack/actions/workflows/ci.yml/badge.svg)](https://github.com/aniketkolse/FreeStack/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/aniketkolse/FreeStack/actions/workflows/codeql.yml/badge.svg)](https://github.com/aniketkolse/FreeStack/actions/workflows/codeql.yml)
@@ -35,7 +35,7 @@
 
 ## ✨ What's New: December 2026 Catalog Audit & Platform Upgrades
 
-- **97.7% Live HTTP-200 Verification Audit (`Dec 14, 2026`)**: Checked every official and secondary documentation/pricing link across the entire directory — **`8,200+ / 8,400+` offers confirmed live**, `179` dead links removed, `43` moved URLs repaired, and `194` WAF/bot-protected sites honestly flagged `needs_review` instead of faking verification.
+- **97.7% Live HTTP-200 Verification Audit (`Dec 14, 2026`)**: Checked every official and secondary documentation/pricing link across the entire directory — **`8,200+ / 8,400+` offers confirmed live**, `179` dead links removed, `43` moved URLs repaired, and `190+` WAF/bot-protected sites honestly flagged `needs_review` instead of faking verification.
 - **Zero Free-Trial Traps**: Removed all `8` time-limited `free_trial`-only listings so FreeStack exclusively catalogs ongoing free tiers, completely free tools, open-source software, and student developer perks.
 - **763 Newly Live-Verified 2026 Resources Added**: Added `16` verified AI APIs & ML frameworks (expanding AI Models to **`108`**), `30` flagship 2026 AI, MCP & dev tools (with verified official brand logos), `297` newly verified public APIs, and `420` newly verified open-source MCP servers — passing **5,000+** MCP servers with the addition of **[Official MCP Inspector](https://thefreestack.com/offer/official-mcp-inspector)**.
 - **Refreshed Homepage Experience**: Updated **Recently Verified** picks (**NVIDIA Build Models NIM API**, **Supabase Free Plan**, **Cloudflare Free Plan**, **Figma Starter Plan**), compact Toca-style **Popular Free Developer Stacks** cards, and psychology-balanced category color architecture tailored for mobile and desktop viewports.
@@ -187,7 +187,7 @@ console.log(`FreeStack indexes ${catalog.counts.offers} free tools across ${cata
 | Endpoint | Purpose |
 | :--- | :--- |
 | `GET /api/health` | Live catalog readiness JSON with total offer (`8,400+`) and category (`11`) counts |
-| `GET /api/quality-report` | Live verification breakdown (`8,200+` verified, `194` needs_review, `0` unverified) & claim coverage |
+| `GET /api/quality-report` | Live verification breakdown (`8,200+` verified, `190+` needs_review, `0` unverified) & claim coverage |
 | `GET /llms.txt` & `GET /llms-full.txt` | AI-friendly plain-text catalog index and curated stack summaries for LLM agents & AI search |
 | `GET /.well-known/ai-catalog.json` | Machine-readable JSON catalog manifest for AI harnesses and crawlers |
 | `GET /.well-known/ard.json` | CORS-enabled Agent Registry Discovery manifest (`Access-Control-Allow-Origin: *`) |
@@ -205,7 +205,7 @@ console.log(`FreeStack indexes ${catalog.counts.offers} free tools across ${cata
 FreeStack is an open-source web directory ([thefreestack.com](https://thefreestack.com)) and Git-versioned JSON catalog of **`8,400+` free developer tools**, **`108` free AI & LLM APIs**, **`5,000+` Model Context Protocol (MCP) servers**, **`2,400+` free public APIs**, **always-free cloud hosting**, **databases**, **security tools**, and **student developer packs** — with verified quotas, official source citations, and explicit credit-card requirements.
 
 **Are the links and offers on FreeStack actually verified?**
-Yes. **`8,200+` of `8,400+` (`97.7%`)** listings are live HTTP-200 verified against their official websites or GitHub repositories (`Dec 2026`), with `179` confirmed dead links removed and the remaining `194` WAF/bot-protected sites honestly marked `needs_review` instead of faking verification.
+Yes. **`8,200+` of `8,400+` (`97.7%`)** listings are live HTTP-200 verified against their official websites or GitHub repositories (`Dec 2026`), with `179` confirmed dead links removed and the remaining `190+` WAF/bot-protected sites honestly marked `needs_review` instead of faking verification.
 
 **Does FreeStack include expiring free trials or hidden credit-card walls?**
 No. All time-limited `free_trial`-only offers have been removed from the catalog (`0` trial-only listings), and **`8,400+` (`99.7%`)** listings are explicitly verified as **`No Credit Card Required`** ([browse No-Card Resources](https://thefreestack.com/collections/no-credit-card)).
