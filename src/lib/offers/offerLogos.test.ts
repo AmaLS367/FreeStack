@@ -109,11 +109,11 @@ test('specific AI models and 3rd-party company integrations resolve to their exa
   );
 });
 
-test('Developer Tools category contains 111 verified strictly developer-tool offers across 10 subcategories with official brand logos', () => {
+test('Developer Tools category contains 112 verified strictly developer-tool offers across 11 subcategories with official brand logos', () => {
   const offers = loadOffersFromDisk();
   const devTools = offers.filter((o) => o.classification.category === 'developer-tools');
 
-  assert.equal(devTools.length, 111, `Expected 111 verified Developer Tools offers, found ${devTools.length}`);
+  assert.equal(devTools.length, 112, `Expected 112 verified Developer Tools offers, found ${devTools.length}`);
 
   const subcategories = new Set<string>();
   for (const offer of devTools) {
@@ -133,8 +133,8 @@ test('Developer Tools category contains 111 verified strictly developer-tool off
 
   assert.equal(
     subcategories.size,
-    10,
-    `Expected 10 Developer Tools subcategories, found ${subcategories.size}: ${Array.from(subcategories).join(', ')}`
+    11,
+    `Expected 11 Developer Tools subcategories, found ${subcategories.size}: ${Array.from(subcategories).join(', ')}`
   );
 });
 

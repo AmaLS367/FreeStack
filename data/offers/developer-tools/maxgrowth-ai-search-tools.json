@@ -13,12 +13,12 @@
     "resource_type": "developer_tool",
     "pricing_model": "free_tier",
     "tags": [
-      "SEO",
-      "AI Search",
-      "GEO",
-      "Robots.txt",
-      "AI Crawlers",
-      "Brand Monitoring"
+      "seo",
+      "ai-search",
+      "geo",
+      "robots-txt",
+      "ai-crawlers",
+      "brand-monitoring"
     ]
   },
   "description": "No-login technical GEO diagnostic suite from MaxGrowth: test robots.txt and live HTTP/WAF responses against 22 AI crawlers (including OAI-SearchBot, GPTBot, ClaudeBot and PerplexityBot) and run a free 6-engine AI visibility check across ChatGPT, Perplexity, Gemini, Qwen, Doubao and DeepSeek.",
@@ -31,7 +31,7 @@
       },
       {
         "name": "6-Engine AI Visibility Test (5 buyer prompts per run)",
-        "value": 2,
+        "value": "2",
         "period": "tests per day"
       },
       {
@@ -93,14 +93,14 @@
       {
         "source_id": "maxgrowth-crawler-checker",
         "field_path": "access.free_limits",
-        "quote": "Test robots.txt against 22 AI bots including OAI-SearchBot and ClaudeBot, plus live fetches for WAF or JS blocks.",
+        "quote": "Checks your robots.txt against 22 AI user-agents, then fetches your page as OAI-SearchBot, GPTBot, ClaudeBot and PerplexityBot to catch CDN/WAF blocks, measures how much text needs JavaScript, and gives you a prioritized fix list.",
         "confidence": "high",
         "notes": null
       },
       {
         "source_id": "maxgrowth-visibility-test",
         "field_path": "access.free_limits",
-        "quote": "Ask ChatGPT, Perplexity, Gemini, Qwen, Doubao, and DeepSeek 5 buyer questions to see mentions, peers, and sources. Free snapshot, two tests per day.",
+        "quote": "The test is free and limited to two runs per network per day so it stays free for everyone. No email is required to run the test and view your visibility summary",
         "confidence": "high",
         "notes": null
       }

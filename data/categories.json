@@ -742,6 +742,10 @@
       {
         "slug": "containers-local-dev",
         "name": "Containers & Local Dev"
+      },
+      {
+        "slug": "seo-ai-search-diagnostics",
+        "name": "SEO & AI Search Diagnostics"
       }
     ]
   },

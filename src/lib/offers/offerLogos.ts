@@ -420,6 +420,7 @@ const SLUG_TO_LOGO_PATH: Record<string, string> = {
 
   // Developer Tools
   'github-free': '/logos/github.svg',
+  'maxgrowth-ai-search-tools': '/logos/brand-maxgrowth.webp',
   'hoppscotch-api-client': '/logos/hoppscotch.webp',
   'visual-studio-code': '/logos/vscode.svg',
   'vscodium-open-source-editor': '/logos/brand-vscodium.svg',

@@ -725,6 +725,7 @@ export const CATEGORY_POPULARITY_SEQUENCES: Record<CategorySlug, readonly string
     'hurl-cli-http-testing',
     'keploy-api-test-generator',
     'pinggy-localhost-tunnels',
+    'maxgrowth-ai-search-tools',
   ],
 
   'security-networking': [
