@@ -33,8 +33,10 @@ data/reports*.json
 data/reports.tmp*
 reports.json
 link-check-report.json
+zap-reports/
 
 # Local AI / editor / automation agent directories & scratch screenshots
+opencode.json
 .aistudio/
 .claude/
 .cursor/
