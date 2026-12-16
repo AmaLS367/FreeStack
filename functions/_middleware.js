@@ -6,9 +6,13 @@
  * the global `/*` rule. This middleware attaches `X-Robots-Tag: noindex, follow`
  * when the downstream asset response has HTTP status 404, and mirrors the
  * Express behaviour of noindexing query-string variants of otherwise
- * indexable HTML pages (clean canonicals stay in place). Pure static assets,
- * /_data/*, /api/* and discovery files bypass Functions via _routes.json and
- * carry their own _headers rules, so they are never touched here.
+ * indexable HTML pages (clean canonicals stay in place).
+ *
+ * Only binary/asset paths and the two static API JSON files are excluded from
+ * Functions via _routes.json. Discovery documents (robots.txt, sitemaps,
+ * llms*.txt, /.well-known/*, /og/*, favicons) DO run here on purpose, so the
+ * non-canonical-host 301 below covers them as well — otherwise those files
+ * would answer 200 with duplicate content on www/legacy/*.pages.dev.
  */
 const CANONICAL_ORIGIN = 'https://thefreestack.com';
 // Known www/legacy production hosts that must never serve duplicate 200 copies

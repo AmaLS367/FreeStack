@@ -497,6 +497,12 @@ async function main() {
   // 6. Write Cloudflare Pages _headers with strict hash-based CSP & edge cache rules,
   //    plus _routes.json so pure static assets bypass Functions while HTML/404 routes
   //    invoke functions/_middleware.js to attach X-Robots-Tag: noindex, follow on 404s.
+  //
+  //    Only binary/asset paths and the two static API JSON files are excluded here.
+  //    Discovery documents (robots.txt, sitemaps, llms*.txt, .well-known/*, OG cards,
+  //    favicons) are intentionally left inside Functions scope: the middleware must
+  //    see them so the non-canonical-host 301 (www, legacy domains, *.pages.dev)
+  //    covers them too, instead of leaking 200 duplicate documents on that host.
   writeFileEnsureDir(path.join(OUT_DIR, '_headers'), buildHeadersFile(baseTemplateHtml));
   writeFileEnsureDir(
     path.join(OUT_DIR, '_routes.json'),
@@ -511,16 +517,6 @@ async function main() {
           '/_data/*',
           '/api/health',
           '/api/quality-report',
-          '/.well-known/*',
-          '/robots.txt',
-          '/sitemap.xml',
-          '/sitemaps/*',
-          '/llms.txt',
-          '/llms-full.txt',
-          '/og-image.png',
-          '/og/*',
-          '/favicon.ico',
-          '/favicon.svg',
         ],
       },
       null,
