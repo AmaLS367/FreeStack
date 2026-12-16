@@ -193,7 +193,7 @@ console.log(`FreeStack indexes ${catalog.counts.offers} free tools across ${cata
 | `GET /.well-known/ard.json` | CORS-enabled Agent Registry Discovery manifest (`Access-Control-Allow-Origin: *`) |
 | `GET /sitemap.xml` & `GET /robots.txt` | Sitemap index over per-section children (`/sitemaps/pages.xml`, `offers-mcp.xml`, `offers-apis.xml`, `offers-rest.xml`) covering home, 13 collections, 11 categories, pagination & all verified offers |
 | [`data/site-facts.json`](./data/site-facts.json) | Canonical machine-readable brand, license, privacy & catalog facts sheet |
-| [`docs/seo/`](./docs/seo/AUDIT-REPORT.md) | Search Visibility (SEO/GEO/AEO/AIO/SXO) audit, competitor research, keyword map & launch runbook |
+| [`docs/seo/`](./docs/seo/AUDIT-REPORT.md) | Search Visibility (SEO/GEO/AEO/AIO/SXO) audit, competitor research, keyword map, launch runbook & [Bing submission runbook](./docs/seo/BING-SUBMISSIONS.md) |
 
 *(Self-hosting with `npm run start:prod` also enables the optional Express dynamic `/api/offers` query API and `/go/:slug` redirect endpoints.)*
 
