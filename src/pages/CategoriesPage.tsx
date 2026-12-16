@@ -10,9 +10,39 @@ interface CategoriesPageProps {
   onNavigate: (path: string, options?: NavigateOptions) => void;
 }
 
+// Desktop (≥1024px) tile order for the categories grid — requested swaps vs
+// data order: Databases ↔ Frontend & Design, Student Benefits ↔ Security &
+// Networking, Developer Tools ↔ Learning. Mobile/tablet keep data order.
+const PC_CATEGORY_ORDER = [
+  'ai-ml',
+  'mcp',
+  'apis-integrations',
+  'databases-backend',
+  'cloud-hosting',
+  'design-creative',
+  'learning',
+  'developer-tools',
+  'security-networking',
+  'student-benefits',
+  'productivity-collaboration',
+] as const;
+
+const pcRank = new Map<string, number>(PC_CATEGORY_ORDER.map((slug, i) => [slug, i]));
+
 export function CategoriesPage({ searchParams, onNavigate }: CategoriesPageProps) {
   const counts = getCategoryCounts();
+  const [isPcLayout, setIsPcLayout] = useState<boolean>(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches
+  );
   const [query, setQuery] = useState<string>(searchParams?.get('q') || '');
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => setIsPcLayout(e.matches);
+    setIsPcLayout(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     setQuery(searchParams?.get('q') || '');
@@ -28,15 +58,20 @@ export function CategoriesPage({ searchParams, onNavigate }: CategoriesPageProps
 
   const filteredCategories = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return CATEGORIES;
-    return CATEGORIES.filter(
-      (cat) =>
-        cat.name.toLowerCase().includes(q) ||
-        cat.shortName.toLowerCase().includes(q) ||
-        cat.description.toLowerCase().includes(q) ||
-        cat.subcategories.some((s) => s.name.toLowerCase().includes(q))
+    const base = !q
+      ? CATEGORIES
+      : CATEGORIES.filter(
+          (cat) =>
+            cat.name.toLowerCase().includes(q) ||
+            cat.shortName.toLowerCase().includes(q) ||
+            cat.description.toLowerCase().includes(q) ||
+            cat.subcategories.some((s) => s.name.toLowerCase().includes(q))
+        );
+    if (!isPcLayout) return base;
+    return [...base].sort(
+      (a, b) => (pcRank.get(a.slug) ?? 99) - (pcRank.get(b.slug) ?? 99)
     );
-  }, [query]);
+  }, [query, isPcLayout]);
 
   return (
     <div className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 pt-2 sm:pt-5 pb-8 sm:pb-12 flex flex-col gap-3 sm:gap-7">
