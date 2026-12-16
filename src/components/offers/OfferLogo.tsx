@@ -62,6 +62,7 @@ export function OfferLogo({
   priority = false,
 }: OfferLogoProps) {
   const [localFailed, setLocalFailed] = useState(false);
+  const [pngFallback, setPngFallback] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [wasCachedOnMount, setWasCachedOnMount] = useState(false);
 
@@ -74,9 +75,17 @@ export function OfferLogo({
   const safeLocalSrc =
     !localFailed &&
     candidateSrc &&
-    /^\/logos\/[a-z0-9-]+\.(?:svg|png|jpg)$/i.test(candidateSrc)
+    /^\/logos\/[a-z0-9-]+\.(?:svg|png|jpg|webp)$/i.test(candidateSrc)
       ? candidateSrc
       : null;
+
+  // WebP-first with a one-shot PNG fallback for clients without WebP support;
+  // the lossless PNG twins remain committed under public/logos/.
+  const effectiveSrc = safeLocalSrc
+    ? pngFallback
+      ? safeLocalSrc.replace(/\.webp$/i, '.png')
+      : safeLocalSrc
+    : null;
 
   const handleImgRef = useCallback((node: HTMLImageElement | null) => {
     if (node && node.complete && node.naturalWidth > 0) {
@@ -101,10 +110,11 @@ export function OfferLogo({
         {initials}
       </span>
 
-      {safeLocalSrc && (
+      {effectiveSrc && (
         <img
+          key={effectiveSrc}
           ref={handleImgRef}
-          src={safeLocalSrc}
+          src={effectiveSrc}
           alt={`${offer.identity.provider} logo`}
           width={36}
           height={36}
@@ -114,7 +124,12 @@ export function OfferLogo({
           referrerPolicy="no-referrer"
           onLoad={() => setLoaded(true)}
           onError={() => {
-            setLocalFailed(true);
+            if (/\.webp$/i.test(effectiveSrc) && !pngFallback) {
+              setPngFallback(true);
+              setLoaded(false);
+            } else {
+              setLocalFailed(true);
+            }
           }}
           className={`offer-logo-img relative z-10 w-full h-full object-contain rounded-[8px] ${
             wasCachedOnMount

@@ -437,11 +437,15 @@ async function main() {
         );
       }
     }
+    // Flat-file output (e.g. category/ai-ml.html): Cloudflare Pages serves
+    // extensionless URLs directly at HTTP 200. Directory indexes
+    // (category/ai-ml/index.html) instead force a 308 redirect from the
+    // canonical no-slash URL to the slash form on every crawler/social hit.
     const outFile =
       customOutputFile ??
       (routePath === '/'
         ? path.join(OUT_DIR, 'index.html')
-        : path.join(OUT_DIR, routePath.replace(/^\/+/, ''), 'index.html'));
+        : path.join(OUT_DIR, `${routePath.replace(/^\/+/, '')}.html`));
     writeFileEnsureDir(outFile, html);
     htmlCount += 1;
   };

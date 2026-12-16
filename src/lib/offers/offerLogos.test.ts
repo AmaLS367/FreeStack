@@ -25,8 +25,8 @@ test('every cataloged offer resolves to an existing official logo file in public
     const logoSrc = resolveOfferLogoSrc(offer);
     assert.ok(logoSrc, `Missing logo mapping for ${offer.identity.slug}`);
     assert.ok(
-      /^\/logos\/[a-z0-9-]+\.(svg|png|jpg)$/.test(logoSrc),
-      `Expected official /logos/*.{svg,png,jpg} path for ${offer.identity.slug}, got ${logoSrc}`
+      /^\/logos\/[a-z0-9-]+\.(svg|png|jpg|webp)$/.test(logoSrc),
+      `Expected official /logos/*.{svg,png,jpg,webp} path for ${offer.identity.slug}, got ${logoSrc}`
     );
     const diskPath = path.join(publicDir, logoSrc.replace(/^\//, ''));
     assert.ok(fs.existsSync(diskPath), `Logo file missing on disk: ${diskPath}`);
@@ -95,7 +95,7 @@ test('specific AI models and 3rd-party company integrations resolve to their exa
   assert.equal(resolveOfferBrandLogoSrc(bySlug.get('openai-gpt-oss-120b-20b-free')!), '/logos/brand-openai.svg');
   assert.equal(
     resolveOfferBrandLogoSrc(bySlug.get('melega-space-public-read-api')!),
-    '/logos/brand-melegaspace.png'
+    '/logos/brand-melegaspace.webp'
   );
 
   const publicDir = path.resolve(process.cwd(), 'public');
