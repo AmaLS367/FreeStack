@@ -253,12 +253,26 @@ export function resolveRouteMeta(
                   ...(categoryList.length > 0
                     ? { knowsAbout: categoryList.map((cat) => cat.name) }
                     : {}),
-                  contactPoint: {
-                    '@type': 'ContactPoint',
-                    contactType: 'customer support',
-                    email: EDITORIAL_POLICY.supportEmail,
-                    url: `${cleanSiteUrl}/about`,
-                  },
+                  contactPoint: [
+                    {
+                      '@type': 'ContactPoint',
+                      contactType: 'customer support',
+                      email: EDITORIAL_POLICY.supportEmail,
+                      url: `${cleanSiteUrl}/about`,
+                    },
+                    {
+                      '@type': 'ContactPoint',
+                      contactType: 'legal',
+                      email: EDITORIAL_POLICY.legalEmail,
+                      url: `${cleanSiteUrl}/privacy-requests`,
+                    },
+                    {
+                      '@type': 'ContactPoint',
+                      contactType: 'security',
+                      email: EDITORIAL_POLICY.securityEmail,
+                      url: `${cleanSiteUrl}/.well-known/security.txt`,
+                    },
+                  ],
                 },
                 toFaqPageNode(HOME_FAQ_ITEMS),
               ],

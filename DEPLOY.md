@@ -61,6 +61,7 @@ Running `npm run build:pages` executes [`scripts/build-pages.ts`](./scripts/buil
 2. **SSL/TLS → Edge Certificates:** Turn **ON** `Always Use HTTPS` and `Automatic HTTPS Rewrites`.
 3. **Network:** Turn **ON** `HTTP/2`, `HTTP/3 (with QUIC)`, and `0-RTT Connection Resumption`.
 4. **Speed → Optimization → Content Optimization:** Ensure **Brotli** is **ON**.
+5. **Security → Settings → Scrape Shield:** Keep **Email Address Obfuscation** **OFF**. When it is on, Cloudflare rewrites every `mailto:` link and email address in the HTML into a `/cdn-cgi/l/email-protection` link whose visible text is the placeholder `[email protected]`, decoded only by Cloudflare's JavaScript. AI crawlers and non-JS search crawlers then read a placeholder instead of a contact address, failing agent-readiness checks that require "contact details written as text". The footer ships the real addresses as plain text with `mailto:` links (`src/components/layout/SiteFooter.tsx`); if a future redesign needs obfuscation, wrap only the addresses to protect in `<!--email_off-->` … `<!--/email_off-->`.
 
 ---
 

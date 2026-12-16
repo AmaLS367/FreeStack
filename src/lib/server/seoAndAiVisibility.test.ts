@@ -493,6 +493,35 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     );
   });
 
+  it('exposes contact details as plain text with mailto links in the footer', () => {
+    const html = renderToString(React.createElement(App));
+    const footerStart = html.indexOf('<footer');
+    assert.ok(footerStart > -1, 'App should render a footer');
+    const footerHtml = html.slice(footerStart);
+
+    // AI crawlers and search engines read the server HTML without running
+    // JavaScript. A way to reach us must therefore be present as real text, not
+    // only inside a form, and never rewritten to an obfuscated placeholder.
+    for (const email of [
+      'support@thefreestack.com',
+      'legal@thefreestack.com',
+      'security@thefreestack.com',
+    ]) {
+      assert.ok(
+        footerHtml.includes(email),
+        `Footer should show ${email} as plain text so crawlers can read it`
+      );
+      assert.ok(
+        footerHtml.includes(`mailto:${email}`),
+        `Footer should link ${email} with a mailto: link`
+      );
+    }
+    assert.ok(
+      !footerHtml.includes('[email'),
+      'Footer must not contain an obfuscated [email protected] placeholder'
+    );
+  });
+
   it('generates exact 1 H1, 300+ words, and rich internal links in SSR semantic snapshots', () => {
     const categoryCounts: Record<string, number> = {};
     for (const o of ALL_OFFERS) {

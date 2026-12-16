@@ -249,6 +249,48 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
             </div>
           </div>
 
+          {/* Contact — the addresses are written as plain text with mailto: links
+              so search engines and AI crawlers can read how to reach us from the
+              server HTML alone, without executing JavaScript or opening a form. */}
+          <div className="pt-4 sm:pt-5 border-t border-midnight-mouth/10">
+            <p className="font-[var(--font-wallop)] font-bold text-[13.5px] sm:text-[16px] leading-[1.2] text-midnight-mouth mb-1.5 sm:mb-2">
+              Contact
+            </p>
+            <p className="font-[var(--font-inter)] text-[12px] sm:text-[12.5px] leading-[1.55] sm:leading-[1.6] text-ink/80 max-w-3xl">
+              Email{' '}
+              <a
+                href="mailto:support@thefreestack.com?subject=%5BFeedback%5D%20FreeStack"
+                className="font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80"
+              >
+                support@thefreestack.com
+              </a>{' '}
+              for general help and corrections,{' '}
+              <a
+                href="mailto:legal@thefreestack.com?subject=%5BTakedown%20%2F%20Complaint%5D%20FreeStack"
+                className="font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80"
+              >
+                legal@thefreestack.com
+              </a>{' '}
+              for legal or takedown notices, or{' '}
+              <a
+                href="mailto:security@thefreestack.com?subject=%5BSecurity%5D%20FreeStack"
+                className="font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80"
+              >
+                security@thefreestack.com
+              </a>{' '}
+              for security reports. You can also open a public request on our{' '}
+              <a
+                href="https://github.com/aniketkolse/FreeStack/issues/new"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80"
+              >
+                GitHub issue tracker
+              </a>
+              .
+            </p>
+          </div>
+
           {/* Standard Website Bottom Legal Bar */}
           <div className="pt-4 sm:pt-5 border-t border-midnight-mouth/10 flex flex-col gap-2 sm:gap-2.5 text-[11px] sm:text-[12px] font-[var(--font-inter)] text-ink/75">
             <p className="leading-[1.45] sm:leading-[1.5]">
