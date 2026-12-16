@@ -34,8 +34,15 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import dotenv from 'dotenv';
 import { loadOffersFromDisk } from '../src/lib/data/nodeLoader.ts';
 import { compareOffersByPopularity } from '../src/lib/filters/popularityRankings.ts';
+
+// Load .env so `npm run submit:bing` works without exporting the key inline.
+// dotenv does not override already-set variables, so a real environment variable
+// always wins over .env — the same contract .env.example documents. The import is
+// kept quiet so script output stays clean for cron.
+dotenv.config({ quiet: true });
 
 const SITE_URL = process.env.BING_SITE_URL ?? 'https://thefreestack.com/';
 const ORIGIN = SITE_URL.replace(/\/$/, '');

@@ -10,19 +10,27 @@
 
 ## 1. Credential handling
 
-The Bing Webmaster API key is **never** stored in this repository. It lives in the
-local SEO credential store used by the agent tooling:
+The Bing Webmaster API key is stored **only locally**, in two places, and is
+**never** committed to this repository:
 
-```
-~/.config/opencode-seo/backlinks-api.json   # { "bing_api_key": "…", "bing_verified_sites": ["thefreestack.com"] }
-```
+| Location | Read by | Notes |
+| --- | --- | --- |
+| `.env` in the repo root | `npm run submit:bing` (auto-loaded), `server.ts` | **Gitignored** (`.gitignore`: `.env`, `.env.*`, `!.env.example`) |
+| `~/.config/opencode-seo/backlinks-api.json` | the agent SEO tooling | Outside the working tree; permissions restricted to the owning OS user |
 
-That file is created with permissions restricted to the current OS user (on Windows:
-`icacls … /inheritance:r`, verified to grant only the owning account).
+`.env` is gitignored, so `git add .` / `git add -A` can never stage it. The
+`~/.config` copy additionally sits outside the working tree, so it is unreachable
+by `git add -f`, directory archives and directory-wide backups. Two independent
+backstops protect the repo:
+
+- **`.gitignore`** refuses to stage `.env` and every `.env.*` variant (while keeping `.env.example` tracked).
+- **Gitleaks** runs in CI on every push to `main` and every PR, with `fetch-depth: 0` (full history). It failed none of the commits that introduced this tooling.
 
 `scripts/submit-bing-urls.ts` reads the key from the `BING_WEBMASTER_API_KEY`
-environment variable only. It deliberately does **not** accept the key as a CLI
-argument, which would expose it in shell history and the process list.
+environment variable, loading `.env` first. It deliberately does **not** accept the
+key as a CLI argument, which would expose it in shell history and the process list.
+Real environment variables always win over `.env`, because dotenv does not override
+values that are already set.
 
 ---
 
@@ -83,15 +91,19 @@ burn a quota slot; rejected URLs are reported and skipped.
 # Bulk: every sitemap URL to Bing + Yandex + Seznam + Naver (one request)
 npm run submit:indexnow
 
-# Bing priority slice (spends up to the remaining daily allowance)
-BING_WEBMASTER_API_KEY=… npm run submit:bing
+# Bing priority slice (spends up to the remaining daily allowance).
+# Reads BING_WEBMASTER_API_KEY from .env automatically.
+npm run submit:bing
 
 # Inspect quota, progress, and the next URLs in line without submitting
-BING_WEBMASTER_API_KEY=… npx tsx scripts/submit-bing-urls.ts --status
+npm run submit:bing -- --status
 
 # Validate a preview slice without spending quota
-BING_WEBMASTER_API_KEY=… npx tsx scripts/submit-bing-urls.ts --dry-run --limit 20
+npm run submit:bing -- --dry-run --limit 20
 ```
+
+An explicitly exported `BING_WEBMASTER_API_KEY` always wins over `.env`, so CI or a
+secrets manager can inject the key without editing the file.
 
 Supported flags: `--limit <n>`, `--state <path>`, `--dry-run`, `--status`.
 The script exits `0` when the quota is exhausted, so a daily cron job will not
