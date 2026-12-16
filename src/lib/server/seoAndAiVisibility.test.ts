@@ -502,6 +502,18 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     // AI crawlers and search engines read the server HTML without running
     // JavaScript. A way to reach us must therefore be present as real text, not
     // only inside a form, and never rewritten to an obfuscated placeholder.
+    assert.ok(
+      footerHtml.includes('<address'),
+      'Footer contact details should use a semantic <address> element'
+    );
+    for (const label of [
+      'Support &amp; corrections',
+      'Legal &amp; takedowns',
+      'Security disclosures',
+      'Public issue tracker',
+    ]) {
+      assert.ok(footerHtml.includes(label), `Footer should label the "${label}" contact channel`);
+    }
     for (const email of [
       'support@thefreestack.com',
       'legal@thefreestack.com',

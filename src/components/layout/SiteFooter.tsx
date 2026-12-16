@@ -1,5 +1,43 @@
 import React from 'react';
 import { FreeStackLogo } from '../illustrations/TocaStickers';
+import { EDITORIAL_POLICY } from '../../lib/verification/editorialPolicy';
+
+/**
+ * Contact channels shown in the footer, in priority order. Rendered as plain
+ * text with `mailto:`/`https:` links so search engines and AI crawlers reading
+ * the server HTML (without JavaScript) can reach the team. Addresses come from
+ * EDITORIAL_POLICY — the same source the Organization JSON-LD and the legal
+ * pages use — so they cannot drift apart.
+ *
+ * No phone number or postal address is listed: FreeStack publishes neither, and
+ * inventing one would mislead readers and machines alike.
+ */
+const CONTACT_CHANNELS = [
+  {
+    label: 'Support & corrections',
+    text: EDITORIAL_POLICY.supportEmail,
+    href: `mailto:${EDITORIAL_POLICY.supportEmail}?subject=%5BFreeStack%5D%20Support%20request`,
+    external: false,
+  },
+  {
+    label: 'Legal & takedowns',
+    text: EDITORIAL_POLICY.legalEmail,
+    href: `mailto:${EDITORIAL_POLICY.legalEmail}?subject=%5BFreeStack%5D%20Takedown%20or%20legal%20notice`,
+    external: false,
+  },
+  {
+    label: 'Security disclosures',
+    text: EDITORIAL_POLICY.securityEmail,
+    href: `mailto:${EDITORIAL_POLICY.securityEmail}?subject=%5BFreeStack%5D%20Security%20disclosure`,
+    external: false,
+  },
+  {
+    label: 'Public issue tracker',
+    text: EDITORIAL_POLICY.issuesUrl.replace(/^https?:\/\//, ''),
+    href: EDITORIAL_POLICY.issuesUrl,
+    external: true,
+  },
+] as const;
 
 interface SiteFooterProps {
   onNavigate: (path: string) => void;
@@ -249,46 +287,31 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
             </div>
           </div>
 
-          {/* Contact — the addresses are written as plain text with mailto: links
-              so search engines and AI crawlers can read how to reach us from the
-              server HTML alone, without executing JavaScript or opening a form. */}
+          {/* Contact — semantic, labeled, plain-text contact details so search
+              engines and AI crawlers reading the server HTML (without
+              JavaScript) can reach the team. Rendered from CONTACT_CHANNELS. */}
           <div className="pt-4 sm:pt-5 border-t border-midnight-mouth/10">
             <p className="font-[var(--font-wallop)] font-bold text-[13.5px] sm:text-[16px] leading-[1.2] text-midnight-mouth mb-1.5 sm:mb-2">
               Contact
             </p>
-            <p className="font-[var(--font-inter)] text-[12px] sm:text-[12.5px] leading-[1.55] sm:leading-[1.6] text-ink/80 max-w-3xl">
-              Email{' '}
-              <a
-                href="mailto:support@thefreestack.com?subject=%5BFeedback%5D%20FreeStack"
-                className="font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80"
-              >
-                support@thefreestack.com
-              </a>{' '}
-              for general help and corrections,{' '}
-              <a
-                href="mailto:legal@thefreestack.com?subject=%5BTakedown%20%2F%20Complaint%5D%20FreeStack"
-                className="font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80"
-              >
-                legal@thefreestack.com
-              </a>{' '}
-              for legal or takedown notices, or{' '}
-              <a
-                href="mailto:security@thefreestack.com?subject=%5BSecurity%5D%20FreeStack"
-                className="font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80"
-              >
-                security@thefreestack.com
-              </a>{' '}
-              for security reports. You can also open a public request on our{' '}
-              <a
-                href="https://github.com/aniketkolse/FreeStack/issues/new"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80"
-              >
-                GitHub issue tracker
-              </a>
-              .
-            </p>
+            <address className="not-italic">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1 font-[var(--font-inter)] text-[12px] sm:text-[12.5px] leading-[1.6] sm:leading-[1.65] text-ink/80">
+                {CONTACT_CHANNELS.map((channel) => (
+                  <li key={channel.label} className="break-words">
+                    <span className="font-semibold text-midnight-mouth">{channel.label}:</span>{' '}
+                    <a
+                      href={channel.href}
+                      {...(channel.external
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
+                      className="underline underline-offset-2 hover:opacity-80"
+                    >
+                      {channel.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </address>
           </div>
 
           {/* Standard Website Bottom Legal Bar */}
