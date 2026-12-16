@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "identity": {
+    "id": "offer-seedtopic-mcp",
+    "name": "SeedTopic MCP Server",
+    "slug": "seedtopic-mcp",
+    "provider": "SeedTopic",
+    "logo_url": null
+  },
+  "classification": {
+    "category": "mcp",
+    "subcategory": "Social Media",
+    "resource_type": "mcp_server",
+    "pricing_model": "open_source",
+    "tags": [
+      "mcp",
+      "reddit",
+      "subreddit-rules",
+      "python",
+      "stdio",
+      "marketing-api",
+      "ai-agent"
+    ]
+  },
+  "description": "Zero-dependency Python 3.10+ stdio MCP server (MIT license, v0.1.1) wrapping the SeedTopic Customer REST API (/api/client/v1). Exposes 7 official tools for account lookup, subreddit rule catalog discovery, zero-credit order and risk previews, idempotent Reddit post/comment/OP-reply creation with 48h/7d/14d/30d retention warranties, and logged-out public visibility verification. Runs via uvx from GitHub or the included non-root Dockerfile.",
+  "access": {
+    "free_limits": [
+      {
+        "name": "Open-source MIT MCP server (v0.1.1, Python 3.10+ stdlib)",
+        "value": "Free",
+        "period": "ongoing"
+      },
+      {
+        "name": "Subreddit catalog lookup (GET /boards) & zero-credit order/risk previews (POST /order-previews)",
+        "value": "Free",
+        "period": "ongoing"
+      },
+      {
+        "name": "Real-time brand Reddit visibility diagnostic",
+        "value": "Free first run",
+        "period": "per brand"
+      }
+    ],
+    "requirements": {
+      "account_required": "not_required",
+      "card_required": "not_required",
+      "payment_method_notes": "No account or payment card is required to install, run --self-check / --print-config, or run the free web Reddit brand diagnostic. Live /api/client/v1 calls require a SeedTopic API key, and optional pay-as-you-go publishing credits start at $18 with no subscription."
+    },
+    "validity": {
+      "type": "ongoing",
+      "duration": null,
+      "auto_renewal": "None; MIT open-source MCP server with pay-as-you-go credits only for optional publishing orders."
+    },
+    "restrictions": [
+      "Distributed via GitHub tag + uvx or Docker (not currently published on PyPI or npm).",
+      "Write operations (post, comment, OP reply) deduct pay-as-you-go SeedTopic credits; 48h/7d/14d/30d retention warranties refund credits automatically if removed within the warranty window.",
+      "24/48/72h impression screenshots apply only to main post orders."
+    ]
+  },
+  "eligibility": {
+    "student_access": "eligible",
+    "regions": [
+      "Global"
+    ],
+    "conditions": "MIT open-source repository open to anyone; optional SeedTopic API key for live API calls."
+  },
+  "links": {
+    "official": "https://github.com/Pocketaigc/seedtopic-mcp",
+    "signup": "https://seedtopic.com/en/features/reddit-marketing-api",
+    "documentation": "https://seedtopic.com/api-docs",
+    "pricing": "https://seedtopic.com/en/pricing-overview"
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "src-seedtopic-mcp-repo",
+        "url": "https://github.com/Pocketaigc/seedtopic-mcp",
+        "source_type": "official_repo",
+        "checked_at": "2026-12-16"
+      },
+      {
+        "id": "src-seedtopic-api-docs",
+        "url": "https://seedtopic.com/api-docs",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-16"
+      },
+      {
+        "id": "src-seedtopic-pricing",
+        "url": "https://seedtopic.com/en/pricing-overview",
+        "source_type": "official_pricing",
+        "checked_at": "2026-12-16"
+      }
+    ],
+    "claims": [
+      {
+        "source_id": "src-seedtopic-mcp-repo",
+        "field_path": "classification.pricing_model",
+        "quote": "MIT License; zero third-party runtime dependencies on Python 3.10+ stdlib, runs via uvx from GitHub or non-root Dockerfile.",
+        "confidence": "high",
+        "notes": "Verified from Pocketaigc/seedtopic-mcp v0.1.1 release and LICENSE."
+      },
+      {
+        "source_id": "src-seedtopic-api-docs",
+        "field_path": "access.free_limits",
+        "quote": "Customer REST API (/api/client/v1) supports GET /boards, POST /order-previews, and POST /order-plan-previews before creating any paid order.",
+        "confidence": "high",
+        "notes": "Verified from seedtopic.com/api-docs OpenAPI 3.1 specification on 2026-12-16."
+      },
+      {
+        "source_id": "src-seedtopic-pricing",
+        "field_path": "access.restrictions",
+        "quote": "Pay-as-you-go USD credit packs starting at $18 with no subscription; 48h/7d/14d/30d post retention warranties automatically refund credits if removed.",
+        "confidence": "high",
+        "notes": "Verified from seedtopic.com/en/pricing-overview on 2026-12-16."
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "last_verified_at": "2026-12-16",
+    "notes": "Live HTTP 200 verified across GitHub v0.1.1 release, Official MCP Registry, Glama Grade A page, and SeedTopic API/pricing docs on 2026-12-16."
+  },
+  "metadata": {
+    "created_at": "2026-12-16",
+    "updated_at": "2026-12-16",
+    "featured": false,
+    "contributor": "Pocketaigc"
+  }
+}
