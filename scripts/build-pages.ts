@@ -174,7 +174,12 @@ function buildHeadersFile(baseHtml: string): string {
     '  Referrer-Policy: strict-origin-when-cross-origin',
     '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()',
     '  Cross-Origin-Opener-Policy: same-origin',
-    '  Cross-Origin-Resource-Policy: same-origin',
+    // NOTE: no global Cross-Origin-Resource-Policy here. Cloudflare merges
+    // duplicate headers across matching _headers rules, so a global
+    // `same-origin` would combine with the OG/discovery `cross-origin`
+    // rules below into `same-origin, cross-origin` (verified live
+    // 2026-12-16). CORP isolation for HTML is covered by the CSP above;
+    // public preview/discovery assets keep their explicit cross-origin rules.
     '  Cache-Control: public, max-age=0, must-revalidate',
     '',
     '/assets/*',
