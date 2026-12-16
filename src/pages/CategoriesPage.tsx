@@ -29,6 +29,25 @@ const PC_CATEGORY_ORDER = [
 
 const pcRank = new Map<string, number>(PC_CATEGORY_ORDER.map((slug, i) => [slug, i]));
 
+// Mobile (<1024px) tile order — requested sequential swaps vs data order:
+// APIs↔Frontend, Student Benefits↔Productivity, Developer Tools↔Learning,
+// then Productivity↔Learning (applied in that sequence).
+const MOBILE_CATEGORY_ORDER = [
+  'ai-ml',
+  'mcp',
+  'design-creative',
+  'apis-integrations',
+  'cloud-hosting',
+  'databases-backend',
+  'productivity-collaboration',
+  'developer-tools',
+  'learning',
+  'security-networking',
+  'student-benefits',
+] as const;
+
+const mobileRank = new Map<string, number>(MOBILE_CATEGORY_ORDER.map((slug, i) => [slug, i]));
+
 export function CategoriesPage({ searchParams, onNavigate }: CategoriesPageProps) {
   const counts = getCategoryCounts();
   const [isPcLayout, setIsPcLayout] = useState<boolean>(
@@ -67,10 +86,8 @@ export function CategoriesPage({ searchParams, onNavigate }: CategoriesPageProps
             cat.description.toLowerCase().includes(q) ||
             cat.subcategories.some((s) => s.name.toLowerCase().includes(q))
         );
-    if (!isPcLayout) return base;
-    return [...base].sort(
-      (a, b) => (pcRank.get(a.slug) ?? 99) - (pcRank.get(b.slug) ?? 99)
-    );
+    const rank = isPcLayout ? pcRank : mobileRank;
+    return [...base].sort((a, b) => (rank.get(a.slug) ?? 99) - (rank.get(b.slug) ?? 99));
   }, [query, isPcLayout]);
 
   return (
