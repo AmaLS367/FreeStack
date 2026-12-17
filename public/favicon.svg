@@ -1,45 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="1" y="1" width="62" height="62" rx="16" fill="#FFFFFF" stroke="#E2E4EC" stroke-width="2" />
-  <defs>
-    <linearGradient id="c1" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#8DC8FF" />
-      <stop offset="42%" stop-color="#59ACFF" />
-      <stop offset="100%" stop-color="#2B7ED9" />
-    </linearGradient>
-    <linearGradient id="c2" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#96F096" />
-      <stop offset="42%" stop-color="#62D962" />
-      <stop offset="100%" stop-color="#35A935" />
-    </linearGradient>
-    <linearGradient id="c3" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFF099" />
-      <stop offset="42%" stop-color="#FFE359" />
-      <stop offset="100%" stop-color="#DFB81C" />
-    </linearGradient>
-    <linearGradient id="c4" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFB6D5" />
-      <stop offset="42%" stop-color="#FF8CBC" />
-      <stop offset="100%" stop-color="#DF5492" />
-    </linearGradient>
-    <linearGradient id="c5" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFA07E" />
-      <stop offset="42%" stop-color="#FF7040" />
-      <stop offset="100%" stop-color="#D44618" />
-    </linearGradient>
-  </defs>
-  <!-- 5 stacked horizontal cylindrical capsules forming Capital F -->
-  <rect x="13" y="10" width="38" height="7.5" rx="3.75" fill="url(#c1)" />
-  <rect x="15" y="11.2" width="34" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.45" />
-
-  <rect x="13" y="19.5" width="16" height="7.5" rx="3.75" fill="url(#c2)" />
-  <rect x="15" y="20.7" width="12" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.45" />
-
-  <rect x="13" y="29" width="31" height="7.5" rx="3.75" fill="url(#c3)" />
-  <rect x="15" y="30.2" width="27" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.45" />
-
-  <rect x="13" y="38.5" width="16" height="7.5" rx="3.75" fill="url(#c4)" />
-  <rect x="15" y="39.7" width="12" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.45" />
-
-  <rect x="13" y="48" width="16" height="7.5" rx="3.75" fill="url(#c5)" />
-  <rect x="15" y="49.2" width="12" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.45" />
+  <!-- Dark-bold stacked bars on white (2026-12-17): the previous light
+       gradient bars + white shine were invisible at Google SERP favicon
+       size (~16px). Same bar geometry/lengths as the brand mark, solid
+       brand ink #101014 (midnight-mouth token), taller bars, no shine. -->
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="#FFFFFF" />
+  <rect x="13" y="8.8" width="38" height="8" rx="4" fill="#101014" />
+  <rect x="13" y="18.4" width="16" height="8" rx="4" fill="#101014" />
+  <rect x="13" y="28" width="31" height="8" rx="4" fill="#101014" />
+  <rect x="13" y="37.6" width="16" height="8" rx="4" fill="#101014" />
+  <rect x="13" y="47.2" width="16" height="8" rx="4" fill="#101014" />
 </svg>

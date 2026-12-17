@@ -425,6 +425,18 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     assert.ok(types.includes('BreadcrumbList'), '/about graph should include BreadcrumbList');
     const orgNode = aboutGraph.find((n) => n['@type'] === 'Organization');
     assert.equal(orgNode?.['@id'], `${origin}/#organization`);
+    // Home WebSite site-name preference: "FreeStack" is taken globally by
+    // freestack.co.uk, so Google falls back to alternateName (documented
+    // strongly-considered fallback) — distinct branded name, then domain.
+    const homeMeta = resolveRouteMeta('/', false, origin, offerBySlug, categoryBySlug);
+    const homeGraph = (homeMeta.jsonLd as { '@graph': Array<Record<string, any>> })['@graph'];
+    const webSiteNode = homeGraph.find((n) => n['@type'] === 'WebSite');
+    assert.equal(webSiteNode?.name, 'the Freestack');
+    assert.deepEqual(webSiteNode?.alternateName, [
+      'FreeStack',
+      'FreeStack Directory',
+      'thefreestack.com',
+    ]);
   });
 
   it('builds 120-180 word category intros and stamps the category dateModified from max last_verified_at', () => {
@@ -642,7 +654,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       categoryBySlug,
     });
     const html = injectHtmlMeta(template, meta, snapshot);
-    assert.ok(html.includes('<meta property="og:site_name" content="FreeStack" />'));
+    assert.ok(html.includes('<meta property="og:site_name" content="the Freestack" />'));
     assert.ok(
       html.includes('<meta property="og:image" content="https://thefreestack.com/og-image.png" />')
     );

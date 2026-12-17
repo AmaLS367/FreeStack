@@ -225,7 +225,16 @@ export function resolveRouteMeta(
                 {
                   '@type': 'WebSite',
                   '@id': `${cleanSiteUrl}/#website`,
-                  name: 'FreeStack',
+                  name: 'the Freestack',
+                  // freestack.co.uk already occupies the global site name
+                  // "FreeStack" in Google Search, and Google will not assign
+                  // one site name to two sites — it fell back to our domain.
+                  // Owner decision 2026-12-17: preferred site name is the
+                  // distinct "the Freestack" so Google can assign it;
+                  // alternateName is the documented strongly-considered
+                  // fallback (developers.google.com/search/docs/appearance/site-names):
+                  // "FreeStack", then a branded variant, then lowercase domain.
+                  alternateName: ['FreeStack', 'FreeStack Directory', 'thefreestack.com'],
                   url: `${cleanSiteUrl}/`,
                   inLanguage: 'en',
                   description: spec.description,
@@ -887,7 +896,7 @@ export function injectHtmlMeta(
   }
 
   if (!/property="og:site_name"/i.test(html)) {
-    extraTags.push(`<meta property="og:site_name" content="FreeStack" />`);
+    extraTags.push(`<meta property="og:site_name" content="the Freestack" />`);
   }
   if (!/property="og:image"/i.test(html)) {
     extraTags.push(`<meta property="og:image" content="${safeOgImageAttr}" />`);
