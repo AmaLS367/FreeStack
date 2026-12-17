@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "identity": {
+    "id": "offer-magic-hour-mcp",
+    "name": "Magic Hour MCP Server",
+    "slug": "magic-hour-mcp",
+    "provider": "Magic Hour",
+    "logo_url": null
+  },
+  "classification": {
+    "category": "mcp",
+    "subcategory": "Multimedia Process",
+    "resource_type": "mcp_server",
+    "pricing_model": "open_source",
+    "tags": [
+      "mcp",
+      "video-generation",
+      "image-generation",
+      "ai-video",
+      "audio",
+      "music",
+      "openapi",
+      "fastmcp"
+    ]
+  },
+  "description": "Open-source Apache-2.0 OpenAPI-backed MCP server for Magic Hour image and video generation and editing, music generation, uploads, completion waiting, and retrieval of existing audio projects. Includes zero-credit account inspection (get_account_info), workflow guidance (get_workflow_guide), and pre-run credit estimation (estimate_image, estimate_video, estimate_audio), plus an official hosted endpoint at https://mcp.magichour.ai/.",
+  "access": {
+    "free_limits": [
+      {
+        "name": "Open-source Apache-2.0 MCP server",
+        "value": "Free",
+        "period": "ongoing"
+      },
+      {
+        "name": "Account inspection (get_account_info), workflow guide (get_workflow_guide), and cost estimates (estimate_image, estimate_video, estimate_audio)",
+        "value": "Free (0 credits)",
+        "period": "ongoing"
+      },
+      {
+        "name": "Free Magic Hour signup credits (no credit card required)",
+        "value": "300 signup credits + up to 7 daily 100-credit check-in claims",
+        "period": "initial"
+      }
+    ],
+    "requirements": {
+      "account_required": "required",
+      "card_required": "not_required",
+      "payment_method_notes": "No payment card is required to install the Apache-2.0 MCP server, sign up for a free Magic Hour account, or call zero-credit account/estimation tools. Additional generation credits can be funded via one-time credit packs, Auto Reload, or monthly/annual subscriptions."
+    },
+    "validity": {
+      "type": "ongoing",
+      "duration": null,
+      "auto_renewal": "None for the open-source MCP server or one-time credit packs; optional subscriptions or Auto Reload are user-configured."
+    },
+    "restrictions": [
+      "Live image, video, music, and audio generation calls consume Magic Hour credits based on model, output length, resolution, and request options.",
+      "Hosted creation endpoint (https://mcp.magichour.ai/) authenticates via OAuth 2.1 (ChatGPT, Claude) or a Magic Hour API key (Claude Code, Codex CLI, Hermes Agent, Manus).",
+      "Free signup and daily check-in credits are non-renewing after initial claims; unused prepaid credits from credit packs and subscriptions never expire."
+    ]
+  },
+  "eligibility": {
+    "student_access": "eligible",
+    "regions": [
+      "Global"
+    ],
+    "conditions": "Apache-2.0 open-source MCP server open to anyone; Magic Hour account (OAuth 2.1 or API key) required for hosted endpoint and generation calls."
+  },
+  "links": {
+    "official": "https://magichour.ai/mcp",
+    "signup": "https://magichour.ai/pricing",
+    "documentation": "https://docs.magichour.ai/integration/model-context-protocol",
+    "pricing": "https://docs.magichour.ai/billing/overview"
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "src-magic-hour-mcp-repo",
+        "url": "https://github.com/magichourhq/magic-hour-mcp",
+        "source_type": "official_repo",
+        "checked_at": "2026-12-17"
+      },
+      {
+        "id": "src-magic-hour-mcp-docs",
+        "url": "https://docs.magichour.ai/integration/model-context-protocol",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-17"
+      },
+      {
+        "id": "src-magic-hour-billing",
+        "url": "https://docs.magichour.ai/billing/overview",
+        "source_type": "official_pricing",
+        "checked_at": "2026-12-17"
+      },
+      {
+        "id": "src-magic-hour-pricing",
+        "url": "https://magichour.ai/pricing",
+        "source_type": "official_pricing",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "claims": [
+      {
+        "source_id": "src-magic-hour-mcp-repo",
+        "field_path": "description",
+        "quote": "OpenAPI-backed MCP server for Magic Hour image and video generation and editing, music generation, uploads, completion waiting and retrieval of existing audio projects. Estimates check credit cost without starting a project or spending credits.",
+        "confidence": "high",
+        "notes": "Verified from official Apache-2.0 repository README on 2026-12-17."
+      },
+      {
+        "source_id": "src-magic-hour-mcp-docs",
+        "field_path": "access.restrictions",
+        "quote": "Hosted MCP endpoint: https://mcp.magichour.ai/. For ChatGPT and Claude OAuth connectors, sign in to Magic Hour. You don't need an API key. Create a key for the Claude Code, Codex CLI, Hermes Agent, and Manus setups.",
+        "confidence": "high",
+        "notes": "Verified from docs.magichour.ai/integration/model-context-protocol on 2026-12-17."
+      },
+      {
+        "source_id": "src-magic-hour-billing",
+        "field_path": "access.requirements.payment_method_notes",
+        "quote": "Every generation uses credits. You can fund API usage via pay-as-you-go credit packs (one-time or Auto Reload) or subscription plans. Unused prepaid credits from subscriptions and credit packs never expire.",
+        "confidence": "high",
+        "notes": "Verified from docs.magichour.ai/billing/overview and magichour.ai/pricing on 2026-12-17."
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "last_verified_at": "2026-12-17",
+    "notes": "Verified HTTP 200 across https://github.com/magichourhq/magic-hour-mcp, https://magichour.ai/mcp, https://docs.magichour.ai/integration/model-context-protocol, https://docs.magichour.ai/billing/overview, and https://magichour.ai/pricing on 2026-12-17."
+  },
+  "metadata": {
+    "created_at": "2026-12-17",
+    "updated_at": "2026-12-17",
+    "featured": false,
+    "contributor": "runshouse"
+  }
+}
