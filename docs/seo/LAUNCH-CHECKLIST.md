@@ -37,7 +37,7 @@ Confirm all checks pass:
 2. Go to **Sitemaps** → submit `https://thefreestack.com/sitemap.xml` → verify status reads **Success**.
 3. Use **URL Inspection → Request Indexing** on the top 10 launch URLs right after going live:
    - `https://thefreestack.com/`
-   - `https://thefreestack.com/explore`
+   - `https://thefreestack.com/category/ai-ml`
    - `https://thefreestack.com/collections`
    - `https://thefreestack.com/collections/no-credit-card`
    - `https://thefreestack.com/collections/free-llm-apis`
@@ -85,3 +85,14 @@ Apply these exact settings in GitHub Repository → **About (gear icon)**, **Set
 
 Test `https://thefreestack.com` in:
 - [OpenGraph.xyz](https://www.opengraph.xyz/) / LinkedIn Post Inspector / X Card Validator / Facebook Sharing Debugger — verify `og-image.png` (`1200×630`, `82.4 KB`), title, and description render crisply.
+
+---
+
+## 6. Status as of 2026-12-17 (post-launch)
+
+- ✅ **Live:** Access pre-launch lock deleted (Cloudflare API verified; only the `freestack.pages.dev` lockdown app remains). Latest Pages deploy `d6e92c56` success, `SITE_URL=https://thefreestack.com`.
+- ✅ **Bing:** property verified, sitemap submitted, IndexNow all 8,473 URLs (2026-12-16), SubmitUrl daily ramp running (100/day → `npm run submit:bing`; 8,276 pending after 2026-12-17 slice). See `BING-SUBMISSIONS.md`.
+- ⏳ **Google:** verification TXT is live in DNS (`google-site-verification=3cE2…`, added 2026-12-16) — confirm the Domain property shows Verified in GSC, submit `sitemap.xml`, then request indexing for the §2 list (updated: `/explore` removed — it is `noindex` by design, DECISIONS.md D2).
+- ✅ **Query variants:** `X-Robots-Tag: noindex, follow` on apex+query URLs via Cloudflare response-header transform rule `freestack_query_noindex` (2026-12-17; Pages Functions are excluded by `_routes.json` — DECISIONS.md D4). Spot-check: `curl -sI "https://thefreestack.com/explore?category=mcp"`.
+- ⏳ **GitHub:** About homepage/topics already correct; paste the drift-fixed description + upload 1280×640 social preview (FINAL-REPORT.md manual list).
+- Full evidence + remaining manual actions: `FINAL-REPORT.md`.

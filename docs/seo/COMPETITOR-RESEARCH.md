@@ -56,3 +56,18 @@ To ensure Google, Bing, ChatGPT, Perplexity, and Claude accurately distinguish *
 1. **Consistent Canonical Entity Description Everywhere**: Use the exact brand descriptor from `data/site-facts.json` across `thefreestack.com`, `README.md`, GitHub About, `/llms.txt`, `Organization` JSON-LD, and launch posts: *"FreeStack (`thefreestack.com`) — open-source directory of 8,459 free developer tools, 108 free AI & LLM APIs, 5,000 MCP servers, and 2,424 free public APIs with no credit card."*
 2. **Strong `sameAs` & Official Links**: Link `Organization` JSON-LD on `thefreestack.com` ↔ GitHub repository `https://github.com/aniketkolse/FreeStack` ↔ maintainer profile `https://github.com/aniketkolse`.
 3. **Win Non-Brand Constraint Queries First**: Capture high-intent developer searches (*"free LLM API no credit card"*, *"free public APIs no API key"*, *"CORS enabled public APIs"*, *"official MCP servers directory"*, *"always free PostgreSQL no credit card"*) via the 13 curated `/collections/*` landing pages.
+
+---
+
+## 5. Addendum — 2026-12-17 re-fetch (page_checks.py, first-hand)
+
+| Site | Observed 2026-12-17 | Flaw/opportunity |
+|---|---|---|
+| `parix.ai/free-ai-tools/` | 200 · 3,835 words · 121 images · 209 links · 5 JSON-LD blocks · hreflang ×2 · self-canonical | H1 duplicates its count ("100+ 100+ free AI tools for business."); `og:image` only 500×263; first image lazy-loaded; 7 links without accessible text. Runnable consumer tools = different SERP — do not chase. |
+| `freestack.tools/` | 200 · 933 words (homepage) · 89 images · 1 JSON-LD · canonical self (no trailing slash) | Meta description 161 chars (truncation risk); first image lazy-loaded. Brand-domain + age advantage only; FreeStack homepage (1,518 words, 0/47 findings) and offer pages (1,875 words) are deeper and cleaner. |
+
+Unchanged conclusion: FreeStack already beats both on technical cleanliness
+and developer-infra depth. The remaining gap is authority — domain age,
+editorial backlinks, and brand mentions — which compounds only through
+genuinely useful assets and distribution (FINAL-REPORT.md §10), never
+purchased links or spam. Rankings for head terms are a 6–18 month goal.

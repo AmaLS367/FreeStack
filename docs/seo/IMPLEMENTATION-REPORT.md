@@ -32,7 +32,7 @@
 Do **not** break these automated test contracts in `src/lib/server/seoAndAiVisibility.test.ts` and `scripts/perf-check.ts`:
 
 1. **`meta.robots` exact string:** Must stay `'index, follow'` or `'noindex, follow'` (do not append extra tokens to `<meta name="robots">`; snippet hygiene is already clean with zero `nosnippet` tags).
-2. **`robots.txt` rules:** Zero `Disallow:` lines; every named `User-agent:` group (and `*`) must repeat `Content-Signal: search=yes, ai-input=yes, ai-train=no`.
+2. **`robots.txt` rules:** Zero `Disallow:` lines; every named `User-agent:` group (and `*`) is `Allow: /`. **No `Content-Signal` lines** — removed 2026-12-17 (commit `68f90be`): the voluntary directive made Lighthouse `robots-txt` fail ("Unknown directive") and no major search engine parses it. Test asserts absence. See DECISIONS.md D3. (This supersedes the earlier Content-Signal invariant.)
 3. **Homepage H1 & subcopy:** Must render `'Find more. Spend less. Build anything.'` once and include `'Discover verified free AI models, MCP servers, APIs'`.
 4. **No `SearchAction` in `WebSite` JSON-LD:** Explicitly asserted absent so `/search` (`noindex`) is never promoted as a sitelinks search box target.
 5. **Performance & Cloudflare Pages limits:** First-load JS `<= 150 KB` gzip, fonts `<= 100 KB`, logos `<= 5 KB`, `og-image.png <= 100 KB`, `dist-pages/` total files `< 20,000`.
@@ -125,3 +125,35 @@ quality-gate pass) · sticky filter bar extension to 640–1023px + `clamp()`
 H1 sizing (deferred polish) · P0-1 unlock + P0-11 consoles (human, launch
 day) · §7 GitHub About/topics/social-preview/release `v1.2.0` (human) ·
 §10 outreach (human) · IndexNow live submission (post-unlock command ready).
+
+---
+
+## 5b. 2026-12-17 (2) — SERP site name + favicon legibility
+
+Owner screenshot (`free stack` query): thefreestack.com ranked #4 showing
+domain-as-name + near-invisible white/light favicon, while freestack.co.uk
+shows name "FreeStack" with that name occupied.
+
+| Item | Files | Verification evidence |
+| :--- | :--- | :--- |
+| Site-name fallback | `htmlMeta.ts` (home WebSite node), `seoAndAiVisibility.test.ts` | All name signals already = "FreeStack" (WebSite `name`, `og:site_name`, title — verified live in served HTML). Per Google's site-names docs, Google won't assign one global site name to two sites, so it fell back to the domain. Owner then set the preferred name itself to the distinct **"the Freestack"** (2026-12-17): `WebSite.name = "the Freestack"`, `alternateName: ["FreeStack", "FreeStack Directory", "thefreestack.com"]`, and `og:site_name` aligned to "the Freestack" (htmlMeta fallback + index.html) per Google's consistency guidance. Test asserts name + alternateName + og:site_name. Effect after deploy + recrawl: **days–weeks**; Google may still prefer "FreeStack" if brand signals overtake — not guaranteed/controllable. |
+| Favicon legibility | `public/favicon.svg`, `favicon.ico`, `favicon-32x32.png`, `favicon-48x48.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` (regenerated via PIL from the SVG geometry) | Same stacked-bars geometry/white background, bars now solid brand ink `#101014` (midnight-mouth), height 7.5→8, gradients + white shine + light border removed (washed out at ~16px SERP size). Sizes: 512 52,874→21,272 B; ico 3,766 B. Previewed at 16/32/48px in a SERP-style circle — bars clearly legible. SSR header/footer `<img src="/favicon.svg">` inherits the dark mark. Tests 140/140 + lint pass. Deploy (push to `main`) + GSC Request Indexing on `/` refreshes Google's favicon cache. |
+
+## 5. 2026-12-17 — Post-launch re-audit + edge query-noindex (see FINAL-REPORT.md)
+
+Site live since 2026-12-16 14:30 IST (Access lock deleted — verified Cloudflare API).
+Baseline: lint clean, **140/140 tests**, validate:data 8,463 / 8,268 verified / 195 needs_review.
+
+| Item | Files / system | Verification evidence |
+| :--- | :--- | :--- |
+| P0-2 prod gap found + fixed | Cloudflare zone rule `freestack_query_noindex` (`b273ae92…`); `docs/seo/DECISIONS.md` D4 | Live: `_routes.json` excludes `/*` from Functions (Workers Free quota), so middleware header never fired in prod. Transform rule sets `X-Robots-Tag: noindex, follow` for apex+query (excl. assets). Verified: `/explore?category=mcp`, `/category/mcp?sort=name`, `/?q=…` → 200+header; plain `/explore` → no header (meta noindex). 404 header accepted absent (404.html meta noindex verified live). |
+| Bing daily slice | `docs/seo/bing-url-submissions.txt` | `npm run submit:bing`: 100 URLs validated+accepted HTTP 200; daily 100→0, monthly 1,500→1,400; 8,276 pending. |
+| `metadata.json` deleted | repo root | AI-Studio leftover re-added by `899d9c8`; `git grep` = no code references. |
+| Docs truth-up | `DECISIONS.md` (recreated), `FINAL-REPORT.md` (new), invariant #2 above, `LAUNCH-CHECKLIST.md`, `COMPETITOR-RESEARCH.md` addendum | DECISIONS/FINAL-REPORT were deleted by owner commit `899d9c8` while docs still referenced them; §2 invariant corrected (Content-Signal removed); checklist no longer lists noindex `/explore` for indexing requests. |
+| GitHub About drift | manual (no MCP update tool) | API: homepage ✓ thefreestack.com, 20 topics ✓, 9★/6 forks, description says "8,266 verified" (current 8,268) — exact text to paste is in FINAL-REPORT manual list. |
+
+**Not done (unchanged):** `/data` + `/contact` (owner-removed, D5 — do not
+restore without approval) · alternatives template · catalog-index sharding ·
+GSC property confirmation (DNS TXT present since 2026-12-16; no GSC API
+credentials in this environment) · release v1.2.0 · outreach · analytics
+decision · drift baseline.
