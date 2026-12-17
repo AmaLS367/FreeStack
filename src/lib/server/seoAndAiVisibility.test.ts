@@ -431,7 +431,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     const homeMeta = resolveRouteMeta('/', false, origin, offerBySlug, categoryBySlug);
     const homeGraph = (homeMeta.jsonLd as { '@graph': Array<Record<string, any>> })['@graph'];
     const webSiteNode = homeGraph.find((n) => n['@type'] === 'WebSite');
-    assert.equal(webSiteNode?.name, 'the Freestack');
+    assert.equal(webSiteNode?.name, 'The FreeStack');
     assert.deepEqual(webSiteNode?.alternateName, [
       'FreeStack',
       'FreeStack Directory',
@@ -654,7 +654,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       categoryBySlug,
     });
     const html = injectHtmlMeta(template, meta, snapshot);
-    assert.ok(html.includes('<meta property="og:site_name" content="the Freestack" />'));
+    assert.ok(html.includes('<meta property="og:site_name" content="The FreeStack" />'));
     assert.ok(
       html.includes('<meta property="og:image" content="https://thefreestack.com/og-image.png" />')
     );
@@ -1838,7 +1838,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.ok(!shell.includes('8,400+'), 'index.html shell still has the stale 8,400+ total');
     });
 
-    it('quotes the current catalog total in home, explore and about metadata', () => {
+    it('quotes the current catalog total in home description, explore and about metadata — but not the home title', () => {
       const expected = formatCatalogCount(CATALOG_TOTAL_OFFERS);
       const origin = 'https://thefreestack.com';
       const home = resolveRouteMeta('/', false, origin, offerBySlug, categoryBySlug, ALL_OFFERS);
@@ -1859,7 +1859,10 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         ALL_OFFERS
       );
 
-      assert.ok(home.title.includes(expected), `Home title should quote ${expected}`);
+      // Owner decision 2026-12-18: the SERP title drops the raw count
+      // ("FreeStack — Free Dev Tools, AI, MCP, APIs & More"); the count stays
+      // in the home meta description, /explore and /about metadata.
+      assert.ok(!home.title.includes(expected), 'Home title should not quote the raw catalog total');
       assert.ok(home.description.includes(expected), `Home description should quote ${expected}`);
       assert.ok(explore.title.includes(expected), `Explore title should quote ${expected}`);
       assert.ok(
