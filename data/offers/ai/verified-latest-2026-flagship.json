@@ -114,24 +114,29 @@
         "llm-api"
       ]
     },
-    "description": "High-speed OpenAI-compatible inference API providing free-tier access to selected open-weight LLMs, translation, and document parsing models.",
+    "description": "OpenAI-compatible inference API. On SiliconFlow CN, designated models are marked free (billed ¥0) after real-name verification with fixed rate limits; on siliconflow.com, usage is pay-as-you-go starting with $1 in free credits.",
     "access": {
       "free_limits": [
         {
-          "name": "Free model catalog",
-          "value": "$0/token on designated free open-weight models",
+          "name": "CN free-model program",
+          "value": "Designated models marked free (免费) on siliconflow.cn pricing, e.g. THUDM/GLM-Z1-9B-0414 and tencent/Hunyuan-MT-7B, billed ¥0",
           "period": "ongoing"
         },
         {
-          "name": "Context Window",
-          "value": "128K tokens",
+          "name": "Global starter credit",
+          "value": "$1 in free credits on siliconflow.com; pay-as-you-go after",
+          "period": "initial"
+        },
+        {
+          "name": "Context window",
+          "value": "32K tokens on listed free LLMs; varies by model — check the model page for exact context length",
           "period": "per_request"
         }
       ],
       "requirements": {
         "account_required": "required",
         "card_required": "not_required",
-        "payment_method_notes": null
+        "payment_method_notes": "No payment card is required for the CN free-model program: the official quickstart flow is SMS/email login -> API key -> first call with no payment step, and the official CN rate-limit docs state free-model calls bill ¥0 after real-name authentication. Global-site paid usage after the starter credit is billed separately."
       },
       "validity": {
         "type": "ongoing",
@@ -139,7 +144,7 @@
         "auto_renewal": null
       },
       "restrictions": [
-        "Per-minute RPM/TPM limits apply on free models; account verification required."
+        "CN free models require real-name authentication and have fixed rate limits (some models use dynamic limits); global-site usage is pay-as-you-go after the starter credit."
       ]
     },
     "eligibility": {
@@ -151,7 +156,8 @@
     },
     "links": {
       "official": "https://www.siliconflow.com/",
-      "documentation": "https://docs.siliconflow.cn/docs/userguide/introduction"
+      "documentation": "https://docs.siliconflow.cn/docs/userguide/introduction",
+      "pricing": "https://www.siliconflow.cn/pricing"
     },
     "evidence": {
       "sources": [
@@ -160,6 +166,36 @@
           "url": "https://docs.siliconflow.cn/docs/userguide/introduction",
           "source_type": "official_docs",
           "checked_at": "2026-12-10"
+        },
+        {
+          "id": "src-siliconflow-cn-pricing",
+          "url": "https://www.siliconflow.cn/pricing",
+          "source_type": "official_pricing",
+          "checked_at": "2026-12-18"
+        },
+        {
+          "id": "src-siliconflow-rate-limits",
+          "url": "https://docs.siliconflow.cn/docs/userguide/faqs/rate-limit-and-upgradation",
+          "source_type": "official_docs",
+          "checked_at": "2026-12-18"
+        },
+        {
+          "id": "src-siliconflow-global-pricing",
+          "url": "https://www.siliconflow.com/pricing",
+          "source_type": "official_pricing",
+          "checked_at": "2026-12-18"
+        },
+        {
+          "id": "src-siliconflow-quickstart",
+          "url": "https://docs.siliconflow.cn/docs/userguide/quickstart",
+          "source_type": "official_docs",
+          "checked_at": "2026-12-18"
+        },
+        {
+          "id": "src-siliconflow-models-list",
+          "url": "https://docs.siliconflow.com/quickstart/models",
+          "source_type": "official_docs",
+          "checked_at": "2026-12-18"
         }
       ],
       "claims": [
@@ -169,17 +205,52 @@
           "quote": "SiliconFlow provides OpenAI-compatible API access with ongoing free open-weight models within per-minute rate limits.",
           "confidence": "high",
           "notes": "Verified live HTTP 200 on 2026-12-10."
+        },
+        {
+          "source_id": "src-siliconflow-cn-pricing",
+          "field_path": "access.free_limits",
+          "quote": "GLM-Z1-9B-0414 THUDM/GLM-Z1-9B-0414 免费 免费",
+          "confidence": "high",
+          "notes": "CN pricing table marks designated models free (免费) for input and output; the same table also marks tencent/Hunyuan-MT-7B free. Verified 2026-12-18."
+        },
+        {
+          "source_id": "src-siliconflow-rate-limits",
+          "field_path": "access.restrictions",
+          "quote": "实名认证后使用全部的免费模型。免费模型调用免费，账户的费用账单中看到此类模型的费用为调用消耗是0。未开启动态限流的免费模型，其Rate Limits固定。",
+          "confidence": "high",
+          "notes": "Official CN rate-limit docs: after real-name authentication all free models can be used, calls are billed ¥0, and non-dynamic free-model rate limits are fixed. Verified 2026-12-18."
+        },
+        {
+          "source_id": "src-siliconflow-global-pricing",
+          "field_path": "access.free_limits",
+          "quote": "You only pay for what you use, and you can start with $1 in free credits.",
+          "confidence": "high",
+          "notes": "Global siliconflow.com pricing FAQ; no minimum commitments, pay-as-you-go after the starter credit. Verified 2026-12-18."
+        },
+        {
+          "source_id": "src-siliconflow-quickstart",
+          "field_path": "access.requirements.payment_method_notes",
+          "quote": "登录平台 访问 SiliconFlow 官网 ，点击右上角 “登录” 按钮，按照提示填写基本信息完成登录。（目前支持短信登录、邮箱登录）",
+          "confidence": "high",
+          "notes": "Official quickstart: sign in via SMS or email, then get an API key and make the first call — no payment-card step in the documented signup-to-first-call flow. Verified 2026-12-18."
+        },
+        {
+          "source_id": "src-siliconflow-models-list",
+          "field_path": "access.free_limits",
+          "quote": "【免费大语言模型列表】 Qwen/Qwen2-7B-Instruct (32K) Qwen/Qwen2-1.5B-Instruct (32K) THUDM/glm-4-9b-chat (32K) 上述模型在不超过平台限速的条件下可免费使用",
+          "confidence": "high",
+          "notes": "Official models-list docs (list marked realtime-updated): listed free LLMs carry 32K context and may be used free within rate limits; exact context varies by model, hence the scoped free_limit wording. Verified 2026-12-18."
         }
       ]
     },
     "verification": {
       "status": "verified",
-      "last_verified_at": "2026-12-10",
-      "notes": "Verified live official documentation and free tier on 2026-12-10."
+      "last_verified_at": "2026-12-18",
+      "notes": "Re-verified 2026-12-18: CN pricing marks designated models free (billed ¥0 after real-name authentication, fixed rate limits per official CN rate-limit docs); CN quickstart documents SMS/email login -> API key -> first call with no payment step, so card_required=not_required is scoped to the CN free-model program; global site is pay-as-you-go with $1 starter credit."
     },
     "metadata": {
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10",
+      "updated_at": "2026-12-18",
       "featured": false,
       "contributor": "freestack-verifier"
     }
