@@ -90,6 +90,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     { label: 'Categories', path: '/categories' },
                     { label: 'Learning', path: '/learning' },
                     { label: 'Student Benefits', path: '/students' },
+                    { label: 'Changelog', path: '/changelog' },
                   ].map((link) => (
                     <li key={link.path}>
                       <a

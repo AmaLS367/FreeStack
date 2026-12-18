@@ -20,6 +20,7 @@ import {
   type SeoCollectionDefinition,
   type SeoFaqItem,
 } from '../seo/collections.ts';
+import { buildChangelogGroups } from '../changelog.ts';
 
 function renderFaqSection(heading: string, faqs: readonly SeoFaqItem[]): string {
   if (faqs.length === 0) return '';
@@ -526,6 +527,25 @@ function renderStaticRouteSnapshot(normalizedPath: string, ctx: SsrSnapshotConte
       .filter((o) => o.classification.category === 'student-benefits')
       .slice(0, 12);
     return `<main><h1>Student Benefits &amp; Developer Packs</h1><p>Verified free cloud credits, professional IDEs, design suites, domain names, and AI coding tools available to students. Every listing clearly labels whether a Student ID or academic .edu email is required versus open student-friendly free tiers.</p><section><h2>Popular Student Developer Perks</h2>${renderOfferSummaryList(studentOffers)}</section></main>`;
+  }
+
+  if (normalizedPath === '/changelog') {
+    const changelog = buildChangelogGroups(offers, { perGroupLimit: 10, maxGroups: 6 });
+    const groupHtml = changelog.groups
+      .map(
+        (group) =>
+          `<h2><time datetime="${escapeHtmlAttr(group.date)}">${escapeHtmlText(group.date)}</time></h2><ul>${group.offers
+            .map(
+              (o) =>
+                `<li><a href="/offer/${encodeURIComponent(o.identity.slug)}">${escapeHtmlText(o.identity.name)}</a> — ${escapeHtmlText(o.identity.provider)} (${escapeHtmlText(o.classification.category)})</li>`
+            )
+            .join('')}</ul>`
+      )
+      .join('');
+    const collapsedHtml = changelog.collapsed
+      ? `<p>${changelog.collapsed.count.toLocaleString('en-US')} listings were last verified on ${escapeHtmlText(changelog.collapsed.date)} in a single catalog-wide re-check and are collapsed into one summary rather than listed individually.</p>`
+      : '';
+    return `<main><h1>FreeStack Changelog</h1><p>Recently verified listings in the FreeStack catalog. Dates show when a listing was last checked against official provider sources; free tiers change often, so we re-verify on a rolling basis and link every claim to its source.</p><p><a href="/changelog.xml">Subscribe to the changelog RSS feed</a></p>${collapsedHtml}${groupHtml}</main>`;
   }
 
   if (normalizedPath === '/about') {

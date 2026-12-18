@@ -63,11 +63,13 @@ export function filterAndSortOffers(offers: Offer[], filters: FilterState): Offe
       return false;
     }
 
-    if (
-      filters.resourceType !== 'all' &&
-      offer.classification.resource_type !== filters.resourceType
-    ) {
-      return false;
+    if (filters.resourceType !== 'all') {
+      // A comma list ("ai_model,api") matches any listed resource type.
+      const wanted = String(filters.resourceType)
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean);
+      if (!wanted.includes(offer.classification.resource_type)) return false;
     }
 
     if (filters.region !== 'all') {

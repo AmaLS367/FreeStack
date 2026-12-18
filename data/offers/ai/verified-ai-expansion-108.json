@@ -1306,8 +1306,6 @@
       "resource_type": "developer_tool",
       "pricing_model": "open_source",
       "tags": [
-        "modality:text-image",
-        "ctx:1m",
         "deep-learning",
         "python",
         "gpu",
@@ -1321,11 +1319,6 @@
           "name": "Open-source framework",
           "value": "100% free & open-source (BSD 3-Clause License)",
           "period": "unlimited"
-        },
-        {
-          "name": "Context Window",
-          "value": "Up to 1M+ tokens (custom transformer & GPU memory dependent)",
-          "period": "per_request"
         },
         {
           "name": "Best for",
@@ -1402,8 +1395,6 @@
       "resource_type": "developer_tool",
       "pricing_model": "open_source",
       "tags": [
-        "modality:text-image",
-        "ctx:1m",
         "machine-learning",
         "keras",
         "edge-ai",
@@ -1417,11 +1408,6 @@
           "name": "Open-source platform",
           "value": "100% free & open-source (Apache-2.0 License)",
           "period": "unlimited"
-        },
-        {
-          "name": "Context Window",
-          "value": "Up to 1M+ tokens (model & accelerator dependent)",
-          "period": "per_request"
         },
         {
           "name": "Best for",
@@ -1498,8 +1484,6 @@
       "resource_type": "developer_tool",
       "pricing_model": "open_source",
       "tags": [
-        "modality:gateway",
-        "ctx:256k",
         "python",
         "ai-demos",
         "mcp",
@@ -1513,11 +1497,6 @@
           "name": "Open-source library",
           "value": "100% free & open-source (Apache-2.0 License)",
           "period": "unlimited"
-        },
-        {
-          "name": "Context Window",
-          "value": "Up to 256K+ tokens (connected model dependent)",
-          "period": "per_request"
         },
         {
           "name": "Best for",

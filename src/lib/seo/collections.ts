@@ -182,7 +182,7 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
       'Compare verified free LLM APIs, vision models, speech endpoints, embeddings, and OpenAI-compatible gateways—including exact RPM/TPM rate limits and context windows.',
     editorialIntro:
       'Building AI-powered apps, coding assistants, and RAG pipelines does not require an immediate API bill. FreeStack tracks live free-tier AI providers including Gemini API, Groq, OpenRouter free models, Cloudflare Workers AI, Hugging Face Inference, and open-weights platforms with clear quota documentation.',
-    apiQueryString: 'category=ai-ml&card=not_required&sort=relevance',
+    apiQueryString: 'category=ai-ml&card=not_required&sort=relevance&type=ai_model,api',
     parentCategory: 'ai-ml',
     accentColor: 'bubblegum-pink',
     keywords: [
@@ -212,7 +212,11 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     ],
     matchesOffer: (o) =>
       o.classification.category === 'ai-ml' &&
-      o.access.requirements.card_required === 'not_required',
+      o.access.requirements.card_required === 'not_required' &&
+      // Only actual model/API inference offers belong in an LLM-APIs list;
+      // frameworks/agents/IDEs (resource_type developer_tool/software) stay
+      // in the AI category but out of this collection.
+      (o.classification.resource_type === 'ai_model' || o.classification.resource_type === 'api'),
   },
   {
     slug: 'official-mcp-servers',

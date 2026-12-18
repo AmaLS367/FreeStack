@@ -80,6 +80,8 @@ export interface RouteMetaResult {
   prevUrl?: string;
   /** `<link rel="next">` target for paginated collection pages. */
   nextUrl?: string;
+  /** Absolute RSS feed URL for routes that publish one (e.g. /changelog). */
+  rssUrl?: string;
   /** Site-relative OpenGraph preview image path (defaults to `/og-image.png`). */
   ogImagePath?: string;
   /** Accessible alt text for the OpenGraph/Twitter preview card image. */
@@ -149,6 +151,11 @@ export const STATIC_ROUTES: Record<
     description:
       'Verified free cloud credits, pro IDEs, domains, and AI tools for students, clearly labeled by Student ID, .edu email, and open eligibility.',
   },
+  '/changelog': {
+    title: 'FreeStack Changelog — Recently Verified Free Tiers',
+    description:
+      'See the latest verified additions and rechecks in the FreeStack catalog — recently verified free tiers, APIs, MCP servers and student benefits with official-source verification dates.',
+  },
   '/saved': {
     title: 'Saved Free Developer Stack — FreeStack',
     description:
@@ -216,7 +223,9 @@ export function resolveRouteMeta(
               ogImagePath: '/og/category/student-benefits.png',
               ogImageAlt: 'Free Student Developer Packs & Cloud Credits — FreeStack',
             }
-          : {}),
+          : normalizedPath === '/changelog'
+            ? { rssUrl: `${cleanSiteUrl}/changelog.xml` }
+            : {}),
       jsonLd:
         normalizedPath === '/'
           ? {
@@ -894,6 +903,11 @@ export function injectHtmlMeta(
   }
   if (meta.nextUrl) {
     extraTags.push(`<link rel="next" href="${escapeHtmlAttr(meta.nextUrl)}" />`);
+  }
+  if (meta.rssUrl) {
+    extraTags.push(
+      `<link rel="alternate" type="application/rss+xml" title="FreeStack Changelog" href="${escapeHtmlAttr(meta.rssUrl)}" />`
+    );
   }
 
   if (!/property="og:site_name"/i.test(html)) {

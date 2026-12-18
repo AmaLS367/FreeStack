@@ -74,6 +74,9 @@ const LearningPage = lazyWithRetry(() =>
 const StudentsPage = lazyWithRetry(() =>
   import('./pages/StudentsPage').then((m) => ({ default: m.StudentsPage }))
 );
+const ChangelogPage = lazyWithRetry(() =>
+  import('./pages/ChangelogPage').then((m) => ({ default: m.ChangelogPage }))
+);
 const SavedOffersPage = lazyWithRetry(() =>
   import('./pages/SavedOffersPage').then((m) => ({ default: m.SavedOffersPage }))
 );
@@ -244,6 +247,7 @@ export default function App() {
       title = offerName ? buildOfferTitle(offerName) : 'Resource Details — FreeStack';
     } else if (pathname === '/learning') title = 'Free Coding Courses, Books & Roadmaps | FreeStack';
     else if (pathname === '/students') title = 'Free Student Dev Packs & Cloud Credits | FreeStack';
+    else if (pathname === '/changelog') title = 'FreeStack Changelog — Recently Verified Free Tiers';
     else if (pathname === '/saved') title = 'Saved Free Developer Stack — FreeStack';
     else if (pathname === '/about') title = 'About FreeStack & Verification Policy — FreeStack';
     else if (pathname === '/privacy') title = 'Privacy Policy (GDPR, CCPA & DPDP) — FreeStack';
@@ -366,6 +370,9 @@ export default function App() {
     }
     if (pathname === '/students') {
       return <StudentsPage searchParams={params} onNavigate={handleNavigate} />;
+    }
+    if (pathname === '/changelog') {
+      return <ChangelogPage onNavigate={handleNavigate} />;
     }
     if (pathname === '/saved') {
       return (

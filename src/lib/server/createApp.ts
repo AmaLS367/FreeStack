@@ -42,6 +42,7 @@ import {
   parseCategoryPagePath,
 } from '../data/pagination.ts';
 import { SEO_COLLECTIONS, getSeoCollectionBySlug } from '../seo/collections.ts';
+import { buildChangelogRss } from '../changelog.ts';
 import {
   BRAND_LONG_DESCRIPTION,
   BRAND_SHORT_DESCRIPTION,
@@ -345,6 +346,7 @@ function buildSitemapPagesXml(
     '/categories',
     '/learning',
     '/students',
+    '/changelog',
     '/about',
     '/privacy',
     '/privacy-requests',
@@ -1604,6 +1606,19 @@ export function createApp(options: CreateAppOptions) {
       );
     });
   }
+
+  // RSS 2.0 feed of the most recently verified catalog listings (/changelog).
+  app.get('/changelog.xml', (req, res) => {
+    const effectiveOrigin = resolveRequestSiteUrl(req);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    sendCompressedPayload(
+      req,
+      res,
+      'application/rss+xml; charset=utf-8',
+      buildChangelogRss(offers, effectiveOrigin),
+      { cacheControl: 'public, max-age=3600' }
+    );
+  });
 
   // Serve /.well-known/security.txt
   app.get('/.well-known/security.txt', (_req, res) => {

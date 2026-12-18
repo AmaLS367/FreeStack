@@ -53,8 +53,12 @@ describe('AI Models Catalog, Modality Differentiation, Context Window & Brand Lo
       assert.ok(mod, `Missing modality for ${offer.identity.slug}`);
       modalityCounts.set(mod.id, (modalityCounts.get(mod.id) ?? 0) + 1);
 
-      const ctx = getAiContextWindow(offer);
-      assert.ok(ctx && ctx.tokens >= 8000, `Expected valid context window for ${offer.identity.slug}`);
+      // Frameworks/agent tools (developer_tool) have no intrinsic context
+      // window of their own; only model/API offers must declare one.
+      if (offer.classification.resource_type !== 'developer_tool') {
+        const ctx = getAiContextWindow(offer);
+        assert.ok(ctx && ctx.tokens >= 8000, `Expected valid context window for ${offer.identity.slug}`);
+      }
     }
 
     assert.ok((modalityCounts.get('text') ?? 0) >= 12, 'Should have at least 12 Text & Reasoning models');

@@ -257,8 +257,21 @@ export function parseOffersQuery(rawQuery: Record<string, unknown>): ParseOffers
 
   let resourceType: ResourceType | 'all' | undefined = data.resourceType;
   let typeVal: string | undefined = data.type;
-  if (!resourceType && data.type && (data.type === 'all' || RESOURCE_TYPE_SET.has(data.type))) {
-    resourceType = data.type as ResourceType | 'all';
+  // `type` accepts a single resource type or a comma-separated list
+  // (e.g. "ai_model,api") so listings can span closely related kinds.
+  const typeList = data.type
+    ? data.type
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean)
+    : [];
+  if (
+    !resourceType &&
+    typeList.length > 0 &&
+    ((typeList.length === 1 && typeList[0] === 'all') ||
+      typeList.every((t) => RESOURCE_TYPE_SET.has(t)))
+  ) {
+    resourceType = typeList.join(',') as ResourceType;
     typeVal = undefined;
   }
 
