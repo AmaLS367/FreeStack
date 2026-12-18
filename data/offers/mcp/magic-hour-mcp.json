@@ -119,17 +119,24 @@
         "quote": "Every generation uses credits. You can fund API usage via pay-as-you-go credit packs (one-time or Auto Reload) or subscription plans. Unused prepaid credits from subscriptions and credit packs never expire.",
         "confidence": "high",
         "notes": "Verified from docs.magichour.ai/billing/overview and magichour.ai/pricing on 2026-12-17."
+      },
+      {
+        "source_id": "src-magic-hour-pricing",
+        "field_path": "access.free_limits",
+        "quote": "Do I need to enter a credit card to try Magic Hour? No. You can try selected public tools without an account or credit card, subject to the allowance shown on each tool. A free account adds 300 signup credits and saved projects. Basic accounts can claim 100 credits daily, up to 7 total lifetime claims.",
+        "confidence": "high",
+        "notes": "Verified from official pricing page FAQ (magichour.ai/pricing) on 2026-12-18 by maintainer; substantiates the signup-credit free limits and card_required=not_required."
       }
     ]
   },
   "verification": {
     "status": "verified",
-    "last_verified_at": "2026-12-17",
-    "notes": "Verified HTTP 200 across https://github.com/magichourhq/magic-hour-mcp, https://magichour.ai/mcp, https://docs.magichour.ai/integration/model-context-protocol, https://docs.magichour.ai/billing/overview, and https://magichour.ai/pricing on 2026-12-17."
+    "last_verified_at": "2026-12-18",
+    "notes": "Verified HTTP 200 across https://github.com/magichourhq/magic-hour-mcp, https://magichour.ai/mcp, https://docs.magichour.ai/integration/model-context-protocol, https://docs.magichour.ai/billing/overview, and https://magichour.ai/pricing on 2026-12-17; maintainer re-verified the pricing FAQ signup-credit and no-card statements on 2026-12-18."
   },
   "metadata": {
     "created_at": "2026-12-17",
-    "updated_at": "2026-12-17",
+    "updated_at": "2026-12-18",
     "featured": false,
     "contributor": "runshouse"
   }
