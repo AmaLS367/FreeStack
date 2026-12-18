@@ -31,6 +31,11 @@
         "name": "Interactive code sandbox",
         "value": "Included",
         "period": "in browser"
+      },
+      {
+        "name": "EPUB & MOBI ebook editions",
+        "value": "Single-file downloads included",
+        "period": "unlimited"
       }
     ],
     "requirements": {
@@ -87,17 +92,24 @@
         "quote": "Licensed under a Creative Commons attribution-noncommercial license; all chapters are readable free online.",
         "confidence": "high",
         "notes": null
+      },
+      {
+        "source_id": "eloquent-js-home",
+        "field_path": "access.free_limits",
+        "quote": "This book as a single PDF file (& small version for mobile) This book as an EPUB file This book as a MOBI (Kindle) file",
+        "confidence": "high",
+        "notes": "Official homepage lists single-file PDF, EPUB and MOBI downloads. Verified 2026-12-18."
       }
     ]
   },
   "verification": {
     "status": "verified",
-    "last_verified_at": "2026-12-10",
-    "notes": null
+    "last_verified_at": "2026-12-18",
+    "notes": "Re-verified 2026-12-18 against the official homepage (single-file PDF/EPUB/MOBI downloads; print edition commercial)."
   },
   "metadata": {
     "created_at": "2026-11-07",
-    "updated_at": "2026-12-10",
+    "updated_at": "2026-12-18",
     "featured": false,
     "contributor": "freestack-core"
   }

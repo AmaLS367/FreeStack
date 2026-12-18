@@ -1724,6 +1724,11 @@
           "name": "All 21 chapters with runnable Rust Playground snippets",
           "value": "100% free & open source",
           "period": "unlimited"
+        },
+        {
+          "name": "Online HTML edition",
+          "value": "Read free online at doc.rust-lang.org/book; print edition sold separately",
+          "period": "unlimited"
         }
       ],
       "requirements": {
@@ -1737,7 +1742,7 @@
         "auto_renewal": "Always free."
       },
       "restrictions": [
-        "None."
+        "Print edition is sold by No Starch Press; the online HTML edition is free."
       ]
     },
     "eligibility": {
@@ -1770,6 +1775,12 @@
           "url": "https://doc.rust-lang.org/book/",
           "source_type": "official_docs",
           "checked_at": "2026-12-10"
+        },
+        {
+          "id": "src-rust-book-repo",
+          "url": "https://github.com/rust-lang/book",
+          "source_type": "official_repo",
+          "checked_at": "2026-12-18"
         }
       ],
       "claims": [
@@ -1779,17 +1790,31 @@
           "quote": "The Rust Programming Language book is available free online in HTML format from the official Rust documentation.",
           "confidence": "high",
           "notes": null
+        },
+        {
+          "source_id": "src-rust-book-repo",
+          "field_path": "access.free_limits",
+          "quote": "You can also read the book for free online.",
+          "confidence": "high",
+          "notes": "Official book repository README. Verified 2026-12-18."
+        },
+        {
+          "source_id": "src-rust-book-repo",
+          "field_path": "access.restrictions",
+          "quote": "The book is available in dead-tree form from No Starch Press",
+          "confidence": "high",
+          "notes": "Official book repository README: print edition is sold by No Starch Press while the online edition is free. Verified 2026-12-18."
         }
       ]
     },
     "verification": {
       "status": "verified",
-      "last_verified_at": "2026-12-10",
-      "notes": null
+      "last_verified_at": "2026-12-18",
+      "notes": "Re-verified 2026-12-18 against the official rust-lang/book README (free online edition; print edition via No Starch Press)."
     },
     "metadata": {
       "created_at": "2026-11-16",
-      "updated_at": "2026-12-10",
+      "updated_at": "2026-12-18",
       "featured": false,
       "contributor": "freestack-core"
     }

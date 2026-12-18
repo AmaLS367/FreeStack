@@ -55934,17 +55934,22 @@
         "rest-api"
       ]
     },
-    "description": "Q&A forum for developers. Verified HTTPS Development API (Auth: OAuth, CORS: Unknown).",
+    "description": "REST API for Stack Exchange Q&A sites (including Stack Overflow): JSON access to questions, answers, users and tags, with app request keys increasing throttle quota.",
     "access": {
       "free_limits": [
         {
-          "name": "Authentication & CORS",
-          "value": "Auth: OAuth · CORS: Unknown",
+          "name": "Daily request quota",
+          "value": "10,000 requests/day by default (shared per app/IP, or distinct per user/app pair with an access token)",
+          "period": "daily"
+        },
+        {
+          "name": "Request key",
+          "value": "Register your app on Stack Apps to get a request key with increased throttle quota",
           "period": "ongoing"
         }
       ],
       "restrictions": [
-        "Requires OAuth authentication header or token."
+        "Honor the backoff field: wait the returned seconds before retrying the same method. IPs making more than 30 requests/second may have new requests dropped."
       ],
       "requirements": {
         "account_required": "required",
@@ -55985,6 +55990,13 @@
           "source_type": "official_docs",
           "checked_at": "2026-12-10",
           "title": "StackExchange API — Live-verified official page"
+        },
+        {
+          "id": "src-stackexchange-throttle",
+          "url": "https://api.stackexchange.com/docs/throttle",
+          "source_type": "official_docs",
+          "checked_at": "2026-12-18",
+          "title": "StackExchange API — Throttle rules"
         }
       ],
       "claims": [
@@ -56001,18 +56013,32 @@
           "quote": "Official page https://api.stackexchange.com/ verified reachable (HTTP 200) on 2026-12-10.",
           "confidence": "medium",
           "notes": "Live HTTPS verification pass."
+        },
+        {
+          "source_id": "src-stackexchange-throttle",
+          "field_path": "access.free_limits",
+          "quote": "it is the max of the daily request limit for the applications involved, which by default is 10,000",
+          "confidence": "high",
+          "notes": "Official throttle docs: default daily quota 10,000 (shared per app/IP, or distinct per user/app pair with an access token). Verified 2026-12-18."
+        },
+        {
+          "source_id": "src-stackexchange-throttle",
+          "field_path": "access.restrictions",
+          "quote": "If an application receives a response with the backoff field set, it must wait that many seconds before hitting the same method again.",
+          "confidence": "high",
+          "notes": "Official throttle docs also state IPs exceeding 30 requests/second may have new requests dropped. Verified 2026-12-18."
         }
       ]
     },
     "verification": {
       "status": "verified",
-      "last_verified_at": "2026-12-10",
-      "notes": "Verified active HTTPS & DNS resolution from public-apis/public-apis."
+      "last_verified_at": "2026-12-18",
+      "notes": "Re-verified 2026-12-18 against official API throttle docs (10,000/day default quota, backoff and 30 req/s IP throttle); request keys via Stack Apps increase quota."
     },
     "metadata": {
       "featured": false,
       "created_at": "2026-11-13",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-18"
     }
   },
   {
