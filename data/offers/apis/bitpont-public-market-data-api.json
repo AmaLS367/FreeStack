@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0.0",
+  "identity": {
+    "id": "bitpont-public-market-data-api",
+    "name": "Bitpont Public Market Data API",
+    "slug": "bitpont-public-market-data-api",
+    "provider": "Bitpont",
+    "logo_url": null
+  },
+  "classification": {
+    "category": "apis-integrations",
+    "subcategory": "Public APIs",
+    "resource_type": "api",
+    "pricing_model": "free_tier",
+    "tags": [
+      "public-api",
+      "rest-api",
+      "no-api-key",
+      "cors-enabled",
+      "finance",
+      "defi",
+      "mcp"
+    ]
+  },
+  "description": "Read GMX markets on Arbitrum, inspect Hyperliquid order books or look up bridge tokens by chain. Dashboards can check observedAt for data age. The same public resources are discoverable through hosted MCP.",
+  "access": {
+    "free_limits": [
+      {
+        "name": "Standard reads per client IP",
+        "value": "30 request units",
+        "period": "per minute"
+      },
+      {
+        "name": "Shared across free clients per server process",
+        "value": "300 request units",
+        "period": "per minute"
+      },
+      {
+        "name": "Shared across free clients per server process",
+        "value": "10,000 request units",
+        "period": "per 24 hours"
+      },
+      {
+        "name": "Batch reads",
+        "value": "6 reads, 1 unit per item, up to 1 MiB per response item",
+        "period": "per batch"
+      },
+      {
+        "name": "Active provider reads",
+        "value": "2 per client, 4 shared",
+        "period": "concurrent"
+      }
+    ],
+    "requirements": {
+      "account_required": "not_required",
+      "card_required": "unknown",
+      "payment_method_notes": "Public reads need no registration or API key. The policy lists a zero price but does not explicitly discuss payment cards."
+    },
+    "validity": {
+      "type": "ongoing",
+      "duration": null,
+      "auto_renewal": null
+    },
+    "restrictions": [
+      "Shared limits may be reached before the per-IP allowance. Check the current access policy and honor Retry-After.",
+      "This entry covers public data only. Network, protocol and product fees can apply to transactions."
+    ]
+  },
+  "eligibility": {
+    "student_access": "unknown",
+    "regions": [],
+    "conditions": "Public reads only. Resource availability depends on the upstream provider."
+  },
+  "links": {
+    "official": "https://www.bitpont.com/developers/free-access/",
+    "signup": null,
+    "documentation": "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/",
+    "pricing": "https://www.bitpont.com/api/v1/access-policy"
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "bitpont-guide",
+        "url": "https://www.bitpont.com/developers/free-access/",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-19"
+      },
+      {
+        "id": "bitpont-policy",
+        "url": "https://www.bitpont.com/api/v1/access-policy",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-19"
+      },
+      {
+        "id": "bitpont-mcp",
+        "url": "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-19"
+      }
+    ],
+    "claims": [
+      {
+        "source_id": "bitpont-policy",
+        "field_path": "access.requirements.account_required",
+        "quote": "\"credential\":\"none for public reads\",\"registrationRequired\":false",
+        "confidence": "high",
+        "notes": "Applies to public reads only."
+      },
+      {
+        "source_id": "bitpont-policy",
+        "field_path": "access.requirements.card_required",
+        "quote": "\"apiPrice\":{\"amount\":0,\"currency\":\"USD\"}",
+        "confidence": "high",
+        "notes": "The public plan costs zero and needs no registration. The policy does not state a card rule explicitly."
+      },
+      {
+        "source_id": "bitpont-policy",
+        "field_path": "access.free_limits",
+        "quote": "[{\"scope\":\"client-ip\",\"seconds\":60,\"units\":30},{\"scope\":\"shared\",\"seconds\":60,\"units\":300},{\"scope\":\"shared\",\"seconds\":86400,\"units\":10000}]",
+        "confidence": "high",
+        "notes": "Standard request units per process. The shared windows apply across free clients."
+      },
+      {
+        "source_id": "bitpont-guide",
+        "field_path": "access.free_limits",
+        "quote": "6 reads / 1 MiB",
+        "confidence": "high",
+        "notes": "Maximum reads per batch and response size per item."
+      },
+      {
+        "source_id": "bitpont-guide",
+        "field_path": "access.free_limits",
+        "quote": "A batch spends one unit per item.",
+        "confidence": "high",
+        "notes": "Named views can consume multiple units."
+      },
+      {
+        "source_id": "bitpont-policy",
+        "field_path": "access.free_limits",
+        "quote": "\"standardActiveProviderReads\":{\"perClient\":2,\"shared\":4}",
+        "confidence": "high",
+        "notes": "Concurrent provider reads."
+      },
+      {
+        "source_id": "bitpont-mcp",
+        "field_path": "description",
+        "quote": "https://www.bitpont.com/api/v1/mcp",
+        "confidence": "high",
+        "notes": "Hosted endpoint for discovery. Its tool-list quota is separate."
+      }
+    ]
+  },
+  "verification": {
+    "status": "needs_review",
+    "last_verified_at": null,
+    "notes": "Submitted by Bitpont. Awaiting independent review of public access and request limits."
+  },
+  "metadata": {
+    "created_at": "2026-12-19",
+    "updated_at": "2026-12-19",
+    "featured": false,
+    "contributor": "bitpont"
+  }
+}

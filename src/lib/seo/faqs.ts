@@ -58,38 +58,42 @@ const AMBIGUOUS_PAREN_PREFIXES = new Set([
 export function buildOfferTitle(offerName: string): string {
   const cleanName = offerName.replace(/\s+/g, ' ').trim();
   const strippedParen = cleanName.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
-  const baseName =
-    cleanName.length > 60 &&
-    strippedParen.length >= 3 &&
-    strippedParen.length <= 60 &&
-    strippedParen !== cleanName &&
-    !AMBIGUOUS_PAREN_PREFIXES.has(strippedParen.toLowerCase())
-      ? strippedParen
-      : cleanName;
-
   const hasFree = /\bfree\b/i.test(cleanName);
-  const candidates = hasFree
-    ? [
-        `${baseName} — Verified Tier & Card Rules | FreeStack`,
-        `${baseName} — Limits & Rules | FreeStack`,
-        `${baseName} — Rules | FreeStack`,
-        `${baseName} | FreeStack`,
-      ]
-    : [
-        `${baseName} — Free Tier Limits & Rules | FreeStack`,
-        `${baseName} — Free Limits & Rules | FreeStack`,
-        `${baseName} — Free Limits | FreeStack`,
-        `${baseName} — Free Tier | FreeStack`,
-        `${baseName} — Free | FreeStack`,
-        `${baseName} | FreeStack`,
-      ];
+  const candidatesFor = (base: string): string[] =>
+    hasFree
+      ? [
+          `${base} — Verified Tier & Card Rules | FreeStack`,
+          `${base} — Limits & Rules | FreeStack`,
+          `${base} — Rules | FreeStack`,
+          `${base} | FreeStack`,
+        ]
+      : [
+          `${base} — Free Tier Limits & Rules | FreeStack`,
+          `${base} — Free Limits & Rules | FreeStack`,
+          `${base} — Free Limits | FreeStack`,
+          `${base} — Free Tier | FreeStack`,
+          `${base} — Free | FreeStack`,
+          `${base} | FreeStack`,
+        ];
 
-  for (const candidate of candidates) {
+  for (const candidate of candidatesFor(cleanName)) {
     if (candidate.length >= 30 && candidate.length <= 60) {
       return candidate;
     }
   }
-  return baseName;
+  if (
+    strippedParen.length >= 3 &&
+    strippedParen !== cleanName &&
+    !AMBIGUOUS_PAREN_PREFIXES.has(strippedParen.toLowerCase())
+  ) {
+    for (const candidate of candidatesFor(strippedParen)) {
+      if (candidate.length >= 30 && candidate.length <= 60) {
+        return candidate;
+      }
+    }
+  }
+  // Never return the bare offer name (which duplicates <h1>).
+  return `${cleanName} | FreeStack`;
 }
 
 export interface SeoFaqItem {

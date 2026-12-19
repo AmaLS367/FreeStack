@@ -4,7 +4,7 @@ import {
   buildOfferFaqItems,
   type SeoFaqItem,
 } from './faqs.ts';
-import { CATALOG_TOTAL_OFFERS, formatCatalogCount } from './catalogStats.ts';
+import { CATALOG_NO_CARD_OFFERS, formatCatalogCount } from './catalogStats.ts';
 
 export { HOME_FAQ_ITEMS, buildOfferFaqItems };
 export type { SeoFaqItem };
@@ -42,14 +42,14 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     shortLabel: 'No Credit Card',
     title: 'Free Developer Tools Without Credit Card | FreeStack',
     description: `Compare ${formatCatalogCount(
-      CATALOG_TOTAL_OFFERS
-    )} free developer tools, AI APIs, MCP servers, hosting tiers, and databases that require no credit card, with verified limits.`,
+      CATALOG_NO_CARD_OFFERS
+    )} free developer tools, AI APIs, MCP servers, hosting tiers, and databases that require no credit card. Check each provider's limits.`,
     heroEyebrow: 'No-Card Stack',
     heroHeading: 'Free Developer Tools With No Credit Card Required',
     heroSummary:
       'Every listing on this page can be started without entering a debit or credit card. Compare real usage quotas, rate limits, and official provider docs side by side.',
     editorialIntro:
-      'Most "free" cloud and AI offers hide a mandatory billing card behind signup, creating surprise overage risk for students and indie developers. FreeStack audits payment card requirements directly from official provider pricing pages so you can ship side projects, prototypes, and production apps with zero billing friction.',
+      'Many "free" cloud and AI plans ask for a credit card at signup. That can lead to surprise bills for students and solo builders. FreeStack checks card rules on official pricing pages. You can pick tools and launch apps with no billing risk.',
     apiQueryString: 'card=not_required&sort=relevance',
     accentColor: 'grass-green',
     keywords: [
@@ -230,7 +230,7 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     heroSummary:
       'Connect Claude Desktop, Cursor, Claude Code, and custom AI agents directly to first-party official MCP servers for GitHub, cloud providers, databases, security, and fintech tools.',
     editorialIntro:
-      'Official Model Context Protocol implementations are built and maintained directly by the underlying platform or vendor, offering higher reliability, safer auth flows, and up-to-date tool schemas than third-party wrappers. Filter over 450 official MCP servers across local and cloud runtimes.',
+      'Official MCP servers come straight from the tool maker. They get faster updates, safer login flows, and cleaner tool schemas than third-party wrappers. Browse over 450 official servers for local and cloud apps.',
     apiQueryString: 'category=mcp&official=1&sort=relevance',
     parentCategory: 'mcp',
     accentColor: 'tangerine',
@@ -407,7 +407,7 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     heroSummary:
       'Run over 2,600 local MCP servers directly on your laptop or workstation for private file access, git workflows, local databases, browser automation, and offline developer tooling.',
     editorialIntro:
-      'Local MCP servers communicate over stdio right on your machine without sending local project files to a third-party hosted relay. Explore FreeStack’s catalog of 2,600+ local MCP implementations across macOS, Linux, and Windows.',
+      'Local MCP servers run on your own computer over stdio. Your files stay private and never go through a hosted relay. Browse over 2,600 local servers for macOS, Linux, and Windows.',
     apiQueryString: 'category=mcp&scope=local&sort=relevance',
     parentCategory: 'mcp',
     accentColor: 'tangerine',
@@ -587,7 +587,7 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     heroSummary:
       'No university .edu email? No problem. Browse student-friendly developer tools, IDEs, cloud credits, and learning packs that accept alternative verification or open signup.',
     editorialIntro:
-      'Millions of students worldwide attend schools or bootcamps that do not issue .edu email addresses. FreeStack separates strict .edu-only perks from open student-eligible developer tools so learners anywhere in the world can build real projects for free.',
+      'Many students study at schools or bootcamps without a .edu email. FreeStack separates .edu-only perks from open student tools. Learners anywhere can claim real dev tools for free.',
     apiQueryString: 'category=student-benefits&verify=not_required&sort=relevance',
     parentCategory: 'student-benefits',
     accentColor: 'sunshine-yellow',
@@ -685,18 +685,18 @@ export function buildCategoryIntro(
     totalCount > 0 ? Math.round((noCardCount / totalCount) * 1000) / 10 : 0;
   const sentences: string[] = [
     category.description,
-    `FreeStack currently indexes ${countFmt} free ${lowerName} resources, each structured with its pricing model, free-tier limits, payment card rule, eligibility notes, and a direct link to the provider's official documentation.`,
-    `${noCardFmt} of the ${countFmt} listed ${lowerName} resources (${noCardPct}%) require no credit card, while the remainder either require a card for verification or do not state the rule — unknown requirements are labeled unknown and never guessed.`,
+    `FreeStack lists ${countFmt} free ${lowerName} tools. Each page shows the pricing model, free limits, card rule, and official docs link.`,
+    `${noCardFmt} of these ${countFmt} tools (${noCardPct}%) need no credit card. Others ask for a card or leave the rule unclear. Unknown rules stay labeled unknown. We never guess.`,
   ];
   if (topSubcategories.length > 0) {
     sentences.push(
-      `Coverage spans ${topSubcategories.join(', ')} — use the subcategory filters on this page to narrow the directory to the exact stack you need.`
+      `Top areas include ${topSubcategories.join(', ')}. Use the filters on this page to pick the stack you need.`
     );
   }
   sentences.push(
-    `FreeStack audits free-tier limits, credit card rules, and eligibility against official HTTPS documentation pages and records the date each check was performed,${
-      lastVerifiedAt ? ` most recently on ${lastVerifiedAt} in this category.` : '.'
-    } Permanent free plans are separated from time-limited trials throughout, and listings that have not passed verification are flagged needs_review instead of being presented as confirmed.`
+    `We check each free plan against official HTTPS docs and save the review date${
+      lastVerifiedAt ? ` (latest: ${lastVerifiedAt})` : ''
+    }. Always-free plans stay separate from short trials. Any listing still under review is marked needs_review. Every entry links straight to the provider so you can confirm current limits before building.`
   );
   return sentences.join(' ');
 }

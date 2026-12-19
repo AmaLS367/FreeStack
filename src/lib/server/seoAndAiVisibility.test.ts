@@ -29,6 +29,7 @@ import {
   CATALOG_NO_CARD_OFFERS,
   CATALOG_TOTAL_OFFERS,
   CATALOG_VERIFIED_OFFERS,
+  HOME_DESCRIPTION,
   formatCatalogCount,
 } from '../seo/catalogStats';
 import { onRequest as pages404Middleware } from '../../../functions/_middleware.js';
@@ -181,9 +182,14 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const label = `${offer.identity.slug} -> "${meta.title}"`;
       assert.equal(meta.status, 200, label);
       assert.ok(!meta.title.includes('…'), `Offer title must not be ellipsis-clamped: ${label}`);
+      assert.notEqual(
+        meta.title,
+        offer.identity.name.trim(),
+        `Offer title must not duplicate h1 verbatim: ${label}`
+      );
       assert.ok(
-        meta.title.length <= 60 || meta.title === offer.identity.name.trim(),
-        `Offer title must fit 60 chars unless it is the untouched offer name: ${label}`
+        meta.title.length <= 60 || meta.title === `${offer.identity.name.trim()} | FreeStack`,
+        `Offer title must fit 60 chars unless it is the untouched offer name + brand: ${label}`
       );
       assert.ok(meta.title.length >= 30, `Offer title must be >= 30 chars: ${label}`);
       if (/\bFree\b/i.test(offer.identity.name)) {
@@ -2128,6 +2134,19 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.ok(!shell.includes('8,400+'), 'index.html shell still has the stale 8,400+ total');
     });
 
+    it('uses the card-free count in the collection and homepage metadata', () => {
+      const collection = SEO_COLLECTIONS.find((item) => item.slug === 'no-credit-card');
+      assert.ok(collection);
+      const count = formatCatalogCount(ALL_OFFERS.filter(collection.matchesOffer).length);
+      assert.ok(collection.description.includes(count));
+      assert.ok(HOME_DESCRIPTION.includes(formatCatalogCount(ALL_OFFERS.length)));
+      assert.ok(HOME_DESCRIPTION.includes(`${count} require no credit card`));
+
+      const shell = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf-8');
+      // Keep the description, Open Graph and Twitter metadata in sync before hydration.
+      assert.equal(shell.split(`content="${HOME_DESCRIPTION}"`).length - 1, 3);
+    });
+
     it('quotes the current catalog total in home description, explore and about metadata — but not the home title', () => {
       const expected = formatCatalogCount(CATALOG_TOTAL_OFFERS);
       const origin = 'https://thefreestack.com';
@@ -2162,7 +2181,12 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.ok(about.description.includes(expected), `About description should quote ${expected}`);
 
       for (const [name, meta] of Object.entries({ home, explore, about })) {
-        const stale = (meta.title + ' ' + meta.description).match(/8,4\d{2}\+?/g) ?? [];
+        // Only the homepage also states the size of the no-card subset.
+        const description =
+          name === 'home'
+            ? meta.description.replace(`${formatCatalogCount(CATALOG_NO_CARD_OFFERS)} require no credit card`, '')
+            : meta.description;
+        const stale = (meta.title + ' ' + description).match(/8,4\d{2}\+?/g) ?? [];
         assert.deepEqual(
           stale.filter((value) => value !== expected),
           [],

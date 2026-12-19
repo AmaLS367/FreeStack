@@ -7,9 +7,9 @@
  * `site-facts.json` and the catalog on disk, so a data refresh fails the suite
  * instead of silently shipping a stale claim.
  */
-export const CATALOG_TOTAL_OFFERS = 8_466;
+export const CATALOG_TOTAL_OFFERS = 8_467;
 export const CATALOG_VERIFIED_OFFERS = 8_271;
-export const CATALOG_NEEDS_REVIEW_OFFERS = 195;
+export const CATALOG_NEEDS_REVIEW_OFFERS = 196;
 export const CATALOG_NO_CARD_OFFERS = 8_437;
 
 export const formatCatalogCount = (value: number): string => value.toLocaleString('en-US');
@@ -19,7 +19,9 @@ export const HOME_TITLE = 'FreeStack — Free Dev Tools, AI, MCP, APIs & More';
 
 export const HOME_DESCRIPTION = `Discover ${formatCatalogCount(
   CATALOG_TOTAL_OFFERS
-)} free AI APIs, MCP servers, public APIs, cloud tiers, and databases with no credit card required, clear limits, and official docs.`;
+)} free AI APIs, MCP servers, public APIs, cloud tiers, and databases. ${formatCatalogCount(
+  CATALOG_NO_CARD_OFFERS
+)} require no credit card. Compare limits and official docs.`;
 
 export const EXPLORE_TITLE = `Explore ${formatCatalogCount(
   CATALOG_TOTAL_OFFERS
