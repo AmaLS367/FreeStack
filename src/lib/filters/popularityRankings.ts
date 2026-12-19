@@ -372,6 +372,7 @@ export const CATEGORY_POPULARITY_SEQUENCES: Record<CategorySlug, readonly string
     'utopia-fluid-type-space-scale',
     'uncut-wtf-contemporary-type',
     'league-of-moveable-type',
+    'truedraft-cad',
     'velvetyne-libre-type-foundry',
   ],
 
