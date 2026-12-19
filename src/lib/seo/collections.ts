@@ -4,7 +4,7 @@ import {
   buildOfferFaqItems,
   type SeoFaqItem,
 } from './faqs.ts';
-import { CATALOG_TOTAL_OFFERS, formatCatalogCount } from './catalogStats.ts';
+import { CATALOG_NO_CARD_OFFERS, formatCatalogCount } from './catalogStats.ts';
 
 export { HOME_FAQ_ITEMS, buildOfferFaqItems };
 export type { SeoFaqItem };
@@ -42,8 +42,8 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     shortLabel: 'No Credit Card',
     title: 'Free Developer Tools Without Credit Card | FreeStack',
     description: `Compare ${formatCatalogCount(
-      CATALOG_TOTAL_OFFERS
-    )} free developer tools, AI APIs, MCP servers, hosting tiers, and databases that require no credit card, with verified limits.`,
+      CATALOG_NO_CARD_OFFERS
+    )} free developer tools, AI APIs, MCP servers, hosting tiers, and databases that require no credit card. Check each provider's limits.`,
     heroEyebrow: 'No-Card Stack',
     heroHeading: 'Free Developer Tools With No Credit Card Required',
     heroSummary:
