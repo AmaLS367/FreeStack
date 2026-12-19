@@ -33,6 +33,23 @@ Agents and humans read the same public catalog anonymously.
 }
 ```
 
+## Agent flow
+
+1. **Discover** — fetch the API catalog at
+   https://thefreestack.com/.well-known/api-catalog (or the OpenAPI
+   description at https://thefreestack.com/.well-known/openapi.json) to find
+   the public endpoints. There is no `WWW-Authenticate` challenge and no
+   OAuth Protected Resource Metadata document, because no endpoint requires
+   a bearer token.
+2. **Register** — nothing to do. Anonymous is the only supported method:
+   there is no registration endpoint (do not POST to `/agent/identity` on
+   this service — it does not exist), and no credential is issued.
+3. **Call** — request the public endpoints directly, with no
+   `Authorization` header or other credential. Cache responses where
+   possible; the catalog dataset is published for bulk download.
+4. **Claim** — not applicable. No accounts or registrations exist, so there
+   is nothing for a user to claim.
+
 ## Public endpoints (no credentials required)
 
 - Catalog dataset (full JSON array of offers):
