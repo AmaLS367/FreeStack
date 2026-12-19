@@ -314,6 +314,7 @@ const SLUG_TO_LOGO_PATH: Record<string, string> = {
 
   // Frontend & Design Tools
   'figma-starter-plan': '/logos/figma.svg',
+  'truedraft-cad': '/logos/brand-truedraftcad.svg',
   'lucide-icons': '/logos/lucide.svg',
   'penpot-open-design': '/logos/penpot.webp',
   'tailwind-css-framework': '/logos/tailwindcss.svg',
