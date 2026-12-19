@@ -28,7 +28,8 @@ Agents and humans read the same public catalog anonymously.
 {
   "identity_types_supported": ["anonymous"],
   "anonymous": {
-    "credential_types_supported": []
+    "credential_types_supported": [],
+    "claim_uri": "https://thefreestack.com/auth.md"
   }
 }
 ```
