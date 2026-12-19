@@ -769,6 +769,16 @@ export function createApp(options: CreateAppOptions) {
               })),
             },
           },
+          {
+            identifier: `urn:air:${originHost}:catalog:mcp`,
+            displayName: 'FreeStack Catalog Search MCP Server',
+            type: 'application/mcp-server-card+json',
+            url: `${origin}/.well-known/mcp/server-card.json`,
+            representativeQueries: [
+              'free LLM API without a credit card',
+              'MCP server for searching free developer tools',
+            ],
+          },
         ],
       });
       cachedAiCatalogByOrigin.set(origin, json);
@@ -972,7 +982,10 @@ export function createApp(options: CreateAppOptions) {
             {
               anchor: FREESTACK_MCP_ENDPOINT,
               'service-desc': [
-                { href: `${origin}/.well-known/ai-catalog.json`, type: 'application/json' },
+                {
+                  href: `${origin}/.well-known/mcp/server-card.json`,
+                  type: 'application/mcp-server-card+json',
+                },
               ],
               'service-doc': [{ href: docsUrl, type: 'text/plain' }],
             },
@@ -984,6 +997,77 @@ export function createApp(options: CreateAppOptions) {
       cachedApiCatalogByOrigin.set(origin, json);
     }
     return json;
+  };
+
+  // MCP Server Card (SEP-2127): describes only the live public MCP search
+  // endpoint. Tools are intentionally not listed — clients get them from
+  // the server itself via initialize/tools/list.
+  const cachedMcpServerCardByOrigin = new Map<string, string>();
+  const getMcpServerCardJson = (origin: string): string => {
+    let json = cachedMcpServerCardByOrigin.get(origin);
+    if (!json) {
+      json = JSON.stringify(
+        {
+          $schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
+          name: 'com.thefreestack/catalog-search',
+          version: '1.0.0',
+          title: 'FreeStack Catalog Search',
+          description:
+            'Search verified free developer tools, APIs and MCP servers with cited limits.',
+          remotes: [{ type: 'streamable-http', url: FREESTACK_MCP_ENDPOINT }],
+          serverInfo: { name: 'com.thefreestack/catalog-search', version: '1.0.0' },
+          capabilities: { tools: {}, resources: {}, prompts: {} },
+        },
+        null,
+        2
+      );
+      cachedMcpServerCardByOrigin.set(origin, json);
+    }
+    return json;
+  };
+
+  // Agent Skills discovery index (v0.2.0): lists the published
+  // freestack-catalog-search SKILL.md with a digest computed from the exact
+  // artifact bytes served, so the digest cannot drift from the file.
+  const getAgentSkillsIndexJson = (origin: string): string => {
+    const skillPath = path.join(
+      rootDir,
+      'public',
+      '.well-known',
+      'agent-skills',
+      'freestack-catalog-search',
+      'SKILL.md'
+    );
+    let digest = `sha256:${crypto.createHash('sha256').update('').digest('hex')}`;
+    try {
+      const bytes = fs.readFileSync(skillPath);
+      digest = `sha256:${crypto.createHash('sha256').update(bytes).digest('hex')}`;
+    } catch {
+      // Missing artifact in some embedded contexts: serve an empty index
+      // rather than a wrong digest.
+      return JSON.stringify(
+        { $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json', skills: [] },
+        null,
+        2
+      );
+    }
+    return JSON.stringify(
+      {
+        $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
+        skills: [
+          {
+            name: 'freestack-catalog-search',
+            type: 'skill-md',
+            description:
+              'Search FreeStack verified free tools, APIs and MCP servers via the MCP endpoint or catalog dataset, with cited limits.',
+            url: `${origin}/.well-known/agent-skills/freestack-catalog-search/SKILL.md`,
+            digest,
+          },
+        ],
+      },
+      null,
+      2
+    );
   };
 
   const cachedLlmsFullByOrigin = new Map<string, string>();
@@ -1284,7 +1368,9 @@ export function createApp(options: CreateAppOptions) {
       lower === '/.well-known/brand-facts.json' ||
       lower === '/.well-known/api-catalog' ||
       lower === '/.well-known/openapi.json' ||
-      lower === '/.well-known/oauth-protected-resource';
+      lower === '/.well-known/oauth-protected-resource' ||
+      lower.startsWith('/.well-known/agent-skills/') ||
+      lower.startsWith('/.well-known/mcp/');
     const isViteDevDep = !isProd && lower.startsWith('/node_modules/.vite/');
     const isViteDevDataImport =
       !isProd &&
@@ -1768,6 +1854,32 @@ export function createApp(options: CreateAppOptions) {
       res,
       'application/json; charset=utf-8',
       getOpenApiJson(effectiveOrigin),
+      { cacheControl: 'public, max-age=3600' }
+    );
+  });
+
+  // MCP Server Card (SEP-2127) for the public catalog search endpoint.
+  app.get('/.well-known/mcp/server-card.json', (req, res) => {
+    const effectiveOrigin = resolveRequestSiteUrl(req);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    sendCompressedPayload(
+      req,
+      res,
+      'application/mcp-server-card+json; charset=utf-8',
+      getMcpServerCardJson(effectiveOrigin),
+      { cacheControl: 'public, max-age=3600' }
+    );
+  });
+
+  // Agent Skills discovery index (v0.2.0) with per-artifact SHA-256 digests.
+  app.get('/.well-known/agent-skills/index.json', (req, res) => {
+    const effectiveOrigin = resolveRequestSiteUrl(req);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    sendCompressedPayload(
+      req,
+      res,
+      'application/json; charset=utf-8',
+      getAgentSkillsIndexJson(effectiveOrigin),
       { cacheControl: 'public, max-age=3600' }
     );
   });

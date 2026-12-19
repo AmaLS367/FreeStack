@@ -1,5 +1,6 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Server } from 'node:http';
@@ -1765,6 +1766,75 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.ok(authMd.includes('Registration: none'));
       assert.ok(authMd.includes('## Registration'), 'auth.md must have an explicit Registration section');
       assert.ok(authMd.includes('## Supported methods'));
+    });
+
+    it('publishes an MCP Server Card and an Agent Skills discovery index with a matching digest', async () => {
+      const cardRes = await fetch(`${baseUrl}/.well-known/mcp/server-card.json`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      assert.equal(cardRes.status, 200);
+      assert.match(cardRes.headers.get('content-type') || '', /application\/mcp-server-card\+json/);
+      const card = (await cardRes.json()) as {
+        $schema?: string;
+        name?: string;
+        version?: string;
+        description?: string;
+        remotes?: Array<{ type?: string; url?: string }>;
+      };
+      assert.equal(
+        card.$schema,
+        'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json'
+      );
+      assert.equal((card.name || '').split('/').length, 2, 'name must be reverse-DNS with exactly one /');
+      assert.ok(card.version);
+      assert.ok((card.description || '').length <= 100, 'description must be at most 100 characters');
+      assert.equal(card.remotes?.[0]?.type, 'streamable-http');
+      assert.ok(card.remotes?.[0]?.url?.includes('.search.ai.cloudflare.com/mcp'));
+
+      const skillsRes = await fetch(`${baseUrl}/.well-known/agent-skills/index.json`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      assert.equal(skillsRes.status, 200);
+      const index = (await skillsRes.json()) as {
+        $schema?: string;
+        skills?: Array<{ name?: string; type?: string; url?: string; digest?: string; description?: string }>;
+      };
+      assert.equal(index.$schema, 'https://schemas.agentskills.io/discovery/0.2.0/schema.json');
+      const entry = index.skills?.[0];
+      assert.ok(entry, 'skills index must include the catalog-search skill');
+      assert.equal(entry.name, 'freestack-catalog-search');
+      assert.equal(entry.type, 'skill-md');
+      assert.ok(entry.description);
+      assert.ok(entry.url?.endsWith('/.well-known/agent-skills/freestack-catalog-search/SKILL.md'));
+
+      // The digest must match the exact artifact bytes on disk.
+      const artifact = fs.readFileSync(
+        path.join(
+          ROOT_DIR,
+          'public',
+          '.well-known',
+          'agent-skills',
+          'freestack-catalog-search',
+          'SKILL.md'
+        )
+      );
+      const expectedDigest = `sha256:${crypto.createHash('sha256').update(artifact).digest('hex')}`;
+      assert.equal(entry.digest, expectedDigest);
+
+      const catalogRes = await fetch(`${baseUrl}/.well-known/ai-catalog.json`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      const catalog = (await catalogRes.json()) as {
+        entries?: Array<{ type?: string; url?: string }>;
+      };
+      assert.ok(
+        catalog.entries?.some(
+          (e) =>
+            e.type === 'application/mcp-server-card+json' &&
+            e.url?.endsWith('/.well-known/mcp/server-card.json')
+        ),
+        'ai-catalog must list the MCP Server Card entry'
+      );
     });
 
     it('marks non-verified offers noindex without FAQ schema assertions', () => {
