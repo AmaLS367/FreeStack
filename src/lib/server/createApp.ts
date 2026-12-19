@@ -952,20 +952,22 @@ export function createApp(options: CreateAppOptions) {
           linkset: [
             {
               anchor: `${origin}/_data/catalog-index.json`,
-              'service-desc': [openApiUrl],
-              'service-doc': [docsUrl],
-              status: [healthUrl],
+              'service-desc': [{ href: openApiUrl, type: 'application/json' }],
+              'service-doc': [{ href: docsUrl, type: 'text/plain' }],
+              status: [{ href: healthUrl, type: 'application/json' }],
             },
             {
               anchor: `${origin}/api/quality-report`,
-              'service-desc': [openApiUrl],
-              'service-doc': [docsUrl],
-              status: [healthUrl],
+              'service-desc': [{ href: openApiUrl, type: 'application/json' }],
+              'service-doc': [{ href: docsUrl, type: 'text/plain' }],
+              status: [{ href: healthUrl, type: 'application/json' }],
             },
             {
               anchor: FREESTACK_MCP_ENDPOINT,
-              'service-desc': [`${origin}/.well-known/ai-catalog.json`],
-              'service-doc': [docsUrl],
+              'service-desc': [
+                { href: `${origin}/.well-known/ai-catalog.json`, type: 'application/json' },
+              ],
+              'service-doc': [{ href: docsUrl, type: 'text/plain' }],
             },
           ],
         },

@@ -1713,7 +1713,11 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       };
       assert.ok(Array.isArray(catalog.linkset) && catalog.linkset.length >= 3);
       const rels = (entry: Record<string, unknown>, key: string): string[] =>
-        Array.isArray(entry[key]) ? (entry[key] as string[]) : [];
+        Array.isArray(entry[key])
+          ? (entry[key] as Array<string | { href?: unknown }>)
+              .map((v) => (typeof v === 'string' ? v : typeof v?.href === 'string' ? v.href : ''))
+              .filter(Boolean)
+          : [];
       const datasetEntry = catalog.linkset.find(
         (e) => typeof e.anchor === 'string' && e.anchor.endsWith('/_data/catalog-index.json')
       );
@@ -1744,6 +1748,8 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.ok(authMd.startsWith('# auth.md'), 'auth.md must open with an H1 containing auth.md');
       assert.ok(authMd.includes('"identity_types_supported": ["anonymous"]'));
       assert.ok(authMd.includes('Registration: none'));
+      assert.ok(authMd.includes('## Registration'), 'auth.md must have an explicit Registration section');
+      assert.ok(authMd.includes('## Supported methods'));
     });
 
     it('marks non-verified offers noindex without FAQ schema assertions', () => {

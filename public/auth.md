@@ -5,13 +5,35 @@ verified free developer tools, free AI APIs, MCP servers, public APIs, cloud
 tiers, databases, learning resources and student benefits. Every listing
 cites official provider sources for its limits and card requirements.
 
-## For AI agents
+## Audience
 
-**Registration: none.** FreeStack has no user accounts, no sign-up, and no
-OAuth flow. Agents and humans read the same public catalog anonymously —
-there is nothing to register for and no credential to obtain from FreeStack.
+This document is for AI agents that want to discover and query the FreeStack
+catalog on behalf of a user. There are no protected resources: every
+endpoint below is public and requires no account, token, or registration.
 
-## Machine-readable access (no key required)
+## Registration
+
+Registration: none. FreeStack has no user accounts, no sign-up, and no OAuth
+flow, so there is no registration endpoint to call — do not POST
+registrations to this service (there is no `/agent/identity` endpoint).
+Agents and humans read the same public catalog anonymously.
+
+## Supported methods
+
+- **anonymous** — the only supported method. Access is immediate and
+  unauthenticated; no credential is issued, presented, or required, and
+  there is no claim ceremony because no accounts exist to claim.
+
+```json
+{
+  "identity_types_supported": ["anonymous"],
+  "anonymous": {
+    "credential_types_supported": []
+  }
+}
+```
+
+## Public endpoints (no credentials required)
 
 - Catalog dataset (full JSON array of offers):
   https://thefreestack.com/_data/catalog-index.json
@@ -25,19 +47,7 @@ there is nothing to register for and no credential to obtain from FreeStack.
 - MCP search endpoint (AI Search public endpoint, `search` tool):
   https://bb93fc7c-4327-4571-92a8-924240e4b936.search.ai.cloudflare.com/mcp
 
-## Identity metadata
-
-```json
-{
-  "identity_types_supported": ["anonymous"],
-  "anonymous": {
-    "credential_types_supported": [],
-    "claim_uri": "https://thefreestack.com/auth.md"
-  }
-}
-```
-
-## Credentials
+## Credential use
 
 - FreeStack issues **no** API keys, tokens, or sessions for the resources
   above. Send no credentials to FreeStack.
