@@ -497,7 +497,7 @@ export default function App() {
   return (
     <div className="min-h-dvh flex flex-col bg-paper text-ink overflow-x-clip">
       <SiteHeader currentPath={pathname} onNavigate={handleNavigate} />
-      <main className="flex-1 min-w-0">
+      <main className="flex-1 min-w-0 min-h-[75dvh]">
         <RouteErrorBoundary routeKey={`${pathname}-${retrySeed}`} onNavigate={handleNavigate}>
           <Suspense fallback={<RouteShell />}>{renderPage()}</Suspense>
         </RouteErrorBoundary>

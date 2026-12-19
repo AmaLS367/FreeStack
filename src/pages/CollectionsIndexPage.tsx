@@ -4,6 +4,7 @@ import { SEO_COLLECTIONS } from '../lib/seo/collections';
 import { CATALOG_TOTAL_OFFERS, formatCatalogCount } from '../lib/seo/catalogStats';
 import { getCategoryBySlug } from '../lib/data/resources';
 import { prefetchRouteWithData } from '../lib/router/routePrefetch';
+import { trackFunnelEvent } from '../lib/analytics/funnel';
 import { getCategoryBgClass } from '../components/illustrations/TocaStickers';
 
 interface CollectionsIndexPageProps {
@@ -116,6 +117,38 @@ export function CollectionsIndexPage({ onNavigate, onBack }: CollectionsIndexPag
               </a>
             );
           })}
+        </div>
+      </section>
+
+      {/* Decision Hubs Cross-Links */}
+      <section
+        aria-label="Compare tools and starter stacks"
+        className="border border-midnight-mouth/10 rounded-[16px] sm:rounded-[22px] p-3.5 sm:p-5 bg-paper flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4"
+      >
+        <p className="font-[var(--font-wallop)] font-bold text-[13.5px] sm:text-[15px] text-midnight-mouth">
+          Looking for alternatives or side-by-side limits?
+        </p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth">
+          {[
+            { label: 'Free Alternatives', href: '/alternatives' },
+            { label: 'Comparisons', href: '/compare' },
+            { label: '$0 Starter Stacks', href: '/stacks' },
+            { label: '2026 Report', href: '/reports/free-tier-state-2026' },
+          ].map((hub) => (
+            <a
+              key={hub.href}
+              href={hub.href}
+              onClick={(e) => {
+                trackFunnelEvent('hub_click');
+                go(e, hub.href);
+              }}
+              onMouseEnter={() => prefetchRouteWithData(hub.href)}
+              className="inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-75 min-h-[32px]"
+            >
+              <span>{hub.label}</span>
+              <ArrowRight className="w-3 h-3" aria-hidden="true" />
+            </a>
+          ))}
         </div>
       </section>
 

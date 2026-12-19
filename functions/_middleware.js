@@ -44,6 +44,22 @@ const NON_CANONICAL_HOSTS = new Set([
 // Bounded conversion: pages over this (decompressed) size fall back to HTML.
 const MARKDOWN_MAX_CHARS = 262144;
 const MARKDOWN_CACHE_TTL = 3600;
+const HTML_CACHE_CONTROL = 'public, max-age=60, s-maxage=300, stale-while-revalidate=600';
+
+function isCacheablePublicResponse(headers) {
+  if (headers.has('set-cookie') || headers.has('x-robots-tag')) return false;
+  const cc = (headers.get('cache-control') || '').toLowerCase();
+  if (cc.includes('private') || cc.includes('no-store')) return false;
+  return true;
+}
+
+function buildEdgeCacheKey(requestUrl, variant) {
+  const cacheKeyUrl = new URL(requestUrl.toString());
+  cacheKeyUrl.search = '';
+  cacheKeyUrl.hash = '';
+  cacheKeyUrl.searchParams.set(variant, '1');
+  return new Request(cacheKeyUrl.toString());
+}
 
 function mergeVaryAccept(headers) {
   const existing = headers.get('vary');
@@ -265,11 +281,32 @@ export async function onRequest(context) {
   }
 
   const search = requestUrl ? requestUrl.search : '';
-  const markdownWanted =
-    wantsMarkdown(context.request) &&
+  const isCleanGetPage =
+    context.request?.method === 'GET' &&
     !search &&
     requestUrl !== null &&
     isPagePathCandidate(requestUrl);
+  const markdownWanted = isCleanGetPage && wantsMarkdown(context.request);
+
+  // Serve cached clean GET HTML or Markdown immediately (isolated keys so
+  // HTML and Markdown never collide). Query strings, 404s, and non-GET
+  // requests never enter this cache path.
+  const cacheApi = typeof caches !== 'undefined' ? caches.default : null;
+  if (cacheApi && isCleanGetPage && requestUrl) {
+    try {
+      const lookupKey = buildEdgeCacheKey(requestUrl, markdownWanted ? '__md' : '__html');
+      const cached = await cacheApi.match(lookupKey);
+      if (cached && cached.status === 200) {
+        const hit = new Response(cached.body, cached);
+        mergeVaryAccept(hit.headers);
+        addDiscoveryLinks(hit.headers);
+        hit.headers.set('x-freestack-edge-cache', 'HIT');
+        return hit;
+      }
+    } catch {
+      // Cache read is best-effort only.
+    }
+  }
 
   const response = await context.next();
 
@@ -305,14 +342,12 @@ export async function onRequest(context) {
           // skip re-conversion; the client-visible response keeps origin
           // caching headers, the cached copy gets a short TTL.
           try {
-            const cacheApi = typeof caches !== 'undefined' ? caches.default : null;
-            if (cacheApi && requestUrl) {
-              const cacheKeyUrl = new URL(requestUrl.toString());
-              cacheKeyUrl.searchParams.set('__md', '1');
+            if (cacheApi && requestUrl && isCacheablePublicResponse(response.headers)) {
               const cacheHeaders = new Headers(headers);
+              cacheHeaders.delete('vary');
               cacheHeaders.set('cache-control', `public, max-age=${MARKDOWN_CACHE_TTL}`);
               const cacheResponse = new Response(markdown, { status: 200, headers: cacheHeaders });
-              const cacheKey = new Request(cacheKeyUrl.toString());
+              const cacheKey = buildEdgeCacheKey(requestUrl, '__md');
               if (typeof context.waitUntil === 'function') {
                 context.waitUntil(cacheApi.put(cacheKey, cacheResponse).catch(() => {}));
               } else {
@@ -345,6 +380,27 @@ export async function onRequest(context) {
     const nextResponse = new Response(response.body, response);
     mergeVaryAccept(nextResponse.headers);
     addDiscoveryLinks(nextResponse.headers);
+
+    if (isCleanGetPage && isCacheablePublicResponse(nextResponse.headers)) {
+      nextResponse.headers.set('cache-control', HTML_CACHE_CONTROL);
+      if (cacheApi && requestUrl) {
+        try {
+          const cacheKey = buildEdgeCacheKey(requestUrl, '__html');
+          const cloned = nextResponse.clone();
+          const cacheHeaders = new Headers(cloned.headers);
+          cacheHeaders.delete('vary');
+          const toCache = new Response(cloned.body, { status: cloned.status, headers: cacheHeaders });
+          if (typeof context.waitUntil === 'function') {
+            context.waitUntil(cacheApi.put(cacheKey, toCache).catch(() => {}));
+          } else {
+            cacheApi.put(cacheKey, toCache).catch(() => {});
+          }
+        } catch {
+          // Cache write is best-effort only.
+        }
+      }
+    }
+
     return nextResponse;
   }
 

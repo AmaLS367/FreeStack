@@ -3,6 +3,7 @@ import { Bookmark, Home, Menu, X } from 'lucide-react';
 import { FreeStackLogo } from '../illustrations/TocaStickers';
 import { useSavedOffers } from '../../lib/saved/savedOffers';
 import { prefetchRouteWithData } from '../../lib/router/routePrefetch';
+import { trackFunnelEvent } from '../../lib/analytics/funnel';
 
 interface SiteHeaderProps {
   currentPath: string;
@@ -71,7 +72,6 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
                 onClick={(e) => handleLinkClick(e, item.href)}
                 onMouseEnter={() => prefetchRouteWithData(item.href)}
                 onFocus={() => prefetchRouteWithData(item.href)}
-                onPointerDown={() => prefetchRouteWithData(item.href)}
                 aria-current={isActive ? 'page' : undefined}
                 className={`font-[var(--font-wallop)] font-semibold text-[13px] xl:text-[13.5px] leading-none whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-2 rounded-full inline-flex items-center gap-1.5 filter-pill ${
                   isActive
@@ -94,7 +94,6 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
             onClick={(e) => handleLinkClick(e, '/saved')}
             onMouseEnter={() => prefetchRouteWithData('/saved')}
             onFocus={() => prefetchRouteWithData('/saved')}
-            onPointerDown={() => prefetchRouteWithData('/saved')}
             aria-label={`Saved tools (${savedCount})`}
             className="inline-flex items-center justify-center gap-1 sm:gap-1.5 font-[var(--font-wallop)] font-semibold text-[12px] sm:text-[13px] leading-none rounded-full px-2.5 sm:px-3.5 py-1.5 sm:py-2 min-h-[44px] sm:min-h-[38px] bg-daylight text-midnight-mouth hover:bg-sunshine-yellow spring-pill"
           >
@@ -110,6 +109,7 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
             data-testid="header-github-link"
             aria-label="Star FreeStack on GitHub"
             title="Star FreeStack on GitHub"
+            onClick={() => trackFunnelEvent('github_click')}
             className="inline-flex items-center justify-center w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-daylight text-midnight-mouth hover:bg-sunshine-yellow spring-pill shrink-0"
           >
             <svg
@@ -162,6 +162,26 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
                 </a>
               );
             })}
+            <div className="my-1 border-t border-midnight-mouth/10 pt-1.5 grid grid-cols-2 gap-1">
+              {[
+                { label: 'Search', href: '/search' },
+                { label: 'Alternatives', href: '/alternatives' },
+                { label: 'Compare', href: '/compare' },
+                { label: '$0 Stacks', href: '/stacks' },
+              ].map((hub) => (
+                <a
+                  key={hub.href}
+                  href={hub.href}
+                  onClick={(e) => {
+                    if (hub.href !== '/search') trackFunnelEvent('hub_click');
+                    handleLinkClick(e, hub.href);
+                  }}
+                  className="font-[var(--font-wallop)] font-semibold text-[13px] text-midnight-mouth px-3 py-2 min-h-[44px] flex items-center rounded-[12px] bg-paper/75 hover:bg-paper"
+                >
+                  {hub.label}
+                </a>
+              ))}
+            </div>
             <a
               href="/saved"
               onClick={(e) => handleLinkClick(e, '/saved')}

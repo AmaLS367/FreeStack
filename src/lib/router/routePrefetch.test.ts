@@ -32,6 +32,22 @@ test('resolvePrefetchPlan maps routes to exact chunk keys and API cache keys', (
     routeKey: 'categories',
   });
 
+  assert.deepEqual(resolvePrefetchPlan('/alternatives'), {
+    routeKey: 'alternatives',
+  });
+
+  assert.deepEqual(resolvePrefetchPlan('/compare'), {
+    routeKey: 'compare',
+  });
+
+  assert.deepEqual(resolvePrefetchPlan('/stacks'), {
+    routeKey: 'stacks',
+  });
+
+  assert.deepEqual(resolvePrefetchPlan('/reports/free-tier-state-2026'), {
+    routeKey: 'state-report',
+  });
+
   assert.deepEqual(resolvePrefetchPlan('/'), {
     routeKey: null,
   });

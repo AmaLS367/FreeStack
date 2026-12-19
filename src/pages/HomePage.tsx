@@ -19,6 +19,8 @@ import {
   computeSlideScrollLeft,
 } from '../lib/utils/carousel';
 import { SEO_COLLECTIONS } from '../lib/seo/collections';
+import { ALTERNATIVE_HUBS, COMPARISON_HUBS, STACK_BLUEPRINTS } from '../lib/seo/seoHubs';
+import { trackFunnelEvent } from '../lib/analytics/funnel';
 import { SearchBar } from '../components/search/SearchBar';
 import { ResourceCard } from '../components/offers/ResourceCard';
 import { LearningCard } from '../components/offers/LearningCard';
@@ -194,6 +196,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
     if (!query) {
       return;
     }
+    trackFunnelEvent('search_submit');
     onNavigate(`/search?q=${encodeURIComponent(query)}`);
   };
 
@@ -501,6 +504,87 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <span>View all {SEO_COLLECTIONS.length} curated guides</span>
             <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
           </a>
+        </div>
+      </section>
+
+      {/* 7. High-Intent Decision Hubs (Alternatives, Comparisons, $0 Stacks & 2026 Report) */}
+      <section
+        aria-label="Free alternatives, comparisons, and starter stacks"
+        className="max-w-[1360px] w-full mx-auto px-3 sm:px-6 lg:px-8 content-visibility-auto"
+      >
+        <div className="bg-paper rounded-[16px] sm:rounded-[26px] border border-midnight-mouth/10 p-3.5 sm:p-7 md:p-8 flex flex-col gap-3.5 sm:gap-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1.5 sm:gap-4">
+            <div>
+              <h2 className="font-[var(--font-wallop)] font-extrabold text-[19px] sm:text-[28px] lg:text-[32px] leading-[1.1] tracking-[-0.03em] text-midnight-mouth">
+                Compare &amp; replace paid tools
+              </h2>
+              <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[14.5px] leading-[1.42] text-ink/80 mt-1">
+                Direct alternatives, side-by-side free-tier checks, and complete $0 blueprints verified against official docs.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+            {[
+              {
+                href: '/alternatives',
+                count: `${ALTERNATIVE_HUBS.length} hubs`,
+                title: 'Free Alternatives',
+                description: 'Open-source & $0 replacements for Cursor, Heroku, Auth0, Firebase, and more.',
+                cta: 'Browse alternatives',
+              },
+              {
+                href: '/compare',
+                count: `${COMPARISON_HUBS.length} guides`,
+                title: 'Head-to-Head Comparisons',
+                description: 'Side-by-side free limits, sleep rules, and credit card requirements.',
+                cta: 'Compare free tiers',
+              },
+              {
+                href: '/stacks',
+                count: `${STACK_BLUEPRINTS.length} blueprints`,
+                title: '$0 Starter Stacks',
+                description: 'Tested zero-cost combinations for SaaS MVPs, AI agents, and student apps.',
+                cta: 'Explore stacks',
+              },
+              {
+                href: '/reports/free-tier-state-2026',
+                count: '2026 report',
+                title: 'Free Tier State Report',
+                description: 'Live catalog stats on no-card availability, MCP growth, and AI API quotas.',
+                cta: 'Read the report',
+              },
+            ].map((hub) => (
+              <a
+                key={hub.href}
+                href={hub.href}
+                onClick={(e) => {
+                  trackFunnelEvent('hub_click');
+                  go(e, hub.href);
+                }}
+                onMouseEnter={() => prefetchRouteWithData(hub.href)}
+                onFocus={() => prefetchRouteWithData(hub.href)}
+                className="group bg-daylight rounded-[14px] sm:rounded-[18px] border border-transparent hover:border-midnight-mouth/25 p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                <div className="flex flex-col gap-1">
+                  <span className="font-[var(--font-mono)] text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.04em] text-midnight-mouth/70 tabular-nums">
+                    {hub.count}
+                  </span>
+                  <h3 className="font-[var(--font-wallop)] font-extrabold text-[15px] sm:text-[17px] leading-[1.2] tracking-[-0.02em] text-midnight-mouth group-hover:underline underline-offset-4">
+                    {hub.title}
+                  </h3>
+                  <p className="font-[var(--font-inter)] text-[12px] sm:text-[13px] leading-[1.45] text-ink/80 mt-0.5">
+                    {hub.description}
+                  </p>
+                </div>
+
+                <span className="inline-flex items-center gap-1.5 font-[var(--font-wallop)] font-bold text-[12.5px] sm:text-[13px] text-midnight-mouth pt-1">
+                  <span>{hub.cta}</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 

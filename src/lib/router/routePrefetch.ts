@@ -11,6 +11,10 @@ export interface PrefetchPlan {
     | 'explore'
     | 'collections'
     | 'collection-detail'
+    | 'alternatives'
+    | 'compare'
+    | 'stacks'
+    | 'state-report'
     | 'categories'
     | 'category'
     | 'offer'
@@ -41,6 +45,22 @@ export function resolvePrefetchPlan(rawPath: string): PrefetchPlan {
 
   if (pathname === '/collections') {
     return { routeKey: 'collections' };
+  }
+
+  if (pathname === '/alternatives' || pathname.startsWith('/alternatives/')) {
+    return { routeKey: 'alternatives' };
+  }
+
+  if (pathname === '/compare' || pathname.startsWith('/compare/')) {
+    return { routeKey: 'compare' };
+  }
+
+  if (pathname === '/stacks' || pathname.startsWith('/stacks/')) {
+    return { routeKey: 'stacks' };
+  }
+
+  if (pathname === '/reports/free-tier-state-2026') {
+    return { routeKey: 'state-report' };
   }
 
   if (pathname.startsWith('/collections/')) {
@@ -139,6 +159,26 @@ export function prefetchRouteChunk(routeKey: PrefetchPlan['routeKey']): void {
         warmedChunks.delete(routeKey);
       });
       break;
+    case 'alternatives':
+      void import('../../pages/AlternativesPage').catch(() => {
+        warmedChunks.delete(routeKey);
+      });
+      break;
+    case 'compare':
+      void import('../../pages/ComparePage').catch(() => {
+        warmedChunks.delete(routeKey);
+      });
+      break;
+    case 'stacks':
+      void import('../../pages/StacksPage').catch(() => {
+        warmedChunks.delete(routeKey);
+      });
+      break;
+    case 'state-report':
+      void import('../../pages/StateReportPage').catch(() => {
+        warmedChunks.delete(routeKey);
+      });
+      break;
     case 'categories':
       void import('../../pages/CategoriesPage').catch(() => {
         warmedChunks.delete(routeKey);
@@ -182,15 +222,43 @@ export function prefetchRouteChunk(routeKey: PrefetchPlan['routeKey']): void {
   }
 }
 
+const recentPrefetchTimestamps = new Map<string, number>();
+const PREFETCH_DEDUPE_MS = 5000;
+
+function runWhenIdle(task: () => void): void {
+  if (typeof window === 'undefined') {
+    task();
+    return;
+  }
+  const win = window as Window & {
+    requestIdleCallback?: (cb: () => void, opts?: { timeout?: number }) => number;
+  };
+  if (typeof win.requestIdleCallback === 'function') {
+    win.requestIdleCallback(task, { timeout: 600 });
+  } else {
+    window.setTimeout(task, 0);
+  }
+}
+
 export function prefetchRouteWithData(path: string): void {
-  const plan = resolvePrefetchPlan(path);
-  if (plan.routeKey) {
-    prefetchRouteChunk(plan.routeKey);
-  }
-  if (plan.offersQuery) {
-    prefetchOffersQuery(plan.offersQuery);
-  }
-  if (plan.offerSlug) {
-    prefetchOfferDetail(plan.offerSlug);
-  }
+  if (isSaveDataEnabled()) return;
+
+  const key = (path || '/').trim();
+  const now = Date.now();
+  const last = recentPrefetchTimestamps.get(key) ?? 0;
+  if (now - last < PREFETCH_DEDUPE_MS) return;
+  recentPrefetchTimestamps.set(key, now);
+
+  runWhenIdle(() => {
+    const plan = resolvePrefetchPlan(key);
+    if (plan.routeKey) {
+      prefetchRouteChunk(plan.routeKey);
+    }
+    if (plan.offersQuery) {
+      prefetchOffersQuery(plan.offersQuery);
+    }
+    if (plan.offerSlug) {
+      prefetchOfferDetail(plan.offerSlug);
+    }
+  });
 }

@@ -44,6 +44,46 @@ function inlineBuiltCssPlugin(): Plugin {
   };
 }
 
+function optimizeHtmlDeliveryPlugin(): Plugin {
+  return {
+    name: 'freestack-optimize-html-delivery',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      const htmlAsset = bundle['index.html'];
+      if (!htmlAsset || htmlAsset.type !== 'asset' || typeof htmlAsset.source !== 'string') {
+        return;
+      }
+
+      let html = htmlAsset.source;
+
+      // Prioritize external built stylesheet (static Pages build) ahead of secondary icons.
+      html = html.replace(
+        /<link\b([^>]*\brel=["']stylesheet["'][^>]*\bhref=["']\/?assets\/[^"']+\.css["'][^>]*)>/gi,
+        (match, attrs: string) =>
+          /\bfetchpriority=/i.test(attrs) ? match : `<link${attrs} fetchpriority="high">`
+      );
+
+      // Move entry module script from <head> to end of <body> so no script tag sits in <head>.
+      const movedScripts: string[] = [];
+      html = html.replace(
+        /\s*<script\b[^>]*\btype=["']module["'][^>]*\bsrc=["']\/?assets\/[^"']+\.js["'][^>]*><\/script>/gi,
+        (match) => {
+          movedScripts.push(match.trim());
+          return '';
+        }
+      );
+
+      if (movedScripts.length > 0) {
+        const scriptBlock = movedScripts.map((s) => `    ${s}`).join('\n');
+        html = html.replace(/<\/body>/i, `${scriptBlock}\n  </body>`);
+      }
+
+      htmlAsset.source = html;
+    },
+  };
+}
+
 export default defineConfig(({ command }) => {
   if (command === 'build') {
     process.env.NODE_ENV = 'production';
@@ -56,6 +96,7 @@ export default defineConfig(({ command }) => {
       react(),
       tailwindcss(),
       ...(isStaticPagesBuild ? [] : [inlineBuiltCssPlugin()]),
+      optimizeHtmlDeliveryPlugin(),
     ],
     define:
       command === 'build'

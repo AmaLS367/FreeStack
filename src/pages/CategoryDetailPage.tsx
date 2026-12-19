@@ -1202,6 +1202,62 @@ export function CategoryDetailPage({
         );
       })()}
 
+      {/* Cross-links to decision hubs */}
+      <section
+        aria-label="Compare tools and free alternatives"
+        className="border border-midnight-mouth/10 rounded-[14px] sm:rounded-[18px] px-3.5 sm:px-5 py-3 bg-paper flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4"
+      >
+        <p className="font-[var(--font-wallop)] font-bold text-[13px] sm:text-[14.5px] text-midnight-mouth">
+          Compare free tiers before you pick
+        </p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth">
+          <a
+            href="/alternatives"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/alternatives');
+            }}
+            onMouseEnter={() => prefetchRouteWithData('/alternatives')}
+            className="inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-75 min-h-[32px]"
+          >
+            Free Alternatives
+          </a>
+          <a
+            href="/compare"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/compare');
+            }}
+            onMouseEnter={() => prefetchRouteWithData('/compare')}
+            className="inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-75 min-h-[32px]"
+          >
+            Comparisons
+          </a>
+          <a
+            href="/stacks"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/stacks');
+            }}
+            onMouseEnter={() => prefetchRouteWithData('/stacks')}
+            className="inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-75 min-h-[32px]"
+          >
+            $0 Starter Stacks
+          </a>
+          <a
+            href="/reports/free-tier-state-2026"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/reports/free-tier-state-2026');
+            }}
+            onMouseEnter={() => prefetchRouteWithData('/reports/free-tier-state-2026')}
+            className="inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-75 min-h-[32px]"
+          >
+            2026 Report
+          </a>
+        </div>
+      </section>
+
       {/* Related Categories */}
       <section className="flex flex-col gap-2.5 sm:gap-4 pt-2 sm:pt-3">
         <h2 className="font-[var(--font-wallop)] font-extrabold text-[18px] sm:text-[26px] leading-[1.1] tracking-[-0.025em] text-midnight-mouth">
