@@ -59,14 +59,14 @@ const HOME_CATEGORY_RESPONSIVE_ORDER_CLASS: Record<string, string> = {
   'ai-ml': 'order-1 lg:order-1',
   mcp: 'order-2 lg:order-2',
   'apis-integrations': 'order-3 lg:order-3',
-  'design-creative': 'order-4 lg:order-4',
+  'design-creative': 'order-4 lg:order-7',
   'cloud-hosting': 'order-6 lg:order-6',
   'security-networking': 'order-5 lg:order-5',
   learning: 'order-7 lg:order-8',
-  'databases-backend': 'order-8 lg:order-7',
+  'databases-backend': 'order-8 lg:order-4',
   'developer-tools': 'order-9 lg:order-9',
-  'student-benefits': 'order-11 lg:order-11 col-span-2 sm:col-span-1',
-  'productivity-collaboration': 'order-10 lg:order-10',
+  'student-benefits': 'order-11 lg:order-10 col-span-2 sm:col-span-1',
+  'productivity-collaboration': 'order-10 lg:order-11',
 };
 
 const HOME_CURATED_STACKS: ReadonlyArray<{
