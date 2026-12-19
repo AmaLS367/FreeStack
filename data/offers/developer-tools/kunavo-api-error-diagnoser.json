@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "identity": {
+    "id": "kunavo-api-error-diagnoser",
+    "name": "Kunavo AI API Error Diagnoser",
+    "slug": "kunavo-api-error-diagnoser",
+    "provider": "Kunavo",
+    "logo_url": null
+  },
+  "classification": {
+    "category": "developer-tools",
+    "subcategory": "Debugging",
+    "resource_type": "developer_tool",
+    "pricing_model": "free_tier",
+    "tags": [
+      "api",
+      "debugging",
+      "llm",
+      "rate-limits",
+      "sse"
+    ]
+  },
+  "description": "Inspect a redacted error response in the browser to distinguish a quota problem from a rate limit. The tool also reads authentication failures and stream errors in JSON, SDK output, curl responses and SSE events.",
+  "access": {
+    "free_limits": [
+      {
+        "name": "Local inspection of saved API errors",
+        "value": "Free in the browser",
+        "period": "ongoing"
+      }
+    ],
+    "requirements": {
+      "account_required": "not_required",
+      "card_required": "unknown",
+      "payment_method_notes": "The public tool runs without signing in. The page does not state a card policy. Gateway requests are a separate paid service."
+    },
+    "validity": {
+      "type": "ongoing",
+      "duration": null,
+      "auto_renewal": "No subscription for the diagnostic tool."
+    },
+    "restrictions": [
+      "Remove keys, authorization headers and customer data before pasting.",
+      "Inspects saved errors only. It cannot validate credentials or check a live balance."
+    ]
+  },
+  "eligibility": {
+    "student_access": "eligible",
+    "regions": [
+      "Global"
+    ],
+    "conditions": "The diagnostic page is public. No student verification is needed."
+  },
+  "links": {
+    "official": "https://kunavo.com/tools/api-error-diagnoser",
+    "signup": null,
+    "documentation": null,
+    "pricing": null
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "kunavo-api-error-diagnoser",
+        "url": "https://kunavo.com/tools/api-error-diagnoser",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-19"
+      }
+    ],
+    "claims": [
+      {
+        "source_id": "kunavo-api-error-diagnoser",
+        "field_path": "access.free_limits",
+        "quote": "Free tools",
+        "confidence": "high",
+        "notes": "The diagnostic page is listed under Free tools and has built-in examples."
+      },
+      {
+        "source_id": "kunavo-api-error-diagnoser",
+        "field_path": "description",
+        "quote": "It does not test keys, send generation requests, or upload error responses.",
+        "confidence": "high",
+        "notes": null
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "last_verified_at": "2026-12-19",
+    "notes": "Checked the official Free tools page, examples and FAQ. Compare Credits exhausted and Rate limit on the public page. The FAQ describes local processing. Card policy is not specified."
+  },
+  "metadata": {
+    "created_at": "2026-12-19",
+    "updated_at": "2026-12-19",
+    "featured": false,
+    "contributor": "cooldk"
+  }
+}

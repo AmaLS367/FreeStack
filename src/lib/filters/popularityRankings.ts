@@ -727,6 +727,7 @@ export const CATEGORY_POPULARITY_SEQUENCES: Record<CategorySlug, readonly string
     'keploy-api-test-generator',
     'pinggy-localhost-tunnels',
     'maxgrowth-ai-search-tools',
+    'kunavo-api-error-diagnoser',
   ],
 
   'security-networking': [
