@@ -54,10 +54,14 @@ AI Input" policy; `ai-input` is the signal covering RAG/grounding in AI
 answers, which `search=yes` alone excludes) after Cloudflare Diagnostics
 flagged their absence. Cloudflare managed robots.txt is intentionally not
 used: its prepended blocks can add `Disallow` groups contradicting the
-explicit `Allow: /` groups above. Lighthouse impact is measured after publish
-via PageSpeed Insights and recorded here; if the `robots-txt` audit cost
-materialises with no compensating benefit, revert this line rather than
-chasing the Diagnostics badge.
+explicit `Allow: /` groups above. Measured with PageSpeed Insights
+(Lighthouse 13.8.0) after publish: `robots-txt` audit **passes**,
+SEO 100 mobile + desktop — the unknown-directive cost from the earlier
+removal no longer reproduces, so the lines stay. Markdown-for-Agents is
+served by `functions/_middleware.js` content negotiation (native toggle is
+Pro-only and `editable:false` on this Free zone; project fail-open verified),
+converting only clean-URL `Accept: text/markdown` requests — query variants
+intentionally stay HTML for canonical/noindex protection.
 
 ## D4 — Query-string variants: canonical + edge header, no Functions in prod
 
