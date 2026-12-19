@@ -127,7 +127,7 @@
   "verification": {
     "status": "verified",
     "last_verified_at": "2026-12-19",
-    "notes": "Self-submitted by maintainer (Anders Kessler) with verbatim quotes from https://www.truedraftcad.com/pricing and https://www.truedraftcad.com/open-source; ready for maintainer verification."
+    "notes": "Checked official pricing, open-source documentation, and GitHub repository pages on 2026-12-19: confirmed $0 forever browser studio with no signup/no card required, 1,200-wall .DXF import, 2 free AI traces per 24h, watermarked proof PDF & .json backups, and GNU AGPL-3.0 source repository."
   },
   "metadata": {
     "created_at": "2026-12-19",
