@@ -1739,6 +1739,21 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.ok(openApi.paths?.['/_data/catalog-index.json'], 'OpenAPI must describe the catalog dataset');
       assert.ok(openApi.paths?.['/api/health'], 'OpenAPI must describe the health endpoint');
 
+      const prmRes = await fetch(`${baseUrl}/.well-known/oauth-protected-resource`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      assert.equal(prmRes.status, 200);
+      const prm = (await prmRes.json()) as {
+        resource?: string;
+        authorization_servers?: string[];
+        scopes_supported?: string[];
+        bearer_methods_supported?: string[];
+      };
+      assert.equal(prm.resource, 'https://thefreestack.com/');
+      assert.deepEqual(prm.authorization_servers, []);
+      assert.deepEqual(prm.scopes_supported, []);
+      assert.deepEqual(prm.bearer_methods_supported, []);
+
       const authRes = await fetch(`${baseUrl}/auth.md`, {
         headers: { 'X-Forwarded-Host': 'thefreestack.com' },
       });

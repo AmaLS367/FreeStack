@@ -38,9 +38,10 @@ Agents and humans read the same public catalog anonymously.
 1. **Discover** — fetch the API catalog at
    https://thefreestack.com/.well-known/api-catalog (or the OpenAPI
    description at https://thefreestack.com/.well-known/openapi.json) to find
-   the public endpoints. There is no `WWW-Authenticate` challenge and no
-   OAuth Protected Resource Metadata document, because no endpoint requires
-   a bearer token.
+   the public endpoints. Protected Resource Metadata at
+   https://thefreestack.com/.well-known/oauth-protected-resource declares
+   no authorization servers, no scopes, and no bearer methods, because no
+   endpoint requires a bearer token.
 2. **Register** — nothing to do. Anonymous is the only supported method:
    there is no registration endpoint (do not POST to `/agent/identity` on
    this service — it does not exist), and no credential is issued.

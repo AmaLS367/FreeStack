@@ -941,6 +941,13 @@ export function createApp(options: CreateAppOptions) {
   };
 
   const cachedApiCatalogByOrigin = new Map<string, string>();
+  const getProtectedResourceJson = (origin: string): string =>
+    JSON.stringify({
+      resource: `${origin}/`,
+      authorization_servers: [],
+      scopes_supported: [],
+      bearer_methods_supported: [],
+    });
   const getApiCatalogJson = (origin: string): string => {
     let json = cachedApiCatalogByOrigin.get(origin);
     if (!json) {
@@ -1276,7 +1283,8 @@ export function createApp(options: CreateAppOptions) {
       lower === '/.well-known/ard.json' ||
       lower === '/.well-known/brand-facts.json' ||
       lower === '/.well-known/api-catalog' ||
-      lower === '/.well-known/openapi.json';
+      lower === '/.well-known/openapi.json' ||
+      lower === '/.well-known/oauth-protected-resource';
     const isViteDevDep = !isProd && lower.startsWith('/node_modules/.vite/');
     const isViteDevDataImport =
       !isProd &&
@@ -1762,6 +1770,17 @@ export function createApp(options: CreateAppOptions) {
       getOpenApiJson(effectiveOrigin),
       { cacheControl: 'public, max-age=3600' }
     );
+  });
+
+  // OAuth Protected Resource Metadata (RFC 9728): truthfully declares that
+  // no endpoint requires authorization — there are no authorization servers,
+  // scopes, or bearer methods because every public endpoint is anonymous.
+  app.get('/.well-known/oauth-protected-resource', (req, res) => {
+    const effectiveOrigin = resolveRequestSiteUrl(req);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    sendCompressedPayload(req, res, 'application/json; charset=utf-8', getProtectedResourceJson(effectiveOrigin), {
+      cacheControl: 'public, max-age=3600',
+    });
   });
 
   // /sitemap.xml is a sitemap INDEX pointing at per-section child urlsets
