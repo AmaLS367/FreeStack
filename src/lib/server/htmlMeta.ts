@@ -704,7 +704,12 @@ export function resolveRouteMeta(
                                     },
                                   ],
                                 }
-                              : normalizedPath === '/badge' || normalizedPath === '/submit'
+                              : normalizedPath === '/badge' ||
+                                  normalizedPath === '/submit' ||
+                                  normalizedPath === '/changelog' ||
+                                  normalizedPath === '/privacy' ||
+                                  normalizedPath === '/privacy-requests' ||
+                                  normalizedPath === '/terms'
                                 ? {
                                     '@context': 'https://schema.org',
                                     '@graph': [
@@ -714,6 +719,7 @@ export function resolveRouteMeta(
                                         description: spec.description,
                                         url: `${cleanSiteUrl}${normalizedPath}`,
                                         isPartOf: { '@id': `${cleanSiteUrl}/#website` },
+                                        publisher: { '@id': `${cleanSiteUrl}/#organization` },
                                       },
                                       {
                                         '@type': 'BreadcrumbList',
@@ -722,7 +728,18 @@ export function resolveRouteMeta(
                                           {
                                             '@type': 'ListItem',
                                             position: 2,
-                                            name: normalizedPath === '/badge' ? 'Embed Badge' : 'Submit a Tool',
+                                            name:
+                                              normalizedPath === '/badge'
+                                                ? 'Embed Badge'
+                                                : normalizedPath === '/submit'
+                                                  ? 'Submit a Tool'
+                                                  : normalizedPath === '/changelog'
+                                                    ? 'Changelog'
+                                                    : normalizedPath === '/privacy'
+                                                      ? 'Privacy Policy'
+                                                      : normalizedPath === '/privacy-requests'
+                                                        ? 'Privacy Requests'
+                                                        : 'Terms of Service',
                                             item: `${cleanSiteUrl}${normalizedPath}`,
                                           },
                                         ],

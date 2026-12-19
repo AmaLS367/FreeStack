@@ -29,7 +29,7 @@ const CONTACT_CHANNELS = [
   },
   {
     label: 'Public issue tracker',
-    text: EDITORIAL_POLICY.issuesUrl.replace(/^https?:\/\//, ''),
+    text: 'FreeStack GitHub Issues',
     href: EDITORIAL_POLICY.issuesUrl,
     external: true,
   },

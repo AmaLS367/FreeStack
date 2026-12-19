@@ -112,3 +112,28 @@ test('trackFunnelEvent safely no-ops outside browser without throwing', () => {
   assert.doesNotThrow(() => trackFunnelEvent('hub_click'));
   assert.deepEqual(getSessionFunnelCounts(), {});
 });
+
+test('www 301 redirect includes Strict-Transport-Security header', async () => {
+  const res = await onRequest({
+    request: new Request('https://www.thefreestack.com/alternatives?ref=test', { method: 'GET' }),
+    waitUntil() {},
+    async next() {
+      throw new Error('origin must not be called for non-canonical host redirect');
+    },
+  });
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get('location'), 'https://thefreestack.com/alternatives?ref=test');
+  assert.equal(
+    res.headers.get('strict-transport-security'),
+    'max-age=31536000; includeSubDomains; preload'
+  );
+});
+
+test('SiteFooter uses descriptive anchor text for the public issue tracker link', () => {
+  const footerSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/layout/SiteFooter.tsx'),
+    'utf8'
+  );
+  assert.match(footerSrc, /text:\s*'FreeStack GitHub Issues'/);
+  assert.doesNotMatch(footerSrc, /issuesUrl\.replace/);
+});

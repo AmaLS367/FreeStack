@@ -274,7 +274,13 @@ export async function onRequest(context) {
     requestUrl = new URL(context.request.url);
     const hostname = requestUrl.hostname.toLowerCase();
     if (NON_CANONICAL_HOSTS.has(hostname)) {
-      return Response.redirect(`${CANONICAL_ORIGIN}${requestUrl.pathname}${requestUrl.search}`, 301);
+      return new Response(null, {
+        status: 301,
+        headers: {
+          Location: `${CANONICAL_ORIGIN}${requestUrl.pathname}${requestUrl.search}`,
+          'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+        },
+      });
     }
   } catch {
     // No usable request URL (e.g. unit-test contexts) — continue untouched.

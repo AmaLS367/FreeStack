@@ -181,9 +181,14 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const label = `${offer.identity.slug} -> "${meta.title}"`;
       assert.equal(meta.status, 200, label);
       assert.ok(!meta.title.includes('…'), `Offer title must not be ellipsis-clamped: ${label}`);
+      assert.notEqual(
+        meta.title,
+        offer.identity.name.trim(),
+        `Offer title must not duplicate h1 verbatim: ${label}`
+      );
       assert.ok(
-        meta.title.length <= 60 || meta.title === offer.identity.name.trim(),
-        `Offer title must fit 60 chars unless it is the untouched offer name: ${label}`
+        meta.title.length <= 60 || meta.title === `${offer.identity.name.trim()} | FreeStack`,
+        `Offer title must fit 60 chars unless it is the untouched offer name + brand: ${label}`
       );
       assert.ok(meta.title.length >= 30, `Offer title must be >= 30 chars: ${label}`);
       if (/\bFree\b/i.test(offer.identity.name)) {

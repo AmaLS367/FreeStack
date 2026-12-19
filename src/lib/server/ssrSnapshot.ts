@@ -92,7 +92,7 @@ function renderFooter(): string {
   // the team. Values come from EDITORIAL_POLICY, the single source of truth shared
   // with the Organization JSON-LD and the legal pages. No phone or postal address
   // is published, so none is shown.
-  return `<footer><p>FreeStack is an independent, open-source directory (AGPL-3.0) cataloging verified free developer tools, AI models, MCP servers, public APIs, cloud tiers, learning materials, and student packs with transparent quotas, payment card requirements, and official source links.</p><address><p><strong>Contact</strong></p><ul><li>Support &amp; corrections: <a href="mailto:${EDITORIAL_POLICY.supportEmail}">${escapeHtmlText(EDITORIAL_POLICY.supportEmail)}</a></li><li>Legal &amp; takedowns: <a href="mailto:${EDITORIAL_POLICY.legalEmail}">${escapeHtmlText(EDITORIAL_POLICY.legalEmail)}</a></li><li>Security disclosures: <a href="mailto:${EDITORIAL_POLICY.securityEmail}">${escapeHtmlText(EDITORIAL_POLICY.securityEmail)}</a></li><li>Public issue tracker: <a href="${EDITORIAL_POLICY.issuesUrl}">${escapeHtmlText(EDITORIAL_POLICY.issuesUrl)}</a></li></ul></address><nav aria-label="Footer Links"><a href="/explore">Explore All Resources</a> <a href="/collections">Curated Free Stacks</a> <a href="/alternatives">Free Alternatives</a> <a href="/compare">Comparisons</a> <a href="/stacks">Starter Stacks</a> <a href="/reports/free-tier-state-2026">2026 Free Tier Report</a> <a href="/badge">Embed Badge</a> <a href="/submit">Submit Tool</a> <a href="/collections/no-credit-card">No-Card Tools</a> <a href="/collections/free-llm-apis">Free LLM APIs</a> <a href="/collections/no-api-key-apis">No-API-Key APIs</a> <a href="/collections/official-mcp-servers">Official MCP Servers</a> <a href="/categories">Browse Categories</a> <a href="/learning">Learning Hub</a> <a href="/students">Student Benefits</a> <a href="/about">Trust &amp; Verification Policy</a> <a href="/privacy">Privacy Policy</a> <a href="/privacy-requests">Privacy Requests</a> <a href="/terms">Terms of Service</a></nav></footer>`;
+  return `<footer><p>FreeStack is an independent, open-source directory (AGPL-3.0) cataloging verified free developer tools, AI models, MCP servers, public APIs, cloud tiers, learning materials, and student packs with transparent quotas, payment card requirements, and official source links.</p><address><p><strong>Contact</strong></p><ul><li>Support &amp; corrections: <a href="mailto:${EDITORIAL_POLICY.supportEmail}">${escapeHtmlText(EDITORIAL_POLICY.supportEmail)}</a></li><li>Legal &amp; takedowns: <a href="mailto:${EDITORIAL_POLICY.legalEmail}">${escapeHtmlText(EDITORIAL_POLICY.legalEmail)}</a></li><li>Security disclosures: <a href="mailto:${EDITORIAL_POLICY.securityEmail}">${escapeHtmlText(EDITORIAL_POLICY.securityEmail)}</a></li><li>Public issue tracker: <a href="${EDITORIAL_POLICY.issuesUrl}">FreeStack GitHub Issues</a></li></ul></address><nav aria-label="Footer Links"><a href="/explore">Explore All Resources</a> <a href="/collections">Curated Free Stacks</a> <a href="/alternatives">Free Alternatives</a> <a href="/compare">Comparisons</a> <a href="/stacks">Starter Stacks</a> <a href="/reports/free-tier-state-2026">2026 Free Tier Report</a> <a href="/badge">Embed Badge</a> <a href="/submit">Submit Tool</a> <a href="/collections/no-credit-card">No-Card Tools</a> <a href="/collections/free-llm-apis">Free LLM APIs</a> <a href="/collections/no-api-key-apis">No-API-Key APIs</a> <a href="/collections/official-mcp-servers">Official MCP Servers</a> <a href="/categories">Browse Categories</a> <a href="/learning">Learning Hub</a> <a href="/students">Student Benefits</a> <a href="/about">Trust &amp; Verification Policy</a> <a href="/privacy">Privacy Policy</a> <a href="/privacy-requests">Privacy Requests</a> <a href="/terms">Terms of Service</a></nav></footer>`;
 }
 
 function renderOfferSummaryList(items: Offer[]): string {
@@ -113,6 +113,31 @@ function renderOfferSummaryList(items: Offer[]): string {
     })
     .join('');
   return `<ul>${listItems}</ul>`;
+}
+
+function renderShortParagraphs(text: string): string {
+  const sentences = text
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (sentences.length <= 2) {
+    return `<p>${escapeHtmlText(text)}</p>`;
+  }
+  const paragraphs: string[] = [];
+  for (let i = 0; i < sentences.length; i += 2) {
+    paragraphs.push(`<p>${escapeHtmlText(sentences.slice(i, i + 2).join(' '))}</p>`);
+  }
+  return paragraphs.join('');
+}
+
+function renderCompactOfferIndex(items: Offer[]): string {
+  if (items.length === 0) return '';
+  return `<ul>${items
+    .map((o) => {
+      const slug = encodeURIComponent(o.identity.slug);
+      return `<li><a href="/offer/${slug}">${escapeHtmlText(o.identity.name)}</a> — ${escapeHtmlText(o.identity.provider)}</li>`;
+    })
+    .join('')}</ul>`;
 }
 
 function renderEvidenceSection(offer: Offer): string {
@@ -209,7 +234,7 @@ function renderHomeSnapshot(ctx: SsrSnapshotContext): string {
     `<section><h2>Recently Verified &amp; Featured Resources</h2><p>Each resource listed on FreeStack is checked against official provider pricing pages and developer documentation so you know upfront whether a credit card is required, which usage quotas reset monthly or daily, and whether free access is permanent, open source, or time-limited.</p>${renderOfferSummaryList(featuredTools)}</section>`,
     renderFaqSection('Frequently Asked Questions About FreeStack', HOME_FAQ_ITEMS),
     `<section><h2>Trust Signals &amp; Verification Methodology</h2><ul><li><strong>Primary Official Documentation:</strong> Every verified listing links directly to official HTTPS pricing or documentation pages with timestamped verification dates.</li><li><strong>No Fake Permanent Freebies:</strong> Temporary trials and expiring credits are clearly separated from permanently free developer tiers and open-source licenses.</li><li><strong>Explicit Card &amp; Student Rules:</strong> Unknown card requirements remain labeled unknown rather than guessed, and academic .edu rules are highlighted upfront.</li><li><strong>Zero Login &amp; Open Source (AGPL-3.0):</strong> Local-first bookmarks stay in your browser with no account required. Read our <a href="/about">Trust &amp; Verification Policy</a> and <a href="/privacy">Privacy Policy</a>.</li></ul></section>`,
-    `<section><h2>Next Steps to Build Your $0 Stack</h2><p>Ready to assemble a production stack or study track? <a href="/explore">Explore all ${totalCount} verified free resources</a>, <a href="/collections">browse all curated free collections</a>, <a href="/categories">compare all ${categories.length} developer categories</a>, <a href="/learning">start a free computer science course</a>, or <a href="/students">check eligible student developer packs</a>.</p></section>`,
+    `<section><h2>Next Steps to Build Your $0 Stack</h2><p>Ready to assemble a production stack or study track? <a href="/explore">Explore all ${totalCount} verified free resources</a>, <a href="/alternatives">browse free alternatives</a>, <a href="/compare">compare free tiers side by side</a>, <a href="/stacks">pick a $0 starter stack</a>, <a href="/collections">browse all curated collections</a>, <a href="/learning">start a free course</a>, <a href="/students">claim student packs</a>, or read the <a href="/reports/free-tier-state-2026">2026 Free Tier Report</a>.</p></section>`,
     `</main>`,
   ].join('');
 }
@@ -297,7 +322,9 @@ function renderCategorySnapshot(
     `<h1>${escapeHtmlText(cat.name)} — ${catOffers.length.toLocaleString(
       'en-US'
     )} Free &amp; Verified Options</h1>`,
-    `<p>${escapeHtmlText(buildCategoryIntro(cat, catOffers.length, noCardCount, topSubcategories, lastVerifiedAt))}</p>`,
+    renderShortParagraphs(
+      buildCategoryIntro(cat, catOffers.length, noCardCount, topSubcategories, lastVerifiedAt)
+    ),
     subcatList
       ? `<section><h2>Covered Subcategories</h2><p>Browse free offerings across ${subcatList}. Every listing documents real usage quotas, regional availability, and verification status directly from official provider documentation.</p></section>`
       : '',
@@ -386,13 +413,17 @@ function renderCatalogRing(offer: Offer, ctx: SsrSnapshotContext): string {
 
 function renderOfferSnapshot(offer: Offer, ctx: SsrSnapshotContext): string {
   const cat = ctx.categoryBySlug.get(offer.classification.category);
-  const related = ctx.offers
-    .filter(
-      (o) =>
-        o.classification.category === offer.classification.category &&
-        o.identity.slug !== offer.identity.slug
-    )
-    .slice(0, 6);
+  const sameCategory = ctx.offers.filter(
+    (o) =>
+      o.classification.category === offer.classification.category &&
+      o.identity.slug !== offer.identity.slug
+  );
+  const relatedStart =
+    sameCategory.length > 0 ? hashSlug(offer.identity.slug) % sameCategory.length : 0;
+  const related: Offer[] = [];
+  for (let i = 0; i < sameCategory.length && related.length < 6; i += 1) {
+    related.push(sameCategory[(relatedStart + i) % sameCategory.length]);
+  }
 
   const limitsHtml = offer.access.free_limits
     .map(
@@ -427,15 +458,15 @@ function renderOfferSnapshot(offer: Offer, ctx: SsrSnapshotContext): string {
     `<main>`,
     `<h1>${escapeHtmlText(offer.identity.name)}</h1>`,
     `<p>${escapeHtmlText(offer.description)}</p>`,
-    `<section><h2>Free Tier Summary &amp; Rules</h2><p>Provider: ${escapeHtmlText(offer.identity.provider)}. Category: ${
+    `<section><h2>Free Tier Summary &amp; Rules</h2><ul><li><strong>Provider:</strong> ${escapeHtmlText(offer.identity.provider)}</li><li><strong>Category:</strong> ${
       cat
         ? `<a href="/category/${encodeURIComponent(cat.slug)}">${escapeHtmlText(cat.name)}</a>`
         : escapeHtmlText(offer.classification.category)
-    } (${escapeHtmlText(offer.classification.subcategory)}). Pricing model: ${escapeHtmlText(
+    } (${escapeHtmlText(offer.classification.subcategory)})</li><li><strong>Pricing model:</strong> ${escapeHtmlText(
       offer.classification.pricing_model.replace(/_/g, ' ')
-    )}. Payment card requirement: ${escapeHtmlText(
+    )}</li><li><strong>Payment card:</strong> ${escapeHtmlText(
       offer.access.requirements.card_required.replace(/_/g, ' ')
-    )}. Verification status: ${escapeHtmlText(offer.verification.status)}${verifiedSuffix}.</p>${limitsHtml ? `<ul>${limitsHtml}</ul>` : ''}${
+    )}</li><li><strong>Status:</strong> ${escapeHtmlText(offer.verification.status)}${verifiedSuffix}</li></ul>${limitsHtml ? `<h3>Documented Free Limits</h3><ul>${limitsHtml}</ul>` : ''}${
       restrictionsHtml ? `<h3>Key Restrictions &amp; Notes</h3><ul>${restrictionsHtml}</ul>` : ''
     }<p>Official website: <a href="${officialHref}" rel="noopener noreferrer">${escapeHtmlText(
       offer.identity.provider
@@ -494,7 +525,7 @@ function renderCollectionDetailSnapshot(
     `<main>`,
     `<h1>${escapeHtmlText(col.heroHeading)}</h1>`,
     `<p>${escapeHtmlText(col.heroSummary)} Currently indexing ${allMatching.length.toLocaleString('en-US')} matching free resources on FreeStack.</p>`,
-    `<section><h2>Why This Stack Matters</h2><p>${escapeHtmlText(col.editorialIntro)}</p>${
+    `<section><h2>Why This Stack Matters</h2>${renderShortParagraphs(col.editorialIntro)}${
       parentCat
         ? `<p>Browse the complete parent directory in <a href="/category/${encodeURIComponent(parentCat.slug)}">${escapeHtmlText(parentCat.name)}</a> or view <a href="/collections">all curated FreeStack collections</a>.</p>`
         : `<p>View <a href="/collections">all curated FreeStack collections</a> or <a href="/explore">explore the full catalog</a>.</p>`
@@ -530,15 +561,33 @@ function renderStaticRouteSnapshot(normalizedPath: string, ctx: SsrSnapshotConte
   }
 
   if (normalizedPath === '/learning') {
-    const learningOffers = offers.filter((o) => o.classification.category === 'learning').slice(0, 12);
-    return `<main><h1>Free Learning &amp; Study Materials</h1><p>Curated free computer science courses, interactive tutorials, open-access engineering books, coding practice platforms, and structured career roadmaps with zero paywalls. Filter by format, difficulty level, language, and topic.</p><section><h2>Top Free Courses, Books &amp; Roadmaps</h2>${renderOfferSummaryList(learningOffers)}</section></main>`;
+    const allLearningOffers = offers.filter((o) => o.classification.category === 'learning');
+    const featuredLearning = allLearningOffers.slice(0, 12);
+    return [
+      `<main>`,
+      `<h1>Free Learning &amp; Study Materials</h1>`,
+      `<p>Browse ${allLearningOffers.length} free coding courses, books, tutorials, and roadmaps. Every option has zero paywalls.</p>`,
+      `<p>Each listing shows the provider, format, and official link. Filter by topic or skill level to start learning fast.</p>`,
+      `<section><h2>How to Pick a Free Track</h2><ul><li><strong>Start with fundamentals:</strong> Pick one core CS or web course and finish the exercises before switching.</li><li><strong>Practice daily:</strong> Pair lessons with free coding sandboxes and open-source project challenges.</li><li><strong>Build proof of work:</strong> Deploy your projects using <a href="/stacks">$0 developer starter stacks</a> and <a href="/collections/no-credit-card">no-card tools</a>.</li></ul></section>`,
+      `<section><h2>Top Free Courses, Books &amp; Roadmaps</h2>${renderOfferSummaryList(featuredLearning)}</section>`,
+      `<section><h2>Complete Learning Directory (${allLearningOffers.length} Resources)</h2><p>Explore every verified free learning resource in our catalog below, or browse the <a href="/category/learning">full Learning category</a>.</p>${renderCompactOfferIndex(allLearningOffers)}</section>`,
+      `</main>`,
+    ].join('');
   }
 
   if (normalizedPath === '/students') {
-    const studentOffers = offers
-      .filter((o) => o.classification.category === 'student-benefits')
-      .slice(0, 12);
-    return `<main><h1>Student Benefits &amp; Developer Packs</h1><p>Verified free cloud credits, professional IDEs, design suites, domain names, and AI coding tools available to students. Every listing clearly labels whether a Student ID or academic .edu email is required versus open student-friendly free tiers.</p><section><h2>Popular Student Developer Perks</h2>${renderOfferSummaryList(studentOffers)}</section></main>`;
+    const allStudentOffers = offers.filter((o) => o.classification.category === 'student-benefits');
+    const featuredStudent = allStudentOffers.slice(0, 12);
+    return [
+      `<main>`,
+      `<h1>Student Benefits &amp; Developer Packs</h1>`,
+      `<p>Claim ${allStudentOffers.length} verified free cloud credits, IDEs, domains, design suites, and AI coding tools for students.</p>`,
+      `<p>Every offer marks whether you need a Student ID, a .edu email, or no school email at all.</p>`,
+      `<section><h2>How Student Eligibility Works</h2><ul><li><strong>No .edu email?</strong> Start with our <a href="/collections/student-no-edu">Student Tools Without .edu Email</a> guide for open programs anyone can claim.</li><li><strong>Have a school email?</strong> Unlock full pro IDEs, cloud credits, and AI assistants by verifying once with your campus email or ID.</li><li><strong>Watch renewal dates:</strong> Most academic licenses renew yearly while enrolled. Check the official rules linked on each page before building production apps.</li></ul><p>Pair student perks with <a href="/stacks">$0 starter stacks</a>, <a href="/alternatives">free alternatives</a>, and <a href="/compare">side-by-side comparisons</a>.</p></section>`,
+      `<section><h2>Popular Student Developer Perks</h2>${renderOfferSummaryList(featuredStudent)}</section>`,
+      `<section><h2>Complete Student Benefits Index (${allStudentOffers.length} Offers)</h2><p>Every student perk below links directly to verified quotas, card rules, and official signup steps. Browse the <a href="/category/student-benefits">full Student Benefits category</a> to filter.</p>${renderCompactOfferIndex(allStudentOffers)}</section>`,
+      `</main>`,
+    ].join('');
   }
 
   if (normalizedPath === '/changelog') {
