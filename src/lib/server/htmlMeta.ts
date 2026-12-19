@@ -167,7 +167,7 @@ export const STATIC_ROUTES: Record<
   '/changelog': {
     title: 'FreeStack Changelog — Recently Verified Free Tiers',
     description:
-      'See the latest verified additions and rechecks in the FreeStack catalog — recently verified free tiers, APIs, MCP servers and student benefits with official-source verification dates.',
+      'See the latest verified additions and rechecks in the FreeStack catalog: free tiers, APIs, MCP servers and student benefits, each with official-source verification dates.',
   },
   '/saved': {
     title: 'Saved Free Developer Stack — FreeStack',
@@ -216,7 +216,7 @@ export const STATIC_ROUTES: Record<
   '/alternatives': {
     title: 'Free Alternatives to Paid Dev Tools | FreeStack',
     description:
-      'Compare verified free and open-source alternatives to Cursor, Heroku, Vercel, OpenAI API, Notion, Postman, Figma, Firebase, Auth0, Sentry, Zapier, and Jira.',
+      'Compare verified free, open-source alternatives to Cursor, Heroku, Vercel, OpenAI API, Notion, Postman, Figma, Firebase, Auth0, Sentry, Zapier and Jira.',
   },
   '/compare': {
     title: 'Side-by-Side Free Tier Comparisons | FreeStack',
@@ -968,7 +968,7 @@ export function resolveRouteMeta(
           page <= 1
             ? `${cat.description} Compare verified free ${cat.name.toLowerCase()} quotas, card rules, and official sources on FreeStack.`
             : `${cat.description} Page ${page} of ${totalPages} listing verified free ${cat.name.toLowerCase()} tools, quotas, card rules, and official sources on FreeStack.`,
-          156
+          155
         );
         const breadcrumb: Array<Record<string, unknown>> = [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
@@ -1082,7 +1082,7 @@ export function resolveRouteMeta(
             enrichedDesc = `${rawDesc.replace(/\.$/, '')}. ${extras.join('. ')}.`;
           }
         }
-        const description = clampText(enrichedDesc, 156);
+        const description = clampText(enrichedDesc, 155);
         const providerUrls = [
           ...new Set(
             [offer.links.official, offer.links.pricing, offer.links.documentation].filter(

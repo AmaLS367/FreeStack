@@ -591,7 +591,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       </span>
                       <img
                         src="/badges/state-report-logo.svg?v=5"
-                        alt=""
+                        alt="FreeStack State of Free Tiers report badge"
                         width={32}
                         height={32}
                         loading="lazy"
@@ -639,7 +639,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                           >
                             <img
                               src={logo.src}
-                              alt=""
+                              alt={`${hub.title} logo`}
                               width={16}
                               height={16}
                               loading="lazy"
