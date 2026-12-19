@@ -44,9 +44,20 @@ that can be flipped per-bot later (record the flip here first).
 The former `Content-Signal: … ai-train=no` lines were **removed 2026-12-17**
 (commit `68f90be`): Content-Signal is a voluntary extension no major search
 engine parses, and Lighthouse `robots-txt` flagged it as an unknown directive,
-costing SEO score. Removal changes no crawl allowance. The regression test now
-asserts its absence. Bots that ignore robots.txt (Google user-triggered
-fetchers) cannot be controlled this way — note, don't chase.
+costing SEO score. Removal changes no crawl allowance. Bots that ignore
+robots.txt (Google user-triggered fetchers) cannot be controlled this way —
+note, don't chase.
+
+**Update 2026-12-19:** Content Signals were re-added per group as
+`ai-train=no, search=yes, ai-input=yes` (contentsignals.org "Allow Search &
+AI Input" policy; `ai-input` is the signal covering RAG/grounding in AI
+answers, which `search=yes` alone excludes) after Cloudflare Diagnostics
+flagged their absence. Cloudflare managed robots.txt is intentionally not
+used: its prepended blocks can add `Disallow` groups contradicting the
+explicit `Allow: /` groups above. Lighthouse impact is measured after publish
+via PageSpeed Insights and recorded here; if the `robots-txt` audit cost
+materialises with no compensating benefit, revert this line rather than
+chasing the Diagnostics badge.
 
 ## D4 — Query-string variants: canonical + edge header, no Functions in prod
 

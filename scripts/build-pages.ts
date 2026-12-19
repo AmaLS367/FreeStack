@@ -503,23 +503,20 @@ async function main() {
   writeRouteHtml('/404', path.join(OUT_DIR, '404.html'));
 
   // 6. Write Cloudflare Pages _headers with strict hash-based CSP & edge cache rules,
-  //    plus _routes.json. Every route is excluded from Functions, so the whole site is
-  //    served as static assets. On the Workers Free plan, Pages Functions share the
-  //    100,000 requests/day quota, and crawler traffic (~50k requests/day observed in
-  //    the first 3 days) was routing every HTML page through functions/_middleware.js.
-  //
-  //    Host consolidation no longer depends on the middleware:
-  //      - www -> apex is a zone-level Redirect Rule (301) that runs before Pages.
-  //      - freestack.pages.dev is intercepted by Cloudflare Access (302 deny redirect).
-  //      - freestack.ai.studio / freestack.io / freestack.dev are not custom domains.
-  //    Dropping the middleware's X-Robots-Tag: noindex on 404s and on ?query variants is
-  //    SEO-neutral: 404 responses are not indexed, and every page ships a clean
-  //    <link rel="canonical"> so parameterised URLs consolidate to the canonical page.
-  //
-  //    functions/_middleware.js stays in the repo (unit-tested for dev/Express parity)
-  //    but `exclude: ['/*']` means it is never invoked in production. In _routes.json,
-  //    `exclude` always takes priority over `include`, and at least one include rule
-  //    is still required by the schema.
+  //    plus _routes.json. Page-like paths invoke functions/_middleware.js for
+  //    Markdown-for-Agents negotiation (Accept: text/markdown), 404/query
+  //    X-Robots-Tag noindex, and host consolidation; static assets and
+  //    discovery documents are excluded via _routes.json `exclude` (which
+  //    always takes priority over `include`) so they cost no Function
+  //    invocations. History: the middleware was fully excluded after launch
+  //    because every HTML page routing through Functions burned the shared
+  //    100,000 requests/day Workers Free quota under crawler traffic
+  //    (~50k requests/day observed in the first 3 days). It is re-enabled for
+  //    pages only, with the project set to fail open (verified in the API:
+  //    deployment_configs fail_open=true for production and preview), so if
+  //    the allowance is ever exhausted static assets keep serving and only
+  //    Markdown conversion degrades. Zone-level www->apex redirect and
+  //    Pages Access on *.pages.dev remain as independent consolidation layers.
   writeFileEnsureDir(path.join(OUT_DIR, '_headers'), buildHeadersFile(baseTemplateHtml));
   writeFileEnsureDir(
     path.join(OUT_DIR, '_routes.json'),
@@ -527,7 +524,52 @@ async function main() {
       {
         version: 1,
         include: ['/*'],
-        exclude: ['/*'],
+        // Middleware runs for page-like paths only (Markdown negotiation,
+        // 404/query noindex, host consolidation). Static assets and
+        // discovery documents are excluded so they cost no Function
+        // invocations. The Pages project is set to fail open, so if the
+        // daily Functions allowance is ever exhausted, static assets keep
+        // serving; only Markdown conversion degrades.
+        exclude: [
+          '/assets/*',
+          '/_data/*',
+          '/fonts/*',
+          '/logos/*',
+          '/og/*',
+          '/sitemaps/*',
+          '/.well-known/*',
+          '/api/*',
+          '/*.json',
+          '/*.txt',
+          '/*.xml',
+          '/*.css',
+          '/*.js',
+          '/*.png',
+          '/*.jpg',
+          '/*.jpeg',
+          '/*.gif',
+          '/*.webp',
+          '/*.svg',
+          '/*.ico',
+          '/*.woff2',
+          '/*.woff',
+          '/*.webmanifest',
+          '/*.pdf',
+          '/robots.txt',
+          '/sitemap.xml',
+          '/llms.txt',
+          '/llms-full.txt',
+          '/changelog.xml',
+          '/favicon.ico',
+          '/favicon.svg',
+          '/apple-touch-icon.png',
+          '/icon-192.png',
+          '/icon-512.png',
+          '/manifest.webmanifest',
+          '/_headers',
+          '/_routes.json',
+          '/_redirects',
+        ],
       },
       null,
       2

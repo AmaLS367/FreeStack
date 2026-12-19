@@ -748,16 +748,21 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       }
       assert.ok(txt.includes('Sitemap: https://thefreestack.com/sitemap.xml'));
       assert.ok(
-        !txt.includes('Content-Signal'),
-        'robots.txt must stay spec-valid: no non-standard directives (Lighthouse robots-txt audit)'
+        txt.includes('Content-Signal: ai-train=no, search=yes, ai-input=yes'),
+        'robots.txt must declare Content Signals (Cloudflare Diagnostics)'
+      );
+      assert.equal(
+        (txt.match(/Content-Signal:/g) || []).length,
+        (txt.match(/User-agent:/g) || []).length,
+        'Every robots.txt group must carry the Content-Signal line'
       );
       assert.ok(
-        /User-agent: \*\nAllow: \//.test(txt),
+        /User-agent: \*\nContent-Signal: ai-train=no, search=yes, ai-input=yes\nAllow: \//.test(txt),
         'The wildcard group must grant Allow: / to every crawler'
       );
       for (const unknown of txt.matchAll(/^([A-Za-z-]+):/gm)) {
         assert.ok(
-          ['User-agent', 'Allow', 'Disallow', 'Sitemap'].includes(unknown[1]),
+          ['User-agent', 'Content-Signal', 'Allow', 'Disallow', 'Sitemap'].includes(unknown[1]),
           `robots.txt contains a non-standard directive: ${unknown[1]}`
         );
       }
@@ -1576,8 +1581,13 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         },
       });
       const handledOk = await pages404Middleware({ next: async () => okResponse });
-      assert.equal(handledOk, okResponse, '200 response must be returned untouched');
+      assert.equal(handledOk.status, 200);
       assert.equal(handledOk.headers.get('X-Robots-Tag'), null);
+      assert.ok(
+        (handledOk.headers.get('Vary') || '').includes('Accept'),
+        'HTML responses must carry Vary: Accept for Markdown negotiation'
+      );
+      assert.equal(await handledOk.text(), '<html>ok</html>');
 
       const notFoundResponse = new Response('<html>404</html>', {
         status: 404,
@@ -1632,6 +1642,56 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
           `${legacyHost} redirect must preserve path and query string`
         );
       }
+    });
+
+    it('negotiates Markdown for agents in Pages middleware while HTML stays default', async () => {
+      const sampleHtml = [
+        '<html><head>',
+        '<title>Example Tool — Free Limits | FreeStack</title>',
+        '<meta name="description" content="Example free tier with cited limits." />',
+        '<meta property="og:image" content="https://thefreestack.com/og-image.png" />',
+        '<script type="application/ld+json">{"@type":"WebPage","url":"https://thefreestack.com/offer/example"}</script>',
+        '</head><body>',
+        '<header><nav>Navigation junk</nav></header>',
+        '<main><h1>Example Tool</h1><p>Free tier with <a href="/offer/example">details</a> and <strong>limits</strong>.</p>',
+        '<ul><li>One</li><li>Two</li></ul>',
+        '<script>trackEverything()</script>',
+        '</main><footer>Footer junk</footer></body></html>',
+      ].join('');
+      const run = (accept: string) =>
+        pages404Middleware({
+          request: new Request('https://thefreestack.com/offer/example', {
+            headers: { Accept: accept },
+          }),
+          next: async () =>
+            new Response(sampleHtml, {
+              status: 200,
+              headers: {
+                'Content-Type': 'text/html; charset=utf-8',
+                'Content-Security-Policy': "default-src 'self'",
+              },
+            }),
+        });
+
+      const markdownRes = await run('text/markdown');
+      assert.equal(markdownRes.status, 200);
+      assert.match(markdownRes.headers.get('content-type') || '', /^text\/markdown/);
+      assert.ok((markdownRes.headers.get('Vary') || '').includes('Accept'));
+      assert.equal(markdownRes.headers.get('Content-Security-Policy'), "default-src 'self'");
+      const markdown = await markdownRes.text();
+      assert.ok(markdown.startsWith('---'), 'Markdown response should carry YAML frontmatter');
+      assert.ok(markdown.includes('# Example Tool'));
+      assert.ok(markdown.includes('[details](https://thefreestack.com/offer/example)'));
+      assert.ok(markdown.includes('```json'), 'JSON-LD should be preserved as a fenced block');
+      assert.ok(!markdown.includes('Navigation junk'));
+      assert.ok(!markdown.includes('trackEverything'));
+
+      const htmlRes = await run('text/html');
+      assert.match(htmlRes.headers.get('content-type') || '', /text\/html/);
+      assert.ok((await htmlRes.text()).includes('<h1>Example Tool</h1>'));
+
+      const refusedRes = await run('text/markdown;q=0');
+      assert.match(refusedRes.headers.get('content-type') || '', /text\/html/);
     });
 
     it('marks non-verified offers noindex without FAQ schema assertions', () => {
