@@ -1677,6 +1677,10 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.equal(markdownRes.status, 200);
       assert.match(markdownRes.headers.get('content-type') || '', /^text\/markdown/);
       assert.ok((markdownRes.headers.get('Vary') || '').includes('Accept'));
+      assert.ok(
+        (markdownRes.headers.get('Link') || '').includes('rel="api-catalog"'),
+        'Markdown responses must carry discovery Link headers'
+      );
       assert.equal(markdownRes.headers.get('Content-Security-Policy'), "default-src 'self'");
       const markdown = await markdownRes.text();
       assert.ok(markdown.startsWith('---'), 'Markdown response should carry YAML frontmatter');
@@ -1688,10 +1692,58 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
 
       const htmlRes = await run('text/html');
       assert.match(htmlRes.headers.get('content-type') || '', /text\/html/);
+      assert.ok(
+        (htmlRes.headers.get('Link') || '').includes('rel="api-catalog"'),
+        'HTML responses must carry discovery Link headers'
+      );
       assert.ok((await htmlRes.text()).includes('<h1>Example Tool</h1>'));
 
       const refusedRes = await run('text/markdown;q=0');
       assert.match(refusedRes.headers.get('content-type') || '', /text\/html/);
+    });
+
+    it('publishes RFC 9727 API catalog, OpenAPI description, and auth.md agent discovery', async () => {
+      const catalogRes = await fetch(`${baseUrl}/.well-known/api-catalog`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      assert.equal(catalogRes.status, 200);
+      assert.match(catalogRes.headers.get('content-type') || '', /application\/linkset\+json/);
+      const catalog = (await catalogRes.json()) as {
+        linkset: Array<Record<string, unknown>>;
+      };
+      assert.ok(Array.isArray(catalog.linkset) && catalog.linkset.length >= 3);
+      const rels = (entry: Record<string, unknown>, key: string): string[] =>
+        Array.isArray(entry[key]) ? (entry[key] as string[]) : [];
+      const datasetEntry = catalog.linkset.find(
+        (e) => typeof e.anchor === 'string' && e.anchor.endsWith('/_data/catalog-index.json')
+      );
+      assert.ok(datasetEntry, 'API catalog must anchor the catalog dataset');
+      assert.ok(rels(datasetEntry, 'service-desc').some((u) => u.endsWith('/.well-known/openapi.json')));
+      assert.ok(rels(datasetEntry, 'service-doc').some((u) => u.endsWith('/llms.txt')));
+      assert.ok(rels(datasetEntry, 'status').some((u) => u.endsWith('/api/health')));
+      assert.ok(
+        catalog.linkset.some(
+          (e) => typeof e.anchor === 'string' && e.anchor.includes('.search.ai.cloudflare.com/mcp')
+        )
+      );
+
+      const openApiRes = await fetch(`${baseUrl}/.well-known/openapi.json`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      assert.equal(openApiRes.status, 200);
+      const openApi = (await openApiRes.json()) as { paths?: Record<string, unknown> };
+      assert.ok(openApi.paths?.['/_data/catalog-index.json'], 'OpenAPI must describe the catalog dataset');
+      assert.ok(openApi.paths?.['/api/health'], 'OpenAPI must describe the health endpoint');
+
+      const authRes = await fetch(`${baseUrl}/auth.md`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      assert.equal(authRes.status, 200);
+      assert.match(authRes.headers.get('content-type') || '', /text\/markdown/);
+      const authMd = await authRes.text();
+      assert.ok(authMd.startsWith('# auth.md'), 'auth.md must open with an H1 containing auth.md');
+      assert.ok(authMd.includes('"identity_types_supported": ["anonymous"]'));
+      assert.ok(authMd.includes('Registration: none'));
     });
 
     it('marks non-verified offers noindex without FAQ schema assertions', () => {

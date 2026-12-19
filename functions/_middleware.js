@@ -57,6 +57,16 @@ function mergeVaryAccept(headers) {
   }
 }
 
+// RFC 8288 / RFC 9727 agent discovery: point every HTML response at the
+// machine-readable catalog, its OpenAPI description, the agent guide
+// (llms.txt), and the described-by AI catalog manifest.
+const DISCOVERY_LINK_HEADER =
+  '</.well-known/api-catalog>; rel="api-catalog", </.well-known/openapi.json>; rel="service-desc", </llms.txt>; rel="service-doc", </.well-known/ai-catalog.json>; rel="describedby"';
+
+function addDiscoveryLinks(headers) {
+  if (!headers.has('link')) headers.set('link', DISCOVERY_LINK_HEADER);
+}
+
 function wantsMarkdown(request) {
   if (!request || request.method !== 'GET') return false;
   const accept = request.headers?.get?.('accept') || '';
@@ -235,6 +245,7 @@ function isPagePathCandidate(url) {
 function htmlFallback(text, originalResponse) {
   const headers = new Headers(originalResponse.headers);
   mergeVaryAccept(headers);
+  addDiscoveryLinks(headers);
   return new Response(text, { status: originalResponse.status, headers });
 }
 
@@ -281,6 +292,7 @@ export async function onRequest(context) {
         if (markdown && markdown.length >= 100) {
           const headers = new Headers(response.headers);
           mergeVaryAccept(headers);
+          addDiscoveryLinks(headers);
           headers.set('content-type', 'text/markdown; charset=utf-8');
           headers.delete('content-length');
           headers.delete('etag');
@@ -325,12 +337,14 @@ export async function onRequest(context) {
     const nextResponse = new Response(response.body, response);
     nextResponse.headers.set('X-Robots-Tag', 'noindex, follow');
     mergeVaryAccept(nextResponse.headers);
+    addDiscoveryLinks(nextResponse.headers);
     return nextResponse;
   }
 
   if (isHtml) {
     const nextResponse = new Response(response.body, response);
     mergeVaryAccept(nextResponse.headers);
+    addDiscoveryLinks(nextResponse.headers);
     return nextResponse;
   }
 

@@ -839,6 +839,144 @@ export function createApp(options: CreateAppOptions) {
    */
   const getArdManifestJson = (origin: string): string => getAiCatalogJson(origin);
 
+  // RFC 9727 API catalog + OpenAPI service description for automated agent
+  // discovery. Anchors point only at endpoints that actually resolve in
+  // production: the static catalog dataset, the quality report, and the
+  // public AI Search MCP endpoint (search tool, no key required).
+  const FREESTACK_MCP_ENDPOINT =
+    'https://bb93fc7c-4327-4571-92a8-924240e4b936.search.ai.cloudflare.com/mcp';
+  const cachedOpenApiByOrigin = new Map<string, string>();
+  const getOpenApiJson = (origin: string): string => {
+    let json = cachedOpenApiByOrigin.get(origin);
+    if (!json) {
+      json = JSON.stringify(
+        {
+          openapi: '3.1.0',
+          info: {
+            title: 'FreeStack Catalog API',
+            version: '1.0.0',
+            description:
+              'Public machine-readable catalog of verified free developer tools, free AI APIs, MCP servers, public APIs, cloud tiers and student benefits. No API key or account is required.',
+          },
+          servers: [{ url: origin }],
+          paths: {
+            '/_data/catalog-index.json': {
+              get: {
+                summary: 'Full catalog dataset (JSON array of offers)',
+                operationId: 'getCatalogIndex',
+                responses: {
+                  '200': {
+                    description: 'Complete machine-readable catalog',
+                    content: {
+                      'application/json': {
+                        schema: { type: 'array', items: { type: 'object' } },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+            '/api/health': {
+              get: {
+                summary: 'Catalog health and offer counts',
+                operationId: 'getHealth',
+                responses: {
+                  '200': {
+                    description: 'Catalog is loaded and serving',
+                    content: {
+                      'application/json': {
+                        schema: {
+                          type: 'object',
+                          properties: {
+                            status: { type: 'string' },
+                            catalogLoaded: { type: 'boolean' },
+                            offersCount: { type: 'integer' },
+                            categoriesCount: { type: 'integer' },
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+            '/api/quality-report': {
+              get: {
+                summary: 'Catalog verification quality report',
+                operationId: 'getQualityReport',
+                responses: {
+                  '200': {
+                    description: 'Verification counts and evidence totals',
+                    content: {
+                      'application/json': {
+                        schema: { type: 'object', additionalProperties: true },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+            '/changelog.xml': {
+              get: {
+                summary: 'Recently verified listings (RSS 2.0)',
+                operationId: 'getChangelogFeed',
+                responses: {
+                  '200': {
+                    description: 'RSS feed of recent catalog verifications',
+                    content: {
+                      'application/rss+xml': { schema: { type: 'string' } },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+        null,
+        2
+      );
+      cachedOpenApiByOrigin.set(origin, json);
+    }
+    return json;
+  };
+
+  const cachedApiCatalogByOrigin = new Map<string, string>();
+  const getApiCatalogJson = (origin: string): string => {
+    let json = cachedApiCatalogByOrigin.get(origin);
+    if (!json) {
+      const openApiUrl = `${origin}/.well-known/openapi.json`;
+      const docsUrl = `${origin}/llms.txt`;
+      const healthUrl = `${origin}/api/health`;
+      json = JSON.stringify(
+        {
+          linkset: [
+            {
+              anchor: `${origin}/_data/catalog-index.json`,
+              'service-desc': [openApiUrl],
+              'service-doc': [docsUrl],
+              status: [healthUrl],
+            },
+            {
+              anchor: `${origin}/api/quality-report`,
+              'service-desc': [openApiUrl],
+              'service-doc': [docsUrl],
+              status: [healthUrl],
+            },
+            {
+              anchor: FREESTACK_MCP_ENDPOINT,
+              'service-desc': [`${origin}/.well-known/ai-catalog.json`],
+              'service-doc': [docsUrl],
+            },
+          ],
+        },
+        null,
+        2
+      );
+      cachedApiCatalogByOrigin.set(origin, json);
+    }
+    return json;
+  };
+
   const cachedLlmsFullByOrigin = new Map<string, string>();
   const getLlmsFullTxt = (origin: string): string => {
     let txt = cachedLlmsFullByOrigin.get(origin);
@@ -1134,7 +1272,9 @@ export function createApp(options: CreateAppOptions) {
       lower === '/.well-known/security.txt' ||
       lower === '/.well-known/ai-catalog.json' ||
       lower === '/.well-known/ard.json' ||
-      lower === '/.well-known/brand-facts.json';
+      lower === '/.well-known/brand-facts.json' ||
+      lower === '/.well-known/api-catalog' ||
+      lower === '/.well-known/openapi.json';
     const isViteDevDep = !isProd && lower.startsWith('/node_modules/.vite/');
     const isViteDevDataImport =
       !isProd &&
@@ -1597,6 +1737,31 @@ export function createApp(options: CreateAppOptions) {
     );
   });
 
+  // RFC 9727 API catalog (linkset) + OpenAPI service description for agent discovery.
+  app.get('/.well-known/api-catalog', (req, res) => {
+    const effectiveOrigin = resolveRequestSiteUrl(req);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    sendCompressedPayload(
+      req,
+      res,
+      'application/linkset+json; charset=utf-8',
+      getApiCatalogJson(effectiveOrigin),
+      { cacheControl: 'public, max-age=3600' }
+    );
+  });
+
+  app.get('/.well-known/openapi.json', (req, res) => {
+    const effectiveOrigin = resolveRequestSiteUrl(req);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    sendCompressedPayload(
+      req,
+      res,
+      'application/json; charset=utf-8',
+      getOpenApiJson(effectiveOrigin),
+      { cacheControl: 'public, max-age=3600' }
+    );
+  });
+
   // /sitemap.xml is a sitemap INDEX pointing at per-section child urlsets
   // (/sitemaps/pages.xml, offers-mcp.xml, offers-apis.xml, offers-rest.xml).
   app.get('/sitemap.xml', (req, res) => {
@@ -1639,6 +1804,19 @@ export function createApp(options: CreateAppOptions) {
       res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Cache-Control', 'public, max-age=3600');
       res.type('text/plain; charset=utf-8').send(fs.readFileSync(secTxtPath, 'utf-8'));
+      return;
+    }
+    res.status(404).type('text/plain; charset=utf-8').send('Not found');
+  });
+
+  // Auth.md agent-registration discovery: FreeStack needs no account, so this
+  // documents anonymous access (see public/auth.md; Pages serves the same file).
+  app.get('/auth.md', (_req, res) => {
+    const authMdPath = path.join(rootDir, 'public', 'auth.md');
+    if (fs.existsSync(authMdPath)) {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.type('text/markdown; charset=utf-8').send(fs.readFileSync(authMdPath, 'utf-8'));
       return;
     }
     res.status(404).type('text/plain; charset=utf-8').send('Not found');
