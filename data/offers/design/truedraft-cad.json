@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0.0",
+  "identity": {
+    "id": "truedraft-cad",
+    "name": "TrueDraft CAD",
+    "slug": "truedraft-cad",
+    "provider": "TrueDraft CAD",
+    "logo_url": null
+  },
+  "classification": {
+    "category": "design-creative",
+    "subcategory": "Motion, 3D & Data Visualization",
+    "resource_type": "software",
+    "pricing_model": "open_source",
+    "tags": [
+      "Open Source",
+      "CAD",
+      "3D",
+      "Floor Plan",
+      "DXF",
+      "STL",
+      "No Card",
+      "Self-Hostable"
+    ]
+  },
+  "description": "Open-source (AGPL-3.0) browser-based 2D and multi-story 3D architectural floor plan CAD studio with zero signup required to draft, import AutoCAD .DXF files, inspect live 3D cutaways, and compute material takeoffs.",
+  "access": {
+    "free_limits": [
+      {
+        "name": "Browser 2D/3D CAD studio",
+        "value": "Unlimited drafting & 14 starter templates",
+        "period": "ongoing"
+      },
+      {
+        "name": "AutoCAD .DXF import",
+        "value": "Up to 1,200 walls per file",
+        "period": "ongoing"
+      },
+      {
+        "name": "AI sketch & photo trace",
+        "value": "2 free traces",
+        "period": "per 24 hours"
+      },
+      {
+        "name": "Proof exports & backups",
+        "value": "Watermarked proof PDF, live material takeoff & .json backups",
+        "period": "ongoing"
+      },
+      {
+        "name": "Self-hosting license",
+        "value": "GNU AGPL-3.0 Open Source",
+        "period": "unrestricted"
+      }
+    ],
+    "requirements": {
+      "account_required": "not_required",
+      "card_required": "not_required",
+      "payment_method_notes": "Opens immediately with zero signup and no card required. Optional one-time licenses ($9 single project, $29 lifetime, $79 5-seat studio) unlock watermark-free PDF, .DXF, .OBJ, and .STL exports."
+    },
+    "validity": {
+      "type": "ongoing",
+      "duration": null,
+      "auto_renewal": "Zero subscriptions; free browser studio ($0 forever) and AGPL-3.0 source code have no recurring billing."
+    },
+    "restrictions": [
+      "Clean watermark-free Blueprint PDF, layered AutoCAD .DXF, 3D .OBJ, and watertight 3D-print .STL exports on the hosted studio require an optional one-time license ($9, $29, or $79), or self-hosting from the AGPL-3.0 source code."
+    ]
+  },
+  "eligibility": {
+    "student_access": "eligible",
+    "regions": [
+      "Global"
+    ],
+    "conditions": "Open to everyone in modern browsers with no account or payment card required."
+  },
+  "links": {
+    "official": "https://www.truedraftcad.com",
+    "signup": "https://www.truedraftcad.com/studio",
+    "documentation": "https://www.truedraftcad.com/open-source",
+    "pricing": "https://www.truedraftcad.com/pricing"
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "truedraft-pricing",
+        "url": "https://www.truedraftcad.com/pricing",
+        "source_type": "official_pricing",
+        "checked_at": "2026-12-19"
+      },
+      {
+        "id": "truedraft-open-source",
+        "url": "https://www.truedraftcad.com/open-source",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-19"
+      },
+      {
+        "id": "truedraft-repo",
+        "url": "https://github.com/truedraftcad/truedraft-cad",
+        "source_type": "official_repo",
+        "checked_at": "2026-12-19"
+      }
+    ],
+    "claims": [
+      {
+        "source_id": "truedraft-pricing",
+        "field_path": "access.requirements.card_required",
+        "quote": "Opens immediately, no card required",
+        "confidence": "high",
+        "notes": "Free Studio tier on the official pricing page requires no signup and no payment card."
+      },
+      {
+        "source_id": "truedraft-pricing",
+        "field_path": "access.free_limits",
+        "quote": "AutoCAD .DXF import (up to 1,200 walls) + 2 free AI traces / 24h",
+        "confidence": "high",
+        "notes": "Also lists Watermarked proof PDF, live material takeoff & .json backups on the $0 forever tier."
+      },
+      {
+        "source_id": "truedraft-pricing",
+        "field_path": "classification.pricing_model",
+        "quote": "TrueDraft CAD is an open-source (AGPL-3.0) conceptual drafting studio; verify all dimensions on site before construction.",
+        "confidence": "high",
+        "notes": "AGPL-3.0 source published at https://github.com/truedraftcad/truedraft-cad."
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "last_verified_at": "2026-12-19",
+    "notes": "Self-submitted by maintainer (Anders Kessler) with verbatim quotes from https://www.truedraftcad.com/pricing and https://www.truedraftcad.com/open-source; ready for maintainer verification."
+  },
+  "metadata": {
+    "created_at": "2026-12-19",
+    "updated_at": "2026-12-19",
+    "featured": false,
+    "contributor": "truedraftcad"
+  }
+}
