@@ -1438,6 +1438,7 @@ export function createApp(options: CreateAppOptions) {
       !lower.startsWith('/data/reports') &&
       (lower.startsWith('/data/offers/') ||
         lower === '/data/categories.json' ||
+        lower === '/data/site-facts.json' ||
         lower === '/data/sources/registry.json') &&
       Object.prototype.hasOwnProperty.call(req.query, 'import');
 

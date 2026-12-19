@@ -56,6 +56,38 @@ export interface AlternativeHubDefinition {
 
 export const ALTERNATIVE_HUBS: readonly AlternativeHubDefinition[] = [
   {
+    slug: 'claude-code',
+    targetName: 'Claude Code',
+    title: 'Free Claude Code Alternatives (2026) | FreeStack',
+    description:
+      'Replace Claude Code for $0 with verified open-source coding agents and free gateways: OpenCode Zen, Aider, Cline, Kilo AI, and Continue.',
+    heading: 'Free Claude Code Alternatives for Agentic Coding',
+    summary:
+      'Open-source terminal and IDE coding agents you can pair with free LLM APIs to edit files, run commands, and review diffs at $0 cost.',
+    editorialNote:
+      'Pair Aider (Git-aware terminal coding) or OpenCode Zen (free coding gateway) with Cline and Continue in VS Code when you want agentic workflows without a monthly Claude subscription.',
+    accentColor: 'tangerine',
+    offerSlugs: [
+      'opencode-zen-free-coding-gateway',
+      'aider-terminal-ai-pair-programmer',
+      'cline-open-source-ide-coding-agent',
+      'kilo-ai-opencode-zen-llm7-gateways',
+      'continue-open-source-ai-code-assistant',
+    ],
+    faqs: [
+      {
+        question: 'What is the closest free alternative to Claude Code?',
+        answer:
+          'Aider offers Git-aware terminal pair programming similar to Claude Code, while OpenCode Zen and Cline provide free agentic coding workflows powered by zero-cost or bring-your-own LLM APIs.',
+      },
+      {
+        question: 'Do these Claude Code alternatives require a credit card?',
+        answer:
+          'All five listed tools are free and open source or offer no-card free gateways. Check each listing card for current quota and API key rules.',
+      },
+    ],
+  },
+  {
     slug: 'cursor',
     targetName: 'Cursor',
     title: 'Free Cursor Alternatives for AI Coding | FreeStack',
@@ -84,6 +116,38 @@ export const ALTERNATIVE_HUBS: readonly AlternativeHubDefinition[] = [
         question: 'Can I use these Cursor alternatives without a credit card?',
         answer:
           'Yes. Open-source extensions like Cline, Aider, and Continue cost $0 to install and work with no-credit-card LLM API tiers indexed in FreeStack.',
+      },
+    ],
+  },
+  {
+    slug: 'github-copilot',
+    targetName: 'GitHub Copilot',
+    title: 'Free GitHub Copilot Alternatives (2026) | FreeStack',
+    description:
+      'Compare verified free GitHub Copilot alternatives including Windsurf, Continue, Cline, Zed, and GitHub Copilot Pro for verified students.',
+    heading: 'Free GitHub Copilot Alternatives for Developers',
+    summary:
+      'Free AI editors, open-source autocomplete extensions, and student programs with transparent usage limits and zero forced billing.',
+    editorialNote:
+      'Windsurf and Zed provide fast built-in free AI workflows, while Continue and Cline stay open source inside VS Code. Enrolled students can also claim GitHub Copilot Pro at $0 through the GitHub Student Developer Pack.',
+    accentColor: 'sky-blue',
+    offerSlugs: [
+      'windsurf-agentic-ide-free',
+      'continue-open-source-ai-code-assistant',
+      'cline-open-source-ide-coding-agent',
+      'zed-high-performance-editor',
+      'github-copilot-pro-students',
+    ],
+    faqs: [
+      {
+        question: 'Which free GitHub Copilot alternative is fully open source?',
+        answer:
+          'Continue and Cline are open-source VS Code extensions where you can connect free LLM APIs or local models with full transparency.',
+      },
+      {
+        question: 'Can students still get GitHub Copilot for free?',
+        answer:
+          'Yes—verified students can activate GitHub Copilot Pro at zero cost through GitHub Education.',
       },
     ],
   },
@@ -404,6 +468,182 @@ export const ALTERNATIVE_HUBS: readonly AlternativeHubDefinition[] = [
         question: 'Which free Jira alternative is open source and self-hostable?',
         answer:
           'Plane, Huly, and Focalboard are open-source project trackers you can self-host on your own infrastructure.',
+      },
+    ],
+  },
+  {
+    slug: 'mongodb',
+    targetName: 'MongoDB Atlas',
+    title: 'Free MongoDB Atlas Alternatives (2026) | FreeStack',
+    description:
+      'Compare verified free MongoDB alternatives including FerretDB, Appwrite, CockroachDB, Filess.io, and MongoDB Atlas M0 free forever cluster.',
+    heading: 'Free MongoDB Atlas Alternatives for Databases',
+    summary:
+      'Open-source wire-compatible document layers, serverless SQL databases, and always-free cloud clusters with clear storage limits.',
+    editorialNote:
+      'FerretDB lets you run MongoDB workloads on top of open-source PostgreSQL. Appwrite and CockroachDB offer generous free managed tiers when you prefer relational or integrated BaaS storage.',
+    accentColor: 'grass-green',
+    offerSlugs: [
+      'ferretdb-open-source-mongodb-postgres',
+      'appwrite-cloud-open-source-baas',
+      'cockroachdb-cloud-free-serverless',
+      'filess-io-free-sql-databases',
+      'mongodb-atlas-free-forever-m0',
+    ],
+    faqs: [
+      {
+        question: 'What is the best open-source replacement for MongoDB?',
+        answer:
+          'FerretDB translates MongoDB wire-protocol queries into PostgreSQL, giving you a truly open-source license without SSPL restrictions.',
+      },
+      {
+        question: 'Does MongoDB Atlas still have a permanent free tier?',
+        answer:
+          'Yes—the M0 shared cluster stays free forever with 512 MB storage and no credit card required.',
+      },
+    ],
+  },
+  {
+    slug: 'redis',
+    targetName: 'Redis',
+    title: 'Free Redis Alternatives (Valkey & More) | FreeStack',
+    description:
+      'Compare open-source and serverless free Redis alternatives: Valkey, Dragonfly, KeyDB, Upstash, Aiven Valkey, and Redis Cloud free tier.',
+    heading: 'Free Redis Alternatives for Caching & Queues',
+    summary:
+      'Drop-in Linux Foundation forks, multi-threaded in-memory stores, and serverless Redis-compatible free tiers with zero card friction.',
+    editorialNote:
+      'Valkey is the Linux Foundation open-source fork of Redis backed by major cloud providers. Dragonfly and KeyDB add multi-threaded throughput for self-hosters, while Upstash offers pay-per-request serverless free quotas.',
+    accentColor: 'bubblegum-pink',
+    offerSlugs: [
+      'valkey-open-source-in-memory-store',
+      'dragonfly-modern-in-memory-datastore',
+      'keydb-multithreaded-redis',
+      'upstash-serverless-redis-kafka',
+      'aiven-free-postgresql-mysql',
+      'redis-cloud-free-open-source',
+    ],
+    faqs: [
+      {
+        question: 'Is Valkey a drop-in replacement for Redis?',
+        answer:
+          'Yes—Valkey maintains protocol compatibility with existing Redis clients while staying strictly open source under the BSD license.',
+      },
+      {
+        question: 'Which free Redis alternative works best on serverless edge apps?',
+        answer:
+          'Upstash exposes REST and Redis protocols designed for serverless runtimes with a permanent free tier requiring no credit card.',
+      },
+    ],
+  },
+  {
+    slug: 'airtable',
+    targetName: 'Airtable',
+    title: 'Free Airtable Alternatives (Open Source) | FreeStack',
+    description:
+      'Replace Airtable for $0 with open-source spreadsheet databases: NocoDB, Baserow, Grist, Teable, and Airtable Free plan limits.',
+    heading: 'Free Airtable Alternatives for Smart Databases',
+    summary:
+      'Open-source collaborative spreadsheet databases built on PostgreSQL and Python so your rows, forms, and views stay unrestricted.',
+    editorialNote:
+      'NocoDB and Teable attach a spreadsheet interface directly on top of your own Postgres, MySQL, or SQLite tables. Baserow and Grist excel for team apps and Python-powered formulas.',
+    accentColor: 'sunshine-yellow',
+    offerSlugs: [
+      'nocodb-open-source-airtable-alternative',
+      'baserow-open-source-no-code-database',
+      'grist-open-source-relational-spreadsheet',
+      'teable-nextjs-postgres-airtable-alternative',
+      'airtable-free-connected-apps-database',
+    ],
+    faqs: [
+      {
+        question: 'Which free Airtable alternative connects to PostgreSQL?',
+        answer:
+          'NocoDB and Teable both turn existing PostgreSQL tables into fast, real-time collaborative spreadsheet views with REST APIs.',
+      },
+    ],
+  },
+  {
+    slug: 'slack',
+    targetName: 'Slack',
+    title: 'Free Slack Alternatives for Dev Teams | FreeStack',
+    description:
+      'Compare free and open-source Slack alternatives without 90-day message limits: Mattermost, Element/Matrix, Rocket.Chat, Discord, and Huly.',
+    heading: 'Free Slack Alternatives for Team Chat',
+    summary:
+      'Self-hostable open-source team messengers and free community workspaces without locked message history or per-seat bills.',
+    editorialNote:
+      'Mattermost and Rocket.Chat replicate Slack channels and slash commands on your own server. Element runs on the federated encrypted Matrix protocol, while Discord stays free for small dev communities with voice and screen share.',
+    accentColor: 'bubblegum-pink',
+    offerSlugs: [
+      'mattermost-open-source-team-collaboration',
+      'element-matrix-decentralized-secure-chat',
+      'rocket-chat-open-source-communications',
+      'discord-free-communities-voice-screen',
+      'huly-open-source-all-in-one-platform',
+      'slack-free-team-messaging',
+    ],
+    faqs: [
+      {
+        question: 'Which free Slack alternative keeps unlimited message history?',
+        answer:
+          'Self-hosted open-source options like Mattermost, Rocket.Chat, and Element/Matrix store full history on your infrastructure with no 90-day cutoff.',
+      },
+    ],
+  },
+  {
+    slug: 'datadog',
+    targetName: 'Datadog',
+    title: 'Free Datadog Alternatives (Observability) | FreeStack',
+    description:
+      'Compare verified free Datadog alternatives for metrics, logs, and traces: Grafana Cloud, Prometheus, OpenObserve, Better Stack, and Axiom.',
+    heading: 'Free Datadog Alternatives for Observability',
+    summary:
+      'Open-source metrics stacks, log analytics engines, and generous cloud free tiers to monitor production without surprise host fees.',
+    editorialNote:
+      'Grafana Cloud pairs dashboards, Loki logs, and Tempo traces on a permanent free tier. Prometheus and OpenObserve are ideal for self-hosters seeking full control over retention and alert rules.',
+    accentColor: 'tangerine',
+    offerSlugs: [
+      'grafana-cloud-free-observability',
+      'prometheus-monitoring-alerting',
+      'openobserve-logs-metrics-traces',
+      'better-stack-uptime-logs-free',
+      'axiom-serverless-log-analytics',
+      'datadog-pro-github-student',
+    ],
+    faqs: [
+      {
+        question: 'Can I replace Datadog logs and metrics for $0?',
+        answer:
+          'Yes—combining Grafana Cloud Free or self-hosted Prometheus and OpenObserve covers metrics, logs, dashboards, and alerts without per-host billing.',
+      },
+    ],
+  },
+  {
+    slug: 'confluence',
+    targetName: 'Confluence',
+    title: 'Free Confluence Alternatives (Wikis & Docs) | FreeStack',
+    description:
+      'Compare open-source and free Confluence alternatives: Docmost, BookStack, AFFiNE, Anytype, Docusaurus, and Confluence Free limits.',
+    heading: 'Free Confluence Alternatives for Team Wikis',
+    summary:
+      'Open-source knowledge bases, encrypted local-first workspaces, and docs-as-code frameworks for engineering teams.',
+    editorialNote:
+      'Docmost and BookStack offer self-hosted hierarchical wiki spaces built for fast onboarding. For public developer docs stored in Git, Docusaurus keeps documentation reviewable in pull requests.',
+    accentColor: 'sky-blue',
+    offerSlugs: [
+      'docmost-open-source-collaborative-wiki',
+      'bookstack-self-hosted-wiki-platform',
+      'affine-open-source-notion-miro-workspace',
+      'anytype-local-first-p2p-workspace',
+      'docusaurus-meta-documentation-generator',
+      'atlassian-confluence-free-wiki',
+    ],
+    faqs: [
+      {
+        question: 'What is the best self-hosted open-source Confluence alternative?',
+        answer:
+          'Docmost offers modern real-time collaborative wiki pages and spaces, while BookStack organizes documentation cleanly into shelves, books, and chapters.',
       },
     ],
   },

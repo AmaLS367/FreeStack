@@ -9,7 +9,7 @@ export const EDITORIAL_POLICY = {
   supportEmail: 'support@thefreestack.com',
   legalEmail: 'legal@thefreestack.com',
   securityEmail: 'security@thefreestack.com',
-  lastReviewed: '2026-12-14',
+  lastReviewed: '2026-12-19',
   editor: {
     name: 'Aniket Kolse',
     role: 'Founding maintainer and catalog editor',

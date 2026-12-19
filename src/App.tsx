@@ -423,28 +423,28 @@ export default function App() {
       return <SubmitPage onNavigate={handleNavigate} />;
     }
     if (pathname === '/alternatives') {
-      return <AlternativesPage onNavigate={handleNavigate} />;
+      return <AlternativesPage onNavigate={handleNavigate} onBack={handleBack} />;
     }
     if (pathname.startsWith('/alternatives/')) {
       const slug = pathname.replace('/alternatives/', '').replace(/\/$/, '');
-      return <AlternativesPage key={slug} slug={slug} onNavigate={handleNavigate} />;
+      return <AlternativesPage key={slug} slug={slug} onNavigate={handleNavigate} onBack={handleBack} />;
     }
     if (pathname === '/compare') {
-      return <ComparePage onNavigate={handleNavigate} />;
+      return <ComparePage onNavigate={handleNavigate} onBack={handleBack} />;
     }
     if (pathname.startsWith('/compare/')) {
       const slug = pathname.replace('/compare/', '').replace(/\/$/, '');
-      return <ComparePage key={slug} slug={slug} onNavigate={handleNavigate} />;
+      return <ComparePage key={slug} slug={slug} onNavigate={handleNavigate} onBack={handleBack} />;
     }
     if (pathname === '/stacks') {
-      return <StacksPage onNavigate={handleNavigate} />;
+      return <StacksPage onNavigate={handleNavigate} onBack={handleBack} />;
     }
     if (pathname.startsWith('/stacks/')) {
       const slug = pathname.replace('/stacks/', '').replace(/\/$/, '');
-      return <StacksPage key={slug} slug={slug} onNavigate={handleNavigate} />;
+      return <StacksPage key={slug} slug={slug} onNavigate={handleNavigate} onBack={handleBack} />;
     }
     if (pathname === '/reports/free-tier-state-2026') {
-      return <StateReportPage onNavigate={handleNavigate} />;
+      return <StateReportPage onNavigate={handleNavigate} onBack={handleBack} />;
     }
     if (pathname === '/saved') {
       return (

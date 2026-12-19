@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Bookmark, Home, Menu, X } from 'lucide-react';
+import { Bookmark, Home, Layers, Menu, RefreshCw, Scale, X } from 'lucide-react';
 import { FreeStackLogo } from '../illustrations/TocaStickers';
 import { useSavedOffers } from '../../lib/saved/savedOffers';
 import { prefetchRouteWithData } from '../../lib/router/routePrefetch';
@@ -162,25 +162,38 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
                 </a>
               );
             })}
-            <div className="my-1 border-t border-midnight-mouth/10 pt-1.5 grid grid-cols-2 gap-1">
-              {[
-                { label: 'Search', href: '/search' },
-                { label: 'Alternatives', href: '/alternatives' },
-                { label: 'Compare', href: '/compare' },
-                { label: '$0 Stacks', href: '/stacks' },
-              ].map((hub) => (
-                <a
-                  key={hub.href}
-                  href={hub.href}
-                  onClick={(e) => {
-                    if (hub.href !== '/search') trackFunnelEvent('hub_click');
-                    handleLinkClick(e, hub.href);
-                  }}
-                  className="font-[var(--font-wallop)] font-semibold text-[13px] text-midnight-mouth px-3 py-2 min-h-[44px] flex items-center rounded-[12px] bg-paper/75 hover:bg-paper"
-                >
-                  {hub.label}
-                </a>
-              ))}
+            <div className="my-1.5 border-t border-midnight-mouth/10 pt-2">
+              <p className="px-2 pb-1.5 font-[var(--font-mono)] text-[10.5px] font-semibold uppercase tracking-[0.06em] text-midnight-mouth/60">
+                Compare &amp; Stacks
+              </p>
+              <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  { label: 'Alternatives', href: '/alternatives', Icon: RefreshCw },
+                  { label: 'Compare', href: '/compare', Icon: Scale },
+                  { label: '$0 Stacks', href: '/stacks', Icon: Layers },
+                ].map(({ label, href, Icon }) => {
+                  const active = currentPath === href || currentPath.startsWith(`${href}/`);
+                  return (
+                    <a
+                      key={href}
+                      href={href}
+                      aria-current={active ? 'page' : undefined}
+                      onClick={(e) => {
+                        trackFunnelEvent('hub_click');
+                        handleLinkClick(e, href);
+                      }}
+                      className={`font-[var(--font-wallop)] font-semibold text-[11.5px] px-2 py-2.5 min-h-[54px] flex flex-col items-center justify-center gap-1 rounded-[12px] text-center transition-colors ${
+                        active
+                          ? 'bg-midnight-mouth text-daylight'
+                          : 'bg-paper text-midnight-mouth hover:bg-sunshine-yellow/70'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span className="leading-tight whitespace-nowrap">{label}</span>
+                    </a>
+                  );
+                })}
+              </div>
             </div>
             <a
               href="/saved"
