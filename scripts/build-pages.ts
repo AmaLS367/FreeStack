@@ -16,6 +16,11 @@ import {
 import { getStaticDetailBucketId } from '../src/lib/data/staticCatalogFallback.ts';
 import { SEO_COLLECTIONS, getSeoCollectionBySlug } from '../src/lib/seo/collections.ts';
 import {
+  ALTERNATIVE_HUBS,
+  COMPARISON_HUBS,
+  STACK_BLUEPRINTS,
+} from '../src/lib/seo/seoHubs.ts';
+import {
   buildContentSecurityPolicy,
   extractInlineCspHashes,
 } from '../src/lib/server/contentSecurityPolicy.ts';
@@ -196,6 +201,12 @@ function buildHeadersFile(baseHtml: string): string {
     '',
     '/fonts/*',
     '  Cache-Control: public, max-age=31536000, immutable',
+    '',
+    '/badges/*',
+    '  Content-Type: image/svg+xml; charset=utf-8',
+    '  Cache-Control: public, max-age=86400',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
     '',
     '/og-image.png',
     '  Content-Type: image/png',
@@ -513,6 +524,12 @@ async function main() {
     '/learning',
     '/students',
     '/changelog',
+    '/alternatives',
+    '/compare',
+    '/stacks',
+    '/reports/free-tier-state-2026',
+    '/badge',
+    '/submit',
     '/about',
     '/privacy',
     '/privacy-requests',
@@ -528,6 +545,21 @@ async function main() {
   // 12 Curated SEO Collections
   for (const col of SEO_COLLECTIONS) {
     writeRouteHtml(`/collections/${col.slug}`);
+  }
+
+  // Free Alternative Hubs (12)
+  for (const hub of ALTERNATIVE_HUBS) {
+    writeRouteHtml(`/alternatives/${hub.slug}`);
+  }
+
+  // Head-to-Head Comparison Hubs (10)
+  for (const hub of COMPARISON_HUBS) {
+    writeRouteHtml(`/compare/${hub.slug}`);
+  }
+
+  // $0 Starter Stack Blueprints (4)
+  for (const stack of STACK_BLUEPRINTS) {
+    writeRouteHtml(`/stacks/${stack.slug}`);
   }
 
   // 11 Categories + all crawlable paginated pages
@@ -663,6 +695,15 @@ async function main() {
     '404.html',
     'changelog.html',
     'changelog.xml',
+    'badge.html',
+    'submit.html',
+    'alternatives.html',
+    'compare.html',
+    'stacks.html',
+    'reports/free-tier-state-2026.html',
+    'badges/listed-on-freestack.svg',
+    'badges/verified-free-tier.svg',
+    'badges/no-credit-card.svg',
     'robots.txt',
     'sitemap.xml',
     'sitemaps/pages.xml',

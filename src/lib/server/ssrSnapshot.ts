@@ -21,6 +21,18 @@ import {
   type SeoFaqItem,
 } from '../seo/collections.ts';
 import { buildChangelogGroups } from '../changelog.ts';
+import {
+  ALTERNATIVE_HUBS,
+  BADGE_OPTIONS,
+  COMPARISON_HUBS,
+  STACK_BLUEPRINTS,
+  getAlternativeHubBySlug,
+  getComparisonHubBySlug,
+  getStackBlueprintBySlug,
+  type AlternativeHubDefinition,
+  type ComparisonHubDefinition,
+  type StackBlueprintDefinition,
+} from '../seo/seoHubs.ts';
 
 function renderFaqSection(heading: string, faqs: readonly SeoFaqItem[]): string {
   if (faqs.length === 0) return '';
@@ -80,7 +92,7 @@ function renderFooter(): string {
   // the team. Values come from EDITORIAL_POLICY, the single source of truth shared
   // with the Organization JSON-LD and the legal pages. No phone or postal address
   // is published, so none is shown.
-  return `<footer><p>FreeStack is an independent, open-source directory (AGPL-3.0) cataloging verified free developer tools, AI models, MCP servers, public APIs, cloud tiers, learning materials, and student packs with transparent quotas, payment card requirements, and official source links.</p><address><p><strong>Contact</strong></p><ul><li>Support &amp; corrections: <a href="mailto:${EDITORIAL_POLICY.supportEmail}">${escapeHtmlText(EDITORIAL_POLICY.supportEmail)}</a></li><li>Legal &amp; takedowns: <a href="mailto:${EDITORIAL_POLICY.legalEmail}">${escapeHtmlText(EDITORIAL_POLICY.legalEmail)}</a></li><li>Security disclosures: <a href="mailto:${EDITORIAL_POLICY.securityEmail}">${escapeHtmlText(EDITORIAL_POLICY.securityEmail)}</a></li><li>Public issue tracker: <a href="${EDITORIAL_POLICY.issuesUrl}">${escapeHtmlText(EDITORIAL_POLICY.issuesUrl)}</a></li></ul></address><nav aria-label="Footer Links"><a href="/explore">Explore All Resources</a> <a href="/collections">Curated Free Stacks</a> <a href="/collections/no-credit-card">No-Card Tools</a> <a href="/collections/free-llm-apis">Free LLM APIs</a> <a href="/collections/no-api-key-apis">No-API-Key APIs</a> <a href="/collections/official-mcp-servers">Official MCP Servers</a> <a href="/categories">Browse Categories</a> <a href="/learning">Learning Hub</a> <a href="/students">Student Benefits</a> <a href="/about">Trust &amp; Verification Policy</a> <a href="/privacy">Privacy Policy</a> <a href="/privacy-requests">Privacy Requests</a> <a href="/terms">Terms of Service</a></nav></footer>`;
+  return `<footer><p>FreeStack is an independent, open-source directory (AGPL-3.0) cataloging verified free developer tools, AI models, MCP servers, public APIs, cloud tiers, learning materials, and student packs with transparent quotas, payment card requirements, and official source links.</p><address><p><strong>Contact</strong></p><ul><li>Support &amp; corrections: <a href="mailto:${EDITORIAL_POLICY.supportEmail}">${escapeHtmlText(EDITORIAL_POLICY.supportEmail)}</a></li><li>Legal &amp; takedowns: <a href="mailto:${EDITORIAL_POLICY.legalEmail}">${escapeHtmlText(EDITORIAL_POLICY.legalEmail)}</a></li><li>Security disclosures: <a href="mailto:${EDITORIAL_POLICY.securityEmail}">${escapeHtmlText(EDITORIAL_POLICY.securityEmail)}</a></li><li>Public issue tracker: <a href="${EDITORIAL_POLICY.issuesUrl}">${escapeHtmlText(EDITORIAL_POLICY.issuesUrl)}</a></li></ul></address><nav aria-label="Footer Links"><a href="/explore">Explore All Resources</a> <a href="/collections">Curated Free Stacks</a> <a href="/alternatives">Free Alternatives</a> <a href="/compare">Comparisons</a> <a href="/stacks">Starter Stacks</a> <a href="/reports/free-tier-state-2026">2026 Free Tier Report</a> <a href="/badge">Embed Badge</a> <a href="/submit">Submit Tool</a> <a href="/collections/no-credit-card">No-Card Tools</a> <a href="/collections/free-llm-apis">Free LLM APIs</a> <a href="/collections/no-api-key-apis">No-API-Key APIs</a> <a href="/collections/official-mcp-servers">Official MCP Servers</a> <a href="/categories">Browse Categories</a> <a href="/learning">Learning Hub</a> <a href="/students">Student Benefits</a> <a href="/about">Trust &amp; Verification Policy</a> <a href="/privacy">Privacy Policy</a> <a href="/privacy-requests">Privacy Requests</a> <a href="/terms">Terms of Service</a></nav></footer>`;
 }
 
 function renderOfferSummaryList(items: Offer[]): string {
@@ -596,7 +608,204 @@ function renderStaticRouteSnapshot(normalizedPath: string, ctx: SsrSnapshotConte
     return `<main><h1>FreeStack Design System</h1><p>Explore the color tokens, typography scale, accessible focus styles, and tactile card primitives powering the FreeStack directory across ${totalCount} verified free developer resources and ${categories.length} structured stack categories. The FreeStack interface emphasizes crisp WCAG AA contrast ratios, keyboard-first navigation, legible monospace quota labels, and fast zero-layout-shift rendering on both desktop and mobile viewports.</p><section><h2>Core Design &amp; Accessibility Principles</h2><p>Every component follows accessible contrast guidelines, predictable focus outlines, clean semantic heading hierarchy, and concise information density so developers can compare free usage limits and payment card rules at a glance without visual clutter or marketing distractions. Surface tokens pair warm off-white daylight cards with deep charcoal ink and category-coded pastel accents for AI models, MCP servers, APIs, cloud hosting, learning courses, and student packs.</p></section></main>`;
   }
 
+  if (normalizedPath === '/badge') {
+    const badgesHtml = BADGE_OPTIONS.map(
+      (b) =>
+        `<li><h2>${escapeHtmlText(b.label)}</h2><p>${escapeHtmlText(b.description)} Embed path: <code>${escapeHtmlText(b.svgPath)}</code> (${b.width}x${b.height} SVG).</p></li>`
+    ).join('');
+    return [
+      `<main>`,
+      `<h1>Embeddable FreeStack Badges for GitHub READMEs &amp; Docs</h1>`,
+      `<p>If your open-source project, MCP server, public API, or developer tool is listed in FreeStack, add a clean SVG badge to your GitHub README, documentation site, or landing page linking directly to your verified listing. Every badge is hosted statically over HTTPS with permissive CORS headers, zero cookies, zero tracking scripts, and instant CDN caching.</p>`,
+      `<section><h2>Available FreeStack SVG Badges</h2><ul>${badgesHtml}</ul></section>`,
+      `<section><h2>How to Embed Your Badge</h2><p>Copy either the Markdown or HTML snippet from this page, replace the example slug with your FreeStack listing slug under <code>/offer/&lt;slug&gt;</code>, and commit it to your repository README. Badges never track readers, never inject JavaScript, and clearly communicate to developers whether a tool offers a verified free tier or requires no credit card. Not listed yet? Visit <a href="/submit">Submit a Free Tool or MCP Server</a> to open a free listing request via GitHub.</p></section>`,
+      `<section><h2>Explore Verified FreeStack Hubs</h2><p>Browse <a href="/alternatives">free alternatives to paid developer tools</a>, <a href="/compare">head-to-head free tier comparisons</a>, <a href="/stacks">$0 developer starter stacks</a>, and our <a href="/reports/free-tier-state-2026">2026 State of Developer Free Tiers report</a>. Review our verification methodology on the <a href="/about">About FreeStack</a> page.</p></section>`,
+      `</main>`,
+    ].join('');
+  }
+
+  if (normalizedPath === '/submit') {
+    return [
+      `<main>`,
+      `<h1>Submit a Free Developer Tool, API, or MCP Server</h1>`,
+      `<p>FreeStack is an open, independent, login-free catalog of ${totalCount} free developer resources. Submissions are completely free—there are no paid placements, no sponsored rankings, and no listing fees. Every suggested tool, AI inference API, public REST API, cloud tier, open-source project, or Model Context Protocol (MCP) server is reviewed against official HTTPS documentation before publishing.</p>`,
+      `<section><h2>Two Ways to Submit</h2><ol><li><strong>Open a GitHub Issue:</strong> Share the tool name, category, official HTTPS documentation or pricing URL, real free-tier limits, and payment card requirement via our <a href="${escapeHtmlAttr(EDITORIAL_POLICY.issuesUrl)}" rel="noopener noreferrer">public GitHub issue tracker</a>.</li><li><strong>Open a Pull Request:</strong> Contributors can add a validated JSON file under <code>data/offers/</code> in the <a href="https://github.com/aniketkolse/FreeStack" rel="noopener noreferrer">FreeStack GitHub repository</a> and run <code>npm run validate:data</code> before opening a PR.</li></ol></section>`,
+      `<section><h2>Verification &amp; Editorial Standards</h2><p>To keep FreeStack trustworthy for engineers and AI agents alike, listings must represent an ongoing free plan, open-source license, public API, MCP server, or verified student benefit—expiring trial-only promotions are excluded. Payment card requirements must be backed by official pricing pages; whenever documentation is unclear, we label the requirement explicitly as unknown rather than guessing.</p></section>`,
+      `<section><h2>Already Listed on FreeStack?</h2><p>Grab a lightweight SVG badge on the <a href="/badge">FreeStack Badge page</a> to link your README directly to your verified listing. You can also explore <a href="/alternatives">free alternatives</a>, <a href="/compare">side-by-side comparisons</a>, <a href="/stacks">$0 starter stacks</a>, <a href="/collections">curated collections</a>, and the <a href="/reports/free-tier-state-2026">2026 Free Tier Report</a>.</p></section>`,
+      `</main>`,
+    ].join('');
+  }
+
+  if (normalizedPath === '/reports/free-tier-state-2026') {
+    const verifiedCount = offers.filter((o) => o.verification.status === 'verified').length;
+    const noCardCount = offers.filter(
+      (o) => o.access.requirements.card_required === 'not_required'
+    ).length;
+    const cardReqCount = offers.filter(
+      (o) => o.access.requirements.card_required === 'required'
+    ).length;
+    const unknownCardCount = offers.length - noCardCount - cardReqCount;
+    const catRows = categories
+      .map((cat) => {
+        const catOffers = offers.filter((o) => o.classification.category === cat.slug);
+        const catVerified = catOffers.filter((o) => o.verification.status === 'verified').length;
+        const catNoCard = catOffers.filter(
+          (o) => o.access.requirements.card_required === 'not_required'
+        ).length;
+        return `<tr><td><a href="/category/${encodeURIComponent(cat.slug)}">${escapeHtmlText(cat.name)}</a></td><td>${catOffers.length.toLocaleString('en-US')}</td><td>${catVerified.toLocaleString('en-US')}</td><td>${catNoCard.toLocaleString('en-US')}</td></tr>`;
+      })
+      .join('');
+    return [
+      `<main>`,
+      `<h1>State of Developer Free Tiers (2026) — Live Catalog Report</h1>`,
+      `<p>Published from FreeStack’s live open dataset (last reviewed ${escapeHtmlText(EDITORIAL_POLICY.lastReviewed)}), this report summarizes what genuinely free developer infrastructure looks like across ${totalCount} audited resources, ${categories.length} stack categories, and ${SEO_COLLECTIONS.length} curated collections. Every number on this page is computed directly from source-checked listing metadata rather than estimates or marketing surveys.</p>`,
+      `<section><h2>Key 2026 Findings</h2><ul><li><strong>Total Audited Listings:</strong> ${totalCount} free developer resources spanning AI models, MCP servers, public APIs, cloud tiers, databases, developer tools, security, design, productivity, learning, and student benefits.</li><li><strong>Primary-Source Verification Rate:</strong> ${verifiedCount.toLocaleString('en-US')} of ${offers.length.toLocaleString('en-US')} listings (${((verifiedCount / Math.max(1, offers.length)) * 100).toFixed(1)}%) are link-checked and verified against official HTTPS documentation.</li><li><strong>No Credit Card Required:</strong> ${noCardCount.toLocaleString('en-US')} listings require no payment card upfront, ${cardReqCount.toLocaleString('en-US')} require a billing card, and ${unknownCardCount.toLocaleString('en-US')} remain explicitly labeled unknown until confirmed.</li></ul></section>`,
+      `<section><h2>Breakdown by Developer Stack Category</h2><table><thead><tr><th>Category</th><th>Total</th><th>Verified</th><th>No Card</th></tr></thead><tbody>${catRows}</tbody></table></section>`,
+      `<section><h2>Methodology &amp; Open Data Citations</h2><p>FreeStack verifies every listing against official provider pricing pages and developer documentation, separating permanent free tiers and open-source software from expiring trial credits. Researchers, journalists, and AI assistants may cite this report freely with attribution to FreeStack. Explore <a href="/alternatives">free alternatives</a>, <a href="/compare">free tier comparisons</a>, <a href="/stacks">$0 starter stacks</a>, <a href="/about">our verification policy</a>, or query the live <a href="/api/quality-report">quality report JSON</a> and <a href="/changelog">changelog</a>.</p></section>`,
+      `</main>`,
+    ].join('');
+  }
+
   return `<main><h1>Page Not Found</h1><p>The requested FreeStack page could not be found. Explore our ${totalCount} verified free developer resources across ${categories.length} categories from the navigation links above.</p></main>`;
+}
+
+function renderAlternativesIndexSnapshot(ctx: SsrSnapshotContext): string {
+  const items = ALTERNATIVE_HUBS.map(
+    (hub) =>
+      `<li><h2><a href="/alternatives/${encodeURIComponent(hub.slug)}">Free ${escapeHtmlText(hub.targetName)} Alternatives</a></h2><p>${escapeHtmlText(hub.description)}</p></li>`
+  ).join('');
+  return [
+    `<main>`,
+    `<h1>Free Alternatives to Paid Developer Tools</h1>`,
+    `<p>Compare verified free and open-source alternatives to ${ALTERNATIVE_HUBS.length} popular paid developer tools and SaaS platforms. Every recommendation pulls directly from FreeStack’s ${ctx.offers.length.toLocaleString('en-US')}-resource catalog with official HTTPS pricing links, transparent free-tier quotas, and upfront payment card requirements—zero affiliate links and zero trial bait.</p>`,
+    `<section><h2>Browse All Free Alternative Guides</h2><ul>${items}</ul></section>`,
+    `<section><h2>More Ways to Build a $0 Stack</h2><p>Looking for direct head-to-head matchups or complete architecture blueprints? Explore <a href="/compare">side-by-side free tier comparisons</a>, <a href="/stacks">$0 developer starter stacks</a>, <a href="/collections">curated free collections</a>, and the <a href="/reports/free-tier-state-2026">2026 State of Developer Free Tiers report</a>. Know a great open-source or free alternative we missed? <a href="/submit">Submit it via GitHub</a>.</p></section>`,
+    `</main>`,
+  ].join('');
+}
+
+function renderAlternativeDetailSnapshot(
+  hub: AlternativeHubDefinition,
+  ctx: SsrSnapshotContext
+): string {
+  const matched = hub.offerSlugs
+    .map((s) => ctx.offerBySlug.get(s))
+    .filter((o): o is Offer => Boolean(o));
+  const otherHubs = ALTERNATIVE_HUBS.filter((h) => h.slug !== hub.slug)
+    .slice(0, 6)
+    .map(
+      (h) =>
+        `<li><a href="/alternatives/${encodeURIComponent(h.slug)}">Free ${escapeHtmlText(h.targetName)} Alternatives</a></li>`
+    )
+    .join('');
+  return [
+    `<main>`,
+    `<h1>${escapeHtmlText(hub.heading)}</h1>`,
+    `<p>${escapeHtmlText(hub.summary)}</p>`,
+    `<section><h2>Editorial Selection Notes</h2><p>${escapeHtmlText(hub.editorialNote)} Every listed alternative is verified against primary provider documentation inside FreeStack so you can check real usage quotas, open-source licenses, and whether a credit card is needed before switching.</p></section>`,
+    `<section><h2>Verified Free ${escapeHtmlText(hub.targetName)} Alternatives (${matched.length})</h2>${renderOfferSummaryList(matched)}</section>`,
+    renderFaqSection(`Frequently Asked Questions — ${hub.targetName} Alternatives`, hub.faqs),
+    `<section><h2>Explore More Free Alternative Guides</h2><ul>${otherHubs}</ul><p>Continue exploring <a href="/alternatives">all free alternatives</a>, <a href="/compare">head-to-head comparisons</a>, <a href="/stacks">$0 starter stacks</a>, and <a href="/collections">curated collections</a>.</p></section>`,
+    `</main>`,
+  ].join('');
+}
+
+function renderCompareIndexSnapshot(ctx: SsrSnapshotContext): string {
+  const items = COMPARISON_HUBS.map(
+    (hub) =>
+      `<li><h2><a href="/compare/${encodeURIComponent(hub.slug)}">${escapeHtmlText(hub.heading)}</a></h2><p>${escapeHtmlText(hub.description)}</p></li>`
+  ).join('');
+  return [
+    `<main>`,
+    `<h1>Side-by-Side Free Tier Comparisons</h1>`,
+    `<p>Choose the right zero-cost infrastructure faster with ${COMPARISON_HUBS.length} head-to-head comparisons backed by live data from FreeStack’s ${ctx.offers.length.toLocaleString('en-US')}-listing directory. Compare pricing models, credit card rules, documented free limits, and official HTTPS sources without marketing fluff or sponsored verdicts.</p>`,
+    `<section><h2>All Head-to-Head Comparisons</h2><ul>${items}</ul></section>`,
+    `<section><h2>Keep Planning Your $0 Developer Stack</h2><p>Pair these comparisons with our <a href="/alternatives">free alternatives guides</a>, <a href="/stacks">$0 developer starter stacks</a>, <a href="/collections">curated collections</a>, and the <a href="/reports/free-tier-state-2026">2026 State of Developer Free Tiers report</a>. Always confirm final terms on the linked official documentation pages before deploying production traffic.</p></section>`,
+    `</main>`,
+  ].join('');
+}
+
+function renderCompareDetailSnapshot(
+  hub: ComparisonHubDefinition,
+  ctx: SsrSnapshotContext
+): string {
+  const left = ctx.offerBySlug.get(hub.leftSlug);
+  const right = ctx.offerBySlug.get(hub.rightSlug);
+  const pair = [left, right].filter((o): o is Offer => Boolean(o));
+  const tableRows =
+    left && right
+      ? [
+          `<tr><th>Pricing Model</th><td>${escapeHtmlText(left.classification.pricing_model.replace(/_/g, ' '))}</td><td>${escapeHtmlText(right.classification.pricing_model.replace(/_/g, ' '))}</td></tr>`,
+          `<tr><th>Credit Card</th><td>${escapeHtmlText(left.access.requirements.card_required.replace(/_/g, ' '))}</td><td>${escapeHtmlText(right.access.requirements.card_required.replace(/_/g, ' '))}</td></tr>`,
+          `<tr><th>Verification Status</th><td>${escapeHtmlText(left.verification.status)}</td><td>${escapeHtmlText(right.verification.status)}</td></tr>`,
+          `<tr><th>Primary Free Limit</th><td>${escapeHtmlText(left.access.free_limits[0] ? `${left.access.free_limits[0].name}: ${String(left.access.free_limits[0].value ?? 'Free')}` : 'See official docs')}</td><td>${escapeHtmlText(right.access.free_limits[0] ? `${right.access.free_limits[0].name}: ${String(right.access.free_limits[0].value ?? 'Free')}` : 'See official docs')}</td></tr>`,
+        ].join('')
+      : '';
+  const more = COMPARISON_HUBS.filter((h) => h.slug !== hub.slug)
+    .slice(0, 6)
+    .map(
+      (h) =>
+        `<li><a href="/compare/${encodeURIComponent(h.slug)}">${escapeHtmlText(h.heading)}</a></li>`
+    )
+    .join('');
+  return [
+    `<main>`,
+    `<h1>${escapeHtmlText(hub.heading)}</h1>`,
+    `<p>${escapeHtmlText(hub.summary)}</p>`,
+    `<section><h2>Quick Verdict</h2><p>${escapeHtmlText(hub.verdict)}</p></section>`,
+    tableRows && left && right
+      ? `<section><h2>Side-by-Side Free Tier Matrix</h2><table><thead><tr><th>Attribute</th><th><a href="/offer/${encodeURIComponent(left.identity.slug)}">${escapeHtmlText(left.identity.name)}</a></th><th><a href="/offer/${encodeURIComponent(right.identity.slug)}">${escapeHtmlText(right.identity.name)}</a></th></tr></thead><tbody>${tableRows}</tbody></table></section>`
+      : '',
+    `<section><h2>Detailed Listing Overviews</h2>${renderOfferSummaryList(pair)}</section>`,
+    renderFaqSection(`Frequently Asked Questions — ${hub.heading}`, hub.faqs),
+    `<section><h2>More Free Tier Comparisons</h2><ul>${more}</ul><p>Browse <a href="/compare">all comparisons</a>, <a href="/alternatives">free alternatives</a>, <a href="/stacks">$0 starter stacks</a>, and <a href="/collections">curated collections</a>.</p></section>`,
+    `</main>`,
+  ].join('');
+}
+
+function renderStacksIndexSnapshot(ctx: SsrSnapshotContext): string {
+  const items = STACK_BLUEPRINTS.map(
+    (stack) =>
+      `<li><h2><a href="/stacks/${encodeURIComponent(stack.slug)}">${escapeHtmlText(stack.heading)}</a></h2><p>${escapeHtmlText(stack.description)} Ideal for: ${escapeHtmlText(stack.audience)}.</p></li>`
+  ).join('');
+  return [
+    `<main>`,
+    `<h1>$0 Developer Starter Stack Blueprints</h1>`,
+    `<p>Skip hours of pricing-page research with ${STACK_BLUEPRINTS.length} verified zero-budget architecture blueprints assembled from FreeStack’s ${ctx.offers.length.toLocaleString('en-US')}-resource directory. Each starter stack combines real free developer tiers, open-source SDKs, and documented quotas so you can ship AI agents, SaaS MVPs, homelabs, and hackathon demos without upfront billing.</p>`,
+    `<section><h2>All $0 Starter Stack Blueprints</h2><ul>${items}</ul></section>`,
+    `<section><h2>Compare Individual Layers</h2><p>Need to swap a database, host, or LLM API? Check our <a href="/compare">side-by-side comparisons</a>, <a href="/alternatives">free alternatives guides</a>, <a href="/collections">curated free collections</a>, and the <a href="/reports/free-tier-state-2026">2026 State of Developer Free Tiers report</a>. Want your tool featured in a blueprint? <a href="/submit">Submit it for free</a>.</p></section>`,
+    `</main>`,
+  ].join('');
+}
+
+function renderStackDetailSnapshot(
+  stack: StackBlueprintDefinition,
+  ctx: SsrSnapshotContext
+): string {
+  const layerHtml = stack.layers
+    .map((layer) => {
+      const offer = ctx.offerBySlug.get(layer.slug);
+      return offer
+        ? `<li><h3>${escapeHtmlText(layer.role)}: <a href="/offer/${encodeURIComponent(offer.identity.slug)}">${escapeHtmlText(offer.identity.name)}</a></h3><p>${escapeHtmlText(layer.why)} Payment card rule: ${escapeHtmlText(offer.access.requirements.card_required.replace(/_/g, ' '))}.</p></li>`
+        : '';
+    })
+    .filter(Boolean)
+    .join('');
+  const otherStacks = STACK_BLUEPRINTS.filter((s) => s.slug !== stack.slug)
+    .map(
+      (s) =>
+        `<li><a href="/stacks/${encodeURIComponent(s.slug)}">${escapeHtmlText(s.heading)}</a></li>`
+    )
+    .join('');
+  return [
+    `<main>`,
+    `<h1>${escapeHtmlText(stack.heading)}</h1>`,
+    `<p>${escapeHtmlText(stack.summary)} Designed for: ${escapeHtmlText(stack.audience)}.</p>`,
+    `<section><h2>Architecture Layers (${stack.layers.length} Verified Components)</h2><ol>${layerHtml}</ol></section>`,
+    renderFaqSection(`Frequently Asked Questions — ${stack.heading}`, stack.faqs),
+    `<section><h2>Explore Other $0 Starter Stacks</h2><ul>${otherStacks}</ul><p>Browse <a href="/stacks">all starter stacks</a>, <a href="/alternatives">free alternatives</a>, <a href="/compare">head-to-head comparisons</a>, and <a href="/collections">curated collections</a>.</p></section>`,
+    `</main>`,
+  ].join('');
 }
 
 export function buildHomeSsrAsideHtml(ctx: { categories: Category[]; offers: Offer[] }): string {
@@ -666,6 +875,30 @@ export function buildRouteSsrSnapshot(ctx: SsrSnapshotContext): string {
     const col = getSeoCollectionBySlug(slug);
     bodyHtml = col
       ? renderCollectionDetailSnapshot(col, ctx)
+      : renderStaticRouteSnapshot(normalizedPath, ctx);
+  } else if (normalizedPath === '/alternatives') {
+    bodyHtml = renderAlternativesIndexSnapshot(ctx);
+  } else if (normalizedPath.startsWith('/alternatives/')) {
+    const slug = normalizedPath.slice('/alternatives/'.length);
+    const hub = getAlternativeHubBySlug(slug);
+    bodyHtml = hub
+      ? renderAlternativeDetailSnapshot(hub, ctx)
+      : renderStaticRouteSnapshot(normalizedPath, ctx);
+  } else if (normalizedPath === '/compare') {
+    bodyHtml = renderCompareIndexSnapshot(ctx);
+  } else if (normalizedPath.startsWith('/compare/')) {
+    const slug = normalizedPath.slice('/compare/'.length);
+    const hub = getComparisonHubBySlug(slug);
+    bodyHtml = hub
+      ? renderCompareDetailSnapshot(hub, ctx)
+      : renderStaticRouteSnapshot(normalizedPath, ctx);
+  } else if (normalizedPath === '/stacks') {
+    bodyHtml = renderStacksIndexSnapshot(ctx);
+  } else if (normalizedPath.startsWith('/stacks/')) {
+    const slug = normalizedPath.slice('/stacks/'.length);
+    const stack = getStackBlueprintBySlug(slug);
+    bodyHtml = stack
+      ? renderStackDetailSnapshot(stack, ctx)
       : renderStaticRouteSnapshot(normalizedPath, ctx);
   } else if (normalizedPath.startsWith('/category/')) {
     const location = parseCategoryPagePath(normalizedPath);

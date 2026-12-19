@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="24" role="img" aria-label="Listed on FreeStack">
+  <title>Listed on FreeStack</title>
+  <rect width="166" height="24" rx="12" fill="#101014"/>
+  <rect x="74" y="2" width="90" height="20" rx="10" fill="#ffe359"/>
+  <text x="39" y="16" fill="#f7f5f0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle">Listed on</text>
+  <text x="119" y="16" fill="#101014" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="800" text-anchor="middle">FreeStack</text>
+</svg>

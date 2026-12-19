@@ -4,6 +4,11 @@ import { getBackNavigationMeta } from './lib/router/navigationHistory';
 import { getCategoryBySlug, getOfferBySlug } from './lib/data/resources';
 import { parseCategoryPagePath } from './lib/data/pagination';
 import { getSeoCollectionBySlug } from './lib/seo/collections';
+import {
+  getAlternativeHubBySlug,
+  getComparisonHubBySlug,
+  getStackBlueprintBySlug,
+} from './lib/seo/seoHubs';
 import { EXPLORE_TITLE, HOME_TITLE } from './lib/seo/catalogStats';
 import { buildCategoryTitle, buildOfferTitle } from './lib/seo/faqs';
 import { isLikelyNetworkOrLoadMessage } from './lib/errors/errorClassification';
@@ -94,6 +99,24 @@ const CollectionsIndexPage = lazyWithRetry(() =>
 );
 const CollectionDetailPage = lazyWithRetry(() =>
   import('./pages/CollectionDetailPage').then((m) => ({ default: m.CollectionDetailPage }))
+);
+const BadgePage = lazyWithRetry(() =>
+  import('./pages/BadgePage').then((m) => ({ default: m.BadgePage }))
+);
+const SubmitPage = lazyWithRetry(() =>
+  import('./pages/SubmitPage').then((m) => ({ default: m.SubmitPage }))
+);
+const AlternativesPage = lazyWithRetry(() =>
+  import('./pages/AlternativesPage').then((m) => ({ default: m.AlternativesPage }))
+);
+const ComparePage = lazyWithRetry(() =>
+  import('./pages/ComparePage').then((m) => ({ default: m.ComparePage }))
+);
+const StacksPage = lazyWithRetry(() =>
+  import('./pages/StacksPage').then((m) => ({ default: m.StacksPage }))
+);
+const StateReportPage = lazyWithRetry(() =>
+  import('./pages/StateReportPage').then((m) => ({ default: m.StateReportPage }))
 );
 const ReportIssueModal = lazyWithRetry(() =>
   import('./components/layout/ReportIssueModal').then((m) => ({ default: m.ReportIssueModal }))
@@ -248,6 +271,25 @@ export default function App() {
     } else if (pathname === '/learning') title = 'Free Coding Courses, Books & Roadmaps | FreeStack';
     else if (pathname === '/students') title = 'Free Student Dev Packs & Cloud Credits | FreeStack';
     else if (pathname === '/changelog') title = 'FreeStack Changelog — Recently Verified Free Tiers';
+    else if (pathname === '/badge') title = 'Embeddable FreeStack Badges for READMEs | FreeStack';
+    else if (pathname === '/submit') title = 'Submit a Free Developer Tool or MCP | FreeStack';
+    else if (pathname === '/alternatives') title = 'Free Alternatives to Paid Dev Tools | FreeStack';
+    else if (pathname.startsWith('/alternatives/')) {
+      const slug = pathname.replace('/alternatives/', '').replace(/\/$/, '');
+      const hub = getAlternativeHubBySlug(slug);
+      title = hub ? hub.title : 'Page Not Found (404) — FreeStack';
+    } else if (pathname === '/compare') title = 'Side-by-Side Free Tier Comparisons | FreeStack';
+    else if (pathname.startsWith('/compare/')) {
+      const slug = pathname.replace('/compare/', '').replace(/\/$/, '');
+      const hub = getComparisonHubBySlug(slug);
+      title = hub ? hub.title : 'Page Not Found (404) — FreeStack';
+    } else if (pathname === '/stacks') title = '$0 Developer Starter Stack Blueprints | FreeStack';
+    else if (pathname.startsWith('/stacks/')) {
+      const slug = pathname.replace('/stacks/', '').replace(/\/$/, '');
+      const stack = getStackBlueprintBySlug(slug);
+      title = stack ? stack.title : 'Page Not Found (404) — FreeStack';
+    } else if (pathname === '/reports/free-tier-state-2026')
+      title = 'State of Developer Free Tiers (2026) | FreeStack';
     else if (pathname === '/saved') title = 'Saved Free Developer Stack — FreeStack';
     else if (pathname === '/about') title = 'About FreeStack & Verification Policy — FreeStack';
     else if (pathname === '/privacy') title = 'Privacy Policy (GDPR, CCPA & DPDP) — FreeStack';
@@ -373,6 +415,36 @@ export default function App() {
     }
     if (pathname === '/changelog') {
       return <ChangelogPage onNavigate={handleNavigate} />;
+    }
+    if (pathname === '/badge') {
+      return <BadgePage onNavigate={handleNavigate} />;
+    }
+    if (pathname === '/submit') {
+      return <SubmitPage onNavigate={handleNavigate} />;
+    }
+    if (pathname === '/alternatives') {
+      return <AlternativesPage onNavigate={handleNavigate} />;
+    }
+    if (pathname.startsWith('/alternatives/')) {
+      const slug = pathname.replace('/alternatives/', '').replace(/\/$/, '');
+      return <AlternativesPage key={slug} slug={slug} onNavigate={handleNavigate} />;
+    }
+    if (pathname === '/compare') {
+      return <ComparePage onNavigate={handleNavigate} />;
+    }
+    if (pathname.startsWith('/compare/')) {
+      const slug = pathname.replace('/compare/', '').replace(/\/$/, '');
+      return <ComparePage key={slug} slug={slug} onNavigate={handleNavigate} />;
+    }
+    if (pathname === '/stacks') {
+      return <StacksPage onNavigate={handleNavigate} />;
+    }
+    if (pathname.startsWith('/stacks/')) {
+      const slug = pathname.replace('/stacks/', '').replace(/\/$/, '');
+      return <StacksPage key={slug} slug={slug} onNavigate={handleNavigate} />;
+    }
+    if (pathname === '/reports/free-tier-state-2026') {
+      return <StateReportPage onNavigate={handleNavigate} />;
     }
     if (pathname === '/saved') {
       return (

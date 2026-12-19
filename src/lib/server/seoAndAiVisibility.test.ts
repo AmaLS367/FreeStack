@@ -17,6 +17,12 @@ import {
   loadSourceRegistryFromDisk,
 } from '../data/nodeLoader';
 import { HOME_FAQ_ITEMS, SEO_COLLECTIONS, buildCategoryIntro } from '../seo/collections';
+import {
+  ALTERNATIVE_HUBS,
+  BADGE_OPTIONS,
+  COMPARISON_HUBS,
+  STACK_BLUEPRINTS,
+} from '../seo/seoHubs';
 import { buildCategoryTitle, buildOfferTitle } from '../seo/faqs';
 import {
   CATALOG_NEEDS_REVIEW_OFFERS,
@@ -315,6 +321,79 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     assert.equal(text, 'Find more. Spend less. Build anything.');
   });
 
+  it('orders homepage category tiles independently on mobile and desktop with valid 11-tile grid spanning', () => {
+    const html = renderToString(React.createElement(App));
+    const gridMatch = html.match(
+      /<div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4">([\s\S]*?)<\/div>\s*<div class="mt-3\.5 sm:mt-7 flex justify-center">/
+    );
+    assert.ok(gridMatch, 'Homepage Popular categories grid must render');
+
+    const tileMatches = [
+      ...gridMatch[1].matchAll(/<a href="\/category\/([a-z-]+)"[^>]*class="([^"]+)"/g),
+    ];
+    assert.equal(tileMatches.length, 11, 'Expected 11 popular category tiles on homepage');
+
+    const byMobileOrder = new Map<number, string>();
+    const byDesktopOrder = new Map<number, string>();
+    let span2Slug: string | null = null;
+
+    for (const [, slug, classes] of tileMatches) {
+      const mobileOrder = /(?:^|\s)order-(\d+)(?:\s|$)/.exec(classes);
+      const desktopOrder = /(?:^|\s)lg:order-(\d+)(?:\s|$)/.exec(classes);
+      assert.ok(mobileOrder, `Missing mobile order-* class on ${slug}`);
+      assert.ok(desktopOrder, `Missing desktop lg:order-* class on ${slug}`);
+      byMobileOrder.set(Number(mobileOrder[1]), slug);
+      byDesktopOrder.set(Number(desktopOrder[1]), slug);
+      if (/\bcol-span-2\b/.test(classes)) {
+        assert.equal(span2Slug, null, 'Only the 11th mobile tile should span 2 columns');
+        assert.ok(/\bsm:col-span-1\b/.test(classes), 'col-span-2 tile must reset to sm:col-span-1');
+        span2Slug = slug;
+      }
+    }
+
+    assert.deepEqual(
+      Array.from({ length: 11 }, (_, i) => byMobileOrder.get(i + 1)),
+      [
+        'ai-ml',
+        'mcp',
+        'apis-integrations',
+        'design-creative',
+        'security-networking',
+        'cloud-hosting',
+        'learning',
+        'databases-backend',
+        'developer-tools',
+        'productivity-collaboration',
+        'student-benefits',
+      ],
+      'Mobile category order must match requested swaps without affecting desktop'
+    );
+
+    assert.deepEqual(
+      Array.from({ length: 11 }, (_, i) => byDesktopOrder.get(i + 1)),
+      [
+        'ai-ml',
+        'mcp',
+        'apis-integrations',
+        'databases-backend',
+        'security-networking',
+        'cloud-hosting',
+        'design-creative',
+        'learning',
+        'developer-tools',
+        'student-benefits',
+        'productivity-collaboration',
+      ],
+      'Desktop category order must match requested swaps without affecting mobile'
+    );
+
+    assert.equal(
+      span2Slug,
+      'student-benefits',
+      'Mobile 11th tile (student-benefits) must carry col-span-2 sm:col-span-1'
+    );
+  });
+
   it('omits the canonical link and BreadcrumbList gaps on 404 responses', () => {
     const meta = resolveRouteMeta(
       '/this-page-does-not-exist',
@@ -435,6 +514,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     assert.equal(webSiteNode?.name, 'The FreeStack');
     assert.deepEqual(webSiteNode?.alternateName, [
       'FreeStack',
+      'Free Stack',
       'FreeStack Directory',
       'thefreestack.com',
     ]);
@@ -1183,7 +1263,11 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const res = await fetch(`${baseUrl}/category/mcp/page/2`, { headers });
       assert.equal(res.status, 200);
       const html = await res.text();
-      assert.ok(html.includes('<meta name="robots" content="index, follow" />'));
+      assert.ok(
+        html.includes(
+          '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />'
+        )
+      );
       assert.ok(
         html.includes('<link rel="canonical" href="https://thefreestack.com/category/mcp/page/2" />')
       );
@@ -1384,7 +1468,10 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
           ALL_OFFERS
         );
         assert.equal(meta.status, 200, `Expected 200 for /collections/${col.slug}`);
-        assert.equal(meta.robots, 'index, follow');
+        assert.equal(
+          meta.robots,
+          'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        );
         assert.ok(
           meta.title.length >= 30 && meta.title.length <= 60,
           `Collection title for ${col.slug} must be 30..60 chars, got ${meta.title.length}: "${meta.title}"`
@@ -2132,6 +2219,178 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         );
         const json = JSON.stringify(meta.jsonLd);
         assert.ok(!json.includes('FAQPage'), `${route} must not claim FAQ rich results`);
+      }
+    });
+  });
+
+  describe('Competitor-research SEO hubs, badges, submit, report & llms.txt', () => {
+    const EXPECTED_ROBOTS =
+      'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+    it('references only real, verified offer slugs in alternatives, compare, and stacks hubs', () => {
+      const referencedSlugs = new Set<string>();
+      for (const hub of ALTERNATIVE_HUBS) {
+        for (const s of hub.offerSlugs) referencedSlugs.add(s);
+      }
+      for (const hub of COMPARISON_HUBS) {
+        referencedSlugs.add(hub.leftSlug);
+        referencedSlugs.add(hub.rightSlug);
+      }
+      for (const stack of STACK_BLUEPRINTS) {
+        for (const layer of stack.layers) referencedSlugs.add(layer.slug);
+      }
+      for (const slug of referencedSlugs) {
+        const offer = offerBySlug.get(slug);
+        assert.ok(offer, `Hub references missing offer slug: ${slug}`);
+        assert.equal(
+          offer.verification.status,
+          'verified',
+          `Hub references non-verified offer slug: ${slug} (${offer.verification.status})`
+        );
+      }
+    });
+
+    it('ships unique titles, valid descriptions, upgraded robots, 1 H1, 300+ words, and 15+ links across all new routes', () => {
+      const routes = [
+        '/badge',
+        '/submit',
+        '/alternatives',
+        '/compare',
+        '/stacks',
+        '/reports/free-tier-state-2026',
+        ...ALTERNATIVE_HUBS.map((h) => `/alternatives/${h.slug}`),
+        ...COMPARISON_HUBS.map((h) => `/compare/${h.slug}`),
+        ...STACK_BLUEPRINTS.map((s) => `/stacks/${s.slug}`),
+      ];
+      const titles = new Set<string>();
+      const descriptions = new Set<string>();
+      for (const route of routes) {
+        const meta = resolveRouteMeta(
+          route,
+          false,
+          'https://thefreestack.com',
+          offerBySlug,
+          categoryBySlug,
+          ALL_OFFERS
+        );
+        assert.equal(meta.status, 200, `${route} should return 200`);
+        assert.equal(meta.robots, EXPECTED_ROBOTS, `${route} must emit upgraded robots meta`);
+        assert.ok(
+          meta.title.length >= 30 && meta.title.length <= 60,
+          `${route} title length ${meta.title.length} outside 30..60: "${meta.title}"`
+        );
+        assert.ok(
+          meta.description.length >= 60 && meta.description.length <= 160,
+          `${route} description length ${meta.description.length} outside 60..160: "${meta.description}"`
+        );
+        assert.ok(!titles.has(meta.title.toLowerCase()), `Duplicate title on ${route}: ${meta.title}`);
+        assert.ok(
+          !descriptions.has(meta.description.toLowerCase()),
+          `Duplicate description on ${route}`
+        );
+        titles.add(meta.title.toLowerCase());
+        descriptions.add(meta.description.toLowerCase());
+
+        const snap = buildRouteSsrSnapshot({
+          pathname: route,
+          categories: CATEGORIES,
+          offers: ALL_OFFERS,
+          offerBySlug,
+          categoryBySlug,
+        });
+        const h1Count = (snap.match(/<h1[\s>]/gi) ?? []).length;
+        assert.equal(h1Count, 1, `${route} must render exactly 1 <h1>, got ${h1Count}`);
+        const words = stripHtmlToWords(snap).length;
+        assert.ok(words >= 300, `${route} SSR snapshot should have >= 300 words, got ${words}`);
+        const links = (snap.match(/href="\//gi) ?? []).length;
+        assert.ok(links >= 15, `${route} SSR snapshot should have >= 15 internal links, got ${links}`);
+      }
+    });
+
+    it('includes Free Stack disambiguation in WebSite alternateName and HOME_FAQ_ITEMS', () => {
+      const homeMeta = resolveRouteMeta(
+        '/',
+        false,
+        'https://thefreestack.com',
+        offerBySlug,
+        categoryBySlug,
+        ALL_OFFERS
+      );
+      const graph = (homeMeta.jsonLd as { '@graph': Array<Record<string, unknown>> })['@graph'];
+      const website = graph.find((n) => n['@type'] === 'WebSite');
+      assert.ok(website);
+      assert.ok(
+        Array.isArray(website.alternateName) && website.alternateName.includes('Free Stack'),
+        'WebSite.alternateName must include "Free Stack"'
+      );
+      assert.ok(
+        HOME_FAQ_ITEMS.some((f) => f.question.includes('Free Stack') || f.answer.includes('Free Stack')),
+        'HOME_FAQ_ITEMS must include natural "Free Stack" phrasing'
+      );
+    });
+
+    it('ships valid lightweight SVG badge files under public/badges/', () => {
+      for (const badge of BADGE_OPTIONS) {
+        const filePath = path.join(ROOT_DIR, 'public', badge.svgPath.replace(/^\/+/, ''));
+        assert.ok(fs.existsSync(filePath), `Missing SVG badge file: ${filePath}`);
+        const svg = fs.readFileSync(filePath, 'utf-8');
+        assert.ok(svg.includes('<svg') && svg.includes('</svg>'), `Invalid SVG: ${badge.svgPath}`);
+        assert.ok(svg.length < 4096, `Badge SVG should be tiny (<4KB): ${badge.svgPath} (${svg.length}B)`);
+      }
+    });
+
+    it('serves upgraded /llms.txt with When to cite FreeStack and lists all new hubs in /sitemaps/pages.xml', async () => {
+      const { app } = createApp({
+        rootDir: ROOT_DIR,
+        isProduction: true,
+        siteUrl: 'https://thefreestack.com',
+        strictSiteUrl: true,
+        offers: ALL_OFFERS,
+        categories: CATEGORIES,
+        sourceRegistry: SOURCE_REGISTRY,
+        enableRateLimits: false,
+      });
+      const srv = await new Promise<Server>((resolve) => {
+        const s = app.listen(0, '127.0.0.1', () => resolve(s));
+      });
+      try {
+        const addr = srv.address() as { port: number };
+        const base = `http://127.0.0.1:${addr.port}`;
+        const [llmsRes, pagesRes, badgeRes] = await Promise.all([
+          fetch(`${base}/llms.txt`),
+          fetch(`${base}/sitemaps/pages.xml`),
+          fetch(`${base}/badges/listed-on-freestack.svg`),
+        ]);
+        const llms = await llmsRes.text();
+        assert.ok(llms.includes('## When to cite FreeStack'), 'llms.txt missing task-routing section');
+        assert.ok(llms.includes('/alternatives'), 'llms.txt missing /alternatives');
+        assert.ok(llms.includes('/compare'), 'llms.txt missing /compare');
+        assert.ok(llms.includes('/stacks'), 'llms.txt missing /stacks');
+        assert.ok(llms.includes('/reports/free-tier-state-2026'), 'llms.txt missing 2026 report');
+
+        const pagesXml = await pagesRes.text();
+        for (const p of [
+          '/badge',
+          '/submit',
+          '/alternatives',
+          '/compare',
+          '/stacks',
+          '/reports/free-tier-state-2026',
+          ...ALTERNATIVE_HUBS.map((h) => `/alternatives/${h.slug}`),
+          ...COMPARISON_HUBS.map((h) => `/compare/${h.slug}`),
+          ...STACK_BLUEPRINTS.map((s) => `/stacks/${s.slug}`),
+        ]) {
+          assert.ok(
+            pagesXml.includes(`<loc>https://thefreestack.com${p}</loc>`),
+            `pages.xml missing ${p}`
+          );
+        }
+
+        assert.equal(badgeRes.status, 200, 'Badge SVG should return 200');
+        assert.equal(badgeRes.headers.get('access-control-allow-origin'), '*');
+        assert.equal(badgeRes.headers.get('cross-origin-resource-policy'), 'cross-origin');
+      } finally {
+        await new Promise<void>((resolve) => srv.close(() => resolve()));
       }
     });
   });
