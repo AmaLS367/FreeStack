@@ -138,12 +138,12 @@ test('Developer Tools category contains 113 verified strictly developer-tool off
   );
 });
 
-test('Frontend & Design Tools category contains 106 verified offers across 8 subcategories ordered from Most Popular to Least Popular by default', async () => {
+test('Frontend & Design Tools category contains 107 verified offers across 8 subcategories ordered from Most Popular to Least Popular by default', async () => {
   const { filterAndSortOffers, DEFAULT_FILTER_STATE } = await import('../filters/filterOffers');
   const offers = loadOffersFromDisk();
   const designTools = offers.filter((o) => o.classification.category === 'design-creative');
 
-  assert.equal(designTools.length, 106, `Expected 106 verified Frontend & Design Tools offers, found ${designTools.length}`);
+  assert.equal(designTools.length, 107, `Expected 107 verified Frontend & Design Tools offers, found ${designTools.length}`);
 
   const subcategories = new Set<string>();
   for (const offer of designTools) {
