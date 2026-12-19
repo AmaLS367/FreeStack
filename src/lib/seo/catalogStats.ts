@@ -19,7 +19,7 @@ export const HOME_TITLE = 'FreeStack — Free Dev Tools, AI, MCP, APIs & More';
 
 export const HOME_DESCRIPTION = `Discover ${formatCatalogCount(
   CATALOG_TOTAL_OFFERS
-)} free tools, AI APIs, MCP servers, cloud tiers, and databases. Check usage limits, card requirements, and official docs.`;
+)} free AI APIs, MCP servers, public APIs, cloud tiers, and databases with no credit card required, clear limits, and official docs.`;
 
 export const EXPLORE_TITLE = `Explore ${formatCatalogCount(
   CATALOG_TOTAL_OFFERS
