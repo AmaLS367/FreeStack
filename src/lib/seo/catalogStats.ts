@@ -7,8 +7,8 @@
  * `site-facts.json` and the catalog on disk, so a data refresh fails the suite
  * instead of silently shipping a stale claim.
  */
-export const CATALOG_TOTAL_OFFERS = 8_464;
-export const CATALOG_VERIFIED_OFFERS = 8_269;
+export const CATALOG_TOTAL_OFFERS = 8_465;
+export const CATALOG_VERIFIED_OFFERS = 8_270;
 export const CATALOG_NEEDS_REVIEW_OFFERS = 195;
 export const CATALOG_NO_CARD_OFFERS = 8_436;
 
