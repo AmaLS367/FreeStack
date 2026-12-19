@@ -1,18 +1,26 @@
 /**
  * Cloudflare Pages Functions middleware.
  *
- * Cloudflare Pages matches `_headers` rules against the incoming request path
- * rather than the served `404.html` fallback, so unmatched routes only inherit
- * the global `/*` rule. This middleware attaches `X-Robots-Tag: noindex, follow`
- * when the downstream asset response has HTTP status 404, and mirrors the
- * Express behaviour of noindexing query-string variants of otherwise
- * indexable HTML pages (clean canonicals stay in place).
+ * Responsibilities, in order:
+ * 1. Single-origin consolidation: 301 non-canonical hosts to the apex
+ *    (mirrors NON_CANONICAL_PRODUCTION_HOSTS in src/lib/server/createApp.ts;
+ *    the zone redirect rule covers www, these are belt-and-braces).
+ * 2. Markdown for Agents: requests with `Accept: text/markdown` (and no query
+ *    string, on extensionless/.html paths) receive a clean Markdown rendering
+ *    of the server HTML with `Content-Type: text/markdown`. Every other
+ *    request passes through byte-identical apart from a merged `Vary: Accept`
+ *    header on HTML responses. This exists because Cloudflare's native
+ *    Markdown for Agents toggle requires a Pro+ zone plan; on Free we convert
+ *    at the edge instead. Fail-open everywhere: any conversion problem falls
+ *    back to the original HTML, never an error page for a page view.
+ * 3. `X-Robots-Tag: noindex, follow` for 404s and query-string variants of
+ *    HTML pages (clean canonicals stay in place), matching Express behaviour.
  *
- * Only binary/asset paths and the two static API JSON files are excluded from
- * Functions via _routes.json. Discovery documents (robots.txt, sitemaps,
- * llms*.txt, /.well-known/*, /og/*, favicons) DO run here on purpose, so the
- * non-canonical-host 301 below covers them as well — otherwise those files
- * would answer 200 with duplicate content on www/legacy/*.pages.dev.
+ * Routing is controlled by _routes.json (generated in scripts/build-pages.ts):
+ * static assets/docs are excluded from Functions entirely; this middleware
+ * only runs for page-like paths. The Pages project is set to "fail open", so
+ * if the daily Functions allowance is ever exhausted, static assets keep
+ * serving instead of erroring.
  */
 const CANONICAL_ORIGIN = 'https://thefreestack.com';
 // Known www/legacy production hosts that must never serve duplicate 200 copies
@@ -33,12 +41,221 @@ const NON_CANONICAL_HOSTS = new Set([
   'freestack.pages.dev',
 ]);
 
+// Bounded conversion: pages over this (decompressed) size fall back to HTML.
+const MARKDOWN_MAX_CHARS = 262144;
+const MARKDOWN_CACHE_TTL = 3600;
+
+function mergeVaryAccept(headers) {
+  const existing = headers.get('vary');
+  if (!existing) {
+    headers.set('vary', 'Accept');
+    return;
+  }
+  const tokens = existing.split(',').map((t) => t.trim().toLowerCase());
+  if (!tokens.includes('accept') && !tokens.includes('*')) {
+    headers.set('vary', `${existing}, Accept`);
+  }
+}
+
+// RFC 8288 / RFC 9727 agent discovery: point every HTML response at the
+// machine-readable catalog, its OpenAPI description, the agent guide
+// (llms.txt), and the described-by AI catalog manifest.
+const DISCOVERY_LINK_HEADER =
+  '</.well-known/api-catalog>; rel="api-catalog", </.well-known/openapi.json>; rel="service-desc", </llms.txt>; rel="service-doc", </.well-known/ai-catalog.json>; rel="describedby"';
+
+function addDiscoveryLinks(headers) {
+  if (!headers.has('link')) headers.set('link', DISCOVERY_LINK_HEADER);
+}
+
+function wantsMarkdown(request) {
+  if (!request || request.method !== 'GET') return false;
+  const accept = request.headers?.get?.('accept') || '';
+  for (const part of accept.split(',')) {
+    const [media, ...params] = part.trim().split(';');
+    if (!media || media.trim().toLowerCase() !== 'text/markdown') continue;
+    const qParam = params.map((p) => p.trim()).find((p) => p.toLowerCase().startsWith('q='));
+    if (qParam) {
+      const q = Number.parseFloat(qParam.slice(2));
+      if (!Number.isNaN(q) && q <= 0) continue;
+    }
+    return true;
+  }
+  return false;
+}
+
+function decodeEntities(text) {
+  return text
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      try {
+        return String.fromCodePoint(parseInt(hex, 16));
+      } catch {
+        return _;
+      }
+    })
+    .replace(/&#(\d+);/g, (_, dec) => {
+      try {
+        return String.fromCodePoint(parseInt(dec, 10));
+      } catch {
+        return _;
+      }
+    })
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;/gi, "'")
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/gi, '&');
+}
+
+function stripTags(html) {
+  return html.replace(/<[^>]+>/g, '');
+}
+
+function getAttr(tagHtml, name) {
+  const match = tagHtml.match(new RegExp(`${name}\\s*=\\s*["']([^"']*)["']`, 'i'));
+  return match ? match[1] : '';
+}
+
+function absolutize(href, base) {
+  try {
+    return new URL(href, base).toString();
+  } catch {
+    return href;
+  }
+}
+
+/**
+ * Bounded HTML -> Markdown conversion for server-rendered pages: slice the
+ * <main> content, strip non-content regions, convert a small block/inline
+ * tag vocabulary, and normalize whitespace. No DOM parsing — string ops only,
+ * sized for the Workers Free CPU budget on typical page HTML (~40-160 KB).
+ */
+export function htmlToMarkdown(html, requestUrl) {
+  const jsonLdBlocks = [];
+  const withoutLd = html.replace(
+    /<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
+    (_m, body) => {
+      const trimmed = body.trim();
+      if (trimmed) jsonLdBlocks.push(trimmed.slice(0, 16384));
+      return '';
+    }
+  );
+
+  const meta = {};
+  for (const tagMatch of withoutLd.matchAll(/<meta\s+[^>]*>/gi)) {
+    const tag = tagMatch[0];
+    const key = (getAttr(tag, 'property') || getAttr(tag, 'name')).toLowerCase();
+    const content = getAttr(tag, 'content');
+    if (key && content && !meta[key]) meta[key] = decodeEntities(content);
+  }
+  const titleText = decodeEntities(
+    (withoutLd.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || ''
+  )
+    .replace(/\s+/g, ' ')
+    .trim();
+  const frontmatterTitle = meta['og:title'] || titleText || 'FreeStack';
+  const frontmatterDescription = meta['description'] || meta['og:description'] || '';
+  const frontmatterImage = meta['og:image'] || '';
+
+  const mainMatch =
+    withoutLd.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) ||
+    withoutLd.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i) ||
+    withoutLd.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+  let content = mainMatch ? mainMatch[1] : withoutLd;
+
+  // Preserve <pre> blocks verbatim (placeholders restored after normalization).
+  const preBlocks = [];
+  content = content.replace(/<pre\b([^>]*)>([\s\S]*?)<\/pre>/gi, (_m, attrs, body) => {
+    const lang = (attrs.match(/language-([a-z0-9]+)/i) || [])[1] || '';
+    const code = decodeEntities(stripTags(body)).replace(/\n+$/, '');
+    preBlocks.push('```' + lang + '\n' + code + '\n```');
+    return `\n\n%%FREESTACK_PRE_${preBlocks.length - 1}%%\n\n`;
+  });
+
+  // Drop non-content regions wholesale.
+  for (const tag of ['script', 'style', 'svg', 'nav', 'header', 'footer', 'aside', 'form', 'button', 'iframe', 'noscript', 'select', 'textarea']) {
+    content = content.replace(new RegExp(`<${tag}\\b[^>]*>[\\s\\S]*?</${tag}>`, 'gi'), '');
+  }
+
+  // Inline conversions first so block wrappers keep their inner markup.
+  content = content.replace(/<a\b[^>]*\bhref\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi, (_m, _q, href, inner) => {
+    const text = decodeEntities(stripTags(inner)).replace(/\s+/g, ' ').trim();
+    const trimmedHref = (href || '').trim();
+    if (!trimmedHref || trimmedHref.startsWith('#') || /^javascript:/i.test(trimmedHref)) return text;
+    const abs = absolutize(trimmedHref, requestUrl);
+    if (!text) return `<${abs}>`;
+    return `[${text.replace(/]/g, '\\]')}](${abs})`;
+  });
+  content = content.replace(/<img\b[^>]*>/gi, (tag) => {
+    const src = getAttr(tag, 'src');
+    const alt = decodeEntities(getAttr(tag, 'alt'));
+    if (!src) return alt;
+    return `![${alt.replace(/]/g, '\\]')}](${absolutize(src, requestUrl)})`;
+  });
+  content = content.replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_m, _t, inner) => `**${inner}**`);
+  content = content.replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_m, _t, inner) => `*${inner}*`);
+  content = content.replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (_m, inner) => '`' + decodeEntities(stripTags(inner)).replace(/`/g, "'") + '`');
+  content = content.replace(/<br\s*\/?>/gi, '\n');
+  content = content.replace(/<hr\s*\/?>/gi, '\n\n---\n\n');
+
+  // Block conversions.
+  content = content.replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (_m, level, inner) => `\n\n${'#'.repeat(Number(level))} ${inner}\n\n`);
+  content = content.replace(/<li\b[^>]*>/gi, '\n- ');
+  content = content.replace(/<\/(ul|ol)>/gi, '\n\n');
+  content = content.replace(/<blockquote\b[^>]*>/gi, '\n\n> ');
+  content = content.replace(/<\/?p\b[^>]*>/gi, '\n\n');
+  content = content.replace(/<\/t[dh]\s*>/gi, ' | ');
+  content = content.replace(/<\/tr\s*>/gi, '\n');
+  content = content.replace(/<\/?(div|section|article|main|table|thead|tbody|tfoot|figure|figcaption)\b[^>]*>/gi, '\n');
+
+  content = stripTags(content);
+  content = decodeEntities(content);
+
+  content = content
+    .split('\n')
+    .map((line) => line.replace(/[ \t]+/g, ' ').trim())
+    .join('\n');
+
+  preBlocks.forEach((block, i) => {
+    content = content.replace(`%%FREESTACK_PRE_${i}%%`, block);
+  });
+
+  content = content.replace(/\n{3,}/g, '\n\n').trim();
+
+  const frontmatter = ['---'];
+  frontmatter.push(`title: ${JSON.stringify(frontmatterTitle)}`);
+  if (frontmatterDescription) frontmatter.push(`description: ${JSON.stringify(frontmatterDescription)}`);
+  if (frontmatterImage) frontmatter.push(`image: ${JSON.stringify(frontmatterImage)}`);
+  frontmatter.push('---');
+
+  let out = frontmatter.join('\n') + '\n\n' + content + '\n';
+  for (const block of jsonLdBlocks) {
+    out += '\n```json\n' + block + '\n```\n';
+  }
+  return out;
+}
+
+function isPagePathCandidate(url) {
+  const segments = url.pathname.split('/').filter(Boolean);
+  const last = segments.length ? segments[segments.length - 1] : '';
+  return last === '' || !last.includes('.') || last.toLowerCase().endsWith('.html');
+}
+
+function htmlFallback(text, originalResponse) {
+  const headers = new Headers(originalResponse.headers);
+  mergeVaryAccept(headers);
+  addDiscoveryLinks(headers);
+  return new Response(text, { status: originalResponse.status, headers });
+}
+
 export async function onRequest(context) {
-  // Single-origin consolidation: redirect www/legacy hosts to the apex,
+  // Single-origin consolidation first: redirect www/legacy hosts to the apex,
   // preserving path + query string. Best-effort: any URL parse failure falls
   // through to the normal downstream handling below.
+  let requestUrl = null;
   try {
-    const requestUrl = new URL(context.request.url);
+    requestUrl = new URL(context.request.url);
     const hostname = requestUrl.hostname.toLowerCase();
     if (NON_CANONICAL_HOSTS.has(hostname)) {
       return Response.redirect(`${CANONICAL_ORIGIN}${requestUrl.pathname}${requestUrl.search}`, 301);
@@ -47,26 +264,88 @@ export async function onRequest(context) {
     // No usable request URL (e.g. unit-test contexts) — continue untouched.
   }
 
+  const search = requestUrl ? requestUrl.search : '';
+  const markdownWanted =
+    wantsMarkdown(context.request) &&
+    !search &&
+    requestUrl !== null &&
+    isPagePathCandidate(requestUrl);
+
   const response = await context.next();
 
   if (response.status === 404) {
     const nextResponse = new Response(response.body, response);
     nextResponse.headers.set('X-Robots-Tag', 'noindex, follow');
+    mergeVaryAccept(nextResponse.headers);
     return nextResponse;
   }
 
-  if (response.status === 200 && !response.headers.has('X-Robots-Tag')) {
-    let search = '';
+  const contentType = response.headers.get('content-type') || '';
+  const isHtml = response.status === 200 && /text\/html/i.test(contentType);
+
+  if (isHtml && markdownWanted) {
+    let htmlText = null;
     try {
-      search = new URL(context.request.url).search;
+      htmlText = await response.text();
+      if (htmlText.length <= MARKDOWN_MAX_CHARS) {
+        const markdown = htmlToMarkdown(htmlText, context.request.url);
+        if (markdown && markdown.length >= 100) {
+          const headers = new Headers(response.headers);
+          mergeVaryAccept(headers);
+          addDiscoveryLinks(headers);
+          headers.set('content-type', 'text/markdown; charset=utf-8');
+          headers.delete('content-length');
+          headers.delete('etag');
+          headers.delete('last-modified');
+          headers.delete('content-encoding');
+          headers.delete('transfer-encoding');
+          const markdownResponse = new Response(markdown, { status: 200, headers });
+
+          // Cache the conversion (separate key per URL) so repeat agent hits
+          // skip re-conversion; the client-visible response keeps origin
+          // caching headers, the cached copy gets a short TTL.
+          try {
+            const cacheApi = typeof caches !== 'undefined' ? caches.default : null;
+            if (cacheApi && requestUrl) {
+              const cacheKeyUrl = new URL(requestUrl.toString());
+              cacheKeyUrl.searchParams.set('__md', '1');
+              const cacheHeaders = new Headers(headers);
+              cacheHeaders.set('cache-control', `public, max-age=${MARKDOWN_CACHE_TTL}`);
+              const cacheResponse = new Response(markdown, { status: 200, headers: cacheHeaders });
+              const cacheKey = new Request(cacheKeyUrl.toString());
+              if (typeof context.waitUntil === 'function') {
+                context.waitUntil(cacheApi.put(cacheKey, cacheResponse).catch(() => {}));
+              } else {
+                cacheApi.put(cacheKey, cacheResponse).catch(() => {});
+              }
+            }
+          } catch {
+            // Caching is best-effort only.
+          }
+
+          return markdownResponse;
+        }
+      }
     } catch {
-      search = '';
+      // Fall through to the HTML response below.
     }
-    if (search.length > 1) {
-      const nextResponse = new Response(response.body, response);
-      nextResponse.headers.set('X-Robots-Tag', 'noindex, follow');
-      return nextResponse;
-    }
+    if (htmlText !== null) return htmlFallback(htmlText, response);
+    return response;
+  }
+
+  if (isHtml && search.length > 1 && !response.headers.has('X-Robots-Tag')) {
+    const nextResponse = new Response(response.body, response);
+    nextResponse.headers.set('X-Robots-Tag', 'noindex, follow');
+    mergeVaryAccept(nextResponse.headers);
+    addDiscoveryLinks(nextResponse.headers);
+    return nextResponse;
+  }
+
+  if (isHtml) {
+    const nextResponse = new Response(response.body, response);
+    mergeVaryAccept(nextResponse.headers);
+    addDiscoveryLinks(nextResponse.headers);
+    return nextResponse;
   }
 
   return response;

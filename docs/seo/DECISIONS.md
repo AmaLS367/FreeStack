@@ -44,9 +44,24 @@ that can be flipped per-bot later (record the flip here first).
 The former `Content-Signal: … ai-train=no` lines were **removed 2026-12-17**
 (commit `68f90be`): Content-Signal is a voluntary extension no major search
 engine parses, and Lighthouse `robots-txt` flagged it as an unknown directive,
-costing SEO score. Removal changes no crawl allowance. The regression test now
-asserts its absence. Bots that ignore robots.txt (Google user-triggered
-fetchers) cannot be controlled this way — note, don't chase.
+costing SEO score. Removal changes no crawl allowance. Bots that ignore
+robots.txt (Google user-triggered fetchers) cannot be controlled this way —
+note, don't chase.
+
+**Update 2026-12-19:** Content Signals were re-added per group as
+`ai-train=no, search=yes, ai-input=yes` (contentsignals.org "Allow Search &
+AI Input" policy; `ai-input` is the signal covering RAG/grounding in AI
+answers, which `search=yes` alone excludes) after Cloudflare Diagnostics
+flagged their absence. Cloudflare managed robots.txt is intentionally not
+used: its prepended blocks can add `Disallow` groups contradicting the
+explicit `Allow: /` groups above. Measured with PageSpeed Insights
+(Lighthouse 13.8.0) after publish: `robots-txt` audit **passes**,
+SEO 100 mobile + desktop — the unknown-directive cost from the earlier
+removal no longer reproduces, so the lines stay. Markdown-for-Agents is
+served by `functions/_middleware.js` content negotiation (native toggle is
+Pro-only and `editable:false` on this Free zone; project fail-open verified),
+converting only clean-URL `Accept: text/markdown` requests — query variants
+intentionally stay HTML for canonical/noindex protection.
 
 ## D4 — Query-string variants: canonical + edge header, no Functions in prod
 

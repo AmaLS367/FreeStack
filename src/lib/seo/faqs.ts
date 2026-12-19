@@ -123,6 +123,11 @@ export const HOME_FAQ_ITEMS: readonly SeoFaqItem[] = [
     answer:
       'No. FreeStack is 100% account-free, cookie-free, and tracker-free. Your saved developer stack stays privately in your own browser storage and can be exported or erased anytime.',
   },
+  {
+    question: 'Is FreeStack the same as "Free Stack" for developers?',
+    answer:
+      'Yes — developers often search "Free Stack" or "FreeStack" to find zero-budget developer tiers. This site (thefreestack.com, The FreeStack) is the open-source AGPL-3.0 directory focused specifically on developer infrastructure: free AI/LLM APIs, MCP servers, public APIs, cloud hosting, databases, and student packs with no expiring free-trial bait.',
+  },
 ];
 
 /**

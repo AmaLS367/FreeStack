@@ -16,6 +16,11 @@ import {
 import { getStaticDetailBucketId } from '../src/lib/data/staticCatalogFallback.ts';
 import { SEO_COLLECTIONS, getSeoCollectionBySlug } from '../src/lib/seo/collections.ts';
 import {
+  ALTERNATIVE_HUBS,
+  COMPARISON_HUBS,
+  STACK_BLUEPRINTS,
+} from '../src/lib/seo/seoHubs.ts';
+import {
   buildContentSecurityPolicy,
   extractInlineCspHashes,
 } from '../src/lib/server/contentSecurityPolicy.ts';
@@ -133,6 +138,11 @@ async function emitServerDiscoveryEndpoints(
       { urlPath: '/llms-full.txt', outPath: 'llms-full.txt' },
       { urlPath: '/changelog.xml', outPath: 'changelog.xml' },
       { urlPath: '/.well-known/ai-catalog.json', outPath: '.well-known/ai-catalog.json' },
+      { urlPath: '/.well-known/api-catalog', outPath: '.well-known/api-catalog' },
+      { urlPath: '/.well-known/openapi.json', outPath: '.well-known/openapi.json' },
+      { urlPath: '/.well-known/mcp/server-card.json', outPath: '.well-known/mcp/server-card.json' },
+      { urlPath: '/.well-known/agent-skills/index.json', outPath: '.well-known/agent-skills/index.json' },
+      { urlPath: '/.well-known/oauth-protected-resource', outPath: '.well-known/oauth-protected-resource' },
       { urlPath: '/.well-known/ard.json', outPath: '.well-known/ard.json' },
       { urlPath: '/.well-known/brand-facts.json', outPath: '.well-known/brand-facts.json' },
       { urlPath: '/api/health', outPath: 'api/health' },
@@ -191,6 +201,12 @@ function buildHeadersFile(baseHtml: string): string {
     '',
     '/fonts/*',
     '  Cache-Control: public, max-age=31536000, immutable',
+    '',
+    '/badges/*',
+    '  Content-Type: image/svg+xml; charset=utf-8',
+    '  Cache-Control: public, max-age=86400',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
     '',
     '/og-image.png',
     '  Content-Type: image/png',
@@ -252,6 +268,48 @@ function buildHeadersFile(baseHtml: string): string {
     '',
     '/.well-known/brand-facts.json',
     '  Content-Type: application/json; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
+    '',
+    '/.well-known/api-catalog',
+    '  Content-Type: application/linkset+json; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
+    '',
+    '/.well-known/openapi.json',
+    '  Content-Type: application/json; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
+    '',
+    '/.well-known/mcp/server-card.json',
+    '  Content-Type: application/mcp-server-card+json; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
+    '',
+    '/.well-known/agent-skills/index.json',
+    '  Content-Type: application/json; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
+    '',
+    '/.well-known/agent-skills/freestack-catalog-search/SKILL.md',
+    '  Content-Type: text/markdown; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
+    '',
+    '/.well-known/oauth-protected-resource',
+    '  Content-Type: application/json; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
+    '',
+    '/auth.md',
+    '  Content-Type: text/markdown; charset=utf-8',
     '  Cache-Control: public, max-age=3600',
     '  Access-Control-Allow-Origin: *',
     '  Cross-Origin-Resource-Policy: cross-origin',
@@ -466,6 +524,12 @@ async function main() {
     '/learning',
     '/students',
     '/changelog',
+    '/alternatives',
+    '/compare',
+    '/stacks',
+    '/reports/free-tier-state-2026',
+    '/badge',
+    '/submit',
     '/about',
     '/privacy',
     '/privacy-requests',
@@ -481,6 +545,21 @@ async function main() {
   // 12 Curated SEO Collections
   for (const col of SEO_COLLECTIONS) {
     writeRouteHtml(`/collections/${col.slug}`);
+  }
+
+  // Free Alternative Hubs (12)
+  for (const hub of ALTERNATIVE_HUBS) {
+    writeRouteHtml(`/alternatives/${hub.slug}`);
+  }
+
+  // Head-to-Head Comparison Hubs (10)
+  for (const hub of COMPARISON_HUBS) {
+    writeRouteHtml(`/compare/${hub.slug}`);
+  }
+
+  // $0 Starter Stack Blueprints (4)
+  for (const stack of STACK_BLUEPRINTS) {
+    writeRouteHtml(`/stacks/${stack.slug}`);
   }
 
   // 11 Categories + all crawlable paginated pages
@@ -503,23 +582,20 @@ async function main() {
   writeRouteHtml('/404', path.join(OUT_DIR, '404.html'));
 
   // 6. Write Cloudflare Pages _headers with strict hash-based CSP & edge cache rules,
-  //    plus _routes.json. Every route is excluded from Functions, so the whole site is
-  //    served as static assets. On the Workers Free plan, Pages Functions share the
-  //    100,000 requests/day quota, and crawler traffic (~50k requests/day observed in
-  //    the first 3 days) was routing every HTML page through functions/_middleware.js.
-  //
-  //    Host consolidation no longer depends on the middleware:
-  //      - www -> apex is a zone-level Redirect Rule (301) that runs before Pages.
-  //      - freestack.pages.dev is intercepted by Cloudflare Access (302 deny redirect).
-  //      - freestack.ai.studio / freestack.io / freestack.dev are not custom domains.
-  //    Dropping the middleware's X-Robots-Tag: noindex on 404s and on ?query variants is
-  //    SEO-neutral: 404 responses are not indexed, and every page ships a clean
-  //    <link rel="canonical"> so parameterised URLs consolidate to the canonical page.
-  //
-  //    functions/_middleware.js stays in the repo (unit-tested for dev/Express parity)
-  //    but `exclude: ['/*']` means it is never invoked in production. In _routes.json,
-  //    `exclude` always takes priority over `include`, and at least one include rule
-  //    is still required by the schema.
+  //    plus _routes.json. Page-like paths invoke functions/_middleware.js for
+  //    Markdown-for-Agents negotiation (Accept: text/markdown), 404/query
+  //    X-Robots-Tag noindex, and host consolidation; static assets and
+  //    discovery documents are excluded via _routes.json `exclude` (which
+  //    always takes priority over `include`) so they cost no Function
+  //    invocations. History: the middleware was fully excluded after launch
+  //    because every HTML page routing through Functions burned the shared
+  //    100,000 requests/day Workers Free quota under crawler traffic
+  //    (~50k requests/day observed in the first 3 days). It is re-enabled for
+  //    pages only, with the project set to fail open (verified in the API:
+  //    deployment_configs fail_open=true for production and preview), so if
+  //    the allowance is ever exhausted static assets keep serving and only
+  //    Markdown conversion degrades. Zone-level www->apex redirect and
+  //    Pages Access on *.pages.dev remain as independent consolidation layers.
   writeFileEnsureDir(path.join(OUT_DIR, '_headers'), buildHeadersFile(baseTemplateHtml));
   writeFileEnsureDir(
     path.join(OUT_DIR, '_routes.json'),
@@ -527,7 +603,53 @@ async function main() {
       {
         version: 1,
         include: ['/*'],
-        exclude: ['/*'],
+        // Middleware runs for page-like paths only (Markdown negotiation,
+        // 404/query noindex, host consolidation). Static assets and
+        // discovery documents are excluded so they cost no Function
+        // invocations. The Pages project is set to fail open, so if the
+        // daily Functions allowance is ever exhausted, static assets keep
+        // serving; only Markdown conversion degrades.
+        exclude: [
+          '/assets/*',
+          '/_data/*',
+          '/fonts/*',
+          '/logos/*',
+          '/og/*',
+          '/sitemaps/*',
+          '/.well-known/*',
+          '/api/*',
+          '/*.json',
+          '/*.txt',
+          '/*.xml',
+          '/*.md',
+          '/*.css',
+          '/*.js',
+          '/*.png',
+          '/*.jpg',
+          '/*.jpeg',
+          '/*.gif',
+          '/*.webp',
+          '/*.svg',
+          '/*.ico',
+          '/*.woff2',
+          '/*.woff',
+          '/*.webmanifest',
+          '/*.pdf',
+          '/robots.txt',
+          '/sitemap.xml',
+          '/llms.txt',
+          '/llms-full.txt',
+          '/changelog.xml',
+          '/favicon.ico',
+          '/favicon.svg',
+          '/apple-touch-icon.png',
+          '/icon-192.png',
+          '/icon-512.png',
+          '/manifest.webmanifest',
+          '/_headers',
+          '/_routes.json',
+          '/_redirects',
+        ],
       },
       null,
       2
@@ -573,6 +695,15 @@ async function main() {
     '404.html',
     'changelog.html',
     'changelog.xml',
+    'badge.html',
+    'submit.html',
+    'alternatives.html',
+    'compare.html',
+    'stacks.html',
+    'reports/free-tier-state-2026.html',
+    'badges/listed-on-freestack.svg',
+    'badges/verified-free-tier.svg',
+    'badges/no-credit-card.svg',
     'robots.txt',
     'sitemap.xml',
     'sitemaps/pages.xml',
@@ -587,6 +718,13 @@ async function main() {
     'favicon.ico',
     '.well-known/security.txt',
     '.well-known/ai-catalog.json',
+    '.well-known/api-catalog',
+    '.well-known/openapi.json',
+    '.well-known/oauth-protected-resource',
+    '.well-known/mcp/server-card.json',
+    '.well-known/agent-skills/index.json',
+    '.well-known/agent-skills/freestack-catalog-search/SKILL.md',
+    'auth.md',
     '.well-known/ard.json',
     '.well-known/brand-facts.json',
     'api/health',

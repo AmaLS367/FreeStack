@@ -186,6 +186,60 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                   </li>
                   <li>
                     <a
+                      href="/alternatives"
+                      onClick={(e) => go(e, '/alternatives')}
+                      className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
+                    >
+                      Free Alternatives
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/compare"
+                      onClick={(e) => go(e, '/compare')}
+                      className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
+                    >
+                      Comparisons
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/stacks"
+                      onClick={(e) => go(e, '/stacks')}
+                      className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
+                    >
+                      Starter Stacks
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/reports/free-tier-state-2026"
+                      onClick={(e) => go(e, '/reports/free-tier-state-2026')}
+                      className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
+                    >
+                      2026 Free Tier Report
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/badge"
+                      onClick={(e) => go(e, '/badge')}
+                      className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
+                    >
+                      Embed Badge
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/submit"
+                      onClick={(e) => go(e, '/submit')}
+                      className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
+                    >
+                      Submit Tool
+                    </a>
+                  </li>
+                  <li>
+                    <a
                       href="/about"
                       onClick={(e) => go(e, '/about')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"

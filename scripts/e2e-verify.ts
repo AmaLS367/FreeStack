@@ -86,7 +86,7 @@ async function main() {
       facets?: { categorySummary?: { totalInCategory: number } };
     };
     assert.ok(body.total > 0 && body.items.length > 0, 'Expected matching MCP github offers');
-    assert.equal(body.facets?.categorySummary?.totalInCategory, 5000, 'Expected 5,000 total MCP offers');
+    assert.equal(body.facets?.categorySummary?.totalInCategory, 5002, 'Expected 5,002 total MCP offers');
     for (const item of body.items) {
       assert.ok(item.description.length <= 140, 'Card projection description must be <= 140 chars');
       assert.ok(

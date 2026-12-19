@@ -35,6 +35,17 @@ import {
   HOME_TITLE,
   formatCatalogCount,
 } from '../seo/catalogStats.ts';
+import {
+  ALTERNATIVE_HUBS,
+  COMPARISON_HUBS,
+  STACK_BLUEPRINTS,
+  getAlternativeHubBySlug,
+  getComparisonHubBySlug,
+  getStackBlueprintBySlug,
+} from '../seo/seoHubs.ts';
+
+const INDEX_ROBOTS =
+  'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' as const;
 
 function toOfferItemList(
   cleanSiteUrl: string,
@@ -74,7 +85,9 @@ export interface RouteMetaResult {
   title: string;
   description: string;
   canonicalUrl: string;
-  robots: 'index, follow' | 'noindex, follow';
+  robots:
+    | 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    | 'noindex, follow';
   jsonLd: Record<string, unknown> | null;
   /** `<link rel="prev">` target for paginated collection pages. */
   prevUrl?: string;
@@ -190,6 +203,36 @@ export const STATIC_ROUTES: Record<
     // Internal style reference: real page but thin prose, so it must not compete in the index.
     noindex: true,
   },
+  '/badge': {
+    title: 'Embeddable FreeStack Badges for READMEs | FreeStack',
+    description:
+      'Add a clean Listed on FreeStack, Verified Free Tier, or No Card Required SVG badge to your GitHub README with copyable Markdown and HTML snippets.',
+  },
+  '/submit': {
+    title: 'Submit a Free Developer Tool or MCP | FreeStack',
+    description:
+      'Suggest a free developer tool, AI API, public API, cloud tier, or MCP server for FreeStack via GitHub Issue or pull request — zero fees or paid spots.',
+  },
+  '/alternatives': {
+    title: 'Free Alternatives to Paid Dev Tools | FreeStack',
+    description:
+      'Compare verified free and open-source alternatives to Cursor, Heroku, Vercel, OpenAI API, Notion, Postman, Figma, Firebase, Auth0, Sentry, Zapier, and Jira.',
+  },
+  '/compare': {
+    title: 'Side-by-Side Free Tier Comparisons | FreeStack',
+    description:
+      'Compare popular developer free tiers head to head — Supabase vs Neon, Cloudflare Pages vs Vercel, Groq vs Cerebras, Turso vs Supabase, and more.',
+  },
+  '/stacks': {
+    title: '$0 Developer Starter Stack Blueprints | FreeStack',
+    description:
+      'Ready-to-ship $0 developer stack blueprints for AI agent MCP apps, SaaS MVPs, secure self-hosted homelabs, and student hackathon teams.',
+  },
+  '/reports/free-tier-state-2026': {
+    title: 'State of Developer Free Tiers (2026) | FreeStack',
+    description:
+      'Original 2026 data report from auditing FreeStack’s live catalog: verified vs needs-review ratios, no-credit-card availability, and category breakdowns.',
+  },
 };
 
 export function resolveRouteMeta(
@@ -212,7 +255,7 @@ export function resolveRouteMeta(
       title: spec.title,
       description: spec.description,
       canonicalUrl: `${cleanSiteUrl}${normalizedPath}`,
-      robots: shouldNoIndex ? 'noindex, follow' : 'index, follow',
+      robots: shouldNoIndex ? 'noindex, follow' : INDEX_ROBOTS,
       ...(normalizedPath === '/learning'
         ? {
             ogImagePath: '/og/category/learning.png',
@@ -244,7 +287,7 @@ export function resolveRouteMeta(
                   // alternateName is the documented strongly-considered
                   // fallback (developers.google.com/search/docs/appearance/site-names):
                   // "FreeStack", then a branded variant, then lowercase domain.
-                  alternateName: ['FreeStack', 'FreeStack Directory', 'thefreestack.com'],
+                  alternateName: ['FreeStack', 'Free Stack', 'FreeStack Directory', 'thefreestack.com'],
                   url: `${cleanSiteUrl}/`,
                   inLanguage: 'en',
                   description: spec.description,
@@ -544,7 +587,149 @@ export function resolveRouteMeta(
                             },
                           ],
                         }
-                      : null,
+                      : normalizedPath === '/alternatives'
+                        ? {
+                            '@context': 'https://schema.org',
+                            '@graph': [
+                              {
+                                '@type': 'CollectionPage',
+                                name: 'Free Alternatives to Paid Developer Tools — FreeStack',
+                                description: spec.description,
+                                url: `${cleanSiteUrl}/alternatives`,
+                                numberOfItems: ALTERNATIVE_HUBS.length,
+                              },
+                              {
+                                '@type': 'ItemList',
+                                name: 'Free Alternative Guides',
+                                itemListElement: ALTERNATIVE_HUBS.map((hub, idx) => ({
+                                  '@type': 'ListItem',
+                                  position: idx + 1,
+                                  name: hub.heading,
+                                  item: `${cleanSiteUrl}/alternatives/${encodeURIComponent(hub.slug)}`,
+                                })),
+                              },
+                              {
+                                '@type': 'BreadcrumbList',
+                                itemListElement: [
+                                  { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
+                                  { '@type': 'ListItem', position: 2, name: 'Free Alternatives', item: `${cleanSiteUrl}/alternatives` },
+                                ],
+                              },
+                            ],
+                          }
+                        : normalizedPath === '/compare'
+                          ? {
+                              '@context': 'https://schema.org',
+                              '@graph': [
+                                {
+                                  '@type': 'CollectionPage',
+                                  name: 'Side-by-Side Free Tier Comparisons — FreeStack',
+                                  description: spec.description,
+                                  url: `${cleanSiteUrl}/compare`,
+                                  numberOfItems: COMPARISON_HUBS.length,
+                                },
+                                {
+                                  '@type': 'ItemList',
+                                  name: 'Free Tier Head-to-Head Comparisons',
+                                  itemListElement: COMPARISON_HUBS.map((hub, idx) => ({
+                                    '@type': 'ListItem',
+                                    position: idx + 1,
+                                    name: hub.heading,
+                                    item: `${cleanSiteUrl}/compare/${encodeURIComponent(hub.slug)}`,
+                                  })),
+                                },
+                                {
+                                  '@type': 'BreadcrumbList',
+                                  itemListElement: [
+                                    { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
+                                    { '@type': 'ListItem', position: 2, name: 'Comparisons', item: `${cleanSiteUrl}/compare` },
+                                  ],
+                                },
+                              ],
+                            }
+                          : normalizedPath === '/stacks'
+                            ? {
+                                '@context': 'https://schema.org',
+                                '@graph': [
+                                  {
+                                    '@type': 'CollectionPage',
+                                    name: '$0 Developer Starter Stacks — FreeStack',
+                                    description: spec.description,
+                                    url: `${cleanSiteUrl}/stacks`,
+                                    numberOfItems: STACK_BLUEPRINTS.length,
+                                  },
+                                  {
+                                    '@type': 'ItemList',
+                                    name: '$0 Starter Stack Blueprints',
+                                    itemListElement: STACK_BLUEPRINTS.map((stack, idx) => ({
+                                      '@type': 'ListItem',
+                                      position: idx + 1,
+                                      name: stack.heading,
+                                      item: `${cleanSiteUrl}/stacks/${encodeURIComponent(stack.slug)}`,
+                                    })),
+                                  },
+                                  {
+                                    '@type': 'BreadcrumbList',
+                                    itemListElement: [
+                                      { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
+                                      { '@type': 'ListItem', position: 2, name: 'Starter Stacks', item: `${cleanSiteUrl}/stacks` },
+                                    ],
+                                  },
+                                ],
+                              }
+                            : normalizedPath === '/reports/free-tier-state-2026'
+                              ? {
+                                  '@context': 'https://schema.org',
+                                  '@graph': [
+                                    {
+                                      '@type': 'Article',
+                                      headline: 'State of Developer Free Tiers (2026)',
+                                      description: spec.description,
+                                      url: `${cleanSiteUrl}/reports/free-tier-state-2026`,
+                                      datePublished: EDITORIAL_POLICY.lastReviewed,
+                                      dateModified: EDITORIAL_POLICY.lastReviewed,
+                                      author: {
+                                        '@type': 'Person',
+                                        name: EDITORIAL_POLICY.editor.name,
+                                        url: EDITORIAL_POLICY.editor.profileUrl,
+                                      },
+                                      publisher: { '@id': `${cleanSiteUrl}/#organization` },
+                                    },
+                                    {
+                                      '@type': 'BreadcrumbList',
+                                      itemListElement: [
+                                        { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
+                                        { '@type': 'ListItem', position: 2, name: '2026 Free Tier Report', item: `${cleanSiteUrl}/reports/free-tier-state-2026` },
+                                      ],
+                                    },
+                                  ],
+                                }
+                              : normalizedPath === '/badge' || normalizedPath === '/submit'
+                                ? {
+                                    '@context': 'https://schema.org',
+                                    '@graph': [
+                                      {
+                                        '@type': 'WebPage',
+                                        name: spec.title,
+                                        description: spec.description,
+                                        url: `${cleanSiteUrl}${normalizedPath}`,
+                                        isPartOf: { '@id': `${cleanSiteUrl}/#website` },
+                                      },
+                                      {
+                                        '@type': 'BreadcrumbList',
+                                        itemListElement: [
+                                          { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
+                                          {
+                                            '@type': 'ListItem',
+                                            position: 2,
+                                            name: normalizedPath === '/badge' ? 'Embed Badge' : 'Submit a Tool',
+                                            item: `${cleanSiteUrl}${normalizedPath}`,
+                                          },
+                                        ],
+                                      },
+                                    ],
+                                  }
+                                : null,
     };
   }
 
@@ -575,7 +760,7 @@ export function resolveRouteMeta(
         title: col.title,
         description: col.description,
         canonicalUrl,
-        robots: hasQueryParams ? 'noindex, follow' : 'index, follow',
+        robots: hasQueryParams ? 'noindex, follow' : INDEX_ROBOTS,
         jsonLd: {
           '@context': 'https://schema.org',
           '@graph': [
@@ -598,6 +783,152 @@ export function resolveRouteMeta(
             },
             { '@type': 'BreadcrumbList', itemListElement: breadcrumb },
             toFaqPageNode(col.faqs),
+          ],
+        },
+      };
+    }
+  }
+
+  if (normalizedPath.startsWith('/alternatives/')) {
+    const slug = normalizedPath.slice('/alternatives/'.length);
+    const hub = getAlternativeHubBySlug(slug);
+    if (hub) {
+      const canonicalUrl = `${cleanSiteUrl}/alternatives/${encodeURIComponent(hub.slug)}`;
+      const matchedOffers = hub.offerSlugs
+        .map((s) => Map.prototype.get.call(offerBySlug, s) as Offer | undefined)
+        .filter((o): o is Offer => Boolean(o));
+      return {
+        status: 200,
+        title: hub.title,
+        description: hub.description,
+        canonicalUrl,
+        robots: hasQueryParams ? 'noindex, follow' : INDEX_ROBOTS,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'CollectionPage',
+              name: hub.heading,
+              description: hub.description,
+              url: canonicalUrl,
+              numberOfItems: matchedOffers.length,
+              ...(matchedOffers.length > 0
+                ? {
+                    mainEntity: toOfferItemList(
+                      cleanSiteUrl,
+                      hub.heading,
+                      matchedOffers,
+                      matchedOffers.length
+                    ),
+                  }
+                : {}),
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
+                { '@type': 'ListItem', position: 2, name: 'Free Alternatives', item: `${cleanSiteUrl}/alternatives` },
+                { '@type': 'ListItem', position: 3, name: hub.targetName, item: canonicalUrl },
+              ],
+            },
+            toFaqPageNode(hub.faqs),
+          ],
+        },
+      };
+    }
+  }
+
+  if (normalizedPath.startsWith('/compare/')) {
+    const slug = normalizedPath.slice('/compare/'.length);
+    const hub = getComparisonHubBySlug(slug);
+    if (hub) {
+      const canonicalUrl = `${cleanSiteUrl}/compare/${encodeURIComponent(hub.slug)}`;
+      const pairOffers = [hub.leftSlug, hub.rightSlug]
+        .map((s) => Map.prototype.get.call(offerBySlug, s) as Offer | undefined)
+        .filter((o): o is Offer => Boolean(o));
+      return {
+        status: 200,
+        title: hub.title,
+        description: hub.description,
+        canonicalUrl,
+        robots: hasQueryParams ? 'noindex, follow' : INDEX_ROBOTS,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              name: hub.heading,
+              description: hub.description,
+              url: canonicalUrl,
+              ...(pairOffers.length > 0
+                ? {
+                    mainEntity: toOfferItemList(
+                      cleanSiteUrl,
+                      hub.heading,
+                      pairOffers,
+                      pairOffers.length
+                    ),
+                  }
+                : {}),
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
+                { '@type': 'ListItem', position: 2, name: 'Comparisons', item: `${cleanSiteUrl}/compare` },
+                { '@type': 'ListItem', position: 3, name: hub.heading, item: canonicalUrl },
+              ],
+            },
+            toFaqPageNode(hub.faqs),
+          ],
+        },
+      };
+    }
+  }
+
+  if (normalizedPath.startsWith('/stacks/')) {
+    const slug = normalizedPath.slice('/stacks/'.length);
+    const stack = getStackBlueprintBySlug(slug);
+    if (stack) {
+      const canonicalUrl = `${cleanSiteUrl}/stacks/${encodeURIComponent(stack.slug)}`;
+      const stackOffers = stack.layers
+        .map((l) => Map.prototype.get.call(offerBySlug, l.slug) as Offer | undefined)
+        .filter((o): o is Offer => Boolean(o));
+      return {
+        status: 200,
+        title: stack.title,
+        description: stack.description,
+        canonicalUrl,
+        robots: hasQueryParams ? 'noindex, follow' : INDEX_ROBOTS,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'CollectionPage',
+              name: stack.heading,
+              description: stack.description,
+              url: canonicalUrl,
+              numberOfItems: stackOffers.length,
+              ...(stackOffers.length > 0
+                ? {
+                    mainEntity: toOfferItemList(
+                      cleanSiteUrl,
+                      stack.heading,
+                      stackOffers,
+                      stackOffers.length
+                    ),
+                  }
+                : {}),
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
+                { '@type': 'ListItem', position: 2, name: 'Starter Stacks', item: `${cleanSiteUrl}/stacks` },
+                { '@type': 'ListItem', position: 3, name: stack.heading, item: canonicalUrl },
+              ],
+            },
+            toFaqPageNode(stack.faqs),
           ],
         },
       };
@@ -690,7 +1021,7 @@ export function resolveRouteMeta(
           title,
           description,
           canonicalUrl,
-          robots: hasQueryParams ? 'noindex, follow' : 'index, follow',
+          robots: hasQueryParams ? 'noindex, follow' : INDEX_ROBOTS,
           ogImagePath: resolveCategoryOgImagePath(cat.slug),
           ogImageAlt: `${cat.name} — Verified Free Developer Tools on FreeStack`,
           ...(page > 1 ? { prevUrl: `${cleanSiteUrl}${categoryPagePath(cat.slug, page - 1)}` } : {}),
@@ -751,7 +1082,7 @@ export function resolveRouteMeta(
           ogImageAlt: `${offer.identity.name} by ${offer.identity.provider} — FreeStack`,
           // needs_review/unverified offers stay out of the index until their
           // limits are human-verified (sitemap mirrors this allowlist).
-          robots: hasQueryParams || !isVerified ? 'noindex, follow' : 'index, follow',
+          robots: hasQueryParams || !isVerified ? 'noindex, follow' : INDEX_ROBOTS,
           jsonLd: {
             '@context': 'https://schema.org',
             '@graph': [

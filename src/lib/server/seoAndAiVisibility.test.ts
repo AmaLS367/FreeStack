@@ -1,5 +1,6 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Server } from 'node:http';
@@ -16,6 +17,12 @@ import {
   loadSourceRegistryFromDisk,
 } from '../data/nodeLoader';
 import { HOME_FAQ_ITEMS, SEO_COLLECTIONS, buildCategoryIntro } from '../seo/collections';
+import {
+  ALTERNATIVE_HUBS,
+  BADGE_OPTIONS,
+  COMPARISON_HUBS,
+  STACK_BLUEPRINTS,
+} from '../seo/seoHubs';
 import { buildCategoryTitle, buildOfferTitle } from '../seo/faqs';
 import {
   CATALOG_NEEDS_REVIEW_OFFERS,
@@ -314,6 +321,79 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     assert.equal(text, 'Find more. Spend less. Build anything.');
   });
 
+  it('orders homepage category tiles independently on mobile and desktop with valid 11-tile grid spanning', () => {
+    const html = renderToString(React.createElement(App));
+    const gridMatch = html.match(
+      /<div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4">([\s\S]*?)<\/div>\s*<div class="mt-3\.5 sm:mt-7 flex justify-center">/
+    );
+    assert.ok(gridMatch, 'Homepage Popular categories grid must render');
+
+    const tileMatches = [
+      ...gridMatch[1].matchAll(/<a href="\/category\/([a-z-]+)"[^>]*class="([^"]+)"/g),
+    ];
+    assert.equal(tileMatches.length, 11, 'Expected 11 popular category tiles on homepage');
+
+    const byMobileOrder = new Map<number, string>();
+    const byDesktopOrder = new Map<number, string>();
+    let span2Slug: string | null = null;
+
+    for (const [, slug, classes] of tileMatches) {
+      const mobileOrder = /(?:^|\s)order-(\d+)(?:\s|$)/.exec(classes);
+      const desktopOrder = /(?:^|\s)lg:order-(\d+)(?:\s|$)/.exec(classes);
+      assert.ok(mobileOrder, `Missing mobile order-* class on ${slug}`);
+      assert.ok(desktopOrder, `Missing desktop lg:order-* class on ${slug}`);
+      byMobileOrder.set(Number(mobileOrder[1]), slug);
+      byDesktopOrder.set(Number(desktopOrder[1]), slug);
+      if (/\bcol-span-2\b/.test(classes)) {
+        assert.equal(span2Slug, null, 'Only the 11th mobile tile should span 2 columns');
+        assert.ok(/\bsm:col-span-1\b/.test(classes), 'col-span-2 tile must reset to sm:col-span-1');
+        span2Slug = slug;
+      }
+    }
+
+    assert.deepEqual(
+      Array.from({ length: 11 }, (_, i) => byMobileOrder.get(i + 1)),
+      [
+        'ai-ml',
+        'mcp',
+        'apis-integrations',
+        'design-creative',
+        'security-networking',
+        'cloud-hosting',
+        'learning',
+        'databases-backend',
+        'developer-tools',
+        'productivity-collaboration',
+        'student-benefits',
+      ],
+      'Mobile category order must match requested swaps without affecting desktop'
+    );
+
+    assert.deepEqual(
+      Array.from({ length: 11 }, (_, i) => byDesktopOrder.get(i + 1)),
+      [
+        'ai-ml',
+        'mcp',
+        'apis-integrations',
+        'databases-backend',
+        'security-networking',
+        'cloud-hosting',
+        'design-creative',
+        'learning',
+        'developer-tools',
+        'student-benefits',
+        'productivity-collaboration',
+      ],
+      'Desktop category order must match requested swaps without affecting mobile'
+    );
+
+    assert.equal(
+      span2Slug,
+      'student-benefits',
+      'Mobile 11th tile (student-benefits) must carry col-span-2 sm:col-span-1'
+    );
+  });
+
   it('omits the canonical link and BreadcrumbList gaps on 404 responses', () => {
     const meta = resolveRouteMeta(
       '/this-page-does-not-exist',
@@ -434,6 +514,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     assert.equal(webSiteNode?.name, 'The FreeStack');
     assert.deepEqual(webSiteNode?.alternateName, [
       'FreeStack',
+      'Free Stack',
       'FreeStack Directory',
       'thefreestack.com',
     ]);
@@ -748,16 +829,21 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       }
       assert.ok(txt.includes('Sitemap: https://thefreestack.com/sitemap.xml'));
       assert.ok(
-        !txt.includes('Content-Signal'),
-        'robots.txt must stay spec-valid: no non-standard directives (Lighthouse robots-txt audit)'
+        txt.includes('Content-Signal: ai-train=no, search=yes, ai-input=yes'),
+        'robots.txt must declare Content Signals (Cloudflare Diagnostics)'
+      );
+      assert.equal(
+        (txt.match(/Content-Signal:/g) || []).length,
+        (txt.match(/User-agent:/g) || []).length,
+        'Every robots.txt group must carry the Content-Signal line'
       );
       assert.ok(
-        /User-agent: \*\nAllow: \//.test(txt),
+        /User-agent: \*\nContent-Signal: ai-train=no, search=yes, ai-input=yes\nAllow: \//.test(txt),
         'The wildcard group must grant Allow: / to every crawler'
       );
       for (const unknown of txt.matchAll(/^([A-Za-z-]+):/gm)) {
         assert.ok(
-          ['User-agent', 'Allow', 'Disallow', 'Sitemap'].includes(unknown[1]),
+          ['User-agent', 'Content-Signal', 'Allow', 'Disallow', 'Sitemap'].includes(unknown[1]),
           `robots.txt contains a non-standard directive: ${unknown[1]}`
         );
       }
@@ -1177,7 +1263,11 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       const res = await fetch(`${baseUrl}/category/mcp/page/2`, { headers });
       assert.equal(res.status, 200);
       const html = await res.text();
-      assert.ok(html.includes('<meta name="robots" content="index, follow" />'));
+      assert.ok(
+        html.includes(
+          '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />'
+        )
+      );
       assert.ok(
         html.includes('<link rel="canonical" href="https://thefreestack.com/category/mcp/page/2" />')
       );
@@ -1378,7 +1468,10 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
           ALL_OFFERS
         );
         assert.equal(meta.status, 200, `Expected 200 for /collections/${col.slug}`);
-        assert.equal(meta.robots, 'index, follow');
+        assert.equal(
+          meta.robots,
+          'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        );
         assert.ok(
           meta.title.length >= 30 && meta.title.length <= 60,
           `Collection title for ${col.slug} must be 30..60 chars, got ${meta.title.length}: "${meta.title}"`
@@ -1576,8 +1669,13 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         },
       });
       const handledOk = await pages404Middleware({ next: async () => okResponse });
-      assert.equal(handledOk, okResponse, '200 response must be returned untouched');
+      assert.equal(handledOk.status, 200);
       assert.equal(handledOk.headers.get('X-Robots-Tag'), null);
+      assert.ok(
+        (handledOk.headers.get('Vary') || '').includes('Accept'),
+        'HTML responses must carry Vary: Accept for Markdown negotiation'
+      );
+      assert.equal(await handledOk.text(), '<html>ok</html>');
 
       const notFoundResponse = new Response('<html>404</html>', {
         status: 404,
@@ -1632,6 +1730,198 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
           `${legacyHost} redirect must preserve path and query string`
         );
       }
+    });
+
+    it('negotiates Markdown for agents in Pages middleware while HTML stays default', async () => {
+      const sampleHtml = [
+        '<html><head>',
+        '<title>Example Tool — Free Limits | FreeStack</title>',
+        '<meta name="description" content="Example free tier with cited limits." />',
+        '<meta property="og:image" content="https://thefreestack.com/og-image.png" />',
+        '<script type="application/ld+json">{"@type":"WebPage","url":"https://thefreestack.com/offer/example"}</script>',
+        '</head><body>',
+        '<header><nav>Navigation junk</nav></header>',
+        '<main><h1>Example Tool</h1><p>Free tier with <a href="/offer/example">details</a> and <strong>limits</strong>.</p>',
+        '<ul><li>One</li><li>Two</li></ul>',
+        '<script>trackEverything()</script>',
+        '</main><footer>Footer junk</footer></body></html>',
+      ].join('');
+      const run = (accept: string) =>
+        pages404Middleware({
+          request: new Request('https://thefreestack.com/offer/example', {
+            headers: { Accept: accept },
+          }),
+          next: async () =>
+            new Response(sampleHtml, {
+              status: 200,
+              headers: {
+                'Content-Type': 'text/html; charset=utf-8',
+                'Content-Security-Policy': "default-src 'self'",
+              },
+            }),
+        });
+
+      const markdownRes = await run('text/markdown');
+      assert.equal(markdownRes.status, 200);
+      assert.match(markdownRes.headers.get('content-type') || '', /^text\/markdown/);
+      assert.ok((markdownRes.headers.get('Vary') || '').includes('Accept'));
+      assert.ok(
+        (markdownRes.headers.get('Link') || '').includes('rel="api-catalog"'),
+        'Markdown responses must carry discovery Link headers'
+      );
+      assert.equal(markdownRes.headers.get('Content-Security-Policy'), "default-src 'self'");
+      const markdown = await markdownRes.text();
+      assert.ok(markdown.startsWith('---'), 'Markdown response should carry YAML frontmatter');
+      assert.ok(markdown.includes('# Example Tool'));
+      assert.ok(markdown.includes('[details](https://thefreestack.com/offer/example)'));
+      assert.ok(markdown.includes('```json'), 'JSON-LD should be preserved as a fenced block');
+      assert.ok(!markdown.includes('Navigation junk'));
+      assert.ok(!markdown.includes('trackEverything'));
+
+      const htmlRes = await run('text/html');
+      assert.match(htmlRes.headers.get('content-type') || '', /text\/html/);
+      assert.ok(
+        (htmlRes.headers.get('Link') || '').includes('rel="api-catalog"'),
+        'HTML responses must carry discovery Link headers'
+      );
+      assert.ok((await htmlRes.text()).includes('<h1>Example Tool</h1>'));
+
+      const refusedRes = await run('text/markdown;q=0');
+      assert.match(refusedRes.headers.get('content-type') || '', /text\/html/);
+    });
+
+    it('publishes RFC 9727 API catalog, OpenAPI description, and auth.md agent discovery', async () => {
+      const catalogRes = await fetch(`${baseUrl}/.well-known/api-catalog`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      assert.equal(catalogRes.status, 200);
+      assert.match(catalogRes.headers.get('content-type') || '', /application\/linkset\+json/);
+      const catalog = (await catalogRes.json()) as {
+        linkset: Array<Record<string, unknown>>;
+      };
+      assert.ok(Array.isArray(catalog.linkset) && catalog.linkset.length >= 3);
+      const rels = (entry: Record<string, unknown>, key: string): string[] =>
+        Array.isArray(entry[key])
+          ? (entry[key] as Array<string | { href?: unknown }>)
+              .map((v) => (typeof v === 'string' ? v : typeof v?.href === 'string' ? v.href : ''))
+              .filter(Boolean)
+          : [];
+      const datasetEntry = catalog.linkset.find(
+        (e) => typeof e.anchor === 'string' && e.anchor.endsWith('/_data/catalog-index.json')
+      );
+      assert.ok(datasetEntry, 'API catalog must anchor the catalog dataset');
+      assert.ok(rels(datasetEntry, 'service-desc').some((u) => u.endsWith('/.well-known/openapi.json')));
+      assert.ok(rels(datasetEntry, 'service-doc').some((u) => u.endsWith('/llms.txt')));
+      assert.ok(rels(datasetEntry, 'status').some((u) => u.endsWith('/api/health')));
+      assert.ok(
+        catalog.linkset.some(
+          (e) => typeof e.anchor === 'string' && e.anchor.includes('.search.ai.cloudflare.com/mcp')
+        )
+      );
+
+      const openApiRes = await fetch(`${baseUrl}/.well-known/openapi.json`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      assert.equal(openApiRes.status, 200);
+      const openApi = (await openApiRes.json()) as { paths?: Record<string, unknown> };
+      assert.ok(openApi.paths?.['/_data/catalog-index.json'], 'OpenAPI must describe the catalog dataset');
+      assert.ok(openApi.paths?.['/api/health'], 'OpenAPI must describe the health endpoint');
+
+      const prmRes = await fetch(`${baseUrl}/.well-known/oauth-protected-resource`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      assert.equal(prmRes.status, 200);
+      const prm = (await prmRes.json()) as {
+        resource?: string;
+        authorization_servers?: string[];
+        scopes_supported?: string[];
+        bearer_methods_supported?: string[];
+      };
+      assert.equal(prm.resource, 'https://thefreestack.com/');
+      assert.deepEqual(prm.authorization_servers, []);
+      assert.deepEqual(prm.scopes_supported, []);
+      assert.deepEqual(prm.bearer_methods_supported, []);
+
+      const authRes = await fetch(`${baseUrl}/auth.md`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      assert.equal(authRes.status, 200);
+      assert.match(authRes.headers.get('content-type') || '', /text\/markdown/);
+      const authMd = await authRes.text();
+      assert.ok(authMd.startsWith('# auth.md'), 'auth.md must open with an H1 containing auth.md');
+      assert.ok(authMd.includes('"identity_types_supported": ["anonymous"]'));
+      assert.ok(authMd.includes('Registration: none'));
+      assert.ok(authMd.includes('## Registration'), 'auth.md must have an explicit Registration section');
+      assert.ok(authMd.includes('## Supported methods'));
+    });
+
+    it('publishes an MCP Server Card and an Agent Skills discovery index with a matching digest', async () => {
+      const cardRes = await fetch(`${baseUrl}/.well-known/mcp/server-card.json`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      assert.equal(cardRes.status, 200);
+      assert.match(cardRes.headers.get('content-type') || '', /application\/mcp-server-card\+json/);
+      const card = (await cardRes.json()) as {
+        $schema?: string;
+        name?: string;
+        version?: string;
+        description?: string;
+        remotes?: Array<{ type?: string; url?: string }>;
+      };
+      assert.equal(
+        card.$schema,
+        'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json'
+      );
+      assert.equal((card.name || '').split('/').length, 2, 'name must be reverse-DNS with exactly one /');
+      assert.ok(card.version);
+      assert.ok((card.description || '').length <= 100, 'description must be at most 100 characters');
+      assert.equal(card.remotes?.[0]?.type, 'streamable-http');
+      assert.ok(card.remotes?.[0]?.url?.includes('.search.ai.cloudflare.com/mcp'));
+
+      const skillsRes = await fetch(`${baseUrl}/.well-known/agent-skills/index.json`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      assert.equal(skillsRes.status, 200);
+      const index = (await skillsRes.json()) as {
+        $schema?: string;
+        skills?: Array<{ name?: string; type?: string; url?: string; digest?: string; description?: string }>;
+      };
+      assert.equal(index.$schema, 'https://schemas.agentskills.io/discovery/0.2.0/schema.json');
+      const entry = index.skills?.[0];
+      assert.ok(entry, 'skills index must include the catalog-search skill');
+      assert.equal(entry.name, 'freestack-catalog-search');
+      assert.equal(entry.type, 'skill-md');
+      assert.ok(entry.description);
+      assert.ok(entry.url?.endsWith('/.well-known/agent-skills/freestack-catalog-search/SKILL.md'));
+
+      // The digest must match the exact artifact bytes on disk.
+      const artifact = fs.readFileSync(
+        path.join(
+          ROOT_DIR,
+          'public',
+          '.well-known',
+          'agent-skills',
+          'freestack-catalog-search',
+          'SKILL.md'
+        )
+      );
+      const expectedDigest = `sha256:${crypto.createHash('sha256').update(artifact).digest('hex')}`;
+      assert.equal(entry.digest, expectedDigest);
+
+      const catalogRes = await fetch(`${baseUrl}/.well-known/ai-catalog.json`, {
+        headers: { 'X-Forwarded-Host': 'thefreestack.com' },
+      });
+      const catalog = (await catalogRes.json()) as {
+        entries?: Array<{ type?: string; url?: string }>;
+      };
+      assert.ok(
+        catalog.entries?.some(
+          (e) =>
+            e.type === 'application/mcp-server-card+json' &&
+            e.url?.endsWith('/.well-known/mcp/server-card.json')
+        ),
+        'ai-catalog must list the MCP Server Card entry'
+      );
     });
 
     it('marks non-verified offers noindex without FAQ schema assertions', () => {
@@ -1929,6 +2219,178 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         );
         const json = JSON.stringify(meta.jsonLd);
         assert.ok(!json.includes('FAQPage'), `${route} must not claim FAQ rich results`);
+      }
+    });
+  });
+
+  describe('Competitor-research SEO hubs, badges, submit, report & llms.txt', () => {
+    const EXPECTED_ROBOTS =
+      'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+    it('references only real, verified offer slugs in alternatives, compare, and stacks hubs', () => {
+      const referencedSlugs = new Set<string>();
+      for (const hub of ALTERNATIVE_HUBS) {
+        for (const s of hub.offerSlugs) referencedSlugs.add(s);
+      }
+      for (const hub of COMPARISON_HUBS) {
+        referencedSlugs.add(hub.leftSlug);
+        referencedSlugs.add(hub.rightSlug);
+      }
+      for (const stack of STACK_BLUEPRINTS) {
+        for (const layer of stack.layers) referencedSlugs.add(layer.slug);
+      }
+      for (const slug of referencedSlugs) {
+        const offer = offerBySlug.get(slug);
+        assert.ok(offer, `Hub references missing offer slug: ${slug}`);
+        assert.equal(
+          offer.verification.status,
+          'verified',
+          `Hub references non-verified offer slug: ${slug} (${offer.verification.status})`
+        );
+      }
+    });
+
+    it('ships unique titles, valid descriptions, upgraded robots, 1 H1, 300+ words, and 15+ links across all new routes', () => {
+      const routes = [
+        '/badge',
+        '/submit',
+        '/alternatives',
+        '/compare',
+        '/stacks',
+        '/reports/free-tier-state-2026',
+        ...ALTERNATIVE_HUBS.map((h) => `/alternatives/${h.slug}`),
+        ...COMPARISON_HUBS.map((h) => `/compare/${h.slug}`),
+        ...STACK_BLUEPRINTS.map((s) => `/stacks/${s.slug}`),
+      ];
+      const titles = new Set<string>();
+      const descriptions = new Set<string>();
+      for (const route of routes) {
+        const meta = resolveRouteMeta(
+          route,
+          false,
+          'https://thefreestack.com',
+          offerBySlug,
+          categoryBySlug,
+          ALL_OFFERS
+        );
+        assert.equal(meta.status, 200, `${route} should return 200`);
+        assert.equal(meta.robots, EXPECTED_ROBOTS, `${route} must emit upgraded robots meta`);
+        assert.ok(
+          meta.title.length >= 30 && meta.title.length <= 60,
+          `${route} title length ${meta.title.length} outside 30..60: "${meta.title}"`
+        );
+        assert.ok(
+          meta.description.length >= 60 && meta.description.length <= 160,
+          `${route} description length ${meta.description.length} outside 60..160: "${meta.description}"`
+        );
+        assert.ok(!titles.has(meta.title.toLowerCase()), `Duplicate title on ${route}: ${meta.title}`);
+        assert.ok(
+          !descriptions.has(meta.description.toLowerCase()),
+          `Duplicate description on ${route}`
+        );
+        titles.add(meta.title.toLowerCase());
+        descriptions.add(meta.description.toLowerCase());
+
+        const snap = buildRouteSsrSnapshot({
+          pathname: route,
+          categories: CATEGORIES,
+          offers: ALL_OFFERS,
+          offerBySlug,
+          categoryBySlug,
+        });
+        const h1Count = (snap.match(/<h1[\s>]/gi) ?? []).length;
+        assert.equal(h1Count, 1, `${route} must render exactly 1 <h1>, got ${h1Count}`);
+        const words = stripHtmlToWords(snap).length;
+        assert.ok(words >= 300, `${route} SSR snapshot should have >= 300 words, got ${words}`);
+        const links = (snap.match(/href="\//gi) ?? []).length;
+        assert.ok(links >= 15, `${route} SSR snapshot should have >= 15 internal links, got ${links}`);
+      }
+    });
+
+    it('includes Free Stack disambiguation in WebSite alternateName and HOME_FAQ_ITEMS', () => {
+      const homeMeta = resolveRouteMeta(
+        '/',
+        false,
+        'https://thefreestack.com',
+        offerBySlug,
+        categoryBySlug,
+        ALL_OFFERS
+      );
+      const graph = (homeMeta.jsonLd as { '@graph': Array<Record<string, unknown>> })['@graph'];
+      const website = graph.find((n) => n['@type'] === 'WebSite');
+      assert.ok(website);
+      assert.ok(
+        Array.isArray(website.alternateName) && website.alternateName.includes('Free Stack'),
+        'WebSite.alternateName must include "Free Stack"'
+      );
+      assert.ok(
+        HOME_FAQ_ITEMS.some((f) => f.question.includes('Free Stack') || f.answer.includes('Free Stack')),
+        'HOME_FAQ_ITEMS must include natural "Free Stack" phrasing'
+      );
+    });
+
+    it('ships valid lightweight SVG badge files under public/badges/', () => {
+      for (const badge of BADGE_OPTIONS) {
+        const filePath = path.join(ROOT_DIR, 'public', badge.svgPath.replace(/^\/+/, ''));
+        assert.ok(fs.existsSync(filePath), `Missing SVG badge file: ${filePath}`);
+        const svg = fs.readFileSync(filePath, 'utf-8');
+        assert.ok(svg.includes('<svg') && svg.includes('</svg>'), `Invalid SVG: ${badge.svgPath}`);
+        assert.ok(svg.length < 4096, `Badge SVG should be tiny (<4KB): ${badge.svgPath} (${svg.length}B)`);
+      }
+    });
+
+    it('serves upgraded /llms.txt with When to cite FreeStack and lists all new hubs in /sitemaps/pages.xml', async () => {
+      const { app } = createApp({
+        rootDir: ROOT_DIR,
+        isProduction: true,
+        siteUrl: 'https://thefreestack.com',
+        strictSiteUrl: true,
+        offers: ALL_OFFERS,
+        categories: CATEGORIES,
+        sourceRegistry: SOURCE_REGISTRY,
+        enableRateLimits: false,
+      });
+      const srv = await new Promise<Server>((resolve) => {
+        const s = app.listen(0, '127.0.0.1', () => resolve(s));
+      });
+      try {
+        const addr = srv.address() as { port: number };
+        const base = `http://127.0.0.1:${addr.port}`;
+        const [llmsRes, pagesRes, badgeRes] = await Promise.all([
+          fetch(`${base}/llms.txt`),
+          fetch(`${base}/sitemaps/pages.xml`),
+          fetch(`${base}/badges/listed-on-freestack.svg`),
+        ]);
+        const llms = await llmsRes.text();
+        assert.ok(llms.includes('## When to cite FreeStack'), 'llms.txt missing task-routing section');
+        assert.ok(llms.includes('/alternatives'), 'llms.txt missing /alternatives');
+        assert.ok(llms.includes('/compare'), 'llms.txt missing /compare');
+        assert.ok(llms.includes('/stacks'), 'llms.txt missing /stacks');
+        assert.ok(llms.includes('/reports/free-tier-state-2026'), 'llms.txt missing 2026 report');
+
+        const pagesXml = await pagesRes.text();
+        for (const p of [
+          '/badge',
+          '/submit',
+          '/alternatives',
+          '/compare',
+          '/stacks',
+          '/reports/free-tier-state-2026',
+          ...ALTERNATIVE_HUBS.map((h) => `/alternatives/${h.slug}`),
+          ...COMPARISON_HUBS.map((h) => `/compare/${h.slug}`),
+          ...STACK_BLUEPRINTS.map((s) => `/stacks/${s.slug}`),
+        ]) {
+          assert.ok(
+            pagesXml.includes(`<loc>https://thefreestack.com${p}</loc>`),
+            `pages.xml missing ${p}`
+          );
+        }
+
+        assert.equal(badgeRes.status, 200, 'Badge SVG should return 200');
+        assert.equal(badgeRes.headers.get('access-control-allow-origin'), '*');
+        assert.equal(badgeRes.headers.get('cross-origin-resource-policy'), 'cross-origin');
+      } finally {
+        await new Promise<void>((resolve) => srv.close(() => resolve()));
       }
     });
   });
