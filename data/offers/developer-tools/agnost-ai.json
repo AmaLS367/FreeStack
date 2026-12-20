@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "identity": {
+    "id": "agnost-ai-agent-evals",
+    "name": "Agnost AI (AI Agent Evals & Monitoring)",
+    "slug": "agnost-ai-agent-evals",
+    "provider": "Agnost AI",
+    "logo_url": null
+  },
+  "classification": {
+    "category": "developer-tools",
+    "subcategory": "Monitoring & Security Tools",
+    "resource_type": "developer_tool",
+    "pricing_model": "free_tier",
+    "tags": [
+      "observability",
+      "evals",
+      "tracing",
+      "opentelemetry",
+      "mcp"
+    ]
+  },
+  "description": "Hosted evals platform for AI agents in production: judges every conversation and OpenTelemetry trace against plain-English checks, turns failures into eval datasets, and runs evals as a CI check on pull requests. Free plan with 100,000 events a month.",
+  "access": {
+    "free_limits": [
+      {
+        "name": "Free plan events",
+        "value": "100,000 events / month",
+        "period": "monthly"
+      },
+      {
+        "name": "Free plan eval runs",
+        "value": "10,000 eval runs / month",
+        "period": "monthly"
+      },
+      {
+        "name": "Free plan patterns",
+        "value": "3 patterns (plain-English online evals), 30 days of history",
+        "period": "monthly"
+      },
+      {
+        "name": "Best for",
+        "value": "Monitoring and evaluating chat agents, voice agents, copilots and MCP servers in production",
+        "period": null
+      }
+    ],
+    "requirements": {
+      "account_required": "required",
+      "card_required": "unknown",
+      "payment_method_notes": "The pricing page does not say whether a card is needed for the Free plan. Judge models for evals are included, so no LLM provider key is needed."
+    },
+    "validity": {
+      "type": "ongoing",
+      "duration": null,
+      "auto_renewal": null
+    },
+    "restrictions": [
+      "On the Free plan, patterns and evals pause for the rest of the month after the limits are reached; data is still received.",
+      "New workspaces start with 14 days of Pro, then move to Free unless upgraded."
+    ]
+  },
+  "eligibility": {
+    "student_access": "eligible",
+    "regions": [
+      "Global"
+    ],
+    "conditions": null
+  },
+  "links": {
+    "official": "https://agnost.ai",
+    "signup": null,
+    "documentation": "https://docs.agnost.ai",
+    "pricing": "https://agnost.ai/pricing/"
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "src-agnost-ai-pricing",
+        "url": "https://agnost.ai/pricing/",
+        "source_type": "official_pricing",
+        "checked_at": "2026-12-20",
+        "title": "Agnost AI pricing: Free, Pro and Enterprise plans"
+      }
+    ],
+    "claims": [
+      {
+        "source_id": "src-agnost-ai-pricing",
+        "field_path": "access.free_limits",
+        "quote": "Free: 100,000 events / mo, 3 patterns, 10,000 eval runs / mo, 30 days of history. Every new workspace starts with 14 days of Pro.",
+        "confidence": "high",
+        "notes": "Read from the live agnost.ai/pricing page on 2026-12-20 (HTTP 200)."
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "last_verified_at": "2026-12-20",
+    "notes": "Verified against the live official Agnost AI pricing page on 2026-12-20. Submitted by a founder of Agnost AI."
+  },
+  "metadata": {
+    "created_at": "2026-12-20",
+    "updated_at": "2026-12-20",
+    "featured": false,
+    "contributor": "ShubhamPalriwala"
+  }
+}

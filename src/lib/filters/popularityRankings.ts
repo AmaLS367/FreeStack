@@ -729,6 +729,7 @@ export const CATEGORY_POPULARITY_SEQUENCES: Record<CategorySlug, readonly string
     'pinggy-localhost-tunnels',
     'maxgrowth-ai-search-tools',
     'kunavo-api-error-diagnoser',
+    'agnost-ai-agent-evals',
   ],
 
   'security-networking': [
