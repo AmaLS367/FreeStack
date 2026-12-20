@@ -39,7 +39,7 @@ function renderFaqSection(heading: string, faqs: readonly SeoFaqItem[]): string 
   const items = faqs
     .map(
       (f) =>
-        `<dt>${escapeHtmlText(f.question)}</dt><dd>${escapeHtmlText(f.answer)}</dd>`
+        `<dt><h3>${escapeHtmlText(f.question)}</h3></dt><dd>${escapeHtmlText(f.answer)}</dd>`
     )
     .join('');
   return `<section><h2>${escapeHtmlText(heading)}</h2><dl>${items}</dl></section>`;
@@ -92,7 +92,7 @@ function renderFooter(): string {
   // the team. Values come from EDITORIAL_POLICY, the single source of truth shared
   // with the Organization JSON-LD and the legal pages. No phone or postal address
   // is published, so none is shown.
-  return `<footer><p>FreeStack is an independent, open-source directory (AGPL-3.0) cataloging verified free developer tools, AI models, MCP servers, public APIs, cloud tiers, learning materials, and student packs with transparent quotas, payment card requirements, and official source links.</p><address><p><strong>Contact</strong></p><ul><li>Support &amp; corrections: <a href="mailto:${EDITORIAL_POLICY.supportEmail}">${escapeHtmlText(EDITORIAL_POLICY.supportEmail)}</a></li><li>Legal &amp; takedowns: <a href="mailto:${EDITORIAL_POLICY.legalEmail}">${escapeHtmlText(EDITORIAL_POLICY.legalEmail)}</a></li><li>Security disclosures: <a href="mailto:${EDITORIAL_POLICY.securityEmail}">${escapeHtmlText(EDITORIAL_POLICY.securityEmail)}</a></li><li>Public issue tracker: <a href="${EDITORIAL_POLICY.issuesUrl}">FreeStack GitHub Issues</a></li></ul></address><nav aria-label="Footer Links"><a href="/explore">Explore All Resources</a> <a href="/collections">Curated Free Stacks</a> <a href="/alternatives">Free Alternatives</a> <a href="/compare">Comparisons</a> <a href="/stacks">Starter Stacks</a> <a href="/reports/free-tier-state-2026">2026 Free Tier Report</a> <a href="/badge">Embed Badge</a> <a href="/submit">Submit Tool</a> <a href="/collections/no-credit-card">No-Card Tools</a> <a href="/collections/free-llm-apis">Free LLM APIs</a> <a href="/collections/no-api-key-apis">No-API-Key APIs</a> <a href="/collections/official-mcp-servers">Official MCP Servers</a> <a href="/categories">Browse Categories</a> <a href="/learning">Learning Hub</a> <a href="/students">Student Benefits</a> <a href="/about">Trust &amp; Verification Policy</a> <a href="/privacy">Privacy Policy</a> <a href="/privacy-requests">Privacy Requests</a> <a href="/terms">Terms of Service</a></nav></footer>`;
+  return `<footer><p>FreeStack is an independent, open-source directory (AGPL-3.0) cataloging verified free developer tools, AI models, MCP servers, public APIs, cloud tiers, learning materials, and student packs with transparent quotas, payment card requirements, and official source links.</p><address><p><strong>Contact</strong></p><ul><li>Support &amp; corrections: <a href="mailto:${EDITORIAL_POLICY.supportEmail}">${escapeHtmlText(EDITORIAL_POLICY.supportEmail)}</a></li><li>Legal &amp; takedowns: <a href="mailto:${EDITORIAL_POLICY.legalEmail}">${escapeHtmlText(EDITORIAL_POLICY.legalEmail)}</a></li><li>Security disclosures: <a href="mailto:${EDITORIAL_POLICY.securityEmail}">${escapeHtmlText(EDITORIAL_POLICY.securityEmail)}</a></li><li>Public issue tracker: <a href="${EDITORIAL_POLICY.issuesUrl}">FreeStack GitHub Issues</a></li></ul></address><nav aria-label="Footer Links"><a href="/explore">Explore All Resources</a> <a href="/collections">Curated Free Stacks</a> <a href="/alternatives">Free Alternatives</a> <a href="/compare">Comparisons</a> <a href="/stacks">Starter Stacks</a> <a href="/reports/free-tier-state-2026">2026 Free Tier Report</a> <a href="/badge">Embed Badge</a> <a href="/submit">Submit Tool</a> <a href="/collections/no-credit-card">No-Card Tools</a> <a href="/collections/free-llm-apis">Free LLM APIs</a> <a href="/collections/no-api-key-apis">No-API-Key APIs</a> <a href="/collections/official-mcp-servers">Official MCP Servers</a> <a href="/categories">Browse Categories</a> <a href="/learning">Learning Hub</a> <a href="/students">Student Benefits</a> <a href="/about">Trust &amp; Verification Policy</a> <a href="/methodology">Methodology</a> <a href="/contact">Contact</a> <a href="/privacy">Privacy Policy</a> <a href="/privacy-requests">Privacy Requests</a> <a href="/terms">Terms of Service</a></nav></footer>`;
 }
 
 function renderOfferSummaryList(items: Offer[]): string {
@@ -226,7 +226,7 @@ function renderHomeSnapshot(ctx: SsrSnapshotContext): string {
     `<main>`,
     `<h1>Find more. Spend less. Build anything.</h1>`,
     `<p>FreeStack is a verified, login-free directory of ${totalCount} free developer resources across ${categories.length} stack categories. Discover free AI models, Model Context Protocol (MCP) servers, public REST and GraphQL APIs, frontend and design tools, cloud hosting credits, serverless databases, developer tooling, security utilities, productivity apps, open computer science courses, and student developer packs—every single listing backed by cited official documentation, real free-tier quotas, and clear payment card rules.</p>`,
-    `<p><strong>Catalog Freshness:</strong> ${totalCount} tools · ${verifiedCount} link-checked against official sources (${escapeHtmlText(EDITORIAL_POLICY.lastReviewed)}) · ${noCardCount} need no credit card.</p>`,
+    `<p><strong>Catalog Freshness:</strong> ${totalCount} tools · ${verifiedCount} link-checked against official sources (<time datetime="${escapeHtmlAttr(EDITORIAL_POLICY.lastReviewed)}">${escapeHtmlText(EDITORIAL_POLICY.lastReviewed)}</time>) · ${noCardCount} need no credit card.</p>`,
     `<section><h2>Popular Free Developer Searches</h2><ul>${popularTopicLinksHtml}</ul></section>`,
     `<section><h2>Popular Categories</h2><p>Browse verified free developer tools, infrastructure limits, and learning resources organized by technology stack so you can assemble a complete production workflow for zero dollars.</p><ul>${categoryItems}</ul></section>`,
     `<section><h2>Curated Free Developer Collections</h2><p>Jump straight to high-demand developer stacks filtered by payment card rules, no-API-key public APIs, browser CORS support, official MCP servers, and always-free cloud infrastructure.</p><ul>${collectionLinksHtml}</ul></section>`,
@@ -627,6 +627,38 @@ function renderStaticRouteSnapshot(normalizedPath: string, ctx: SsrSnapshotConte
     )}</p></section><section><h2>Open-Source &amp; Account-Free Architecture</h2><p>FreeStack requires zero account registration, stores bookmarks privately in your browser, and ships with full local-first privacy controls. Explore our full catalog of free AI models, MCP servers, APIs, cloud hosting tiers, databases, learning courses, and student packs using the navigation links above.</p></section></main>`;
   }
 
+  if (normalizedPath === '/contact') {
+    return `<main><h1>Contact FreeStack</h1><p>FreeStack (thefreestack.com) is an independent, open-source directory maintained by ${escapeHtmlText(
+      EDITORIAL_POLICY.editor.name
+    )} and contributors. There is no contact form and no account — email the right address below, or open a public issue on GitHub. For listing corrections, include the offer name and the official documentation URL that contradicts what we publish.</p><section><h2>Email Us</h2><ul><li><strong>Support &amp; corrections:</strong> <a href="mailto:${escapeHtmlAttr(
+      EDITORIAL_POLICY.supportEmail
+    )}">${escapeHtmlText(EDITORIAL_POLICY.supportEmail)}</a> — wrong quota, dead link, or a listing that needs updating.</li><li><strong>Legal &amp; takedowns:</strong> <a href="mailto:${escapeHtmlAttr(
+      EDITORIAL_POLICY.legalEmail
+    )}">${escapeHtmlText(EDITORIAL_POLICY.legalEmail)}</a> — trademark, logo, DMCA, or listing-removal requests.</li><li><strong>Security disclosures:</strong> <a href="mailto:${escapeHtmlAttr(
+      EDITORIAL_POLICY.securityEmail
+    )}">${escapeHtmlText(EDITORIAL_POLICY.securityEmail)}</a> — vulnerabilities in thefreestack.com itself.</li></ul></section><section><h2>Public Issue Tracker</h2><p>Listing submissions, corrections, and broken-link reports are tracked in the open on GitHub: <a href="${escapeHtmlAttr(
+      EDITORIAL_POLICY.issuesUrl
+    )}" rel="noopener noreferrer">FreeStack GitHub Issues</a>. See also the <a href="/submit">submission guide</a>, our <a href="/methodology">verification methodology</a>, and the <a href="/privacy-requests">Privacy Requests page</a>.</p></section></main>`;
+  }
+
+  if (normalizedPath === '/methodology') {
+    return `<main><h1>How FreeStack Verifies Free Tools</h1><p>FreeStack (thefreestack.com) is an independent, open-source directory — not freestack.co.uk or freestack.tools. Every listing is checked against the provider's own documentation before it is published as verified. Last reviewed <time datetime="${escapeHtmlAttr(
+      EDITORIAL_POLICY.lastReviewed
+    )}">${escapeHtmlText(EDITORIAL_POLICY.lastReviewed)}</time>.</p><section><h2>How a Listing Becomes Verified</h2><ol>${EDITORIAL_POLICY.methodology
+      .map((step) => `<li>${escapeHtmlText(step)}</li>`)
+      .join('')}</ol><p>${escapeHtmlText(EDITORIAL_POLICY.editor.reviewCadence)}</p></section><section><h2>What Counts as Free</h2><p>Permanent free tiers, completely free services, open-source software, and verified student benefits. Time-limited trials are never presented as permanent free tiers. If official docs are silent on a limit or card rule, the listing says unknown instead of guessing.</p></section><section><h2>Listings That Are Not Verified Yet</h2><p>Entries that have not passed human verification are flagged needs_review, excluded from search indexes and the sitemap, and promoted only after a checker confirms the free claim on the provider's own pages.</p></section><section><h2>Report an Error</h2><p>Email <a href="mailto:${escapeHtmlAttr(
+      EDITORIAL_POLICY.supportEmail
+    )}">${escapeHtmlText(
+      EDITORIAL_POLICY.supportEmail
+    )}</a> with the listing name and the official URL that shows the current terms, or open an issue in the <a href="${escapeHtmlAttr(
+      EDITORIAL_POLICY.issuesUrl
+    )}" rel="noopener noreferrer">public issue tracker</a>. Responsible editor: ${escapeHtmlText(
+      EDITORIAL_POLICY.editor.name
+    )} — ${escapeHtmlText(
+      EDITORIAL_POLICY.editor.role
+    )}. See also <a href="/about">About &amp; Verification Policy</a> and <a href="/contact">Contact</a>.</p></section></main>`;
+  }
+
   if (normalizedPath === '/privacy') {
     return `<main><h1>Privacy Policy</h1><p>FreeStack is engineered as a local-first, account-free developer directory that minimizes data collection by design and aligns with the European Union General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA and CPRA), and India Digital Personal Data Protection Act (DPDP). You can search, filter, compare, and save free developer tools without creating an account, providing an email address, or accepting cross-site advertising cookies.</p><section><h2>What Stays Strictly on Your Device</h2><p>Your saved developer stack bookmarks, recent filters, and interface preferences are stored exclusively in your browser local storage. FreeStack does not upload your saved bookmarks to remote user profiles, does not sell personal information, and does not run behavioral ad trackers or third-party data brokers.</p></section><section><h2>Server &amp; Operational Logging</h2><p>When you visit FreeStack or query catalog endpoints, standard web server security controls process minimal transient technical metadata such as request paths and rate-limiting counters solely to protect uptime, prevent abuse, and serve accurate catalog responses. Outbound links open official third-party provider websites, which operate under their own independent privacy policies.</p></section><section><h2>Your Data Rights &amp; Self-Service Controls</h2><p>Under GDPR, CCPA/CPRA, and India DPDP, you have the right to inspect, export, and erase your local data at any time. Visit the <a href="/privacy-requests">Privacy Requests &amp; Local Data Controls</a> page to download a structured copy of your locally saved FreeStack state or permanently clear it with one click. For grievances, takedowns, or privacy notices, email <a href="mailto:${escapeHtmlAttr(
       EDITORIAL_POLICY.legalEmail
@@ -886,7 +918,7 @@ export function buildHomeSsrAsideHtml(ctx: { categories: Category[]; offers: Off
     `<img src="/favicon.svg" alt="FreeStack verified free developer directory logo" width="32" height="32" />`,
     `<h2>About FreeStack Catalog (${totalCount} Verified Free Resources)</h2>`,
     `<p>FreeStack is a verified, login-free directory of ${totalCount} free developer resources across ${categories.length} stack categories, backed by cited official HTTPS pricing pages, real free-tier quotas, and clear payment card rules.</p>`,
-    `<p><strong>Catalog Freshness:</strong> ${totalCount} tools · ${verifiedCount} link-checked against official sources (${escapeHtmlText(EDITORIAL_POLICY.lastReviewed)}) · ${noCardCount} need no credit card.</p>`,
+    `<p><strong>Catalog Freshness:</strong> ${totalCount} tools · ${verifiedCount} link-checked against official sources (<time datetime="${escapeHtmlAttr(EDITORIAL_POLICY.lastReviewed)}">${escapeHtmlText(EDITORIAL_POLICY.lastReviewed)}</time>) · ${noCardCount} need no credit card.</p>`,
     `<h2>Popular Free Developer Searches</h2>`,
     `<ul>${popularTopicLinks}</ul>`,
     `<h2>Curated Free Developer Collections</h2>`,

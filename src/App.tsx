@@ -88,6 +88,12 @@ const SavedOffersPage = lazyWithRetry(() =>
 const AboutPage = lazyWithRetry(() =>
   import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
 );
+const ContactPage = lazyWithRetry(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const MethodologyPage = lazyWithRetry(() =>
+  import('./pages/MethodologyPage').then((m) => ({ default: m.MethodologyPage }))
+);
 const DesignSystemPage = lazyWithRetry(() =>
   import('./pages/DesignSystemPage').then((m) => ({ default: m.DesignSystemPage }))
 );
@@ -458,6 +464,12 @@ export default function App() {
     if (pathname === '/about') {
       return <AboutPage onNavigate={handleNavigate} />;
     }
+    if (pathname === '/contact') {
+      return <ContactPage onNavigate={handleNavigate} />;
+    }
+    if (pathname === '/methodology') {
+      return <MethodologyPage onNavigate={handleNavigate} />;
+    }
     if (pathname === '/privacy') {
       return <LegalCenterPage activeTab="privacy" onNavigate={handleNavigate} />;
     }
@@ -496,8 +508,14 @@ export default function App() {
 
   return (
     <div className="min-h-dvh flex flex-col bg-paper text-ink overflow-x-clip">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:bg-midnight-mouth focus:text-daylight focus:px-4 focus:py-2 focus:rounded-full focus:font-[var(--font-wallop)] focus:text-sm"
+      >
+        Skip to content
+      </a>
       <SiteHeader currentPath={pathname} onNavigate={handleNavigate} />
-      <main className="flex-1 min-w-0 min-h-[75dvh]">
+      <main id="main-content" className="flex-1 min-w-0 min-h-[75dvh]">
         <RouteErrorBoundary routeKey={`${pathname}-${retrySeed}`} onNavigate={handleNavigate}>
           <Suspense fallback={<RouteShell />}>{renderPage()}</Suspense>
         </RouteErrorBoundary>

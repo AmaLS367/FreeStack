@@ -181,6 +181,16 @@ export const STATIC_ROUTES: Record<
       CATALOG_TOTAL_OFFERS
     )} free developer tools, usage quotas, payment card rules, and official HTTPS documentation sources.`,
   },
+  '/contact': {
+    title: 'Contact FreeStack — Support, Legal & Security — FreeStack',
+    description:
+      'Contact FreeStack (thefreestack.com) for listing corrections, legal and trademark takedowns, and security disclosures.',
+  },
+  '/methodology': {
+    title: 'How FreeStack Verifies Free Tools — Methodology',
+    description:
+      'How FreeStack verifies free tiers against official documentation, decides free and no-credit-card status, re-checks listings, and handles corrections.',
+  },
   '/privacy': {
     title: 'Privacy Policy (GDPR, CCPA & DPDP) — FreeStack',
     description:
@@ -292,6 +302,22 @@ export function resolveRouteMeta(
                   inLanguage: 'en',
                   description: spec.description,
                   publisher: { '@id': `${cleanSiteUrl}/#organization` },
+                },
+                {
+                  '@type': 'WebPage',
+                  '@id': `${cleanSiteUrl}/#webpage`,
+                  name: spec.title,
+                  description: spec.description,
+                  url: `${cleanSiteUrl}/`,
+                  inLanguage: 'en',
+                  isPartOf: { '@id': `${cleanSiteUrl}/#website` },
+                  publisher: { '@id': `${cleanSiteUrl}/#organization` },
+                  dateModified: EDITORIAL_POLICY.lastReviewed,
+                  primaryImageOfPage: {
+                    '@type': 'ImageObject',
+                    url: `${cleanSiteUrl}/og-image.png`,
+                  },
+                  about: { '@id': `${cleanSiteUrl}/#organization` },
                 },
                 {
                   '@type': 'Organization',

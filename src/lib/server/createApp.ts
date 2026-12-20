@@ -359,6 +359,8 @@ function buildSitemapPagesXml(
     '/badge',
     '/submit',
     '/about',
+    '/contact',
+    '/methodology',
     '/privacy',
     '/privacy-requests',
     '/terms',

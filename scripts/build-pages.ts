@@ -537,6 +537,8 @@ async function main() {
     '/badge',
     '/submit',
     '/about',
+    '/contact',
+    '/methodology',
     '/privacy',
     '/privacy-requests',
     '/terms',

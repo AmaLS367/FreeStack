@@ -95,6 +95,7 @@ export function SearchBar({
         <input
           ref={inputRef}
           id={inputId}
+          name="q"
           type="search"
           enterKeyHint="search"
           value={value}

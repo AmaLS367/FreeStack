@@ -11,6 +11,7 @@ import {
 } from '../lib/data/resources';
 import { prefetchRouteWithData } from '../lib/router/routePrefetch';
 import { HOME_FAQ_ITEMS } from '../lib/seo/faqs';
+import { EDITORIAL_POLICY } from '../lib/verification/editorialPolicy';
 import {
   computeActiveSlideIndex,
   computeSlideScrollLeft,
@@ -227,9 +228,29 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </span>
         </h1>
 
-        <p className="font-[var(--font-inter)] text-[15px] sm:text-[16.5px] leading-[1.42] sm:leading-[1.5] text-ink/85 max-w-xl mt-2 sm:mt-4 mb-3.5 sm:mb-6">
+        <p className="font-[var(--font-inter)] text-[15px] sm:text-[16.5px] leading-[1.42] sm:leading-[1.5] text-ink/85 max-w-xl mt-2 sm:mt-4">
           Discover verified free AI models, MCP servers, APIs, frontend &amp; design tools, cloud credits, courses, and student packs with cited limits.
         </p>
+
+        <p className="font-[var(--font-inter)] text-[13px] sm:text-[15px] leading-[1.5] text-ink/80 max-w-2xl mt-2 sm:mt-3">
+          FreeStack (thefreestack.com) is a free, open-source directory of{' '}
+          {TOTAL_OFFERS_COUNT.toLocaleString('en-US')} verified free developer resources — AI models and LLM APIs,
+          MCP servers, public APIs, cloud tiers, databases, courses, and student packs — each listing its real free
+          limits, payment-card rule, and official documentation link.{' '}
+          {NO_CREDIT_CARD_OFFERS_COUNT.toLocaleString('en-US')} require no credit card.
+        </p>
+        <p className="font-[var(--font-inter)] text-[12px] sm:text-[13px] leading-[1.45] text-ink/70 max-w-2xl mt-1.5">
+          Data last verified{' '}
+          <time dateTime={EDITORIAL_POLICY.lastReviewed}>{EDITORIAL_POLICY.lastReviewed}</time> against official
+          provider sources. FreeStack means the directory at thefreestack.com — not freestack.co.uk or freestack.tools.
+        </p>
+
+        <h2 className="sr-only">How to use FreeStack</h2>
+        <ol className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 mt-3 mb-3.5 sm:mb-6 font-[var(--font-inter)] text-[12px] sm:text-[13px] text-ink/80 list-none">
+          <li><strong className="text-midnight-mouth">1.</strong> Search or browse a category</li>
+          <li><strong className="text-midnight-mouth">2.</strong> Compare free limits and card rules</li>
+          <li><strong className="text-midnight-mouth">3.</strong> Open the official docs and build for $0</li>
+        </ol>
 
         {/* Search Bar directly above Popular Categories */}
         <SearchBar onSubmitQuery={handleSearch} showSuggestions={false} />
@@ -682,13 +703,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 items-start gap-2 sm:gap-3">
-            {HOME_FAQ_ITEMS.map((faq) => (
+            {HOME_FAQ_ITEMS.map((faq, faqIndex) => (
               <details
                 key={faq.question}
                 className="group bg-paper rounded-[11px] sm:rounded-[16px] border border-midnight-mouth/8 overflow-hidden"
               >
                 <summary className="list-none cursor-pointer px-3 py-2.5 sm:px-4.5 sm:py-3.5 flex items-center justify-between gap-2.5 font-[var(--font-wallop)] font-bold text-[12.5px] sm:text-[14.5px] leading-[1.28] text-midnight-mouth hover:bg-midnight-mouth/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-blue/70 rounded-[11px] sm:rounded-[16px]">
-                  <span>{faq.question}</span>
+                  <h3 id={`faq-${faqIndex + 1}`} className="font-[var(--font-wallop)] font-bold">{faq.question}</h3>
                   <ChevronDown
                     className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-midnight-mouth/65 transition-transform duration-150 group-open:rotate-180"
                     aria-hidden="true"
