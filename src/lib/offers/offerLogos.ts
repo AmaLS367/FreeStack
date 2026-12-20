@@ -423,6 +423,7 @@ const SLUG_TO_LOGO_PATH: Record<string, string> = {
   'github-free': '/logos/github.svg',
   'maxgrowth-ai-search-tools': '/logos/brand-maxgrowth.webp',
   'kunavo-api-error-diagnoser': '/logos/brand-kunavo.png',
+  'agnost-ai-agent-evals': '/logos/brand-agnost-ai.png',
   'hoppscotch-api-client': '/logos/hoppscotch.webp',
   'visual-studio-code': '/logos/vscode.svg',
   'vscodium-open-source-editor': '/logos/brand-vscodium.svg',
