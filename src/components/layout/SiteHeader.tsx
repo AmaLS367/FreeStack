@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Bookmark, Home, Layers, Menu, RefreshCw, Scale, X } from 'lucide-react';
+import { ArrowLeftRight, Bookmark, Home, Layers, Menu, RefreshCw, X } from 'lucide-react';
 import { FreeStackLogo } from '../illustrations/TocaStickers';
 import { useSavedOffers } from '../../lib/saved/savedOffers';
 import { prefetchRouteWithData } from '../../lib/router/routePrefetch';
@@ -169,7 +169,7 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
               <div className="grid grid-cols-3 gap-1.5">
                 {[
                   { label: 'Alternatives', href: '/alternatives', Icon: RefreshCw },
-                  { label: 'Compare', href: '/compare', Icon: Scale },
+                  { label: 'Compare', href: '/compare', Icon: ArrowLeftRight },
                   { label: '$0 Stacks', href: '/stacks', Icon: Layers },
                 ].map(({ label, href, Icon }) => {
                   const active = currentPath === href || currentPath.startsWith(`${href}/`);
