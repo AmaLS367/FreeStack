@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "identity": {
+    "id": "remynd",
+    "name": "ReMynd",
+    "slug": "remynd",
+    "provider": "ReMynd (M37 Inc.)",
+    "logo_url": null
+  },
+  "classification": {
+    "category": "productivity-collaboration",
+    "subcategory": "Async Video, Screen Recording & File Collaboration",
+    "resource_type": "software",
+    "pricing_model": "freemium",
+    "tags": [
+      "macOS",
+      "Screen memory",
+      "Local transcription",
+      "MCP",
+      "AI agents"
+    ]
+  },
+  "description": "macOS desktop app that gives your computer local photographic memory for you and your AI agents. Captures focused windows and runs local audio transcription on your Mac, stored on your computer by default. Works with Claude Code, Codex, or any MCP agent on the free plan.",
+  "access": {
+    "free_limits": [
+      {
+        "name": "Free plan",
+        "value": "The full app on your computer: capture, search, and AI questions",
+        "period": "ongoing"
+      },
+      {
+        "name": "Cloud storage on Free",
+        "value": "None (no cloud storage or sync)",
+        "period": null
+      },
+      {
+        "name": "MCP access",
+        "value": "Works with Claude Code, Codex, or any MCP agent on the free plan",
+        "period": null
+      }
+    ],
+    "requirements": {
+      "account_required": "unknown",
+      "card_required": "not_required",
+      "payment_method_notes": "The pricing page says the Free plan needs no card. It does not say whether an account is required."
+    },
+    "validity": {
+      "type": "ongoing",
+      "duration": null,
+      "auto_renewal": null
+    },
+    "restrictions": [
+      "Paid plans add work write-ups on Mac and cloud storage for backups: Personal $12/mo, Professional $20/mo, Teams $30 per seat per month.",
+      "macOS 15+ on Apple Silicon, or Windows 11."
+    ]
+  },
+  "eligibility": {
+    "student_access": "unknown",
+    "regions": [
+      "Global"
+    ],
+    "conditions": null
+  },
+  "links": {
+    "official": "https://remyndai.com",
+    "signup": null,
+    "documentation": "https://github.com/move37-com/remynd-mcp",
+    "pricing": "https://remyndai.com/pricing"
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "src-remynd-pricing",
+        "url": "https://remyndai.com/pricing",
+        "source_type": "official_pricing",
+        "checked_at": "2026-12-20",
+        "title": "ReMynd pricing"
+      },
+      {
+        "id": "src-remynd-mcp",
+        "url": "https://github.com/move37-com/remynd-mcp",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-20",
+        "title": "ReMynd MCP server README"
+      }
+    ],
+    "claims": [
+      {
+        "source_id": "src-remynd-pricing",
+        "field_path": "access.free_limits",
+        "quote": "Free is the full app on your computer: capture, search, and AI questions. No card needed. No cloud storage or sync",
+        "confidence": "high",
+        "notes": "Read from the live remyndai.com/pricing page on 2026-12-20."
+      },
+      {
+        "source_id": "src-remynd-pricing",
+        "field_path": "access.requirements.card_required",
+        "quote": "No card needed.",
+        "confidence": "high",
+        "notes": null
+      },
+      {
+        "source_id": "src-remynd-pricing",
+        "field_path": "access.restrictions",
+        "quote": "Personal is $12/mo or $120/yr",
+        "confidence": "high",
+        "notes": "Professional $20/mo or $200/yr; ReMynd Teams is $30 per seat per month."
+      },
+      {
+        "source_id": "src-remynd-mcp",
+        "field_path": "access.restrictions",
+        "quote": "ReMynd for Mac (macOS 15+, Apple Silicon) or Windows 11.",
+        "confidence": "high",
+        "notes": null
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "last_verified_at": "2026-12-20",
+    "notes": "Evidence quoted from the live official remyndai.com/pricing page and the official move37-com/remynd-mcp README on 2026-12-20. Self-submission by Tony Udotong, COO at ReMynd; maintainer review requested."
+  },
+  "metadata": {
+    "created_at": "2026-12-20",
+    "updated_at": "2026-12-20",
+    "featured": false,
+    "contributor": "uda-eth"
+  }
+}

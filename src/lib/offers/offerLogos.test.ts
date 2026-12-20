@@ -240,7 +240,7 @@ test('Databases & Backend category contains 126 verified offers across 10 subcat
   );
 });
 
-test('Security & Networking category contains 125 verified offers across 10 subcategories ordered from Most Popular to Least Popular by default', async () => {
+test('Security & Networking category contains 126 verified offers across 10 subcategories ordered from Most Popular to Least Popular by default', async () => {
   const { filterAndSortOffers, DEFAULT_FILTER_STATE } = await import('../filters/filterOffers');
   const offers = loadOffersFromDisk();
   const secNet = offers.filter((o) => o.classification.category === 'security-networking');
@@ -291,12 +291,12 @@ test('Security & Networking category contains 125 verified offers across 10 subc
   );
 });
 
-test('Productivity & Collaboration category contains 125 verified offers across 10 subcategories ordered from Most Popular to Least Popular by default', async () => {
+test('Productivity & Collaboration category contains 126 verified offers across 10 subcategories ordered from Most Popular to Least Popular by default', async () => {
   const { filterAndSortOffers, DEFAULT_FILTER_STATE } = await import('../filters/filterOffers');
   const offers = loadOffersFromDisk();
   const prodCollab = offers.filter((o) => o.classification.category === 'productivity-collaboration');
 
-  assert.equal(prodCollab.length, 125, `Expected 125 verified Productivity & Collaboration offers, found ${prodCollab.length}`);
+  assert.equal(prodCollab.length, 126, `Expected 126 verified Productivity & Collaboration offers, found ${prodCollab.length}`);
 
   const subcategories = new Set<string>();
   for (const offer of prodCollab) {
