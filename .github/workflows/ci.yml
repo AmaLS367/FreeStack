@@ -32,6 +32,9 @@ jobs:
       - name: Lint (TypeScript strict check)
         run: npm run lint
 
+      - name: Build Cloudflare Pages output (Pages-only breakage guard)
+        run: npm run build:pages
+
       - name: Run unit & security test suite
         run: npm test
 
@@ -47,9 +50,6 @@ jobs:
       - name: Check performance budgets (non-blocking)
         continue-on-error: true
         run: npm run perf:check
-
-      - name: Build Cloudflare Pages output (Pages-only breakage guard)
-        run: npm run build:pages
 
       - name: Check Pages performance budgets (dist-pages)
         run: npm run perf:pages
