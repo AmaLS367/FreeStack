@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.thefreestack/catalog-search",
+  "title": "FreeStack Catalog Search",
+  "description": "Search verified free developer tools, APIs and MCP servers with cited limits.",
+  "repository": {
+    "url": "https://github.com/aniketkolse/FreeStack",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bb93fc7c-4327-4571-92a8-924240e4b936.search.ai.cloudflare.com/mcp"
+    }
+  ]
+}
