@@ -72,6 +72,7 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
                 onClick={(e) => handleLinkClick(e, item.href)}
                 onMouseEnter={() => prefetchRouteWithData(item.href)}
                 onFocus={() => prefetchRouteWithData(item.href)}
+                onPointerDown={() => prefetchRouteWithData(item.href)}
                 aria-current={isActive ? 'page' : undefined}
                 className={`font-[var(--font-wallop)] font-semibold text-[13px] xl:text-[13.5px] leading-none whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-2 rounded-full inline-flex items-center gap-1.5 filter-pill ${
                   isActive
@@ -94,6 +95,7 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
             onClick={(e) => handleLinkClick(e, '/saved')}
             onMouseEnter={() => prefetchRouteWithData('/saved')}
             onFocus={() => prefetchRouteWithData('/saved')}
+            onPointerDown={() => prefetchRouteWithData('/saved')}
             aria-label={`Saved tools (${savedCount})`}
             className="inline-flex items-center justify-center gap-1 sm:gap-1.5 font-[var(--font-wallop)] font-semibold text-[12px] sm:text-[13px] leading-none rounded-full px-2.5 sm:px-3.5 py-1.5 sm:py-2 min-h-[44px] sm:min-h-[38px] bg-daylight text-midnight-mouth hover:bg-sunshine-yellow spring-pill"
           >
@@ -153,6 +155,8 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
                   key={item.href}
                   href={item.href}
                   onClick={(e) => handleLinkClick(e, item.href)}
+                  onPointerDown={() => prefetchRouteWithData(item.href)}
+                  onFocus={() => prefetchRouteWithData(item.href)}
                   aria-current={isActive ? 'page' : undefined}
                   className={`font-[var(--font-wallop)] font-semibold text-[14px] sm:text-[15px] text-midnight-mouth px-3 sm:px-3.5 py-2 sm:py-2.5 min-h-[44px] sm:min-h-[42px] flex items-center rounded-[12px] sm:rounded-[14px] ${
                     isActive ? 'bg-paper' : 'hover:bg-paper/60'
@@ -178,6 +182,8 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
                       key={href}
                       href={href}
                       aria-current={active ? 'page' : undefined}
+                      onPointerDown={() => prefetchRouteWithData(href)}
+                      onFocus={() => prefetchRouteWithData(href)}
                       onClick={(e) => {
                         trackFunnelEvent('hub_click');
                         handleLinkClick(e, href);
@@ -198,6 +204,7 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
             <a
               href="/saved"
               onClick={(e) => handleLinkClick(e, '/saved')}
+              onPointerDown={() => prefetchRouteWithData('/saved')}
               className="font-[var(--font-wallop)] font-semibold text-[14px] sm:text-[15px] text-midnight-mouth px-3 sm:px-3.5 py-2 sm:py-2.5 min-h-[44px] sm:min-h-[42px] flex items-center justify-between rounded-[12px] sm:rounded-[14px] hover:bg-paper/60"
             >
               <span>Saved Tools</span>
@@ -206,6 +213,7 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
             <a
               href="/explore"
               onClick={(e) => handleLinkClick(e, '/explore')}
+              onPointerDown={() => prefetchRouteWithData('/explore')}
               className="mt-1 sm:mt-1.5 inline-flex items-center justify-center bg-midnight-mouth text-daylight font-[var(--font-wallop)] font-semibold text-[13.5px] sm:text-[14px] rounded-full px-4 sm:px-5 py-2 sm:py-2.5 min-h-[44px] sm:min-h-[42px]"
             >
               Browse Directory

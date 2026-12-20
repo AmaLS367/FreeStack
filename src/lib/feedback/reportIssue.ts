@@ -54,7 +54,7 @@ export const REPORT_CATEGORIES: readonly ReportCategoryMeta[] = [
   {
     id: 'takedown_legal',
     label: 'Takedown / legal complaint',
-    description: 'DMCA notice, trademark/logo removal (48h SLA), or privacy grievance.',
+    description: 'Copyright notice, trademark/logo removal (48h target), or privacy grievance.',
     recipientEmail: EDITORIAL_POLICY.legalEmail,
     subjectTag: '[Takedown / Legal]',
     placeholder: 'Include the affected URL, reason for takedown/removal, and authorization details...',

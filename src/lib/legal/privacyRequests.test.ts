@@ -146,7 +146,8 @@ test('privacyRequests (India DPDP Act, US CCPA/CPRA, EU GDPR & Global compliance
     assert.ok(text.trimEnd().endsWith('%%EOF'), 'PDF must end with %%EOF marker');
     assert.ok(text.includes('freestack-saved-offers-v1'));
     assert.ok(text.includes('cloudflare-workers'));
-    assert.ok(text.includes('Opt-Out Enforced'));
+    assert.ok(text.includes('We do not sell or share personal information'));
+    assert.ok(text.includes('Cloudflare Web Analytics'));
   });
 });
 

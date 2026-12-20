@@ -22,6 +22,12 @@ export interface PrefetchPlan {
     | 'students'
     | 'saved'
     | 'about'
+    | 'contact'
+    | 'methodology'
+    | 'changelog'
+    | 'badge'
+    | 'submit'
+    | 'design-system'
     | 'legal'
     | null;
   offersQuery?: string;
@@ -130,6 +136,30 @@ export function resolvePrefetchPlan(rawPath: string): PrefetchPlan {
     return { routeKey: 'about' };
   }
 
+  if (pathname === '/contact') {
+    return { routeKey: 'contact' };
+  }
+
+  if (pathname === '/methodology') {
+    return { routeKey: 'methodology' };
+  }
+
+  if (pathname === '/changelog') {
+    return { routeKey: 'changelog' };
+  }
+
+  if (pathname === '/badge') {
+    return { routeKey: 'badge' };
+  }
+
+  if (pathname === '/submit') {
+    return { routeKey: 'submit' };
+  }
+
+  if (pathname === '/design-system') {
+    return { routeKey: 'design-system' };
+  }
+
   if (pathname === '/privacy' || pathname === '/privacy-requests' || pathname === '/terms') {
     return { routeKey: 'legal' };
   }
@@ -214,6 +244,36 @@ export function prefetchRouteChunk(routeKey: PrefetchPlan['routeKey']): void {
         warmedChunks.delete(routeKey);
       });
       break;
+    case 'contact':
+      void import('../../pages/ContactPage').catch(() => {
+        warmedChunks.delete(routeKey);
+      });
+      break;
+    case 'methodology':
+      void import('../../pages/MethodologyPage').catch(() => {
+        warmedChunks.delete(routeKey);
+      });
+      break;
+    case 'changelog':
+      void import('../../pages/ChangelogPage').catch(() => {
+        warmedChunks.delete(routeKey);
+      });
+      break;
+    case 'badge':
+      void import('../../pages/BadgePage').catch(() => {
+        warmedChunks.delete(routeKey);
+      });
+      break;
+    case 'submit':
+      void import('../../pages/SubmitPage').catch(() => {
+        warmedChunks.delete(routeKey);
+      });
+      break;
+    case 'design-system':
+      void import('../../pages/DesignSystemPage').catch(() => {
+        warmedChunks.delete(routeKey);
+      });
+      break;
     case 'legal':
       void import('../../pages/LegalCenterPage').catch(() => {
         warmedChunks.delete(routeKey);
@@ -249,16 +309,20 @@ export function prefetchRouteWithData(path: string): void {
   if (now - last < PREFETCH_DEDUPE_MS) return;
   recentPrefetchTimestamps.set(key, now);
 
-  runWhenIdle(() => {
-    const plan = resolvePrefetchPlan(key);
-    if (plan.routeKey) {
-      prefetchRouteChunk(plan.routeKey);
-    }
-    if (plan.offersQuery) {
-      prefetchOffersQuery(plan.offersQuery);
-    }
-    if (plan.offerSlug) {
-      prefetchOfferDetail(plan.offerSlug);
-    }
-  });
+  const plan = resolvePrefetchPlan(key);
+  // Start loading the route JS chunk immediately so clicks never stall behind idle timers.
+  if (plan.routeKey) {
+    prefetchRouteChunk(plan.routeKey);
+  }
+
+  if (plan.offersQuery || plan.offerSlug) {
+    runWhenIdle(() => {
+      if (plan.offersQuery) {
+        prefetchOffersQuery(plan.offersQuery);
+      }
+      if (plan.offerSlug) {
+        prefetchOfferDetail(plan.offerSlug);
+      }
+    });
+  }
 }

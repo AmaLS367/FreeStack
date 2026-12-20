@@ -18,7 +18,7 @@
 
 [![GitHub Stars](https://img.shields.io/github/stars/aniketkolse/FreeStack?style=for-the-badge&color=FFE359&labelColor=101014)](https://github.com/aniketkolse/FreeStack/stargazers)
 [![Live Directory](https://img.shields.io/badge/Live_App-thefreestack.com-FFE359?style=for-the-badge&labelColor=101014)](https://thefreestack.com)
-[![Live Verified](https://img.shields.io/badge/Live_Verified-8%2C271_%2F_8%2C467_(97.7%25)-62D962?style=for-the-badge&labelColor=101014)](https://thefreestack.com/explore)
+[![Verified](https://img.shields.io/badge/Verified-8%2C272_%2F_8%2C468_(97.7%25)-62D962?style=for-the-badge&labelColor=101014)](https://thefreestack.com/explore)
 [![MCP Servers](https://img.shields.io/badge/MCP_Servers-5%2C004-59ACFF?style=for-the-badge&labelColor=101014)](https://thefreestack.com/category/mcp)
 [![No Card Required](https://img.shields.io/badge/No_Credit_Card-8%2C437_Tools-FF8CBC?style=for-the-badge&labelColor=101014)](https://thefreestack.com/collections/no-credit-card)
 
@@ -51,14 +51,14 @@ Developers searching Google or GitHub for **free developer tools**, **free AI & 
 
 | Capability | **FreeStack ([thefreestack.com](https://thefreestack.com))** | Static Lists (`free-for.dev` / `public-apis`) |
 | :--- | :--- | :--- |
-| **Live Link Health** | **`8,272 / 8,468` (`97.7%`) live HTTP-200 verified** (`Dec 2026`); dead URLs purged | Frequent 404s, dead Heroku apps & stale links |
+| **Source Verification** | **`8,272 / 8,468` (`97.7%`) verified against official HTTPS sources** (`Dec 2026`); dead URLs purged | Frequent 404s, dead Heroku apps & stale links |
 | **Zero Free-Trial Bait** | **`0` trial-only listings** — permanent free tiers, OSS & student perks only | Mixes expiring 7–30 day trials with free tiers |
 | **Credit Card Filter** | Explicit `No Card Required` (**`8,437`** tools) filter across the entire catalog | Hidden until after signup |
 | **Free AI & LLM APIs** | **`108`** AI models, inference APIs & frameworks filterable by modality & context window | Scattered across Gists & spreadsheets |
-| **MCP Servers Directory** | **`5,004`** MCP servers & official SDKs filterable by Official (`456`), language & runtime | Unfilterable multi-MB README files |
+| **MCP Servers Directory** | **`5,004`** MCP servers & official SDKs filterable by Official (`451` tagged / `456` collection incl. 5 featured), language & runtime | Unfilterable multi-MB README files |
 | **Free Public APIs** | **`2,426`** APIs filterable by `no-api-key` (**`1,151`**) and `cors-enabled` (**`1,099`**) | Plain table with no multi-facet filtering |
 | **Programmatic & AI Feeds** | Static JSON catalog, `/api/quality-report`, `/llms.txt`, `/llms-full.txt`, `/.well-known/ai-catalog.json`, API catalog & MCP Server Card | Manual Markdown scraping |
-| **Privacy & Legal Clarity** | **0 cookies, 0 trackers**, self-hosted fonts & logos, [`TRADEMARKS.md`](./TRADEMARKS.md) | Third-party trackers or unclear licensing |
+| **Privacy & Legal Clarity** | **0 cookies, 0 ad trackers** (cookieless Cloudflare Web Analytics only), self-hosted fonts & logos, [`TRADEMARKS.md`](./TRADEMARKS.md) | Third-party trackers or unclear licensing |
 
 ---
 
@@ -89,7 +89,7 @@ Jump directly into high-intent hubs on **[thefreestack.com/collections](https://
 | **🤖 Free AI & LLM APIs (No Credit Card)** | **`88`** | Free LLM inference APIs, vision/speech models, Colab & Kaggle GPUs, embeddings & agent SDKs | [`/collections/free-llm-apis`](https://thefreestack.com/collections/free-llm-apis) |
 | **🔌 Free Public APIs (No API Key)** | **`1,151`** | Open REST & JSON APIs requiring zero signup, zero OAuth, and zero API keys | [`/collections/no-api-key-apis`](https://thefreestack.com/collections/no-api-key-apis) |
 | **🌐 Free CORS-Enabled Public APIs** | **`1,099`** | Browser-ready APIs callable directly via `fetch()` without a backend proxy | [`/collections/cors-enabled-apis`](https://thefreestack.com/collections/cors-enabled-apis) |
-| **⭐ Official MCP Servers** | **`456`** | Vendor-maintained Model Context Protocol servers, registry, inspector & 10 official SDKs | [`/collections/official-mcp-servers`](https://thefreestack.com/collections/official-mcp-servers) |
+| **⭐ Official MCP Servers** | **`456`** | `451` vendor-maintained (`official-implementation`) servers + `5` featured core listings, registry, inspector & 10 official SDKs | [`/collections/official-mcp-servers`](https://thefreestack.com/collections/official-mcp-servers) |
 | **🧠 Best Free MCP Servers** | **`5,004`** | The complete MCP catalog, filterable by official, language, runtime scope & OS | [`/collections/best-free-mcp-servers`](https://thefreestack.com/collections/best-free-mcp-servers) |
 | **🟦 TypeScript MCP Servers** | **`2,745`** | Open-source Node.js / `npx` MCP servers for Claude, Cursor, Windsurf & VS Code | [`/collections/typescript-mcp-servers`](https://thefreestack.com/collections/typescript-mcp-servers) |
 | **🐍 Python MCP Servers** | **`1,610`** | Open-source Python / FastMCP / `uvx` MCP servers | [`/collections/python-mcp-servers`](https://thefreestack.com/collections/python-mcp-servers) |
@@ -116,7 +116,7 @@ Building AI agents, RAG pipelines, voice apps, or coding assistants without payi
 Connect **Claude Desktop, Claude Code, Cursor, Windsurf, Cline, VS Code**, and custom agents to real-world tools with FreeStack's **`5,004` Model Context Protocol (MCP) servers** ([browse all 5,004 MCP servers](https://thefreestack.com/category/mcp)) across `64` subcategories:
 
 - **Official MCP Core Ecosystem:** [Official MCP Registry](https://thefreestack.com/offer/official-mcp-registry), [Official MCP Inspector](https://thefreestack.com/offer/official-mcp-inspector), [Chrome DevTools MCP](https://thefreestack.com/offer/chrome-devtools-mcp-official), [GitHub MCP Server](https://thefreestack.com/offer/github-mcp-server), Playwright MCP, Context7, Cloudflare MCP, Supabase MCP, and **all 10 Official MCP SDKs** (TypeScript, Python, Go, Rust, Java, C#, Kotlin, Swift, PHP, Ruby).
-- **Zero Paywalled Listings:** Filtered to genuinely free and open-source MCP servers (excluding pay-per-call / paid-only endpoints), filterable by **Official (`456`)**, **Language**, **Runtime Scope** (`local` stdio vs `cloud` Streamable HTTP/SSE), and **OS** (`macOS`, `Linux`, `Windows`).
+- **Zero Paywalled Listings:** Filtered to genuinely free and open-source MCP servers (excluding pay-per-call / paid-only endpoints), filterable by **Official (`451` tagged / `456` collection)**, **Language**, **Runtime Scope** (`local` stdio vs `cloud` Streamable HTTP/SSE), and **OS** (`macOS`, `Linux`, `Windows`).
 
 ---
 
@@ -142,7 +142,7 @@ Ordered **Most Popular → Least Popular** so everyday production essentials app
 | `04` | **Frontend & Design Tools** | [`/category/design-creative`](https://thefreestack.com/category/design-creative) | `107` | `8` | Figma Starter, TrueDraft CAD, Tailwind CSS, Astro, Svelte & SvelteKit, shadcn/ui, Lucide, Three.js, GradientDeck UI |
 | `05` | **Cloud & Free Hosting** | [`/category/cloud-hosting`](https://thefreestack.com/category/cloud-hosting) | `107` | `10` | Cloudflare Pages & Workers, Vercel Hobby, Oracle Always Free, Render, E2B Sandboxes, Daytona, Coolify, Dokploy |
 | `06` | **Databases & Backend** | [`/category/databases-backend`](https://thefreestack.com/category/databases-backend) | `126` | `10` | Supabase, Neon Serverless Postgres, MongoDB Atlas M0, Upstash Redis, Turso, Drizzle ORM, ElysiaJS, Convex |
-| `07` | **Developer Tools** | [`/category/developer-tools`](https://thefreestack.com/category/developer-tools) | `113` | `11` | VS Code, GitHub Free, Docker, Postman, Cursor, Cline, Aider, Continue, PostHog, Uptime Kuma, Vite, Playwright, Kunavo API Error Diagnoser |
+| `07` | **Developer Tools** | [`/category/developer-tools`](https://thefreestack.com/category/developer-tools) | `114` | `11` | VS Code, GitHub Free, Docker, Postman, Cursor, Cline, Aider, Continue, PostHog, Uptime Kuma, Vite, Playwright, Kunavo API Error Diagnoser |
 | `08` | **Learning & Study Materials** | [`/category/learning`](https://thefreestack.com/category/learning) | `119` | `10` | Harvard CS50x, freeCodeCamp, MDN Web Docs, The Odin Project, roadmap.sh, MIT OCW |
 | `09` | **Student Benefits** | [`/category/student-benefits`](https://thefreestack.com/category/student-benefits) | `107` | `10` | GitHub Student Developer Pack, JetBrains Student, .TECH Free Student Domain, Azure $100, AWS Educate |
 | `10` | **Security & Networking** | [`/category/security-networking`](https://thefreestack.com/category/security-networking) | `125` | `10` | Cloudflare Free Plan (DDoS/WAF/SSL/DNS), Cloudflare Zero Trust, Tailscale Mesh VPN, Let's Encrypt, OWASP ZAP, Bitwarden |
@@ -216,7 +216,7 @@ console.log(`FreeStack indexes ${catalog.entries[0].data.counts.offers} free too
 FreeStack is an open-source web directory ([thefreestack.com](https://thefreestack.com)) and Git-versioned JSON catalog of **`8,468` free developer resources**, **`108` free AI & LLM APIs**, **`5,004` Model Context Protocol (MCP) servers**, **`2,426` free public APIs**, **always-free cloud hosting**, **databases**, **security tools**, and **student developer packs** — with verified quotas, official source citations, and explicit credit-card requirements.
 
 **Are the links and offers on FreeStack actually verified?**
-Yes, with honest exceptions. **`8,272` of `8,468` (`97.7%`)** listings are live HTTP-200 verified against their official websites or GitHub repositories with quoted evidence claims, and **`196`** WAF/bot-protected or self-submitted sites are explicitly marked `needs_review` instead of faking verification.
+Yes, with honest exceptions. **`8,272` of `8,468` (`97.7%`)** listings are marked `verified` against official HTTPS websites or GitHub repositories with quoted evidence claims, and **`196`** WAF/bot-protected or self-submitted sites are explicitly marked `needs_review` instead of faking verification.
 
 **Does FreeStack include expiring free trials or hidden credit-card walls?**
 No. All time-limited `free_trial`-only offers have been removed from the catalog (`0` trial-only listings), and **`8,437` (`99.6%`)** listings are explicitly verified as **`No Credit Card Required`** ([browse No-Card Resources](https://thefreestack.com/collections/no-credit-card)).
@@ -307,7 +307,7 @@ Before opening a Pull Request:
 
 ## 📄 License, Trademarks & Attributions
 
-- **Open-Source License (Original Code & Metadata Only)**: FreeStack's original source code, UI, custom vector illustrations, and curated catalog metadata are licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0-only`)** (Copyright © 2026 **Aniket Kolse**) — see [**LICENSE**](./LICENSE) and [**NOTICE**](./NOTICE).
+- **Open-Source License (Original Code & Metadata Only)**: FreeStack's original source code, UI, custom vector illustrations, and curated catalog metadata are licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0-only`)** (Copyright © 2026 **FreeStack Team**) — see [**LICENSE**](./LICENSE) and [**NOTICE**](./NOTICE).
   - Any modified version or network-hosted deployment (including forks, mirrors, or SaaS instances) must preserve attribution and copyright notices, remain licensed under **AGPL-3.0**, and make its complete corresponding source code publicly available to network users.
 - **Trademarks & Brand Logos (Explicitly Excluded from AGPL-3.0)**: All third-party company names, product names, service marks, and logos in `public/logos/` are the exclusive property of their respective owners and are **expressly excluded from FreeStack's AGPL-3.0 license**. They are used strictly for **nominative fair-use identification** under US (15 U.S.C. § 1115(b)(4)), Indian (Trade Marks Act, 1999 § 30), and EU (Art. 14) law without implying affiliation, sponsorship, or endorsement.
 - **48-Hour Brand Owner Logo Update / Removal & Takedown Policy**: Trademark holders, copyright owners, or authorized representatives may email [`legal@thefreestack.com`](mailto:legal@thefreestack.com) or review [**TRADEMARKS.md**](./TRADEMARKS.md) and [`thefreestack.com/terms`](https://thefreestack.com/terms) to request a logo update, removal, or takedown.

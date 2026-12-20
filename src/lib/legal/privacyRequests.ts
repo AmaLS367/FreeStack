@@ -73,7 +73,7 @@ export const JURISDICTION_SPECS: Record<LegalJurisdiction, JurisdictionSpec> = {
       'FTC Act Section 5 (15 U.S.C. § 45)',
     ],
     authorityName: 'California Privacy Protection Agency (CPPA), State Attorneys General & FTC',
-    ackWindowHours: 240, // 10 business days statutory max
+    ackWindowHours: 240, // Target: 10 business days
     resolutionDays: 45,
     officerTitle: `${EDITORIAL_POLICY.editor.name} — Maintainer & Privacy Contact`,
     officerEmail: EDITORIAL_POLICY.legalEmail,
@@ -170,7 +170,7 @@ export function validatePrivacyRequestInput(input: PrivacyRequestInput): {
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!input.email || !emailRegex.test(input.email.trim())) {
-    errors.push('Please enter a valid email address for statutory acknowledgement.');
+    errors.push('Please enter a valid email address for our response.');
   }
 
   if (!input.details || input.details.trim().length < 10) {

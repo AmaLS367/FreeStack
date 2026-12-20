@@ -1,6 +1,11 @@
 import type { Category, Offer } from '../../types/resource.ts';
 import { BRAND_SHORT_DESCRIPTION } from '../verification/editorialPolicy.ts';
-import { CATALOG_NO_CARD_OFFERS, formatCatalogCount } from './catalogStats.ts';
+import {
+  CATALOG_NO_CARD_OFFERS,
+  CATALOG_TOTAL_OFFERS,
+  CATALOG_VERIFIED_OFFERS,
+  formatCatalogCount,
+} from './catalogStats.ts';
 
 export function clampText(raw: string, maxLen = 156): string {
   const clean = raw.replace(/\s+/g, ' ').trim();
@@ -119,13 +124,18 @@ export const HOME_FAQ_ITEMS: readonly SeoFaqItem[] = [
   },
   {
     question: 'How is FreeStack better than static lists like free-for.dev or public-apis?',
-    answer:
-      'Instead of scrolling flat markdown pages with broken links, FreeStack gives you instant search, 97.7% live HTTP-200 link verification, structured free-tier quotas, explicit credit card and .edu student rules, MCP language/scope filters, CORS and no-API-key filters, and zero trial-only bait.',
+    answer: `Instead of scrolling flat markdown pages with broken links, FreeStack gives you instant search, ${formatCatalogCount(
+      CATALOG_VERIFIED_OFFERS
+    )} of ${formatCatalogCount(
+      CATALOG_TOTAL_OFFERS
+    )} listings (${((CATALOG_VERIFIED_OFFERS / CATALOG_TOTAL_OFFERS) * 100).toFixed(
+      1
+    )}%) verified against official HTTPS sources, structured free-tier quotas, explicit credit card and .edu student rules, MCP language/scope filters, CORS and no-API-key filters, and zero trial-only bait.`,
   },
   {
     question: 'Does FreeStack require an account or track my bookmarks?',
     answer:
-      'No. FreeStack is 100% account-free, cookie-free, and tracker-free. Your saved developer stack stays privately in your own browser storage and can be exported or erased anytime.',
+      'No. FreeStack is account-free and cookie-free, with zero ad networks. We use cookieless Cloudflare Web Analytics for traffic and performance metrics; your saved developer stack stays privately in your own browser storage and can be exported or erased anytime.',
   },
   {
     question: 'Is FreeStack the same as "Free Stack" for developers?',

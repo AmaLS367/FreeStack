@@ -3,17 +3,17 @@
  * Keep lastReviewed in sync with the date shown on /about and in its JSON-LD.
  */
 export const EDITORIAL_POLICY = {
-  maintainer: 'FreeStack project, maintained in the open by @aniketkolse and contributors',
+  maintainer: 'FreeStack project, maintained in the open by the FreeStack Team and contributors',
   contactUrl: 'https://github.com/aniketkolse/FreeStack/issues/new',
   issuesUrl: 'https://github.com/aniketkolse/FreeStack/issues',
   supportEmail: 'support@thefreestack.com',
   legalEmail: 'legal@thefreestack.com',
   securityEmail: 'security@thefreestack.com',
-  lastReviewed: '2026-12-19',
+  lastReviewed: '2026-12-20',
   editor: {
-    name: 'Aniket Kolse',
-    role: 'Founding maintainer and catalog editor',
-    profileUrl: 'https://github.com/aniketkolse',
+    name: 'FreeStack Team',
+    role: 'Project maintainers and catalog editors',
+    profileUrl: 'https://github.com/aniketkolse/FreeStack',
     reviewCadence:
       'Automated link checks run weekly; pricing, quota, and card-rule claims are rechecked on a rolling basis and every correction is reviewed in the open.',
   },

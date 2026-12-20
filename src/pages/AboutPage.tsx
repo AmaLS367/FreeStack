@@ -202,7 +202,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               Privacy &amp; Machine-Readable Feeds
             </dt>
             <dd className="font-[var(--font-inter)] text-[12px] sm:text-[13.5px] text-ink/85 mt-0.5">
-              0 cookies, 0 trackers, 0 login walls. Public endpoints:{' '}
+              0 cookies, 0 login walls, cookieless Cloudflare Web Analytics only. Public endpoints:{' '}
               <a href="/llms.txt" className="underline underline-offset-2 text-midnight-mouth font-medium">
                 /llms.txt
               </a>
@@ -263,7 +263,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           >
             FreeStack issue tracker
           </a>
-          . For DMCA takedowns, trademark/brand logo removal requests, grievances, or private complaints, email{' '}
+          . For copyright takedowns, trademark/brand logo removal requests, grievances, or private complaints, email{' '}
           <a
             href={`mailto:${EDITORIAL_POLICY.legalEmail}?subject=${encodeURIComponent('[Takedown / Complaint] FreeStack')}`}
             className="font-semibold text-midnight-mouth underline underline-offset-2"

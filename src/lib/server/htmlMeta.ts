@@ -327,7 +327,7 @@ export function resolveRouteMeta(
                   description: BRAND_SHORT_DESCRIPTION,
                   email: EDITORIAL_POLICY.supportEmail,
                   founder: {
-                    '@type': 'Person',
+                    '@type': 'Organization',
                     name: EDITORIAL_POLICY.editor.name,
                     url: EDITORIAL_POLICY.editor.profileUrl,
                   },
@@ -575,7 +575,7 @@ export function resolveRouteMeta(
                               publisher: { '@id': `${cleanSiteUrl}/#organization` },
                               dateModified: EDITORIAL_POLICY.lastReviewed,
                               author: {
-                                '@type': 'Person',
+                                '@type': 'Organization',
                                 name: EDITORIAL_POLICY.editor.name,
                                 url: EDITORIAL_POLICY.editor.profileUrl,
                               },
@@ -715,7 +715,7 @@ export function resolveRouteMeta(
                                       datePublished: EDITORIAL_POLICY.lastReviewed,
                                       dateModified: EDITORIAL_POLICY.lastReviewed,
                                       author: {
-                                        '@type': 'Person',
+                                        '@type': 'Organization',
                                         name: EDITORIAL_POLICY.editor.name,
                                         url: EDITORIAL_POLICY.editor.profileUrl,
                                       },

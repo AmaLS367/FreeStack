@@ -34,6 +34,7 @@ interface LegalCenterPageProps {
 
 const SAVED_OFFERS_KEY = 'freestack-saved-offers-v1';
 const CHUNK_RELOAD_KEY = 'freestack-chunk-reload-ts';
+const FUNNEL_COUNTS_KEY = 'fs_funnel_counts';
 
 const LEGACY_KEYS_TO_PURGE = [
   'freestack-privacy-requests-v1',
@@ -61,6 +62,13 @@ const KNOWN_LOCAL_KEYS: Array<{
     purpose:
       'Stores a temporary timestamp during an app update to prevent infinite reload loops (strictly necessary; auto-clears when tab closes).',
     category: 'Strictly Necessary Session Guard',
+  },
+  {
+    key: FUNNEL_COUNTS_KEY,
+    storage: 'sessionStorage',
+    purpose:
+      'Stores aggregate, non-personal interaction counters (event names only, no queries or URLs) for the current tab; skipped when Do Not Track or GPC is enabled and never sent over the network.',
+    category: 'Local Session Counter (No Network Transmission)',
   },
 ];
 
@@ -209,7 +217,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
             <span>Home</span>
           </a>
           <span className="bg-paper/85 text-midnight-mouth font-[var(--font-mono)] font-semibold text-[11px] sm:text-[11.5px] leading-snug rounded-[10px] px-3 py-1.5 max-w-full break-words">
-            Last Updated: December 10, 2026 · Privacy &amp; Legal Transparency Center
+            Last Updated: December 20, 2026 · Privacy &amp; Legal Transparency Center
           </span>
         </div>
 
@@ -221,9 +229,9 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
 
         <p className="font-[var(--font-inter)] text-[13.5px] sm:text-[15px] leading-[1.5] text-ink max-w-2xl">
           {activeTab === 'privacy' &&
-            'Built with zero user accounts, zero cookies, and zero third-party trackers. Aligned with India’s Digital Personal Data Protection Act (DPDP Act, 2023) & IT Act 2000, United States Federal & State Privacy Laws (CCPA/CPRA, VCDPA, CPA, CTDPA, TDPSA, COPPA), EU/UK GDPR, Brazil LGPD, and Canada PIPEDA.'}
+            'Built with zero user accounts, zero cookies, and zero ad networks. Uses cookieless Cloudflare Web Analytics and self-hosted fonts/logos. Aligned with India’s Digital Personal Data Protection Act (DPDP Act, 2023) & IT Act 2000, United States Federal & State Privacy Laws (CCPA/CPRA, VCDPA, CPA, CTDPA, TDPSA, COPPA), EU/UK GDPR, Brazil LGPD, and Canada PIPEDA.'}
           {activeTab === 'privacy-requests' &&
-            'Inspect, export as PDF, or erase your local browser storage in one click, verify our permanently enforced US Do Not Sell/Share & GPC protections, and view official statutory grievance channels.'}
+            'Inspect, export as PDF, or erase your local browser storage in one click, review our no-sale/no-share commitment, and view our grievance and contact channels.'}
           {activeTab === 'terms' &&
             'Terms of Service governing public use of the FreeStack open-source informational directory, source citations, community catalog corrections, and third-party outbound links.'}
         </p>
@@ -283,7 +291,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
             </h2>
           </div>
           <span className="font-[var(--font-mono)] text-[11px] sm:text-[11.5px] leading-snug text-ink/80 bg-paper px-3 py-1 rounded-[8px] border border-midnight-mouth/8 max-w-full">
-            Statutory SLA: {currentSpec.ackWindowHours}h Ack · {currentSpec.resolutionDays}d Resolution
+            Our target response times: {currentSpec.ackWindowHours}h Ack · {currentSpec.resolutionDays}d Resolution
           </span>
         </div>
 
@@ -338,7 +346,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
               </a>
             </p>
             <p className="font-[var(--font-inter)] text-[12px] text-ink/80 mt-0.5">
-              Target SLA: {currentSpec.ackWindowHours}h Ack · {currentSpec.resolutionDays}d Resolution
+              Target response: {currentSpec.ackWindowHours}h Ack · {currentSpec.resolutionDays}d Resolution
             </p>
           </div>
           <div>
@@ -377,19 +385,19 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                 title: 'Zero Accounts or Cookies',
                 desc: `Browse all ${formatCatalogCount(
                   CATALOG_TOTAL_OFFERS
-                )} developer offers, quotas, and source citations publicly without signing up. Server guardrails strip accidental Set-Cookie headers so 0 cookies are ever set.`,
+                )} developer offers, quotas, and source citations publicly without signing up. Live responses set 0 Set-Cookie headers.`,
               },
               {
-                title: 'Zero Third-Party Trackers',
-                desc: 'Fonts and provider logos are self-hosted on this origin. FreeStack makes zero browser requests to third-party analytics, remote favicon CDNs, or advertising networks.',
+                title: 'Cookieless Analytics Only',
+                desc: 'Fonts and provider logos are self-hosted. Cloudflare Pages injects cookieless Cloudflare Web Analytics (static.cloudflareinsights.com) and same-origin /.webmcp/bridge.js for traffic/performance metrics and agent interop. No ad networks or cross-site tracking cookies are used.',
               },
               {
-                title: 'Zero PII Collection Forms',
-                desc: 'FreeStack has no login walls or forms requesting your name or email. Voluntary catalog reports (POST /api/reports) accept only non-personal factual offer corrections.',
+                title: 'No On-Site PII Forms',
+                desc: 'FreeStack has no login walls or backend contact forms. The Report Issue dialog drafts a client-side email (mailto:), public GitHub Issue link, or clipboard copy that you choose to send yourself.',
               },
               {
-                title: 'Standard Edge Access Logs',
-                desc: 'Hosting infrastructure processes transient HTTP security metadata (IP rate-limit counters and request headers) strictly for DDoS mitigation and abuse prevention.',
+                title: 'Hosting Logs & Public MCP',
+                desc: 'Cloudflare processes standard HTTP request metadata for delivery and DDoS mitigation. Natural-language queries sent to the optional public MCP search endpoint are processed by Cloudflare AI Search (search.ai.cloudflare.com).',
               },
             ].map((card) => (
               <div
@@ -465,7 +473,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                       <strong>Categories of Personal Information Collected in Last 12 Months:</strong> Zero passive personal identifiers, zero account profiles, and zero email/name intake forms on the website. Please do not include personal information in optional catalog correction notes.
                     </li>
                     <li>
-                      <strong>No Sale or Sharing of Personal Information (Permanently Enforced):</strong> FreeStack <strong>does not sell</strong> personal information for monetary or valuable consideration and <strong>does not share</strong> personal information for cross-context behavioral advertising. Opt-out and Global Privacy Control (<code className="font-[var(--font-mono)] text-[12px]">Sec-GPC: 1</code>) are permanently enforced for all visitors and cannot be disabled.
+                      <strong>No Sale or Sharing of Personal Information:</strong> We do not sell or share personal information for monetary consideration or cross-context behavioral advertising.
                     </li>
                     <li>
                       <strong>Right to Know, Access, Portability &amp; Delete:</strong> Export your local browser preferences as a PDF or erase them instantaneously from Privacy &amp; Data Controls.
@@ -498,7 +506,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                     <strong>Lawful Basis (GDPR Art. 6):</strong> Public delivery of technical documentation and edge security rate-limiting rely on Legitimate Interests (Art. 6(1)(f)). Bookmarks are stored solely on your own device at your explicit click.
                   </li>
                   <li>
-                    <strong>Why There Is No Cookie Consent Pop-Up (ePrivacy Directive Art. 5(3) &amp; UK PECR):</strong> Cookie banners are required for non-essential tracking or advertising cookies. Because FreeStack emits <strong>0 HTTP cookies</strong>, loads <strong>0 third-party trackers</strong>, and uses browser storage strictly for user-requested local bookmarks and crash-recovery safety, no tracking consent pop-up is required or shown.
+                    <strong>Why There Is No Cookie Consent Pop-Up (ePrivacy Directive Art. 5(3) &amp; UK PECR):</strong> Cookie banners are required for non-essential tracking or advertising cookies. FreeStack sets <strong>0 HTTP cookies</strong>, uses only cookieless Cloudflare Web Analytics (no cross-site ad tracking), and keeps browser storage strictly local on your device.
                   </li>
                   <li>
                     <strong>Data Subject Rights (GDPR Arts. 15–22, LGPD Art. 18, PIPEDA):</strong> Right of access, rectification, erasure (“Right to be Forgotten”), restriction, portable PDF export (Art. 20), objection, and freedom from automated profiling or decision-making.
@@ -507,7 +515,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
               </article>
             </div>
 
-            {/* Right Column: Storage Transparency Table & Statutory SLAs */}
+            {/* Right Column: Storage Transparency Table & Target Response Times */}
             <aside className="lg:col-span-4 flex flex-col gap-4">
               <div className="bg-daylight rounded-[20px] p-4 sm:p-5 flex flex-col gap-3 border border-midnight-mouth/8">
                 <div className="flex items-center gap-2">
@@ -517,7 +525,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                   </h2>
                 </div>
                 <p className="font-[var(--font-inter)] text-[12.5px] leading-[1.45] text-ink/85">
-                  FreeStack sets <strong>0 cookies</strong> (first-party or third-party) and runs <strong>0 ad/analytics scripts</strong>. Only these two strictly functional browser storage keys are used locally on your device:
+                  FreeStack sets <strong>0 cookies</strong> (first-party or third-party) and runs <strong>0 ad scripts</strong> (Cloudflare Web Analytics is cookieless). Only these three local browser storage keys are used on your device:
                 </p>
                 <div className="flex flex-col gap-2">
                   {KNOWN_LOCAL_KEYS.map((item) => (
@@ -552,7 +560,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                 <div className="flex items-center gap-2 text-midnight-mouth">
                   <Building2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <h3 className="font-[var(--font-wallop)] font-bold text-[15.5px] sm:text-[16px]">
-                    Statutory Privacy &amp; Grievance SLAs
+                    Our Target Response Times
                   </h3>
                 </div>
                 <div className="font-[var(--font-inter)] text-[12.5px] leading-[1.45] text-midnight-mouth space-y-2">
@@ -569,19 +577,16 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                     </a>
                   </p>
                   <p>
-                    <strong>India (IT Rules &amp; DPDP Act):</strong>
-                    <br />
-                    Target SLA: 24h Acknowledgement · 15 Days Resolution
+                    These are self-set target response times (not statutory guarantees):
                   </p>
                   <p>
-                    <strong>United States (State Privacy &amp; DMCA):</strong>
-                    <br />
-                    Target SLA: 10 Business Days Ack · 45 Days Resolution
+                    <strong>India / Grievance Requests:</strong> 24h target ack · 15d target resolution
                   </p>
                   <p>
-                    <strong>EU / UK / Global Privacy:</strong>
-                    <br />
-                    Target SLA: 72h Acknowledgement · 30 Days Resolution
+                    <strong>United States (State Privacy &amp; Copyright):</strong> 10 business days target ack · 45d target resolution
+                  </p>
+                  <p>
+                    <strong>EU / UK / Global Privacy:</strong> 72h target ack · 30d target resolution
                   </p>
                 </div>
               </div>
@@ -694,7 +699,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                 </h2>
               </div>
               <p className="font-[var(--font-inter)] text-[13px] leading-[1.5] text-ink/85">
-                To uphold strict data minimization, FreeStack does <strong>not</strong> host an on-site form collecting your name or email address. For takedown requests, DMCA copyright notices, trademark/logo removals, India DPDP/IT Rules grievances, abuse complaints, or privacy inquiries, email us directly or use our verified open-source channels:
+                To uphold strict data minimization, FreeStack does <strong>not</strong> host an on-site form collecting your name or email address. For takedown requests, copyright notices, trademark/logo removals, India DPDP/IT Rules grievances, abuse complaints, or privacy inquiries, email us directly or use our verified open-source channels:
               </p>
               <a
                 href={`mailto:${EDITORIAL_POLICY.legalEmail}?subject=${encodeURIComponent('[Takedown / Complaint] FreeStack')}`}
@@ -708,7 +713,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                   </span>
                 </span>
                 <span className="font-[var(--font-inter)] text-[12px] text-midnight-mouth/85">
-                  Handled by {EDITORIAL_POLICY.editor.name} (Maintainer &amp; Grievance Contact). Send DMCA notices, trademark/brand logo removals (48h target), India IT Rules/DPDP grievances (24h ack), or listing takedown complaints privately.
+                  Handled by {EDITORIAL_POLICY.editor.name} (Maintainer &amp; Grievance Contact). Send copyright notices, trademark/brand logo removals (48h target), India IT Rules/DPDP grievances (24h target ack), or listing takedown complaints privately.
                 </span>
               </a>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -723,7 +728,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   </span>
                   <span className="font-[var(--font-inter)] text-[12px] text-ink/80">
-                    Submit catalog corrections, trademark/DMCA takedowns, or compliance notices openly.
+                    Submit catalog corrections, trademark/copyright takedowns, or compliance notices openly.
                   </span>
                 </a>
                 <a
@@ -761,53 +766,45 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
               </div>
 
               <p className="font-[var(--font-inter)] text-[12.5px] leading-[1.5] text-ink/85">
-                Under the California Consumer Privacy Act (CCPA/CPRA), Colorado Privacy Act (CPA), Virginia VCDPA, Connecticut CTDPA, and Texas TDPSA, FreeStack permanently enforces a strict <strong>0% data sale and 0% cross-context ad sharing</strong> policy. Because selling or sharing user data is never performed, opt-out protection is <strong>legally enforced by default and cannot be switched off</strong>.
+                We do not sell or share personal information for monetary consideration or cross-context behavioral advertising.
               </p>
 
-              {/* Locked Opt-Out Setting Rows */}
+              {/* Opt-Out Status Row */}
               <div className="flex flex-col gap-2">
                 <div className="bg-paper rounded-[14px] p-3.5 border border-grass-green/70 flex flex-col gap-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-[var(--font-wallop)] font-bold text-[13px] text-midnight-mouth">
-                      Enable Opt-Out (Do Not Sell or Share)
+                      Do Not Sell or Share
                     </span>
                     <span
-                      role="switch"
-                      aria-checked="true"
-                      aria-disabled="true"
-                      aria-label="Do Not Sell or Share Opt-Out is permanently enforced and cannot be disabled"
-                      className="inline-flex items-center gap-1.5 rounded-[8px] bg-grass-green text-[#101014] font-[var(--font-wallop)] font-bold text-[11px] px-2.5 py-1 select-none cursor-not-allowed shrink-0"
+                      className="inline-flex items-center gap-1.5 rounded-[8px] bg-grass-green text-[#101014] font-[var(--font-wallop)] font-bold text-[11px] px-2.5 py-1 select-none shrink-0"
                     >
                       <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
-                      <span>Opt-Out Enforced</span>
+                      <span>No Sale / No Sharing</span>
                     </span>
                   </div>
                   <p className="font-[var(--font-inter)] text-[12px] leading-[1.45] text-ink/80">
-                    <strong>Status: Legally Allowed &amp; Locked ON.</strong> Switching opt-out off is disabled because FreeStack never sells, rents, or shares personal information with data brokers or ad networks.
+                    FreeStack never sells, rents, or shares personal information with data brokers or ad networks.
                   </p>
                 </div>
 
                 <div className="bg-paper rounded-[14px] p-3.5 border border-grass-green/70 flex flex-col gap-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-[var(--font-wallop)] font-bold text-[13px] text-midnight-mouth">
-                      Global Privacy Control (<code className="font-[var(--font-mono)] text-[11.5px]">Sec-GPC: 1</code>)
+                      Browser GPC Signal (<code className="font-[var(--font-mono)] text-[11.5px]">navigator.globalPrivacyControl</code>)
                     </span>
                     <span
-                      role="switch"
-                      aria-checked="true"
-                      aria-disabled="true"
-                      aria-label="Global Privacy Control enforcement is permanently active and cannot be disabled"
-                      className="inline-flex items-center gap-1.5 rounded-[8px] bg-grass-green text-[#101014] font-[var(--font-wallop)] font-bold text-[11px] px-2.5 py-1 select-none cursor-not-allowed shrink-0"
+                      className="inline-flex items-center gap-1.5 rounded-[8px] bg-grass-green text-[#101014] font-[var(--font-wallop)] font-bold text-[11px] px-2.5 py-1 select-none shrink-0"
                     >
                       <CheckCircle2 className="w-3 h-3 shrink-0" aria-hidden="true" />
-                      <span>Opt-Out Enforced</span>
+                      <span>{browserGpcDetected ? 'Detected' : 'Not Detected'}</span>
                     </span>
                   </div>
                   <p className="font-[var(--font-inter)] text-[12px] leading-[1.45] text-ink/80">
-                    <strong>Browser Signal:</strong>{' '}
+                    <strong>Local Counters:</strong>{' '}
                     {browserGpcDetected
-                      ? 'Sec-GPC: 1 detected from your browser and honored automatically.'
-                      : 'Not sent by this browser — full zero-sale, zero-tracking protection is still enforced automatically.'}
+                      ? 'GPC signal detected in this browser — local session funnel counters are skipped.'
+                      : 'No GPC signal detected — local session funnel counters still send zero network requests.'}
                   </p>
                 </div>
               </div>
@@ -822,7 +819,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                 </h3>
               </div>
               <p className="font-[var(--font-inter)] text-[12.5px] leading-[1.5] text-midnight-mouth/90">
-                FreeStack emits <strong>0 HTTP cookies</strong> (enforced by server middleware) and runs <strong>0 third-party analytics or ad scripts</strong>. Under the EU ePrivacy Directive (Art. 5(3)), UK PECR, GDPR, CCPA/CPRA, and India DPDP Act, a cookie consent pop-up is not required when no non-essential cookies or trackers are used.
+                FreeStack sets <strong>0 HTTP cookies</strong> and runs <strong>0 ad scripts</strong>. Cloudflare Web Analytics is cookieless (no cross-site tracking cookies), and local browser storage holds only your optional bookmarks, chunk-reload guard, and in-tab counter.
               </p>
             </div>
           </div>
@@ -882,7 +879,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                       <strong>Excluded from AGPL-3.0:</strong> Third-party brand logos in <code className="font-[var(--font-mono)] text-[12px]">public/logos/</code> are <strong>expressly excluded</strong> from FreeStack&apos;s AGPL-3.0 open-source license grant and may not be redistributed or reused outside nominative identification without the trademark owner&apos;s permission.
                     </li>
                     <li>
-                      <strong>Icon &amp; Font Attribution:</strong> Generic UI and category icons derive from Lucide Icons (ISC) and Simple Icons (CC0 1.0, subject to brand guidelines); self-hosted fonts use SIL OFL-1.1; FreeStack&apos;s custom stickers are original works © 2026 Aniket Kolse.
+                      <strong>Icon &amp; Font Attribution:</strong> Generic UI and category icons derive from Lucide Icons (ISC) and Simple Icons (CC0 1.0, subject to brand guidelines); self-hosted fonts use SIL OFL-1.1; FreeStack&apos;s custom stickers are original works © 2026 FreeStack Team.
                     </li>
                     <li>
                       <strong>48-Hour Brand Owner Update or Removal:</strong> If you are a trademark holder or authorized brand representative and would like your logo updated to an official press-kit file or removed entirely (replaced with a neutral category icon), email{' '}
@@ -953,7 +950,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                     USA Legal Provisions
                   </span>
                   <h2 className="font-[var(--font-wallop)] font-bold text-[17px] sm:text-[20px] leading-[1.25] text-midnight-mouth">
-                    5. United States Law: Section 230 Safe Harbor, DMCA Notice &amp; Warranty Disclaimers
+                    5. United States Law: Section 230, Copyright Takedowns &amp; Warranty Disclaimers
                   </h2>
                 </div>
                 <ul className="font-[var(--font-inter)] text-[13px] sm:text-[13.5px] leading-[1.55] text-ink/90 list-disc pl-5 space-y-1.5">
@@ -961,9 +958,9 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                     <strong>47 U.S.C. § 230 Protection:</strong> FreeStack is an interactive computer service cataloging third-party provider offerings and documentation. FreeStack shall not be treated as the publisher or speaker of any information provided by third-party information content providers.
                   </li>
                   <li>
-                    <strong>DMCA Copyright Policy (17 U.S.C. § 512):</strong> If you believe any content or metadata on FreeStack infringes your copyright, please submit a written notice containing the elements required by 17 U.S.C. § 512(c)(3) to{' '}
+                    <strong>Copyright Takedown Requests:</strong> If you believe any content or metadata on FreeStack infringes your copyright, please send a written notice identifying the affected URL, your copyright claim, and contact details to{' '}
                     <a
-                      href={`mailto:${EDITORIAL_POLICY.legalEmail}?subject=${encodeURIComponent('[DMCA Takedown Notice] FreeStack')}`}
+                      href={`mailto:${EDITORIAL_POLICY.legalEmail}?subject=${encodeURIComponent('[Copyright Takedown Notice] FreeStack')}`}
                       className="font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80"
                     >
                       {EDITORIAL_POLICY.legalEmail}
@@ -991,7 +988,7 @@ export function LegalCenterPage({ activeTab, onNavigate }: LegalCenterPageProps)
                     <strong>AGPL-3.0 Open-Source Software License (Third-Party Logos Excluded):</strong> FreeStack&apos;s original source code and curated catalog metadata are published under the GNU Affero General Public License v3.0 (<code className="font-[var(--font-mono)] text-[12px]">AGPL-3.0-only</code>). Third-party trademarks, logos in <code className="font-[var(--font-mono)] text-[12px]">public/logos/</code>, and documentation quotes are expressly excluded from AGPL-3.0 and remain the exclusive property of their respective owners (see <code className="font-[var(--font-mono)] text-[12px]">TRADEMARKS.md</code> and <code className="font-[var(--font-mono)] text-[12px]">THIRD_PARTY_NOTICES.md</code>).
                   </li>
                   <li>
-                    <strong>Acceptable Automated Access &amp; Rate Limits:</strong> Responsible crawlers and AI assistants are welcome to consume public endpoints subject to <code className="font-[var(--font-mono)] text-[12px]">/robots.txt</code>, <code className="font-[var(--font-mono)] text-[12px]">/llms.txt</code>, and API rate limits. Abusive scraping, DDoS attempts, or spam submissions to <code className="font-[var(--font-mono)] text-[12px]">/api/reports</code> are prohibited.
+                    <strong>Acceptable Automated Access &amp; Rate Limits:</strong> Responsible crawlers and AI assistants are welcome to consume public endpoints subject to <code className="font-[var(--font-mono)] text-[12px]">/robots.txt</code>, <code className="font-[var(--font-mono)] text-[12px]">/llms.txt</code>, and hosting rate limits. Abusive scraping or DDoS attempts are prohibited.
                   </li>
                   <li>
                     <strong>Non-Waivable Statutory Protections:</strong> Nothing in these Terms excludes or limits any mandatory consumer or data protection rights under EU/UK law (including Rome I Regulation Art. 6) or your country of habitual residence.

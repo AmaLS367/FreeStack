@@ -235,7 +235,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 3. Popular Categories directly under Search Bar */}
-      <section className="max-w-[1360px] w-full mx-auto px-3 sm:px-6 lg:px-8 pt-1 sm:pt-2 lg:pt-1">
+      <section className="max-w-[1360px] w-full mx-auto px-3 sm:px-6 lg:px-8 pt-0">
         <div className="text-center max-w-2xl mx-auto mb-3.5 sm:mb-8 lg:mb-9">
           <h2 className="font-[var(--font-wallop)] font-extrabold text-[19px] sm:text-[32px] lg:text-[38px] leading-[1.15] tracking-[-0.015em] text-midnight-mouth">
             Popular categories
@@ -581,6 +581,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   }}
                   onMouseEnter={() => prefetchRouteWithData(hub.href)}
                   onFocus={() => prefetchRouteWithData(hub.href)}
+                  onPointerDown={() => prefetchRouteWithData(hub.href)}
                   className="group bg-daylight rounded-[12px] sm:rounded-[18px] border border-transparent hover:border-midnight-mouth/25 px-3 py-2.5 sm:p-4.5 flex flex-row lg:flex-col items-center lg:items-stretch justify-between gap-2.5 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   <div className="flex flex-row lg:flex-col items-center lg:items-start gap-2.5 lg:gap-1.5 min-w-0 w-full lg:w-auto">
@@ -623,6 +624,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   }}
                   onMouseEnter={() => prefetchRouteWithData(hub.href)}
                   onFocus={() => prefetchRouteWithData(hub.href)}
+                  onPointerDown={() => prefetchRouteWithData(hub.href)}
                   className="group bg-daylight rounded-[14px] sm:rounded-[18px] border border-transparent hover:border-midnight-mouth/25 p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   <div className="flex flex-col gap-1.5">

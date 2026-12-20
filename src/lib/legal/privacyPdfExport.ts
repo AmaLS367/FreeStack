@@ -160,29 +160,29 @@ function buildDocumentLines(input: PrivacyPdfExportInput): PdfLine[] {
     spaceAfter: 4,
   });
   lines.push({
-    text: 'HTTP Cookies Set by FreeStack: 0 (Server cookie guardrail strips Set-Cookie headers; no cookie banner required)',
+    text: 'HTTP Cookies Set by FreeStack: 0 (Verified live responses set no Set-Cookie headers; no cookie banner required)',
     font: 'F1',
     size: 10,
     indent: 8,
   });
   lines.push({
-    text: 'Third-Party Trackers, Analytics, or Ad Networks: 0 (Fonts and brand icons are self-hosted)',
+    text: 'Analytics & Ad Networks: Cookieless Cloudflare Web Analytics (static.cloudflareinsights.com); 0 ad networks',
     font: 'F1',
     size: 10,
     indent: 8,
   });
   lines.push({
-    text: 'US Do Not Sell or Share (CCPA/CPRA, VCDPA, CPA, CTDPA, TDPSA): Opt-Out Enforced (Locked On - 0% data sold or shared)',
+    text: 'No Sale or Sharing: We do not sell or share personal information for monetary consideration or advertising.',
     font: 'F1',
     size: 10,
     indent: 8,
   });
   lines.push({
-    text: `Global Privacy Control (Sec-GPC: 1): Opt-Out Enforced by Default (${
+    text: `Browser GPC Signal (navigator.globalPrivacyControl): ${
       input.browserGpcDetected
-        ? 'Browser GPC Signal Detected'
-        : 'Browser GPC Header Not Sent - Default Protection Active'
-    })`,
+        ? 'Detected (local session funnel counters skipped)'
+        : 'Not detected (local session funnel counters make zero network requests)'
+    }`,
     font: 'F1',
     size: 10,
     indent: 8,

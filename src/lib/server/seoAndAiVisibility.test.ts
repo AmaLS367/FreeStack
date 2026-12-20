@@ -244,7 +244,9 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       'About page should link the responsible editor’s public profile'
     );
     const meta = resolveRouteMeta('/about', false, 'https://thefreestack.com', offerBySlug, categoryBySlug);
-    assert.ok(JSON.stringify(meta.jsonLd).includes('"@type":"Person"'), 'About JSON-LD should name the editor');
+    const jsonLd = JSON.stringify(meta.jsonLd);
+    assert.ok(jsonLd.includes('"@type":"Organization"'), 'About JSON-LD should identify the maintainer organization');
+    assert.ok(jsonLd.includes('"FreeStack Team"'), 'About JSON-LD should name FreeStack Team');
   });
 
   it('renders cited official sources and verification claims in the offer SSR snapshot', () => {

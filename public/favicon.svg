@@ -1,11 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <!-- Bold small-size favicon (2026-12-18): dark midnight tile with three
-       thick white bars forming the stacked-F mark. Five thin bars merged
-       into mush at Google SERP size (~16px); three bars at this weight stay
-       legible in SERP, tabs, and home screens. The colorful 5-bar mark in
-       the site header is unchanged — this is its simplified small-size form. -->
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="#101014" />
-  <rect x="14" y="13.5" width="36" height="9.5" rx="4.75" fill="#FFFFFF" />
-  <rect x="14" y="27.25" width="24" height="9.5" rx="4.75" fill="#FFFFFF" />
-  <rect x="14" y="41" width="16" height="9.5" rx="4.75" fill="#FFFFFF" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
+  <defs>
+    <linearGradient id="cyl-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8DC8FF" />
+      <stop offset="45%" stop-color="#59ACFF" />
+      <stop offset="100%" stop-color="#267CD9" />
+    </linearGradient>
+    <linearGradient id="cyl-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94F094" />
+      <stop offset="45%" stop-color="#62D962" />
+      <stop offset="100%" stop-color="#32A832" />
+    </linearGradient>
+    <linearGradient id="cyl-yellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF099" />
+      <stop offset="45%" stop-color="#FFE359" />
+      <stop offset="100%" stop-color="#DFB617" />
+    </linearGradient>
+    <linearGradient id="cyl-pink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFB6D5" />
+      <stop offset="45%" stop-color="#FF8CBC" />
+      <stop offset="100%" stop-color="#DD528F" />
+    </linearGradient>
+    <linearGradient id="cyl-orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFC988" />
+      <stop offset="45%" stop-color="#FFA94D" />
+      <stop offset="100%" stop-color="#E07B1A" />
+    </linearGradient>
+  </defs>
+
+  <!-- Original colorful FreeStack Capital-F mark (matches site header FreeStackLogo) -->
+  <rect x="4" y="3" width="48" height="8.5" rx="4.25" fill="url(#cyl-blue)" />
+  <rect x="7" y="4.5" width="42" height="1.7" rx="0.85" fill="#FFFFFF" opacity="0.48" />
+
+  <rect x="4" y="13.5" width="19" height="8.5" rx="4.25" fill="url(#cyl-green)" />
+  <rect x="7" y="15" width="13" height="1.7" rx="0.85" fill="#FFFFFF" opacity="0.48" />
+
+  <rect x="4" y="24" width="38" height="8.5" rx="4.25" fill="url(#cyl-yellow)" />
+  <rect x="7" y="25.5" width="32" height="1.7" rx="0.85" fill="#FFFFFF" opacity="0.48" />
+
+  <rect x="4" y="34.5" width="19" height="8.5" rx="4.25" fill="url(#cyl-pink)" />
+  <rect x="7" y="36" width="13" height="1.7" rx="0.85" fill="#FFFFFF" opacity="0.48" />
+
+  <rect x="4" y="45" width="19" height="8.5" rx="4.25" fill="url(#cyl-orange)" />
+  <rect x="7" y="46.5" width="13" height="1.7" rx="0.85" fill="#FFFFFF" opacity="0.48" />
 </svg>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { FreeStackLogo } from '../illustrations/TocaStickers';
 import { EDITORIAL_POLICY } from '../../lib/verification/editorialPolicy';
+import { prefetchRouteWithData } from '../../lib/router/routePrefetch';
 
 /**
  * Contact channels shown in the footer, ordered for its two-column layout —
@@ -51,6 +52,11 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
     e.preventDefault();
     onNavigate(path);
   };
+  const warmProps = (path: string) => ({
+    onMouseEnter: () => prefetchRouteWithData(path),
+    onFocus: () => prefetchRouteWithData(path),
+    onPointerDown: () => prefetchRouteWithData(path),
+  });
 
   return (
     <footer className="w-full bg-paper pt-5 sm:pt-8 md:pt-12 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-[max(2rem,env(safe-area-inset-bottom))] md:pb-12">
@@ -96,6 +102,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                       <a
                         href={link.path}
                         onClick={(e) => go(e, link.path)}
+                        {...warmProps(link.path)}
                         className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                       >
                         {link.label}
@@ -125,6 +132,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                       <a
                         href={link.path}
                         onClick={(e) => go(e, link.path)}
+                        {...warmProps(link.path)}
                         className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                       >
                         {link.label}
@@ -143,6 +151,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/collections"
                       onClick={(e) => go(e, '/collections')}
+                      {...warmProps('/collections')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       All Curated Stacks
@@ -152,6 +161,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/collections/no-credit-card"
                       onClick={(e) => go(e, '/collections/no-credit-card')}
+                      {...warmProps('/collections/no-credit-card')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       No-Card Resources
@@ -161,6 +171,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/collections/free-llm-apis"
                       onClick={(e) => go(e, '/collections/free-llm-apis')}
+                      {...warmProps('/collections/free-llm-apis')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Free LLM APIs
@@ -170,6 +181,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/collections/no-api-key-apis"
                       onClick={(e) => go(e, '/collections/no-api-key-apis')}
+                      {...warmProps('/collections/no-api-key-apis')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       No-API-Key APIs
@@ -179,6 +191,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/collections/official-mcp-servers"
                       onClick={(e) => go(e, '/collections/official-mcp-servers')}
+                      {...warmProps('/collections/official-mcp-servers')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Official MCP Servers
@@ -188,6 +201,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/alternatives"
                       onClick={(e) => go(e, '/alternatives')}
+                      {...warmProps('/alternatives')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Free Alternatives
@@ -197,6 +211,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/compare"
                       onClick={(e) => go(e, '/compare')}
+                      {...warmProps('/compare')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Comparisons
@@ -206,6 +221,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/stacks"
                       onClick={(e) => go(e, '/stacks')}
+                      {...warmProps('/stacks')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Starter Stacks
@@ -215,6 +231,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/reports/free-tier-state-2026"
                       onClick={(e) => go(e, '/reports/free-tier-state-2026')}
+                      {...warmProps('/reports/free-tier-state-2026')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       2026 Free Tier Report
@@ -224,6 +241,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/badge"
                       onClick={(e) => go(e, '/badge')}
+                      {...warmProps('/badge')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Embed Badge
@@ -233,6 +251,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/submit"
                       onClick={(e) => go(e, '/submit')}
+                      {...warmProps('/submit')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Submit Tool
@@ -242,6 +261,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/about"
                       onClick={(e) => go(e, '/about')}
+                      {...warmProps('/about')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Trust Policy
@@ -251,6 +271,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/methodology"
                       onClick={(e) => go(e, '/methodology')}
+                      {...warmProps('/methodology')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Methodology
@@ -260,6 +281,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/contact"
                       onClick={(e) => go(e, '/contact')}
+                      {...warmProps('/contact')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Contact
@@ -269,6 +291,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/design-system"
                       onClick={(e) => go(e, '/design-system')}
+                      {...warmProps('/design-system')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Design System
@@ -297,6 +320,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/privacy"
                       onClick={(e) => go(e, '/privacy')}
+                      {...warmProps('/privacy')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Privacy Policy
@@ -306,6 +330,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/privacy-requests"
                       onClick={(e) => go(e, '/privacy-requests')}
+                      {...warmProps('/privacy-requests')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Privacy Requests
@@ -315,6 +340,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/terms"
                       onClick={(e) => go(e, '/terms')}
+                      {...warmProps('/terms')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Terms of Service
@@ -324,6 +350,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/privacy-requests"
                       onClick={(e) => go(e, '/privacy-requests')}
+                      {...warmProps('/privacy-requests')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       Grievance &amp; Privacy Contact
@@ -333,6 +360,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                     <a
                       href="/privacy-requests"
                       onClick={(e) => go(e, '/privacy-requests')}
+                      {...warmProps('/privacy-requests')}
                       className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
                     >
                       US Do Not Sell / Share
@@ -396,6 +424,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
               <a
                 href="/terms"
                 onClick={(e) => go(e, '/terms')}
+                {...warmProps('/terms')}
                 className="font-semibold text-midnight-mouth underline underline-offset-2 hover:opacity-80"
               >
                 Trademark &amp; Logo Policy
@@ -416,6 +445,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                 <a
                   href="/privacy"
                   onClick={(e) => go(e, '/privacy')}
+                  {...warmProps('/privacy')}
                   className="inline-flex items-center min-h-[26px] sm:min-h-[28px] hover:underline underline-offset-4"
                 >
                   Privacy Policy
@@ -423,6 +453,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                 <a
                   href="/privacy-requests"
                   onClick={(e) => go(e, '/privacy-requests')}
+                  {...warmProps('/privacy-requests')}
                   className="inline-flex items-center min-h-[26px] sm:min-h-[28px] hover:underline underline-offset-4"
                 >
                   Privacy Requests
@@ -430,6 +461,7 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                 <a
                   href="/terms"
                   onClick={(e) => go(e, '/terms')}
+                  {...warmProps('/terms')}
                   className="inline-flex items-center min-h-[26px] sm:min-h-[28px] hover:underline underline-offset-4"
                 >
                   Terms of Service

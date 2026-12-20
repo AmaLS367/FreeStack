@@ -41,7 +41,7 @@ To stay squarely within nominative fair-use boundaries, FreeStack adheres to fou
 | :--- | :--- | :--- |
 | `public/logos/brand-*`, `public/logos/model-*`, and provider icons | Third-party company/project logos & GitHub organization avatars | Property of respective trademark owners (excluded from AGPL-3.0; nominative fair use only) |
 | `public/logos/mcp-*.svg`, `public/logos/api-*.svg`, generic category icons | Generic category and protocol icons | Derived from [Simple Icons](https://simpleicons.org/) (CC0 1.0 Universal, subject to brand guidelines) and [Lucide Icons](https://lucide.dev/) (ISC License) |
-| `src/components/illustrations/TocaStickers.tsx`, `public/favicon.*`, `public/assets/freestack-banner-*.svg` | Original FreeStack brand mark & vector stickers | Copyright © 2026 Aniket Kolse — Licensed under AGPL-3.0 |
+| `src/components/illustrations/TocaStickers.tsx`, `public/favicon.*`, `public/assets/freestack-banner-*.svg` | Original FreeStack brand mark & vector stickers | Copyright © 2026 FreeStack Team — Licensed under AGPL-3.0 |
 | `public/fonts/*` & `@fontsource-variable/*` | Self-hosted Inter, Plus Jakarta Sans & JetBrains Mono fonts | SIL Open Font License 1.1 (`OFL-1.1`) |
 
 FreeStack does **not** use watermarked stock photography or unlicensed editorial images.

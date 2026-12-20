@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "lastAudited": "2026-12-19",
+  "lastAudited": "2026-12-20",
   "scheduledLaunch": {
     "date": "2026-12-16",
     "timeIST": "14:30",
@@ -16,9 +16,9 @@
     "longDescription": "FreeStack is an independent, open-source (AGPL-3.0), account-free directory of free developer tools, free AI and LLM APIs, Model Context Protocol (MCP) servers, public REST APIs, always-free cloud tiers, databases, learning materials, and student packs. Each listing documents its free tier from the provider's own pricing or documentation, records payment card and signup requirements explicitly \u2014 unknowns stay labeled unknown, never guessed \u2014 and separates permanent free plans from time-limited trials. Listings that have not passed human verification are flagged needs_review and excluded from search indexes. There are no paid placements, no affiliate links, and no login walls; the full catalog is published as an open dataset.",
     "license": "AGPL-3.0-only (original code and metadata; third-party logos excluded)",
     "maintainer": {
-      "name": "Aniket Kolse",
-      "role": "Founding maintainer & catalog editor",
-      "githubUrl": "https://github.com/aniketkolse"
+      "name": "FreeStack Team",
+      "role": "Project maintainers & catalog editors",
+      "githubUrl": "https://github.com/aniketkolse/FreeStack"
     },
     "repositoryUrl": "https://github.com/aniketkolse/FreeStack",
     "contacts": {
@@ -43,6 +43,7 @@
       "aiModelsAndApis": 108,
       "mcpServers": 5004,
       "officialMcpServers": 456,
+      "officialMcpServersTagged": 451,
       "publicApis": 2426,
       "noApiKeyPublicApis": 1151,
       "corsEnabledPublicApis": 1099,
@@ -55,7 +56,8 @@
   },
   "privacyAndPerformance": {
     "cookiesSet": 0,
-    "thirdPartyTrackers": 0,
+    "adTrackers": 0,
+    "cookielessAnalytics": "Cloudflare Web Analytics (static.cloudflareinsights.com)",
     "accountRequired": false,
     "paidPlacements": false,
     "cspInlineScripts": false,

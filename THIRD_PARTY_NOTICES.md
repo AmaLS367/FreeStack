@@ -1,6 +1,6 @@
 # Third-Party Notices & License Inventory
 
-FreeStack is licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](./LICENSE) (Copyright © 2026 Aniket Kolse). All production runtime dependencies and upstream open-source data sources use permissive licenses (MIT, ISC, BSD-2-Clause, OFL-1.1) whose original copyright notices and terms remain preserved below.
+FreeStack is licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](./LICENSE) (Copyright © 2026 FreeStack Team). All production runtime dependencies and upstream open-source data sources use permissive licenses (MIT, ISC, BSD-2-Clause, OFL-1.1) whose original copyright notices and terms remain preserved below.
 
 ---
 
@@ -32,7 +32,7 @@ FreeStack is licensed under the [GNU Affero General Public License v3.0 (AGPL-3.
 | **Awesome Free LLM APIs** | [`mnfst/awesome-free-llm-apis`](https://github.com/mnfst/awesome-free-llm-apis) | MIT | Discovery cross-reference; all listed limits verified against official provider pages |
 | **Simple Icons** | [`simple-icons/simple-icons`](https://github.com/simple-icons/simple-icons) | CC0-1.0 | Generic vector brand glyphs (subject to each brand owner's trademark guidelines) |
 | **Lucide Icons** | [`lucide-icons/lucide`](https://github.com/lucide-icons/lucide) | ISC | UI & generic category icons |
-| **FreeStack Curated Offers** | `data/offers/**` | AGPL-3.0 | Copyright © 2026 Aniket Kolse — verified against official provider documentation & pricing pages |
+| **FreeStack Curated Offers** | `data/offers/**` | AGPL-3.0 | Copyright © 2026 FreeStack Team — verified against official provider documentation & pricing pages |
 
 ---
 

@@ -13,7 +13,7 @@ const CHANNELS = [
   },
   {
     label: 'Legal & takedowns',
-    hint: 'Trademark, logo, DMCA, or listing-removal requests. Brand owners can also use the 48-hour logo policy on the Terms page.',
+    hint: 'Trademark, logo, copyright, or listing-removal requests. Brand owners can also use the 48-hour logo policy on the Terms page.',
     email: EDITORIAL_POLICY.legalEmail,
   },
   {

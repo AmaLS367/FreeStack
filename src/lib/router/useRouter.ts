@@ -1,4 +1,4 @@
-import { startTransition, useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   canGoBackInStack,
   createInitialHistoryState,
@@ -80,6 +80,7 @@ function restoreScrollPosition(scrollY: number) {
 
 export function useRouter() {
   const [location, setLocation] = useState<RouteLocation>(() => readLocation());
+  const pendingScrollTopRef = useRef(false);
   const stackRef = useRef<NavigationStackState | null>(null);
   if (!stackRef.current) {
     stackRef.current = createInitialHistoryState(
@@ -103,6 +104,14 @@ export function useRouter() {
     canGoBackInStack(stackRef.current!)
   );
 
+  // Scroll to top strictly after React commits the new route (never on the old page).
+  useLayoutEffect(() => {
+    if (pendingScrollTopRef.current) {
+      pendingScrollTopRef.current = false;
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, [location]);
+
   const clearPendingBack = useCallback(() => {
     if (backFailsafeTimerRef.current !== null) {
       window.clearTimeout(backFailsafeTimerRef.current);
@@ -123,9 +132,7 @@ export function useRouter() {
       navSeqRef.current += 1;
       window.history.replaceState(buildHistoryState(targetEntry.id), '', targetEntry.url);
       syncMetaFromStack(nextState);
-      startTransition(() => {
-        setLocation(readLocation());
-      });
+      setLocation(readLocation());
       restoreScrollPosition(targetEntry.scrollY);
     },
     [clearPendingBack, syncMetaFromStack]
@@ -154,9 +161,7 @@ export function useRouter() {
       const stateId = readStateId(event.state);
       const nextStack = syncPopStateEntry(stackRef.current!, targetUrl, stateId);
       syncMetaFromStack(nextStack);
-      startTransition(() => {
-        setLocation(readLocation());
-      });
+      setLocation(readLocation());
 
       const restoredScrollY = getCurrentHistoryEntry(nextStack).scrollY;
       restoreScrollPosition(restoredScrollY);
@@ -196,13 +201,8 @@ export function useRouter() {
         syncMetaFromStack(nextStack);
       }
 
-      startTransition(() => {
-        setLocation(readLocation());
-      });
-
-      if (scrollTop) {
-        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-      }
+      pendingScrollTopRef.current = scrollTop;
+      setLocation(readLocation());
     },
     [clearPendingBack, syncMetaFromStack]
   );
