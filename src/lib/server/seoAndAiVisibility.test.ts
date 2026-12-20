@@ -835,21 +835,21 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       }
       assert.ok(txt.includes('Sitemap: https://thefreestack.com/sitemap.xml'));
       assert.ok(
-        txt.includes('Content-Signal: ai-train=no, search=yes, ai-input=yes'),
-        'robots.txt must declare Content Signals (Cloudflare Diagnostics)'
+        !txt.includes('Content-Signal:'),
+        'robots.txt must stay standard-only (Content-Signal removed 2026-12-20, owner decision)'
       );
       assert.equal(
-        (txt.match(/Content-Signal:/g) || []).length,
+        (txt.match(/^Allow: \/$/gm) || []).length,
         (txt.match(/User-agent:/g) || []).length,
-        'Every robots.txt group must carry the Content-Signal line'
+        'Every robots.txt group must grant Allow: /'
       );
       assert.ok(
-        /User-agent: \*\nContent-Signal: ai-train=no, search=yes, ai-input=yes\nAllow: \//.test(txt),
+        /User-agent: \*\nAllow: \//.test(txt),
         'The wildcard group must grant Allow: / to every crawler'
       );
       for (const unknown of txt.matchAll(/^([A-Za-z-]+):/gm)) {
         assert.ok(
-          ['User-agent', 'Content-Signal', 'Allow', 'Disallow', 'Sitemap'].includes(unknown[1]),
+          ['User-agent', 'Allow', 'Disallow', 'Sitemap'].includes(unknown[1]),
           `robots.txt contains a non-standard directive: ${unknown[1]}`
         );
       }

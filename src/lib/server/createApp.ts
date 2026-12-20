@@ -642,26 +642,24 @@ export function createApp(options: CreateAppOptions) {
         'Meta-ExternalAgent',
       ];
       // Every crawler group keeps an explicit `Allow: /`; both search bots (Googlebot,
-      // Bingbot, …) and AI/answer-engine crawlers keep full access. Content Signals
-      // (2026-12-19): ai-train=no (no training/fine-tuning on our quota data, which
-      // goes stale), search=yes (may index and return links/excerpts), ai-input=yes
-      // (may use content as real-time grounding input for AI answers/agents). The
-      // line is repeated per group because a crawler with its own group does not
-      // read the `*` group's directives. This replaced the pre-2026-12-17 single
-      // ai-train=no line that was removed for Lighthouse `robots-txt` ("Unknown
-      // directive"); measured Lighthouse impact is re-checked after publish.
+      // Bingbot, …) and AI/answer-engine crawlers keep full access, and the sitemap
+      // submission is the primary discovery method.
+      // Content Signals were simplified away on 2026-12-20 (owner decision): the
+      // `Content-Signal: ai-train=no, search=yes, ai-input=yes` line is a proposed
+      // standard with no universal parser guarantee, so robots.txt now carries only
+      // standard User-agent / Allow records. Measured evidence before removal: tools
+      // parsed the file fine and RFC 9309 tolerates unknown records, and ai-train
+      // never affected search indexing — this simplification trades the voluntary
+      // training opt-out signal for maximum parser conservatism.
       // Cloudflare managed robots.txt is intentionally NOT used: its prepended
       // blocks can add Disallow groups contradicting these explicit Allows.
-      const CONTENT_SIGNAL = 'Content-Signal: ai-train=no, search=yes, ai-input=yes';
       const botBlocks = aiBots.flatMap((bot) => [
         `User-agent: ${bot}`,
-        CONTENT_SIGNAL,
         'Allow: /',
         '',
       ]);
       txt = [
         'User-agent: *',
-        CONTENT_SIGNAL,
         'Allow: /',
         '',
         ...botBlocks,
