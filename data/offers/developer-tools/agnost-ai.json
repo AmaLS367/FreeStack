@@ -47,7 +47,7 @@
     "requirements": {
       "account_required": "required",
       "card_required": "unknown",
-      "payment_method_notes": "The pricing page does not say whether a card is needed for the Free plan. Judge models for evals are included, so no LLM provider key is needed."
+      "payment_method_notes": "The pricing page says \"No credit card needed to start\" for the 14-day Pro onboarding; it does not state whether the Free plan requires a card after the trial. Judge models for evals are included, so no LLM provider key is needed."
     },
     "validity": {
       "type": "ongoing",
@@ -86,9 +86,9 @@
       {
         "source_id": "src-agnost-ai-pricing",
         "field_path": "access.free_limits",
-        "quote": "Free: 100,000 events / mo, 3 patterns, 10,000 eval runs / mo, 30 days of history. Every new workspace starts with 14 days of Pro.",
+        "quote": "100,000 events / mo 3 patterns 10,000 eval runs / mo 30 days of history Starts with 14 days of Pro",
         "confidence": "high",
-        "notes": "Read from the live agnost.ai/pricing page on 2026-12-20 (HTTP 200)."
+        "notes": "Verbatim from the Free plan pricing card on the live agnost.ai/pricing page (whitespace normalized; HTTP 200, checked 2026-12-20)."
       }
     ]
   },
