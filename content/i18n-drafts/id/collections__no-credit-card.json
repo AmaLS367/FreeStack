@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "id",
+  "route": "/collections/no-credit-card",
+  "reviewStatus": "draft",
+  "title": "Free Developer Tools Without Credit Card | FreeStack",
+  "description": "Compare 8,437 free developer tools, AI APIs, MCP servers, hosting tiers, and databases that require no credit card. Check each provider's limits.",
+  "h1": "No Credit Card Free Tools",
+  "summary": "Compare 8,437 free developer tools, AI APIs, MCP servers, hosting tiers, and databases that require no credit card. Check each provider's limits.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "Lihat versi asli bahasa Inggris",
+    "keyLimitsHeading": "Ringkasan paket gratis",
+    "sourceNote": "Catatan: Batas kuota, tarif, dan aturan kartu mengutip dokumentasi resmi berbahasa Inggris dari masing-masing penyedia.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Free Developer Tools Without Credit Card | FreeStack",
+    "description": "Compare 8,437 free developer tools, AI APIs, MCP servers, hosting tiers, and databases that require no credit card. Check each provider's limits.",
+    "url": "https://thefreestack.com/collections/no-credit-card"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

@@ -156,3 +156,16 @@ automating anything against this API.
 - IndexNow: all 8,473 sitemap URLs submitted once, `200`.
 - Bing SubmitUrl: 97 of 8,376 remaining URLs submitted, in the priority order above.
 - Daily cron recommended: `npm run submit:bing` once per day until the backlog clears.
+
+---
+
+## 9. Key-file audit, IndexNow hygiene & Crawler Hints (2026-12-20)
+
+| File in `public/` | Status | Evidence |
+| --- | --- | --- |
+| `3a935cd4f7ef47108870148a6a182b9d.txt` | **Active** | Referenced by `scripts/submit-indexnow.ts`, this document, and `docs/seo/ANALYTICS-DASHBOARD.md`. |
+| `d757bdb14c7c4f679f5ba20e269b2fb4.txt` | **Removed (2026-12-20)** | Unused duplicate with zero references in `src/`, `scripts/`, `docs/`, or `functions/`. Deleted in Phase 4 cleanup. |
+
+- **Safe IndexNow defaults:** `scripts/submit-indexnow.ts` now defaults to **dry-run** and reads ONLY changed verified offer slugs from `data/offer-history.json` (or `--git-range <from..to>`), excluding `needs_review` and non-canonical URLs. Live submission requires explicit `--submit`, and full-sitemap bulk submission requires explicit `--all-sitemap --submit`.
+- **Cloudflare Crawler Hints:** Already documented in `docs/seo/LAUNCH-CHECKLIST.md` (`Cloudflare Dashboard → Caching → Configuration → Crawler Hints → ON`) and `docs/seo/ANALYTICS-DASHBOARD.md` (manual zone toggle; not set via repo config). Enabling it notifies Bing/Yandex via IndexNow automatically on content updates.
+

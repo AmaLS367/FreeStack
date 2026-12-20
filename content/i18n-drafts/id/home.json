@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "id",
+  "route": "/",
+  "reviewStatus": "draft",
+  "title": "FreeStack — Free Dev Tools, AI, MCP, APIs & More",
+  "description": "Discover 8,468 free AI APIs, MCP servers, public APIs, cloud tiers, and databases. 8,437 require no credit card. Compare limits and official docs.",
+  "h1": "Home",
+  "summary": "Discover 8,468 free AI APIs, MCP servers, public APIs, cloud tiers, and databases. 8,437 require no credit card. Compare limits and official docs.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "Lihat versi asli bahasa Inggris",
+    "keyLimitsHeading": "Ringkasan paket gratis",
+    "sourceNote": "Catatan: Batas kuota, tarif, dan aturan kartu mengutip dokumentasi resmi berbahasa Inggris dari masing-masing penyedia.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "FreeStack — Free Dev Tools, AI, MCP, APIs & More",
+    "description": "Discover 8,468 free AI APIs, MCP servers, public APIs, cloud tiers, and databases. 8,437 require no credit card. Compare limits and official docs.",
+    "url": "https://thefreestack.com/"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

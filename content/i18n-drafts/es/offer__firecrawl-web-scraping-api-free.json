@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "es",
+  "route": "/offer/firecrawl-web-scraping-api-free",
+  "reviewStatus": "draft",
+  "title": "Firecrawl Web Scraping & LLM Markdown API | FreeStack",
+  "description": "Developer API that turns any website into clean LLM-ready Markdown, JSON, or structured extracts with JavaScript rendering and sitemaps.",
+  "h1": "Firecrawl Web Scraping & LLM Markdown API (1,000 Free Credits/mo)",
+  "summary": "Developer API that turns any website into clean LLM-ready Markdown, JSON, or structured extracts with JavaScript rendering and sitemaps.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Monthly credits: 1,000 credits / month (1 credit per page)",
+    "Concurrency: 2 concurrent browsers, 10 RPM"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versión original en inglés",
+    "keyLimitsHeading": "Puntos clave del nivel gratuito",
+    "sourceNote": "Nota: Los límites exactos, cuotas y requisitos de tarjeta citan la documentación oficial en inglés de cada proveedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Firecrawl Web Scraping & LLM Markdown API | FreeStack",
+    "description": "Developer API that turns any website into clean LLM-ready Markdown, JSON, or structured extracts with JavaScript rendering and sitemaps.",
+    "url": "https://thefreestack.com/offer/firecrawl-web-scraping-api-free"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

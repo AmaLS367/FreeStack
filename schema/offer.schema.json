@@ -111,9 +111,27 @@
           "properties": {
             "account_required": { "type": "string", "enum": ["required", "not_required", "unknown"] },
             "card_required": { "type": "string", "enum": ["required", "not_required", "unknown"] },
-            "payment_method_notes": { "type": ["string", "null"] }
+            "payment_method_notes": { "type": ["string", "null"] },
+            "phone_verification": { "type": "string", "enum": ["required", "not_required", "unknown"] },
+            "id_kyc": { "type": "string", "enum": ["required", "not_required", "unknown"] },
+            "waitlist": { "type": "string", "enum": ["required", "not_required", "unknown"] }
           }
         },
+        "quotas": {
+          "type": "object",
+          "properties": {
+            "rpm": { "type": ["number", "null"], "minimum": 0 },
+            "rpd": { "type": ["number", "null"], "minimum": 0 },
+            "tpm": { "type": ["number", "null"], "minimum": 0 },
+            "tpd": { "type": ["number", "null"], "minimum": 0 },
+            "context": { "type": ["number", "null"], "minimum": 0 }
+          }
+        },
+        "commercial_use": {
+          "type": "string",
+          "enum": ["allowed", "restricted", "not_allowed", "unknown"]
+        },
+        "end_date": { "type": ["string", "null"] },
         "validity": {
           "type": "object",
           "required": ["type", "duration", "auto_renewal"],
@@ -135,6 +153,7 @@
       "properties": {
         "student_access": { "type": "string", "enum": ["eligible", "exclusive", "not_eligible", "unknown"] },
         "regions": { "type": "array", "items": { "type": "string" } },
+        "region_limits": { "type": ["string", "null"] },
         "conditions": { "type": ["string", "null"] }
       }
     },
@@ -218,6 +237,11 @@
       "properties": {
         "created_at": { "type": "string" },
         "updated_at": { "type": "string" },
+        "last_changed": { "type": ["string", "null"] },
+        "evidence_type": {
+          "type": "string",
+          "enum": ["pricing_doc", "docs", "github_repo", "other"]
+        },
         "featured": { "type": "boolean" },
         "contributor": { "type": ["string", "null"] }
       }

@@ -59,7 +59,10 @@
     },
     "restrictions": [
       "Exact RPM, RPD, and TPM quotas vary per hosted open-weight model."
-    ]
+    ],
+    "quotas": {
+      "context": 131000
+    }
   },
   "eligibility": {
     "student_access": "eligible",
@@ -102,6 +105,7 @@
     "created_at": "2026-10-18",
     "updated_at": "2026-12-10",
     "featured": true,
-    "contributor": "freestack-core"
+    "contributor": "freestack-core",
+    "evidence_type": "docs"
   }
 }

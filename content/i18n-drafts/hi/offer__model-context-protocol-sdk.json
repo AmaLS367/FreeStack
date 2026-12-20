@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/model-context-protocol-sdk",
+  "reviewStatus": "draft",
+  "title": "Model Context Protocol (MCP) SDKs & Inspector | FreeStack",
+  "description": "Open-source protocol specification, official TypeScript/Python/Java/Kotlin/C# SDKs, and the visual MCP Inspector for connecting AI models to local and…",
+  "h1": "Model Context Protocol (MCP) SDKs & Inspector",
+  "summary": "Open-source protocol specification, official TypeScript/Python/Java/Kotlin/C# SDKs, and the visual MCP Inspector for connecting AI models to local and…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Protocol SDKs & CLI Inspector: Unlimited (MIT Open Source)",
+    "Reference MCP Servers: 100% free self-hosted"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Model Context Protocol (MCP) SDKs & Inspector | FreeStack",
+    "description": "Open-source protocol specification, official TypeScript/Python/Java/Kotlin/C# SDKs, and the visual MCP Inspector for connecting AI models to local and…",
+    "url": "https://thefreestack.com/offer/model-context-protocol-sdk"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

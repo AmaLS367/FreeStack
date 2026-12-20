@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "es",
+  "route": "/",
+  "reviewStatus": "draft",
+  "title": "FreeStack — Free Dev Tools, AI, MCP, APIs & More",
+  "description": "Discover 8,468 free AI APIs, MCP servers, public APIs, cloud tiers, and databases. 8,437 require no credit card. Compare limits and official docs.",
+  "h1": "Home",
+  "summary": "Discover 8,468 free AI APIs, MCP servers, public APIs, cloud tiers, and databases. 8,437 require no credit card. Compare limits and official docs.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "Ver versión original en inglés",
+    "keyLimitsHeading": "Puntos clave del nivel gratuito",
+    "sourceNote": "Nota: Los límites exactos, cuotas y requisitos de tarjeta citan la documentación oficial en inglés de cada proveedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "FreeStack — Free Dev Tools, AI, MCP, APIs & More",
+    "description": "Discover 8,468 free AI APIs, MCP servers, public APIs, cloud tiers, and databases. 8,437 require no credit card. Compare limits and official docs.",
+    "url": "https://thefreestack.com/"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

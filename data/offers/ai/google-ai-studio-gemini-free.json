@@ -53,7 +53,10 @@
     "restrictions": [
       "Lower RPM/RPD quotas apply compared to pay-as-you-go billing.",
       "Free-tier prompts and responses may be used to improve Google products unless upgraded."
-    ]
+    ],
+    "quotas": {
+      "context": 1000000
+    }
   },
   "eligibility": {
     "student_access": "eligible",
@@ -103,6 +106,7 @@
     "created_at": "2026-10-15",
     "updated_at": "2026-12-10",
     "featured": true,
-    "contributor": "freestack-core"
+    "contributor": "freestack-core",
+    "evidence_type": "pricing_doc"
   }
 }

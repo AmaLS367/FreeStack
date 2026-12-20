@@ -6,6 +6,41 @@
 
 ---
 
+## Post-Merge Operator Checklist (Consolidated Phases 1–4 — Run in Order)
+
+Execute these manual, off-repo steps in order after merging Phases 1–4. Current catalog facts (`data/site-facts.json`): **`8,468` offers** (`8,272` verified, `196` `needs_review`, `8,437` no-card), **`11` categories**, **`16` curated collections**.
+
+1. **Sync git & generate real offer history (local/CI with `.git`)**:
+   - Commit on a branch per phase (or review diff), push to `github.com/aniketkolse/FreeStack`, and confirm GitHub Actions CI passes including `npm run check:seo-gates`.
+   - With `.git` present, run `npx tsx scripts/build-offer-history.ts` so `data/offer-history.json` populates real per-slug commit timestamps (replacing `source: "none"`).
+2. **Verify Cloudflare edge configuration**:
+   - Confirm Bulk/Redirect rule redirects `www.thefreestack.com/*` and `freestack.ai.studio/*` (if attached) -> `https://thefreestack.com/*` (`301`).
+   - Confirm **Crawler Hints** is ON (`Cloudflare Dashboard → Caching → Configuration → Crawler Hints`).
+   - Confirm Managed `robots.txt` is NOT injecting blocks against `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, or `ChatGPT-User`.
+   - Spot-check `https://thefreestack.com/badge/supabase-free-plan.svg` returns `200 image/svg+xml` via Functions while `/logos/*` and `/assets/*` bypass Functions.
+3. **Google Search Console (GSC)**:
+   - Confirm Domain property `thefreestack.com` shows **Verified** and `https://thefreestack.com/sitemap.xml` shows **Success**.
+   - Request indexing for `/` and updated hubs: `/reports/free-tier-state-2026`, `/collections/free-llm-apis`, `/collections/free-image-generation-apis`, `/collections/free-audio-speech-apis`, `/collections/free-embedding-apis`, `/for-providers`, `/status`.
+4. **Bing Webmaster Tools & IndexNow (safe dry-run first)**:
+   - Confirm `public/d757bdb14c7c4f679f5ba20e269b2fb4.txt` is removed on deploy and `https://thefreestack.com/3a935cd4f7ef47108870148a6a182b9d.txt` still returns `200`.
+   - Run `npm run submit:indexnow` (dry-run by default) to preview changed verified offer URLs; run with `--submit` only when ready to notify Bing/Yandex.
+   - Continue daily priority ramp: `npm run submit:bing` (see `docs/seo/BING-SUBMISSIONS.md`).
+5. **Submit MCP Registry listing**:
+   - Follow `docs/seo/MCP-REGISTRY-SUBMISSION.md` to publish `server.json` (verifying `websiteUrl`, remote endpoint, and parity with `/.well-known/mcp/server-card.json`).
+6. **Publish Zenodo dataset release (optional DOI)**:
+   - Run `npx tsx scripts/build-dataset-release.ts`, verify `SHA256SUMS.txt`, and follow `docs/seo/ZENODO-RELEASE.md` to mint a DOI (keeping `AGPL-3.0-only`).
+7. **Enable optional maintenance workflows (manual trigger only)**:
+   - MCP GitHub metadata enrichment: manually run `.github/workflows/enrich-mcp.yml` when ready.
+   - Endpoint health probes: leave `.github/workflows/probe-endpoints.yml` disabled until approved; run with `ENABLE_LIVE_PROBES=true` only after reviewing rate limits.
+8. **Run baseline AI citation tracking (Week 1)**:
+   - Copy `docs/seo/ai-citation-tracking-template.csv` to `docs/seo/ai-citation-run-YYYY-MM-DD.csv` and score all 50 non-branded prompts logged out across ChatGPT, Google AI Overviews / AI Mode, Perplexity, and Copilot (see `docs/ai-citation-tracking.md`).
+9. **Evaluate `QUALITY_TIER_NOINDEX` after 4–8 weeks of GSC data**:
+   - Inspect impression/click data for thin public-api stubs before deciding whether to flip `QUALITY_TIER_NOINDEX` from `OFF` to `ON`.
+10. **Human-reviewed i18n rollout (when native reviewers are ready)**:
+    - Translate drafts under `content/i18n-drafts/{es,pt-BR,hi,id,ja}/`, follow `docs/seo/I18N-WORKFLOW.md`, flip `reviewStatus` to `"approved"` with `reviewer` + `reviewedAt`, rebuild, and verify `npm run check:seo-gates`.
+
+---
+
 ## 1. Automated Pre-Launch Verification (Run Before Deploy)
 
 ```bash

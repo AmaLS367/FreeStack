@@ -1,0 +1,63 @@
+name: Provider Claim or Official Update
+description: Official maintainers & provider teams can claim a listing, update free-tier limits/card rules, or mark a deprecated free tier
+title: "[Provider Update]: "
+labels: ["provider-update", "catalog", "needs-verification"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome! FreeStack is free, login-free, and zero-sponsored-placement. If you maintain a listed tool, API, cloud tier, or MCP server, please cite an **official HTTPS pricing or documentation URL** so we can verify and publish your update accurately.
+  - type: input
+    id: offer_slug
+    attributes:
+      label: FreeStack Offer Slug
+      description: Slug from `https://thefreestack.com/offer/<slug>` (e.g., `supabase-free-plan`)
+      placeholder: supabase-free-plan
+    validations:
+      required: true
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Type of Update
+      options:
+        - Update free-tier limits or rate limits (RPM/RPD/TPM/context)
+        - Update payment card / phone / KYC / waitlist rule
+        - Update commercial-use or eligibility rules
+        - Mark free tier as deprecated or removed
+        - Claim listing & update official URL / logo / docs link
+        - Request trademark or logo removal
+    validations:
+      required: true
+  - type: input
+    id: official_source_url
+    attributes:
+      label: Official HTTPS Pricing or Docs URL
+      description: Required primary source so maintainers can verify every change
+      placeholder: https://provider.com/pricing
+    validations:
+      required: true
+  - type: input
+    id: maintainer_affiliation
+    attributes:
+      label: Official Role / Affiliation (Optional)
+      description: Optional verification note (e.g., "Engineering team at Example — email domain @example.com" or GitHub org membership)
+      placeholder: Maintainer / Developer Relations at Provider
+    validations:
+      required: false
+  - type: textarea
+    id: updated_facts
+    attributes:
+      label: Verified Changes & Exact Quote
+      description: List each changed field (limits, card_required, phone_verification, id_kyc, waitlist, commercial_use, end_date) with the verbatim quote from your official docs.
+      placeholder: "Free plan includes 500 MB database, no credit card required, instant access (no waitlist)."
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Provider Confirmations
+      options:
+        - label: The source URL above is an official HTTPS page controlled by the provider.
+          required: true
+        - label: I understand FreeStack does not accept paid placements and unknowns stay labeled `unknown` until documented.
+          required: true

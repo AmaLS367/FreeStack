@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "pt-BR",
+  "route": "/offer/official-mcp-inspector",
+  "reviewStatus": "draft",
+  "title": "Official MCP Inspector — Free Limits & Rules | FreeStack",
+  "description": "Official visual developer tool by Model Context Protocol for testing, inspecting, and debugging MCP servers over stdio, SSE, and Streamable HTTP…",
+  "h1": "Official MCP Inspector (Interactive MCP Server Debugger)",
+  "summary": "Official visual developer tool by Model Context Protocol for testing, inspecting, and debugging MCP servers over stdio, SSE, and Streamable HTTP…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "License & Usage: 100% Free & Open Source (MIT License) via npx @modelcontextprotocol/inspector",
+    "Supported Transports: stdio, SSE, and Streamable HTTP with tool, resource & prompt testing UI"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versão original em inglês",
+    "keyLimitsHeading": "Destaques do plano gratuito",
+    "sourceNote": "Nota: Os limites exatos, cotas e regras de cartão citam a documentação oficial em inglês de cada provedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Official MCP Inspector — Free Limits & Rules | FreeStack",
+    "description": "Official visual developer tool by Model Context Protocol for testing, inspecting, and debugging MCP servers over stdio, SSE, and Streamable HTTP…",
+    "url": "https://thefreestack.com/offer/official-mcp-inspector"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/github-mcp-server",
+  "reviewStatus": "draft",
+  "title": "GitHub Official MCP Server — Free Limits & Rules | FreeStack",
+  "description": "Official GitHub Model Context Protocol server enabling AI coding assistants and agents to read repositories, manage issues and pull requests, inspect…",
+  "h1": "GitHub Official MCP Server",
+  "summary": "Official GitHub Model Context Protocol server enabling AI coding assistants and agents to read repositories, manage issues and pull requests, inspect…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "MCP Server Binary & Docker Image: Free (MIT License)",
+    "Authenticated GitHub API Calls: 5,000 requests"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "GitHub Official MCP Server — Free Limits & Rules | FreeStack",
+    "description": "Official GitHub Model Context Protocol server enabling AI coding assistants and agents to read repositories, manage issues and pull requests, inspect…",
+    "url": "https://thefreestack.com/offer/github-mcp-server"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

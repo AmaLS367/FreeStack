@@ -16,6 +16,37 @@ export function clampText(raw: string, maxLen = 156): string {
   return `${cut.replace(/[.,;:!?\s—–-]+$/u, '')}…`;
 }
 
+const ABBREVIATION_END_RE = /\b(?:e\.g|i\.e|vs|etc|approx|incl|esp|prof|dr|mr|ms|st|jr|sr|u\.s|u\.k|no|vol|fig|ch|sec|min|max|v\d+)\.$/i;
+
+/**
+ * Truncates a meta description cleanly at a sentence boundary when one fits
+ * within `maxLen` (avoiding mid-sentence ellipsis cuts on thousands of pages).
+ * Falls back to a clean word-boundary cut only when a single sentence exceeds `maxLen`.
+ */
+export function clampDescription(raw: string, maxLen = 155): string {
+  const clean = raw.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+
+  const minAcceptable = Math.min(50, Math.floor(maxLen * 0.45));
+  let bestSentenceEnd = -1;
+  for (let i = minAcceptable - 1; i < Math.min(clean.length, maxLen); i += 1) {
+    const ch = clean[i];
+    if (ch !== '.' && ch !== '!' && ch !== '?') continue;
+    const next = clean[i + 1];
+    if (next !== undefined && next !== ' ') continue;
+    const prev = clean[i - 1];
+    if (ch === '.' && prev && /\d/.test(prev) && next && /\d/.test(next)) continue;
+    const candidate = clean.slice(0, i + 1);
+    if (ch === '.' && ABBREVIATION_END_RE.test(candidate)) continue;
+    bestSentenceEnd = i + 1;
+  }
+  if (bestSentenceEnd >= minAcceptable) {
+    return clean.slice(0, bestSentenceEnd).trim();
+  }
+
+  return clampText(clean, maxLen);
+}
+
 export function buildClampedTitle(prefix: string, suffix: string, maxLen = 60): string {
   const cleanPrefix = prefix.replace(/\s+/g, ' ').trim();
   const combined = `${cleanPrefix}${suffix}`;
@@ -60,16 +91,37 @@ const AMBIGUOUS_PAREN_PREFIXES = new Set([
   'transport for switzerland api',
 ]);
 
-export function buildOfferTitle(offerName: string): string {
+export function buildOfferTitle(offerName: string, categorySlug?: string): string {
   const cleanName = offerName.replace(/\s+/g, ' ').trim();
   const strippedParen = cleanName.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
   const hasFree = /\bfree\b/i.test(cleanName);
-  const candidatesFor = (base: string): string[] =>
-    hasFree
+  const isLearning = categorySlug === 'learning';
+
+  const candidatesFor = (base: string): string[] => {
+    if (isLearning) {
+      return hasFree
+        ? [
+            `${base} — Course & Resource Details | FreeStack`,
+            `${base} — Access & Details | FreeStack`,
+            `${base} — Details | FreeStack`,
+            `${base} — Guide | FreeStack`,
+            `${base} | FreeStack`,
+          ]
+        : [
+            `${base} — Free Course & Guide | FreeStack`,
+            `${base} — Free Resource | FreeStack`,
+            `${base} — Free Guide | FreeStack`,
+            `${base} — Free | FreeStack`,
+            `${base} | FreeStack`,
+          ];
+    }
+
+    return hasFree
       ? [
           `${base} — Verified Tier & Card Rules | FreeStack`,
-          `${base} — Limits & Rules | FreeStack`,
-          `${base} — Rules | FreeStack`,
+          `${base} — Limits & Details | FreeStack`,
+          `${base} — Limits | FreeStack`,
+          `${base} — Guide | FreeStack`,
           `${base} | FreeStack`,
         ]
       : [
@@ -80,6 +132,7 @@ export function buildOfferTitle(offerName: string): string {
           `${base} — Free | FreeStack`,
           `${base} | FreeStack`,
         ];
+  };
 
   for (const candidate of candidatesFor(cleanName)) {
     if (candidate.length >= 30 && candidate.length <= 60) {
@@ -98,6 +151,8 @@ export function buildOfferTitle(offerName: string): string {
     }
   }
   // Never return the bare offer name (which duplicates <h1>).
+  // Respects the existing test invariant: fit <= 60 chars unless the untouched
+  // offer name + " | FreeStack" itself exceeds 60 chars (zero ellipsis/clipping).
   return `${cleanName} | FreeStack`;
 }
 
@@ -154,9 +209,9 @@ export function buildOfferFaqItems(offer: Offer, category?: Category): SeoFaqIte
   const cardRule = offer.access.requirements.card_required;
   const cardAnswer =
     cardRule === 'not_required'
-      ? `No. ${name} does not require a credit or debit card to start using its free tier according to FreeStack's catalog metadata.`
+      ? `Yes. ${name} is free without a credit or debit card to get started according to FreeStack's catalog metadata.`
       : cardRule === 'required'
-        ? `Yes. ${name} requires a payment card for account verification or billing protection even on its free plan.`
+        ? `No. ${name} requires a payment card for account verification or billing protection even on its free plan.`
         : `Payment card requirements for ${name} are not explicitly confirmed in public documentation; verify on ${offer.identity.provider}'s official pricing page before signing up.`;
 
   const limitsSummary =

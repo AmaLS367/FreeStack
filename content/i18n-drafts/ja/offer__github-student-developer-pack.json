@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "ja",
+  "route": "/offer/github-student-developer-pack",
+  "reviewStatus": "draft",
+  "title": "GitHub Student Developer Pack — Free Limits | FreeStack",
+  "description": "Bundled academic developer pack including GitHub Copilot Pro, partner cloud credits, domain registrations, and monitoring tools for verified students.",
+  "h1": "GitHub Student Developer Pack",
+  "summary": "Bundled academic developer pack including GitHub Copilot Pro, partner cloud credits, domain registrations, and monitoring tools for verified students.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "GitHub Pro & Copilot Pro: Included free",
+    "Partner tool bundles: 80+ offers"
+  ],
+  "uiStrings": {
+    "backToEnglish": "英語のオリジナルページを見る",
+    "keyLimitsHeading": "無料枠の主なポイント",
+    "sourceNote": "注記: 正確な利用上限・クォータ・クレジットカード条件は、各プロバイダーの公式英語ドキュメントに基づきます。",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "GitHub Student Developer Pack — Free Limits | FreeStack",
+    "description": "Bundled academic developer pack including GitHub Copilot Pro, partner cloud credits, domain registrations, and monitoring tools for verified students.",
+    "url": "https://thefreestack.com/offer/github-student-developer-pack"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

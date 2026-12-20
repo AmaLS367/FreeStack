@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/mongodb-atlas-free-forever-m0",
+  "reviewStatus": "draft",
+  "title": "MongoDB Atlas Free Forever M0 Cluster — Limits | FreeStack",
+  "description": "Fully managed cloud MongoDB document database deployed on AWS, Google Cloud, or Azure with a Perpetual Free M0 cluster (512 MB storage), Atlas Search…",
+  "h1": "MongoDB Atlas Free Forever M0 Cluster (512 MB Document & Vector DB)",
+  "summary": "Fully managed cloud MongoDB document database deployed on AWS, Google Cloud, or Azure with a Perpetual Free M0 cluster (512 MB storage), Atlas Search…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "M0 Sandbox Cluster + MongoDB Community Server: 512 MB cloud storage (Free Forever, no credit card) + self-hosted Community"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "MongoDB Atlas Free Forever M0 Cluster — Limits | FreeStack",
+    "description": "Fully managed cloud MongoDB document database deployed on AWS, Google Cloud, or Azure with a Perpetual Free M0 cluster (512 MB storage), Atlas Search…",
+    "url": "https://thefreestack.com/offer/mongodb-atlas-free-forever-m0"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

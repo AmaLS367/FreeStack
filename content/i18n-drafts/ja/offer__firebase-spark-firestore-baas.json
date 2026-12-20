@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "ja",
+  "route": "/offer/firebase-spark-firestore-baas",
+  "reviewStatus": "draft",
+  "title": "Google Firebase Spark Plan — Free Limits & Rules | FreeStack",
+  "description": "Google No-Cost Spark Plan providing Cloud Firestore (1 GiB storage, 50k reads/day, 20k writes/day), Realtime Database (1 GB), Firebase Authentication…",
+  "h1": "Google Firebase Spark Plan (Cloud Firestore, Realtime DB, Auth & Storage)",
+  "summary": "Google No-Cost Spark Plan providing Cloud Firestore (1 GiB storage, 50k reads/day, 20k writes/day), Realtime Database (1 GB), Firebase Authentication…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Spark No-Cost Plan (Firestore, Realtime DB & Auth): 1 GiB Firestore (50k reads/day) + 50k Auth MAUs + 1 GB Realtime DB"
+  ],
+  "uiStrings": {
+    "backToEnglish": "英語のオリジナルページを見る",
+    "keyLimitsHeading": "無料枠の主なポイント",
+    "sourceNote": "注記: 正確な利用上限・クォータ・クレジットカード条件は、各プロバイダーの公式英語ドキュメントに基づきます。",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Google Firebase Spark Plan — Free Limits & Rules | FreeStack",
+    "description": "Google No-Cost Spark Plan providing Cloud Firestore (1 GiB storage, 50k reads/day, 20k writes/day), Realtime Database (1 GB), Firebase Authentication…",
+    "url": "https://thefreestack.com/offer/firebase-spark-firestore-baas"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

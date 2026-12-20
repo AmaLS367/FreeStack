@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "ja",
+  "route": "/offer/kaggle-notebooks-free-gpu-tpu",
+  "reviewStatus": "draft",
+  "title": "Kaggle Notebooks (Free 30h/wk GPU & 20h/wk TPU) | FreeStack",
+  "description": "Cloud Jupyter notebook environment from Kaggle offering weekly recurring free Dual NVIDIA T4 GPU and TPU v5e-8 compute quotas integrated with public…",
+  "h1": "Kaggle Notebooks (Free 30h/wk GPU & 20h/wk TPU)",
+  "summary": "Cloud Jupyter notebook environment from Kaggle offering weekly recurring free Dual NVIDIA T4 GPU and TPU v5e-8 compute quotas integrated with public…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Weekly GPU quota: 30 hours / week (Dual NVIDIA T4 GPUs, up to 12h per session)",
+    "Weekly TPU quota: 20 hours / week (TPU v5e-8, up to 9h per session)",
+    "Context Window: 128K tokens (local open-weight inference on Dual T4 / TPU)"
+  ],
+  "uiStrings": {
+    "backToEnglish": "英語のオリジナルページを見る",
+    "keyLimitsHeading": "無料枠の主なポイント",
+    "sourceNote": "注記: 正確な利用上限・クォータ・クレジットカード条件は、各プロバイダーの公式英語ドキュメントに基づきます。",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Kaggle Notebooks (Free 30h/wk GPU & 20h/wk TPU) | FreeStack",
+    "description": "Cloud Jupyter notebook environment from Kaggle offering weekly recurring free Dual NVIDIA T4 GPU and TPU v5e-8 compute quotas integrated with public…",
+    "url": "https://thefreestack.com/offer/kaggle-notebooks-free-gpu-tpu"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

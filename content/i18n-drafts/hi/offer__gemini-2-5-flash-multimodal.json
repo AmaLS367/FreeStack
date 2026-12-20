@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/gemini-2-5-flash-multimodal",
+  "reviewStatus": "draft",
+  "title": "Gemini 2.5 Flash & Flash-Lite — Free Limits | FreeStack",
+  "description": "Workhorse 1M-context multimodal model accepting text, images, audio, and video with thinking budget controls and structured JSON outputs.",
+  "h1": "Gemini 2.5 Flash & Flash-Lite",
+  "summary": "Workhorse 1M-context multimodal model accepting text, images, audio, and video with thinking budget controls and structured JSON outputs.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Context window: 1M",
+    "Best free rate limit: 15 RPM / 1,500 RPD (Google AI Studio)",
+    "Best for: High-throughput multimodal extraction, vision QA & structured JSON"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Gemini 2.5 Flash & Flash-Lite — Free Limits | FreeStack",
+    "description": "Workhorse 1M-context multimodal model accepting text, images, audio, and video with thinking budget controls and structured JSON outputs.",
+    "url": "https://thefreestack.com/offer/gemini-2-5-flash-multimodal"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

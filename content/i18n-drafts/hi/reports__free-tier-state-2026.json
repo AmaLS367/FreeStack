@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/reports/free-tier-state-2026",
+  "reviewStatus": "draft",
+  "title": "State of Developer Free Tiers (2026) | FreeStack",
+  "description": "Original 2026 data report from auditing FreeStack’s live catalog: verified vs needs-review ratios, no-credit-card availability, and category breakdowns.",
+  "h1": "State of Free Tiers 2026 Report",
+  "summary": "Original 2026 data report from auditing FreeStack’s live catalog: verified vs needs-review ratios, no-credit-card availability, and category breakdowns.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "State of Developer Free Tiers (2026) | FreeStack",
+    "description": "Original 2026 data report from auditing FreeStack’s live catalog: verified vs needs-review ratios, no-credit-card availability, and category breakdowns.",
+    "url": "https://thefreestack.com/reports/free-tier-state-2026"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

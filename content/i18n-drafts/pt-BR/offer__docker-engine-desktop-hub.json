@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "pt-BR",
+  "route": "/offer/docker-engine-desktop-hub",
+  "reviewStatus": "draft",
+  "title": "Docker Engine, Docker Desktop Personal & Docker Hub | FreeStack",
+  "description": "Industry-standard containerization suite including open-source Docker Engine/CLI/Compose, Docker Desktop (free for personal use, students, and small…",
+  "h1": "Docker Engine, Docker Desktop Personal & Docker Hub",
+  "summary": "Industry-standard containerization suite including open-source Docker Engine/CLI/Compose, Docker Desktop (free for personal use, students, and small…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Docker Engine & Compose CLI: 100% Open Source (Apache 2.0)",
+    "Docker Desktop Personal: Free for individuals, education & open source",
+    "Docker Hub repositories: Unlimited public + 1 private repo"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versão original em inglês",
+    "keyLimitsHeading": "Destaques do plano gratuito",
+    "sourceNote": "Nota: Os limites exatos, cotas e regras de cartão citam a documentação oficial em inglês de cada provedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Docker Engine, Docker Desktop Personal & Docker Hub | FreeStack",
+    "description": "Industry-standard containerization suite including open-source Docker Engine/CLI/Compose, Docker Desktop (free for personal use, students, and small…",
+    "url": "https://thefreestack.com/offer/docker-engine-desktop-hub"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

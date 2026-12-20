@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "es",
+  "route": "/for-providers",
+  "reviewStatus": "draft",
+  "title": "For Providers & Maintainers | FreeStack",
+  "description": "Claim your FreeStack listing, submit verified free-tier updates via GitHub without an account, grab a live status badge, or request trademark/logo updates.",
+  "h1": "For Providers",
+  "summary": "Claim your FreeStack listing, submit verified free-tier updates via GitHub without an account, grab a live status badge, or request trademark/logo updates.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "Ver versión original en inglés",
+    "keyLimitsHeading": "Puntos clave del nivel gratuito",
+    "sourceNote": "Nota: Los límites exactos, cuotas y requisitos de tarjeta citan la documentación oficial en inglés de cada proveedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "For Providers & Maintainers | FreeStack",
+    "description": "Claim your FreeStack listing, submit verified free-tier updates via GitHub without an account, grab a live status badge, or request trademark/logo updates.",
+    "url": "https://thefreestack.com/for-providers"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

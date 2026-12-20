@@ -80,6 +80,18 @@ export type LearningDifficulty =
 
 export type EvidenceConfidence = 'high' | 'medium' | 'low';
 
+export type CommercialUseState = 'allowed' | 'restricted' | 'not_allowed' | 'unknown';
+
+export type OfferEvidenceType = 'pricing_doc' | 'docs' | 'github_repo' | 'other';
+
+export interface StructuredQuotas {
+  rpm?: number | null;
+  rpd?: number | null;
+  tpm?: number | null;
+  tpd?: number | null;
+  context?: number | null;
+}
+
 export interface FreeLimit {
   name: string;
   value: string | number | null;
@@ -133,10 +145,16 @@ export interface Offer {
   description: string;
   access: {
     free_limits: FreeLimit[];
+    quotas?: StructuredQuotas;
+    commercial_use?: CommercialUseState;
+    end_date?: string | null;
     requirements: {
       account_required: RequirementState;
       card_required: RequirementState;
       payment_method_notes: string | null;
+      phone_verification?: RequirementState;
+      id_kyc?: RequirementState;
+      waitlist?: RequirementState;
     };
     validity: {
       type: ValidityType;
@@ -148,6 +166,7 @@ export interface Offer {
   eligibility: {
     student_access: StudentAccessState;
     regions: string[];
+    region_limits?: string | null;
     conditions: string | null;
   };
   links: {
@@ -169,6 +188,8 @@ export interface Offer {
   metadata: {
     created_at: string;
     updated_at: string;
+    last_changed?: string | null;
+    evidence_type?: OfferEvidenceType;
     featured?: boolean;
     contributor?: string | null;
   };

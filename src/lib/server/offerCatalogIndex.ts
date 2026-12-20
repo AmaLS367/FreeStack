@@ -27,6 +27,7 @@ import {
   type AiModalityId,
 } from '../ai/aiModelMetadata.ts';
 import { resolveOfferLogoSrc } from '../offers/offerLogos.ts';
+import { getRelatedOffers } from '../seo/relatedOffers.ts';
 
 function resolveOfferLogoUrl(offer: Offer): string | null {
   return resolveOfferLogoSrc(offer);
@@ -91,6 +92,7 @@ export interface OfferQueryOptions {
   typeGroup?: string;
   resourceType?: ResourceType | 'all';
   subcategory?: string;
+  excludeSubcategories?: string[];
   subtype?: string;
   tag?: string;
   card?: RequirementState | 'all';
@@ -591,15 +593,7 @@ export class OfferCatalogIndex {
     if (!offer) return null;
 
     const sameCat = this.offersByCategory.get(offer.classification.category) ?? [];
-    const relatedFull = sameCat
-      .filter((o) => o.identity.slug !== offer.identity.slug)
-      .sort((a, b) => {
-        const sameSubA = a.classification.subcategory === offer.classification.subcategory ? 1 : 0;
-        const sameSubB = b.classification.subcategory === offer.classification.subcategory ? 1 : 0;
-        if (sameSubB !== sameSubA) return sameSubB - sameSubA;
-        return Number(Boolean(b.metadata.featured)) - Number(Boolean(a.metadata.featured));
-      })
-      .slice(0, relatedLimit);
+    const relatedFull = getRelatedOffers(offer, sameCat, relatedLimit);
 
     const related = relatedFull.map((o) => this.cardBySlug.get(o.identity.slug) ?? o);
     return { offer, related };
@@ -726,6 +720,11 @@ export class OfferCatalogIndex {
     if (opts.tag && opts.tag !== 'all') {
       const targetTag = opts.tag;
       filtered = filtered.filter((o) => o.classification.tags.includes(targetTag));
+    }
+
+    if (opts.excludeSubcategories && opts.excludeSubcategories.length > 0) {
+      const excluded = new Set(opts.excludeSubcategories);
+      filtered = filtered.filter((o) => !excluded.has(o.classification.subcategory));
     }
 
     if (opts.student === '1') {

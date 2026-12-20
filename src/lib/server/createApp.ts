@@ -42,6 +42,7 @@ import {
   parseCategoryPagePath,
 } from '../data/pagination.ts';
 import { SEO_COLLECTIONS, getSeoCollectionBySlug } from '../seo/collections.ts';
+import { renderBadgeSvgForEntry, toBadgeEntry } from '../seo/badgeIndex.ts';
 import {
   ALTERNATIVE_HUBS,
   COMPARISON_HUBS,
@@ -357,6 +358,8 @@ function buildSitemapPagesXml(
     '/stacks',
     '/reports/free-tier-state-2026',
     '/badge',
+    '/for-providers',
+    '/status',
     '/submit',
     '/about',
     '/contact',
@@ -728,6 +731,8 @@ export function createApp(options: CreateAppOptions) {
         `- [$0 Developer Starter Stacks](${origin}/stacks)`,
         `- [State of Developer Free Tiers (2026) Report](${origin}/reports/free-tier-state-2026)`,
         `- [Embeddable README Badges](${origin}/badge)`,
+        `- [For Providers & Maintainers](${origin}/for-providers)`,
+        `- [Verification Status](${origin}/status)`,
         `- [Submit a Free Tool or MCP Server](${origin}/submit)`,
         `- [All Categories](${origin}/categories)`,
         `- [Free Learning Hub](${origin}/learning)`,
@@ -996,6 +1001,34 @@ export function createApp(options: CreateAppOptions) {
                     description: 'RSS feed of recent catalog verifications',
                     content: {
                       'application/rss+xml': { schema: { type: 'string' } },
+                    },
+                  },
+                },
+              },
+            },
+            '/badge/{slug}.svg': {
+              get: {
+                summary: 'Dynamic per-offer SVG status badge',
+                operationId: 'getOfferBadgeSvg',
+                parameters: [
+                  {
+                    name: 'slug',
+                    in: 'path',
+                    required: true,
+                    schema: { type: 'string', pattern: '^[a-z0-9-]+$' },
+                  },
+                ],
+                responses: {
+                  '200': {
+                    description: 'Shields-style SVG badge for the requested offer',
+                    content: {
+                      'image/svg+xml': { schema: { type: 'string' } },
+                    },
+                  },
+                  '404': {
+                    description: 'Fallback Not Listed SVG badge',
+                    content: {
+                      'image/svg+xml': { schema: { type: 'string' } },
                     },
                   },
                 },
@@ -1439,6 +1472,10 @@ export function createApp(options: CreateAppOptions) {
       (lower.startsWith('/data/offers/') ||
         lower === '/data/categories.json' ||
         lower === '/data/site-facts.json' ||
+        lower === '/data/offer-history.json' ||
+        lower === '/data/state-report-summary.json' ||
+        lower === '/data/enrichment/mcp-github-meta.json' ||
+        lower === '/data/enrichment/endpoint-status.json' ||
         lower === '/data/sources/registry.json') &&
       Object.prototype.hasOwnProperty.call(req.query, 'import');
 
@@ -2088,6 +2125,29 @@ export function createApp(options: CreateAppOptions) {
       }
     );
   }
+
+  // Dynamic per-offer status badge SVG (Express parity with functions/badge/[slug].js)
+  app.get('/badge/:slugFile', (req, res) => {
+    const raw = typeof req.params.slugFile === 'string' ? req.params.slugFile : '';
+    const slug = raw.toLowerCase().replace(/\.svg$/i, '');
+    res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    if (!/^[a-z0-9-]{1,140}$/.test(slug)) {
+      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.status(404).send(renderBadgeSvgForEntry(null));
+      return;
+    }
+    const offer = catalogIndex.fullBySlug.get(slug);
+    if (!offer) {
+      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.status(404).send(renderBadgeSvgForEntry(null));
+      return;
+    }
+    res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400');
+    res.status(200).send(renderBadgeSvgForEntry(toBadgeEntry(offer)));
+  });
 
   // Production static asset & SPA route handler
   if (isProd) {

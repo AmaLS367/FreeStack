@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/github-rest-graphql-api",
+  "reviewStatus": "draft",
+  "title": "GitHub REST & GraphQL API — Free Limits & Rules | FreeStack",
+  "description": "Official GitHub REST v3 and GraphQL v4 APIs with webhooks and Octokit SDKs for querying repositories, commits, releases, issues, and developer activity.",
+  "h1": "GitHub REST & GraphQL API",
+  "summary": "Official GitHub REST v3 and GraphQL v4 APIs with webhooks and Octokit SDKs for querying repositories, commits, releases, issues, and developer activity.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Authenticated REST API: 5,000 requests",
+    "GraphQL API Points: 5,000 points",
+    "Unauthenticated Public Requests: 60 requests"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "GitHub REST & GraphQL API — Free Limits & Rules | FreeStack",
+    "description": "Official GitHub REST v3 and GraphQL v4 APIs with webhooks and Octokit SDKs for querying repositories, commits, releases, issues, and developer activity.",
+    "url": "https://thefreestack.com/offer/github-rest-graphql-api"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

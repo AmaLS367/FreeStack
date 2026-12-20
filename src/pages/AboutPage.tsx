@@ -229,16 +229,25 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           {EDITORIAL_POLICY.maintainer}. Last reviewed: {EDITORIAL_POLICY.lastReviewed}.
         </p>
         <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[15px] leading-[1.45] text-ink">
-          Responsible editor:{' '}
+          Maintainer:{' '}
           <a
-            href={EDITORIAL_POLICY.editor.profileUrl}
+            href={EDITORIAL_POLICY.namedEditor.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-midnight-mouth underline underline-offset-2"
           >
-            {EDITORIAL_POLICY.editor.name}
+            {EDITORIAL_POLICY.namedEditor.name}
           </a>{' '}
-          — {EDITORIAL_POLICY.editor.role}. {EDITORIAL_POLICY.editor.reviewCadence}
+          — {EDITORIAL_POLICY.namedEditor.role}, with the{' '}
+          <a
+            href={EDITORIAL_POLICY.editor.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 text-midnight-mouth"
+          >
+            {EDITORIAL_POLICY.editor.name}
+          </a>
+          . {EDITORIAL_POLICY.editor.reviewCadence}
         </p>
         <ol className="list-decimal pl-5 flex flex-col gap-1 font-[var(--font-inter)] text-[12px] sm:text-[14px] leading-[1.45] text-ink">
           {EDITORIAL_POLICY.methodology.map((step) => (

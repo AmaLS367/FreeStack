@@ -56,7 +56,12 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpm": 15,
+        "rpd": 1500
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -113,7 +118,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -172,7 +178,12 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpm": 15,
+        "rpd": 1500
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -229,7 +240,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -288,7 +300,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 262000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -345,7 +361,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -404,7 +421,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 262000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -461,7 +482,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -520,7 +542,12 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpm": 20,
+        "rpd": 50
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -577,7 +604,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -636,7 +664,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 262000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -693,7 +725,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -752,7 +785,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 262000,
+        "rpm": 12
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -809,7 +846,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -869,7 +907,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 262000,
+        "rpm": 400
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -926,7 +968,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -985,7 +1028,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 32000,
+        "rpm": 400
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -1042,7 +1089,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1101,7 +1149,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 10000000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -1158,7 +1209,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1217,7 +1269,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 131000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -1274,7 +1329,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1332,7 +1388,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 128000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -1389,7 +1448,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1447,7 +1507,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 128000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -1504,7 +1568,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1562,7 +1627,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -1619,7 +1688,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1676,7 +1746,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -1733,7 +1807,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1791,7 +1866,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 256000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -1848,7 +1926,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1907,7 +1986,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -1964,7 +2047,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -2022,7 +2106,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -2079,7 +2167,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -2138,7 +2227,12 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 131000,
+        "rpm": 30,
+        "rpd": 1000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -2195,7 +2289,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -2254,7 +2349,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpm": 40
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -2311,7 +2410,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -2369,7 +2469,12 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 131000,
+        "rpm": 30,
+        "rpd": 1000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -2426,7 +2531,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -2484,7 +2590,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 200000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -2541,7 +2650,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -2600,7 +2710,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 256000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -2657,7 +2771,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -2715,7 +2830,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -2772,7 +2891,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -2831,7 +2951,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpm": 40
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -2888,7 +3012,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -2947,7 +3072,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 128000,
+        "rpm": 40
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -3004,7 +3133,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -3062,7 +3192,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 262000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -3119,7 +3253,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -3176,7 +3311,12 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 128000,
+        "rpm": 15,
+        "tpd": 20000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -3233,7 +3373,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -3292,7 +3433,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 256000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -3349,7 +3493,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -3408,7 +3553,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 256000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -3465,7 +3613,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -3524,7 +3673,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 32000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -3581,7 +3733,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -3640,7 +3793,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 8000,
+        "rpm": 400
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -3697,7 +3854,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -3755,7 +3913,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 16000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -3812,7 +3973,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -3871,7 +4033,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 16000,
+        "rpm": 30
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -3928,7 +4094,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -3987,7 +4154,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 32000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -4044,7 +4214,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -4103,7 +4274,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 256000,
+        "rpd": 2000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -4160,7 +4335,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -4219,7 +4395,12 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 256000,
+        "rpm": 30,
+        "rpd": 2000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -4262,7 +4443,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-11-14",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -4320,7 +4502,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 256000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -4377,7 +4563,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -4436,7 +4623,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpm": 40
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -4493,7 +4684,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -4552,7 +4744,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 262000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -4609,7 +4804,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -4668,7 +4864,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -4725,7 +4924,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -4784,7 +4984,12 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 32000,
+        "rpm": 20,
+        "rpd": 2000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -4841,7 +5046,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -4900,7 +5106,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -4957,7 +5166,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -5016,7 +5226,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 32000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -5073,7 +5286,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -5132,7 +5346,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 16000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -5188,7 +5405,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -5248,7 +5466,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 32000,
+        "rpm": 400
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -5305,7 +5527,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -5364,7 +5587,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 128000,
+        "rpd": 1500
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -5421,7 +5648,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -5480,7 +5708,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 8000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -5537,7 +5768,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -5596,7 +5828,12 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpm": 20,
+        "rpd": 50
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -5653,7 +5890,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -5712,7 +5950,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 262000,
+        "rpm": 12
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -5769,7 +6011,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -5830,7 +6073,11 @@
       "restrictions": [
         "Free prototyping tier enforces per-model RPM/concurrency caps and is intended for non-commercial evaluation and development.",
         "API keys (nvapi-*) authenticate against https://integrate.api.nvidia.com/v1."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpm": 40
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -5873,7 +6120,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -5932,7 +6180,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 131000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -5989,7 +6240,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -6048,7 +6300,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -6105,7 +6360,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -6165,7 +6421,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -6222,7 +6481,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -6280,7 +6540,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 512000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -6337,7 +6601,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -6395,7 +6660,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -6452,7 +6721,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -6511,7 +6781,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 262000,
+        "rpm": 400
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -6568,7 +6842,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -6626,7 +6901,12 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 256000,
+        "rpm": 30,
+        "tpm": 180000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -6683,7 +6963,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -6743,7 +7024,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 128000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -6800,7 +7084,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -6859,7 +7144,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 128000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -6916,7 +7204,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -6973,7 +7262,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 262000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -7030,7 +7323,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -7088,7 +7382,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 256000,
+        "rpm": 60
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -7145,7 +7443,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-15",
       "featured": true,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "pricing_doc"
     }
   },
   {
@@ -7203,7 +7502,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 128000,
+        "rpm": 20
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -7260,7 +7563,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -7319,7 +7623,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000,
+        "rpd": 2000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -7376,7 +7684,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -7435,7 +7744,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 8000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -7492,7 +7804,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -7551,7 +7864,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 32000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -7608,7 +7924,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -7667,7 +7984,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 32000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -7723,7 +8043,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -7781,7 +8102,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 16000,
+        "rpm": 400
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -7838,7 +8163,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -7897,7 +8223,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 8000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -7954,7 +8283,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -8013,7 +8343,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -8069,7 +8402,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -8128,7 +8462,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 256000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -8185,7 +8522,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -8244,7 +8582,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 128000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -8301,7 +8642,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -8360,7 +8702,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 256000,
+        "rpm": 40
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -8417,7 +8763,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -8476,7 +8823,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 262000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -8533,7 +8883,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -8592,7 +8943,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 128000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -8649,7 +9003,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -8707,7 +9062,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 16000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -8764,7 +9122,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -8822,7 +9181,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 16000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -8879,7 +9241,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -8937,7 +9300,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 16000,
+        "rpm": 30
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -8994,7 +9361,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -9052,7 +9420,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 1000000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -9109,7 +9480,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -9167,7 +9539,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 131000,
+        "rpm": 60
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -9224,7 +9600,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -9283,7 +9660,10 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 128000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -9340,7 +9720,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -9399,7 +9780,11 @@
       "restrictions": [
         "Rate limits and concurrency depend on the selected free hosting provider.",
         "Cross-verified against live model endpoints; dead or paid-only mirrors excluded."
-      ]
+      ],
+      "quotas": {
+        "context": 32000,
+        "rpd": 1500
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -9456,7 +9841,8 @@
       "created_at": "2026-11-14",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-ai-verifier"
+      "contributor": "freestack-ai-verifier",
+      "evidence_type": "github_repo"
     }
   }
 ]

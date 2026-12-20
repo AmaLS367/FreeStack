@@ -84,7 +84,16 @@ export function MethodologyPage({ onNavigate }: MethodologyPageProps) {
           >
             public issue tracker
           </a>
-          . Responsible editor: {EDITORIAL_POLICY.editor.name} — {EDITORIAL_POLICY.editor.role}. See also our{' '}
+          . Responsible maintainer:{' '}
+          <a
+            href={EDITORIAL_POLICY.namedEditor.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-midnight-mouth underline underline-offset-4 hover:text-sky-blue"
+          >
+            {EDITORIAL_POLICY.namedEditor.name}
+          </a>{' '}
+          — {EDITORIAL_POLICY.namedEditor.role} ({EDITORIAL_POLICY.editor.name}). See also our{' '}
           <a
             href="/about"
             onClick={(e) => {

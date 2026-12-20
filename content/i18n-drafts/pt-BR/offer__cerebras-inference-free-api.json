@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "pt-BR",
+  "route": "/offer/cerebras-inference-free-api",
+  "reviewStatus": "draft",
+  "title": "Cerebras Inference API (Free Tier) — Limits | FreeStack",
+  "description": "Ultra-fast wafer-scale OpenAI-compatible inference API offering free prototyping access to open-weight LLMs with dual-bucket RPM, TPM, and daily token…",
+  "h1": "Cerebras Inference API (Free Tier)",
+  "summary": "Ultra-fast wafer-scale OpenAI-compatible inference API offering free prototyping access to open-weight LLMs with dual-bucket RPM, TPM, and daily token…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Daily token quota: Up to 1,000,000 tokens / day (model dependent)",
+    "Context Window: 128K tokens",
+    "Best for: Ultra-low-latency streaming chat, agents & real-time LLM inference"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versão original em inglês",
+    "keyLimitsHeading": "Destaques do plano gratuito",
+    "sourceNote": "Nota: Os limites exatos, cotas e regras de cartão citam a documentação oficial em inglês de cada provedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Cerebras Inference API (Free Tier) — Limits | FreeStack",
+    "description": "Ultra-fast wafer-scale OpenAI-compatible inference API offering free prototyping access to open-weight LLMs with dual-bucket RPM, TPM, and daily token…",
+    "url": "https://thefreestack.com/offer/cerebras-inference-free-api"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "id",
+  "route": "/for-providers",
+  "reviewStatus": "draft",
+  "title": "For Providers & Maintainers | FreeStack",
+  "description": "Claim your FreeStack listing, submit verified free-tier updates via GitHub without an account, grab a live status badge, or request trademark/logo updates.",
+  "h1": "For Providers",
+  "summary": "Claim your FreeStack listing, submit verified free-tier updates via GitHub without an account, grab a live status badge, or request trademark/logo updates.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "Lihat versi asli bahasa Inggris",
+    "keyLimitsHeading": "Ringkasan paket gratis",
+    "sourceNote": "Catatan: Batas kuota, tarif, dan aturan kartu mengutip dokumentasi resmi berbahasa Inggris dari masing-masing penyedia.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "For Providers & Maintainers | FreeStack",
+    "description": "Claim your FreeStack listing, submit verified free-tier updates via GitHub without an account, grab a live status badge, or request trademark/logo updates.",
+    "url": "https://thefreestack.com/for-providers"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

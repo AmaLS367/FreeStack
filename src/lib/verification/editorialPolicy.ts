@@ -17,6 +17,11 @@ export const EDITORIAL_POLICY = {
     reviewCadence:
       'Automated link checks run weekly; pricing, quota, and card-rule claims are rechecked on a rolling basis and every correction is reviewed in the open.',
   },
+  namedEditor: {
+    name: 'Aniket Kolsepatil',
+    role: 'Founder & Catalog Maintainer',
+    profileUrl: 'https://github.com/aniketkolse',
+  },
   methodology: [
     'Find the limit, card rule, or eligibility claim in the provider’s own pricing or developer documentation.',
     'Record a verbatim quote, the official HTTPS source URL, and the date the check was performed.',

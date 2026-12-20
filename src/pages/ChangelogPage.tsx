@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { Home, Rss } from 'lucide-react';
 import { usePaginatedOffersQuery } from '../lib/data/useOffersApi';
 import { buildChangelogGroups } from '../lib/changelog';
+import { getAllOfferHistoryEntries, getOfferHistoryMeta } from '../lib/seo/offerHistory';
 
 interface ChangelogPageProps {
   onNavigate: (path: string) => void;
@@ -22,6 +23,8 @@ export function ChangelogPage({ onNavigate }: ChangelogPageProps) {
   const { items, hasMore, isInitialLoading, isFetchingMore, error, loadMore, retry } =
     usePaginatedOffersQuery('sort=recently_verified', 48);
   const { groups, collapsed } = useMemo(() => buildChangelogGroups(items, { perGroupLimit: 48 }), [items]);
+  const historyMeta = getOfferHistoryMeta();
+  const diffEntries = getAllOfferHistoryEntries(40);
 
   return (
     <div className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 pt-2 sm:pt-5 pb-8 sm:pb-12 flex flex-col gap-4 sm:gap-9">
@@ -56,6 +59,44 @@ export function ChangelogPage({ onNavigate }: ChangelogPageProps) {
             </a>
           </div>
         </div>
+      </section>
+
+      <section className="bg-daylight rounded-[16px] sm:rounded-[22px] p-3.5 sm:p-6 flex flex-col gap-2.5 border border-midnight-mouth/8">
+        <h2 className="font-[var(--font-wallop)] font-extrabold text-[17px] sm:text-[22px] text-midnight-mouth">
+          Tracked free-tier changes
+        </h2>
+        {diffEntries.length > 0 ? (
+          <ul className="flex flex-col gap-2 font-[var(--font-inter)] text-[12.5px] sm:text-[14px] text-ink/90">
+            {diffEntries.map((entry) => (
+              <li key={`${entry.slug}-${entry.commit}-${entry.date}`} className="bg-paper rounded-[11px] p-2.5 sm:p-3">
+                <time dateTime={entry.date} className="font-semibold text-midnight-mouth tabular-nums">
+                  {formatChangelogDate(entry.date)}
+                </time>{' '}
+                —{' '}
+                <a
+                  href={`/offer/${entry.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/offer/${entry.slug}`);
+                  }}
+                  className="font-semibold text-midnight-mouth hover:underline underline-offset-4"
+                >
+                  {entry.name}
+                </a>
+                :{' '}
+                {entry.changes.length > 0
+                  ? entry.changes
+                      .map((c) => `${c.field}: ${String(c.previousValue ?? 'unknown')} → ${String(c.nextValue ?? 'unknown')}`)
+                      .join('; ')
+                  : entry.changeType}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[14px] text-ink/80">
+            Per-field git change history ({historyMeta.source}) is not bundled in this build yet. Showing verified official link-check dates below until <code className="font-mono bg-paper px-1 rounded">data/offer-history.json</code> is generated from the git repository.
+          </p>
+        )}
       </section>
 
       {isInitialLoading ? (

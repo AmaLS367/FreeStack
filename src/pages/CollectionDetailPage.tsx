@@ -17,6 +17,22 @@ import {
 } from '../components/offers/CardGridSkeleton';
 import { ErrorFallbackPage } from '../components/layout/ErrorFallbackPage';
 import { formatCardRequirement, formatDate } from '../lib/utils/formatters';
+import {
+  assessZeroFriction,
+  formatEvidenceTypeLabel,
+  inferEvidenceType,
+} from '../lib/seo/offerStructuredFacts';
+
+const COMPARISON_TABLE_SLUGS = new Set([
+  'free-llm-apis',
+  'no-credit-card',
+  'official-mcp-servers',
+  'free-databases-no-card',
+  'no-api-key-apis',
+  'free-image-generation-apis',
+  'free-audio-speech-apis',
+  'free-embedding-apis',
+]);
 
 interface CollectionDetailPageProps {
   slug: string;
@@ -33,6 +49,8 @@ export function CollectionDetailPage({
 }: CollectionDetailPageProps) {
   const collection = getSeoCollectionBySlug(slug);
   const [localQuery, setLocalQuery] = useState('');
+  const [frictionFilter, setFrictionFilter] = useState<'all' | 'zero_friction' | 'no_intl_card'>('all');
+  const [sortCol, setSortCol] = useState<'name' | 'verified'>('verified');
   const debouncedQuery = useDebouncedValue(localQuery.trim(), 180);
 
   const effectiveQueryString = useMemo(() => {
@@ -52,6 +70,27 @@ export function CollectionDetailPage({
     loadMore,
     retry,
   } = usePaginatedOffersQuery(effectiveQueryString, 24, { enabled: Boolean(collection) });
+
+  const lastUpdated = useMemo(() => {
+    const dates = items
+      .map((o) => o.verification.last_verified_at)
+      .filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d))
+      .sort();
+    return dates[dates.length - 1] ?? null;
+  }, [items]);
+
+  const filteredTableItems = useMemo(() => {
+    let list = items;
+    if (frictionFilter === 'zero_friction') {
+      list = list.filter((o) => assessZeroFriction(o).passesStrict);
+    } else if (frictionFilter === 'no_intl_card') {
+      list = list.filter((o) => o.access.requirements.card_required === 'not_required');
+    }
+    return [...list].sort((a, b) => {
+      if (sortCol === 'name') return a.identity.name.localeCompare(b.identity.name);
+      return (b.verification.last_verified_at ?? '').localeCompare(a.verification.last_verified_at ?? '');
+    });
+  }, [items, frictionFilter, sortCol]);
 
   if (!collection) {
     return (
@@ -150,6 +189,11 @@ export function CollectionDetailPage({
               {total.toLocaleString('en-US')} free resources
             </span>
           )}
+          {lastUpdated && (
+            <span className="bg-paper/90 text-midnight-mouth font-[var(--font-wallop)] font-semibold text-[11px] sm:text-[12px] rounded-full px-3 py-1 tabular-nums">
+              Last updated {lastUpdated}
+            </span>
+          )}
         </div>
 
         <h1 className="font-[var(--font-wallop)] font-extrabold text-[21px] sm:text-[36px] lg:text-[44px] leading-[1.08] tracking-[-0.03em] text-midnight-mouth max-w-4xl">
@@ -221,55 +265,114 @@ console.log(res.status, data);`}
           </section>
         )}
 
-      {collection.slug === 'free-llm-apis' && items.length > 0 && !debouncedQuery && (
+      {collection && COMPARISON_TABLE_SLUGS.has(collection.slug) && items.length > 0 && !debouncedQuery && (
         <section
-          aria-label="Free LLM API limits at a glance"
+          aria-label={`${collection.shortLabel} comparison table`}
           className="bg-daylight rounded-[15px] sm:rounded-[22px] p-3.5 sm:p-6 flex flex-col gap-3"
         >
-          <h2 className="font-[var(--font-wallop)] font-extrabold text-[17.5px] sm:text-[24px] leading-[1.15] text-midnight-mouth">
-            Free LLM API limits at a glance
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-[var(--font-wallop)] font-extrabold text-[17.5px] sm:text-[24px] leading-[1.15] text-midnight-mouth">
+              Compare {collection.shortLabel}
+            </h2>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(
+                [
+                  ['all', 'All shown'],
+                  ['no_intl_card', 'No international card'],
+                  ['zero_friction', 'Zero friction (strict)'],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setFrictionFilter(key)}
+                  aria-pressed={frictionFilter === key}
+                  className={`font-[var(--font-wallop)] font-semibold text-[11.5px] rounded-full px-3 py-1 min-h-[32px] cursor-pointer transition-colors ${
+                    frictionFilter === key
+                      ? 'bg-midnight-mouth text-daylight'
+                      : 'bg-paper text-midnight-mouth hover:bg-sunshine-yellow'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+          {frictionFilter === 'zero_friction' && (
+            <p className="font-[var(--font-inter)] text-[12px] text-ink/80">
+              Strict filter: includes only offers where credit card, phone verification, ID/KYC, and waitlist are all explicitly documented as not required. Unknowns are flagged rather than assumed passing.
+            </p>
+          )}
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[480px] text-left border-collapse">
+            <table className="w-full min-w-[620px] text-left border-collapse">
               <caption className="sr-only">
-                Top free LLM APIs with their headline free-tier limits
+                Sortable comparison table for {collection.name}
               </caption>
               <thead>
                 <tr className="font-[var(--font-inter)] text-[11px] sm:text-[12px] text-ink/70">
-                  <th scope="col" className="py-1.5 pr-2 font-semibold">Model / API</th>
-                  <th scope="col" className="py-1.5 pr-2 font-semibold">Headline free limit</th>
-                  <th scope="col" className="py-1.5 font-semibold">Card rule</th>
+                  <th scope="col" className="py-1.5 pr-2 font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => setSortCol('name')}
+                      className="underline-offset-4 hover:underline cursor-pointer"
+                    >
+                      Resource {sortCol === 'name' ? '↑' : ''}
+                    </button>
+                  </th>
+                  <th scope="col" className="py-1.5 pr-2 font-semibold">Card rule</th>
+                  <th scope="col" className="py-1.5 pr-2 font-semibold">Zero friction</th>
+                  <th scope="col" className="py-1.5 pr-2 font-semibold hidden md:table-cell">Evidence</th>
+                  <th scope="col" className="py-1.5 font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => setSortCol('verified')}
+                      className="underline-offset-4 hover:underline cursor-pointer"
+                    >
+                      Verified {sortCol === 'verified' ? '↓' : ''}
+                    </button>
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                {items.slice(0, 5).map((offer) => {
-                  const limit = offer.access.free_limits[0];
-                  return (
-                    <tr
-                      key={offer.identity.slug}
-                      className="border-t border-midnight-mouth/10 font-[var(--font-inter)] text-[12.5px] sm:text-[13.5px] text-ink"
-                    >
-                      <td className="py-2 pr-2">
-                        <a
-                          href={`/offer/${offer.identity.slug}`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            onNavigate(`/offer/${offer.identity.slug}`);
-                          }}
-                          className="font-semibold text-midnight-mouth hover:underline underline-offset-4"
-                        >
-                          {offer.identity.name}
-                        </a>
-                      </td>
-                      <td className="py-2 pr-2">
-                        {limit
-                          ? `${limit.name}: ${limit.value ?? 'Free'}${limit.period ? ` / ${limit.period}` : ''}`
-                          : formatCardRequirement(offer.access.requirements.card_required)}
-                      </td>
-                      <td className="py-2">{formatCardRequirement(offer.access.requirements.card_required)}</td>
-                    </tr>
-                  );
-                })}
+                {filteredTableItems.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="py-4 font-[var(--font-inter)] text-[12.5px] text-ink/75">
+                      No loaded listings strictly confirm zero friction yet (silent phone/KYC/waitlist fields stay labeled unknown).
+                    </td>
+                  </tr>
+                ) : (
+                  filteredTableItems.map((offer) => {
+                    const zf = assessZeroFriction(offer);
+                    const zfText = zf.passesStrict
+                      ? 'Yes'
+                      : zf.unknownFields.length > 0
+                        ? `Unknown (${zf.unknownFields.join(', ')})`
+                        : 'No';
+                    return (
+                      <tr
+                        key={offer.identity.slug}
+                        className="border-t border-midnight-mouth/10 font-[var(--font-inter)] text-[12.5px] sm:text-[13.5px] text-ink"
+                      >
+                        <td className="py-2 pr-2">
+                          <a
+                            href={`/offer/${offer.identity.slug}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onNavigate(`/offer/${offer.identity.slug}`);
+                            }}
+                            className="font-semibold text-midnight-mouth hover:underline underline-offset-4"
+                          >
+                            {offer.identity.name}
+                          </a>
+                        </td>
+                        <td className="py-2 pr-2">{formatCardRequirement(offer.access.requirements.card_required)}</td>
+                        <td className="py-2 pr-2 text-[12px]">{zfText}</td>
+                        <td className="py-2 pr-2 hidden md:table-cell text-[12px]">{formatEvidenceTypeLabel(inferEvidenceType(offer))}</td>
+                        <td className="py-2 tabular-nums">{formatDate(offer.verification.last_verified_at)}</td>
+                      </tr>
+                    );
+                  })
+                )}
               </tbody>
             </table>
           </div>

@@ -259,6 +259,26 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                   </li>
                   <li>
                     <a
+                      href="/for-providers"
+                      onClick={(e) => go(e, '/for-providers')}
+                      {...warmProps('/for-providers')}
+                      className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
+                    >
+                      For Providers
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/status"
+                      onClick={(e) => go(e, '/status')}
+                      {...warmProps('/status')}
+                      className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
+                    >
+                      Status
+                    </a>
+                  </li>
+                  <li>
+                    <a
                       href="/about"
                       onClick={(e) => go(e, '/about')}
                       {...warmProps('/about')}

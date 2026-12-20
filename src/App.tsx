@@ -124,6 +124,12 @@ const StacksPage = lazyWithRetry(() =>
 const StateReportPage = lazyWithRetry(() =>
   import('./pages/StateReportPage').then((m) => ({ default: m.StateReportPage }))
 );
+const ForProvidersPage = lazyWithRetry(() =>
+  import('./pages/ForProvidersPage').then((m) => ({ default: m.ForProvidersPage }))
+);
+const StatusPage = lazyWithRetry(() =>
+  import('./pages/StatusPage').then((m) => ({ default: m.StatusPage }))
+);
 const ReportIssueModal = lazyWithRetry(() =>
   import('./components/layout/ReportIssueModal').then((m) => ({ default: m.ReportIssueModal }))
 );
@@ -272,12 +278,16 @@ export default function App() {
       }
     } else if (pathname.startsWith('/offer/')) {
       const slug = pathname.replace('/offer/', '').replace(/\/$/, '');
-      const offerName = getOfferBySlug(slug)?.identity.name;
-      title = offerName ? buildOfferTitle(offerName) : 'Resource Details — FreeStack';
+      const offer = getOfferBySlug(slug);
+      title = offer
+        ? buildOfferTitle(offer.identity.name, offer.classification.category)
+        : 'Resource Details — FreeStack';
     } else if (pathname === '/learning') title = 'Free Coding Courses, Books & Roadmaps | FreeStack';
     else if (pathname === '/students') title = 'Free Student Dev Packs & Cloud Credits | FreeStack';
     else if (pathname === '/changelog') title = 'FreeStack Changelog — Recently Verified Free Tiers';
     else if (pathname === '/badge') title = 'Embeddable FreeStack Badges for READMEs | FreeStack';
+    else if (pathname === '/for-providers') title = 'For Providers & Maintainers | FreeStack';
+    else if (pathname === '/status') title = 'Free-Tier Verification Status | FreeStack';
     else if (pathname === '/submit') title = 'Submit a Free Developer Tool or MCP | FreeStack';
     else if (pathname === '/alternatives') title = 'Free Alternatives to Paid Dev Tools | FreeStack';
     else if (pathname.startsWith('/alternatives/')) {
@@ -424,6 +434,12 @@ export default function App() {
     }
     if (pathname === '/badge') {
       return <BadgePage onNavigate={handleNavigate} />;
+    }
+    if (pathname === '/for-providers') {
+      return <ForProvidersPage onNavigate={handleNavigate} onBack={handleBack} />;
+    }
+    if (pathname === '/status') {
+      return <StatusPage onNavigate={handleNavigate} onBack={handleBack} />;
     }
     if (pathname === '/submit') {
       return <SubmitPage onNavigate={handleNavigate} />;

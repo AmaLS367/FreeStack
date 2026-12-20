@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/pytorch-open-source-deep-learning",
+  "reviewStatus": "draft",
+  "title": "PyTorch (Open-Source Deep Learning Framework) | FreeStack",
+  "description": "Foundational BSD-3-Clause open-source deep learning framework governed by the Linux Foundation for tensor computation, neural network training…",
+  "h1": "PyTorch (Open-Source Deep Learning Framework)",
+  "summary": "Foundational BSD-3-Clause open-source deep learning framework governed by the Linux Foundation for tensor computation, neural network training…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Open-source framework: 100% free & open-source (BSD 3-Clause License)",
+    "Best for: Training & fine-tuning LLMs, vision models & custom neural networks"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "PyTorch (Open-Source Deep Learning Framework) | FreeStack",
+    "description": "Foundational BSD-3-Clause open-source deep learning framework governed by the Linux Foundation for tensor computation, neural network training…",
+    "url": "https://thefreestack.com/offer/pytorch-open-source-deep-learning"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

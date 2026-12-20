@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "es",
+  "route": "/collections/free-audio-speech-apis",
+  "reviewStatus": "draft",
+  "title": "Free Audio, Speech, TTS, ASR & Music APIs | FreeStack",
+  "description": "Browse verified free text-to-speech (TTS), speech-to-text (ASR), voice, and music generation APIs with documented free quotas and official source links.",
+  "h1": "Free Audio & Speech APIs",
+  "summary": "Browse verified free text-to-speech (TTS), speech-to-text (ASR), voice, and music generation APIs with documented free quotas and official source links.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "Ver versión original en inglés",
+    "keyLimitsHeading": "Puntos clave del nivel gratuito",
+    "sourceNote": "Nota: Los límites exactos, cuotas y requisitos de tarjeta citan la documentación oficial en inglés de cada proveedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Free Audio, Speech, TTS, ASR & Music APIs | FreeStack",
+    "description": "Browse verified free text-to-speech (TTS), speech-to-text (ASR), voice, and music generation APIs with documented free quotas and official source links.",
+    "url": "https://thefreestack.com/collections/free-audio-speech-apis"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

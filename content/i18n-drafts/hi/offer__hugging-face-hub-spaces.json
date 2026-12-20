@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/hugging-face-hub-spaces",
+  "reviewStatus": "draft",
+  "title": "Hugging Face Hub & Spaces — Free Limits & Rules | FreeStack",
+  "description": "Host unlimited public ML models, open weights, datasets, and interactive Gradio or Streamlit demos on free 2 vCPU, 16 GB RAM CPU Spaces.",
+  "h1": "Hugging Face Hub & Spaces",
+  "summary": "Host unlimited public ML models, open weights, datasets, and interactive Gradio or Streamlit demos on free 2 vCPU, 16 GB RAM CPU Spaces.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Context window: 256K",
+    "Public model & dataset repos: Unlimited",
+    "Free Spaces hardware: 2 vCPU / 16 GB RAM"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Hugging Face Hub & Spaces — Free Limits & Rules | FreeStack",
+    "description": "Host unlimited public ML models, open weights, datasets, and interactive Gradio or Streamlit demos on free 2 vCPU, 16 GB RAM CPU Spaces.",
+    "url": "https://thefreestack.com/offer/hugging-face-hub-spaces"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

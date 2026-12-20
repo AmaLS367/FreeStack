@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "es",
+  "route": "/offer/supabase-free-plan",
+  "reviewStatus": "draft",
+  "title": "Supabase Free Plan — Verified Tier & Card Rules | FreeStack",
+  "description": "Free managed PostgreSQL database hosting with built-in authentication, auto-generated REST APIs, row-level security, and S3-compatible object storage.",
+  "h1": "Supabase Free Plan",
+  "summary": "Free managed PostgreSQL database hosting with built-in authentication, auto-generated REST APIs, row-level security, and S3-compatible object storage.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Database size: 500 MB",
+    "Active free projects: 2",
+    "Monthly active users (Auth): 50000"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versión original en inglés",
+    "keyLimitsHeading": "Puntos clave del nivel gratuito",
+    "sourceNote": "Nota: Los límites exactos, cuotas y requisitos de tarjeta citan la documentación oficial en inglés de cada proveedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Supabase Free Plan — Verified Tier & Card Rules | FreeStack",
+    "description": "Free managed PostgreSQL database hosting with built-in authentication, auto-generated REST APIs, row-level security, and S3-compatible object storage.",
+    "url": "https://thefreestack.com/offer/supabase-free-plan"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

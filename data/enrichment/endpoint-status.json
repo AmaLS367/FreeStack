@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "enabled": false,
+  "generatedAt": null,
+  "note": "Automated live endpoint probes are disabled by default (ENABLE_LIVE_PROBES=false). No uptime or latency measurements have been collected.",
+  "allowlistCount": 0,
+  "skippedProviders": [
+    {
+      "name": "OpenRouter",
+      "reason": "Requires explicit API key and owner review of automated polling terms before enabling."
+    },
+    {
+      "name": "Groq",
+      "reason": "Rate-limited per API key; enable only with dedicated read-only probe secret and ENABLE_LIVE_PROBES=true."
+    },
+    {
+      "name": "Google Gemini API",
+      "reason": "Requires API key; automated token pings should stay manual/opt-in to respect free quota."
+    },
+    {
+      "name": "Cloudflare Workers AI",
+      "reason": "Account-scoped API token required; excluded from unauthenticated probes."
+    }
+  ],
+  "probes": []
+}

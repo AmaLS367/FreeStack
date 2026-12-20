@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "ja",
+  "route": "/collections/free-llm-apis",
+  "reviewStatus": "draft",
+  "title": "Free AI & LLM APIs Without Credit Card | FreeStack",
+  "description": "Compare 67 free text, chat, reasoning, code, and vision LLM APIs with no credit card required. Check published quotas, context windows, and official docs.",
+  "h1": "Free LLM APIs",
+  "summary": "Compare 67 free text, chat, reasoning, code, and vision LLM APIs with no credit card required. Check published quotas, context windows, and official docs.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "英語のオリジナルページを見る",
+    "keyLimitsHeading": "無料枠の主なポイント",
+    "sourceNote": "注記: 正確な利用上限・クォータ・クレジットカード条件は、各プロバイダーの公式英語ドキュメントに基づきます。",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Free AI & LLM APIs Without Credit Card | FreeStack",
+    "description": "Compare 67 free text, chat, reasoning, code, and vision LLM APIs with no credit card required. Check published quotas, context windows, and official docs.",
+    "url": "https://thefreestack.com/collections/free-llm-apis"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

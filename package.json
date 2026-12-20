@@ -49,6 +49,7 @@
     "validate:data": "tsx scripts/validate-data.ts",
     "check:links": "tsx scripts/check-links.ts",
     "check:internal-links": "tsx scripts/check-internal-links.ts",
+    "check:seo-gates": "tsx scripts/check-seo-gates.ts",
     "check:canonical-hosts": "tsx scripts/check-canonical-hosts.ts",
     "audit:needs-review": "tsx scripts/audit-needs-review.ts",
     "promote:needs-review": "tsx scripts/promote-needs-review.ts",

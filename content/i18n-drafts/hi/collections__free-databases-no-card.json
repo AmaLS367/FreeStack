@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/collections/free-databases-no-card",
+  "reviewStatus": "draft",
+  "title": "Free Databases & Backend Without Card | FreeStack",
+  "description": "Compare free PostgreSQL, MySQL, Redis, MongoDB, and serverless backend tiers that need no credit card, with exact storage and row limits.",
+  "h1": "Free Databases (No Card)",
+  "summary": "Compare free PostgreSQL, MySQL, Redis, MongoDB, and serverless backend tiers that need no credit card, with exact storage and row limits.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Free Databases & Backend Without Card | FreeStack",
+    "description": "Compare free PostgreSQL, MySQL, Redis, MongoDB, and serverless backend tiers that need no credit card, with exact storage and row limits.",
+    "url": "https://thefreestack.com/collections/free-databases-no-card"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

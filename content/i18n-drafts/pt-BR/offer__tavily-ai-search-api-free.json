@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "pt-BR",
+  "route": "/offer/tavily-ai-search-api-free",
+  "reviewStatus": "draft",
+  "title": "Tavily AI Search API (1,000 Free API Credits/mo) | FreeStack",
+  "description": "Real-time web search and content extraction API built specifically for AI agents and RAG pipelines with clean grounded snippets.",
+  "h1": "Tavily AI Search API (1,000 Free API Credits/mo)",
+  "summary": "Real-time web search and content extraction API built specifically for AI agents and RAG pipelines with clean grounded snippets.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Researcher Free Plan: 1,000 API credits / month",
+    "Rate limit: 100 RPM search rate limit"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versão original em inglês",
+    "keyLimitsHeading": "Destaques do plano gratuito",
+    "sourceNote": "Nota: Os limites exatos, cotas e regras de cartão citam a documentação oficial em inglês de cada provedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Tavily AI Search API (1,000 Free API Credits/mo) | FreeStack",
+    "description": "Real-time web search and content extraction API built specifically for AI agents and RAG pipelines with clean grounded snippets.",
+    "url": "https://thefreestack.com/offer/tavily-ai-search-api-free"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

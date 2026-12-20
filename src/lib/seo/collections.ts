@@ -85,13 +85,13 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     shortLabel: 'No-API-Key APIs',
     title: 'Free Public APIs With No API Key Required | FreeStack',
     description:
-      'Browse 1,000+ free public REST and JSON APIs that work with no API key or signup. Ideal for frontend demos, hackathons, and rapid prototypes.',
+      'Browse 1,150+ free public REST and JSON APIs that work with no API key or signup. Ideal for frontend demos, hackathons, and rapid prototypes.',
     heroEyebrow: 'Instant REST & JSON',
     heroHeading: 'Free Public APIs With No API Key Required',
     heroSummary:
       'Call live JSON and REST endpoints immediately without registration, OAuth handshakes, or secret rotation. Built for frontend demos, coding portfolios, and hackathons.',
     editorialIntro:
-      'Finding reliable open APIs without authentication hurdles saves hours when prototyping dashboards, student assignments, or live frontend tutorials. This curated directory filters FreeStack’s 2,400+ public APIs down to endpoints tagged no-api-key across finance, government data, geocoding, weather, games, and developer utilities.',
+      'Finding reliable open APIs without authentication hurdles saves hours when prototyping dashboards, student assignments, or live frontend tutorials. This curated directory filters FreeStack’s 2,426 public APIs down to 1,151 endpoints tagged no-api-key across finance, government data, geocoding, weather, games, and developer utilities.',
     apiQueryString: 'category=apis-integrations&tag=no-api-key&sort=relevance',
     parentCategory: 'apis-integrations',
     accentColor: 'sky-blue',
@@ -130,11 +130,11 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     shortLabel: 'CORS-Enabled APIs',
     title: 'Free CORS-Enabled Public APIs for Web Apps | FreeStack',
     description:
-      'Discover 990+ free CORS-enabled public APIs you can call directly from browser JavaScript, React, and Vue apps without a backend proxy.',
+      'Discover 1,090+ free CORS-enabled public APIs you can call directly from browser JavaScript, React, and Vue apps without a backend proxy.',
     heroEyebrow: 'Frontend-Ready APIs',
     heroHeading: 'Free CORS-Enabled Public APIs for Browser Apps',
     heroSummary:
-      'Skip backend proxy boilerplate. Browse nearly 1,000 free APIs with Cross-Origin Resource Sharing (CORS) enabled so fetch() works directly from React, Vue, Svelte, or static sites.',
+      'Skip backend proxy boilerplate. Browse 1,099 free APIs with Cross-Origin Resource Sharing (CORS) enabled so fetch() works directly from React, Vue, Svelte, or static sites.',
     editorialIntro:
       'Nothing slows down a frontend project faster than hitting blocked cross-origin requests in the browser console. Every API listed here carries verified CORS support metadata so frontend engineers and students can query real data straight from static sites hosted on GitHub Pages, Cloudflare Pages, Netlify, or Vercel.',
     apiQueryString: 'category=apis-integrations&tag=cors-enabled&sort=relevance',
@@ -175,14 +175,15 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     shortLabel: 'Free LLM APIs',
     title: 'Free AI & LLM APIs Without Credit Card | FreeStack',
     description:
-      'Compare free AI model and LLM APIs with no credit card required. Check exact rate limits, context windows, multimodal support, and docs.',
+      'Compare 67 free text, chat, reasoning, code, and vision LLM APIs with no credit card required. Check published quotas, context windows, and official docs.',
     heroEyebrow: 'Zero-Cost AI Inference',
     heroHeading: 'Free AI & LLM APIs With No Credit Card',
     heroSummary:
-      'Compare verified free LLM APIs, vision models, speech endpoints, embeddings, and OpenAI-compatible gateways—including exact RPM/TPM rate limits and context windows.',
+      'Compare free text, chat, reasoning, code, and vision LLM APIs and OpenAI-compatible gateways—with published RPM/TPM/RPD quotas and context windows where providers disclose them.',
     editorialIntro:
-      'Building AI-powered apps, coding assistants, and RAG pipelines does not require an immediate API bill. FreeStack tracks live free-tier AI providers including Gemini API, Groq, OpenRouter free models, Cloudflare Workers AI, Hugging Face Inference, and open-weights platforms with clear quota documentation.',
-    apiQueryString: 'category=ai-ml&card=not_required&sort=relevance&type=ai_model,api',
+      'Building AI-powered apps, coding assistants, and RAG pipelines does not require an immediate API bill. This collection focuses strictly on text, chat, reasoning, code, and vision LLM APIs and inference gateways—including Gemini API, Groq, OpenRouter free models, Cloudflare Workers AI, and Hugging Face Inference. Dedicated image/video, audio/speech/music, and embedding models live in their own FreeStack multimodal collections.',
+    apiQueryString:
+      'category=ai-ml&card=not_required&sort=relevance&type=ai_model,api&excludeSubcategory=Audio%20%26%20Speech%20Models,Image%20%26%20Video%20Generation,Embeddings%20%26%20Rerankers',
     parentCategory: 'ai-ml',
     accentColor: 'bubblegum-pink',
     keywords: [
@@ -190,9 +191,9 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
       'best free LLM API 2026',
       'free LLM API rate limits',
       'OpenAI compatible free API',
-      'free multimodal and vision AI API',
+      'free text and vision LLM API',
     ],
-    relatedSlugs: ['official-mcp-servers', 'no-credit-card', 'typescript-mcp-servers', 'python-mcp-servers'],
+    relatedSlugs: ['free-image-generation-apis', 'free-audio-speech-apis', 'free-embedding-apis', 'official-mcp-servers'],
     faqs: [
       {
         question: 'Which AI and LLM APIs offer a free tier with no credit card?',
@@ -202,7 +203,7 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
       {
         question: 'Are rate limits and context windows listed for each AI model?',
         answer:
-          'Yes. FreeStack records requests-per-minute (RPM), daily quotas, token limits, context lengths, and modality tags (text, vision, code, audio, embeddings) directly from official provider docs.',
+          'Where providers publish them officially, FreeStack records requests-per-minute (RPM), daily quotas, token limits, and context windows directly from official docs. When a provider does not publish exact numbers, FreeStack leaves the figure unstated rather than guessing.',
       },
       {
         question: 'Can I use these free LLM APIs with OpenAI-compatible SDKs?',
@@ -213,10 +214,12 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     matchesOffer: (o) =>
       o.classification.category === 'ai-ml' &&
       o.access.requirements.card_required === 'not_required' &&
-      // Only actual model/API inference offers belong in an LLM-APIs list;
-      // frameworks/agents/IDEs (resource_type developer_tool/software) stay
-      // in the AI category but out of this collection.
-      (o.classification.resource_type === 'ai_model' || o.classification.resource_type === 'api'),
+      // Only actual text/chat/reasoning/code/vision LLM & inference API offers belong here;
+      // audio, music, image/video, and embedding models stay in the AI & ML category.
+      (o.classification.resource_type === 'ai_model' || o.classification.resource_type === 'api') &&
+      o.classification.subcategory !== 'Audio & Speech Models' &&
+      o.classification.subcategory !== 'Image & Video Generation' &&
+      o.classification.subcategory !== 'Embeddings & Rerankers',
   },
   {
     slug: 'official-mcp-servers',
@@ -313,11 +316,11 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     shortLabel: 'TypeScript MCP',
     title: 'Free TypeScript MCP Servers Directory | FreeStack',
     description:
-      'Browse 2,500+ open-source TypeScript and Node.js MCP servers with local and cloud setup options, tool scopes, and direct GitHub sources.',
+      'Browse 2,740+ open-source TypeScript and Node.js MCP servers with local and cloud setup options, tool scopes, and direct GitHub sources.',
     heroEyebrow: 'Node.js & TypeScript',
     heroHeading: 'Free TypeScript & Node.js MCP Servers',
     heroSummary:
-      'Explore over 2,500 open-source TypeScript Model Context Protocol servers you can install via npx or deploy remotely for AI agents, developer tooling, browser automation, and databases.',
+      'Explore 2,745 open-source TypeScript Model Context Protocol servers you can install via npx or deploy remotely for AI agents, developer tooling, browser automation, and databases.',
     editorialIntro:
       'TypeScript is the largest ecosystem in the Model Context Protocol community, making it fast to run servers locally with npx or deploy to Node.js and edge runtimes. Browse verified and community TypeScript MCP servers organized by use case and execution scope.',
     apiQueryString: 'category=mcp&lang=typescript&sort=relevance',
@@ -340,7 +343,7 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
       {
         question: 'How many TypeScript MCP servers are indexed in FreeStack?',
         answer:
-          'FreeStack indexes over 2,500 TypeScript MCP servers spanning developer tools, search, databases, browser automation, finance, and productivity workflows.',
+          'FreeStack indexes 2,745 TypeScript MCP servers spanning developer tools, search, databases, browser automation, finance, and productivity workflows.',
       },
       {
         question: 'Are TypeScript MCP servers free and open source?',
@@ -357,13 +360,13 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     shortLabel: 'Python MCP',
     title: 'Free Python MCP Servers Directory | FreeStack',
     description:
-      'Explore 1,500+ open-source Python MCP servers for AI agents, data workflows, databases, and automation with clear deployment scopes.',
+      'Explore 1,610+ open-source Python MCP servers for AI agents, data workflows, databases, and automation with clear deployment scopes.',
     heroEyebrow: 'Python & FastMCP',
     heroHeading: 'Free Python MCP Servers for AI Agents',
     heroSummary:
-      'Discover 1,500+ open-source Python Model Context Protocol servers runnable via uvx or pip for data science, RAG knowledge bases, fintech, security, and local automation.',
+      'Discover 1,610 open-source Python Model Context Protocol servers runnable via uvx or pip for data science, RAG knowledge bases, fintech, security, and local automation.',
     editorialIntro:
-      'Python powers AI engineering, scientific computing, and data pipelines—and over 1,500 MCP servers in FreeStack are written in Python (many built with FastMCP and runnable via uvx). Compare local and cloud-hosted Python MCP servers with direct links to source repos.',
+      'Python powers AI engineering, scientific computing, and data pipelines—and 1,610 MCP servers in FreeStack are written in Python (many built with FastMCP and runnable via uvx). Compare local and cloud-hosted Python MCP servers with direct links to source repos.',
     apiQueryString: 'category=mcp&lang=python&sort=relevance',
     parentCategory: 'mcp',
     accentColor: 'tangerine',
@@ -401,13 +404,13 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     shortLabel: 'Local MCP',
     title: 'Local MCP Servers for macOS, Linux & Win | FreeStack',
     description:
-      'Find 2,600+ free local Model Context Protocol (MCP) servers you can run privately on macOS, Linux, and Windows with Claude or Cursor.',
+      'Find 2,850+ free local Model Context Protocol (MCP) servers you can run privately on macOS, Linux, and Windows with Claude or Cursor.',
     heroEyebrow: 'Local Stdio Runtime',
     heroHeading: 'Free Local MCP Servers You Run on Your Machine',
     heroSummary:
-      'Run over 2,600 local MCP servers directly on your laptop or workstation for private file access, git workflows, local databases, browser automation, and offline developer tooling.',
+      'Run 2,856 local MCP servers directly on your laptop or workstation for private file access, git workflows, local databases, browser automation, and offline developer tooling.',
     editorialIntro:
-      'Local MCP servers run on your own computer over stdio. Your files stay private and never go through a hosted relay. Browse over 2,600 local servers for macOS, Linux, and Windows.',
+      'Local MCP servers run on your own computer over stdio. Your files stay private and never go through a hosted relay. Browse 2,856 local servers for macOS, Linux, and Windows.',
     apiQueryString: 'category=mcp&scope=local&sort=relevance',
     parentCategory: 'mcp',
     accentColor: 'tangerine',
@@ -445,11 +448,11 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     shortLabel: 'Cloud MCP',
     title: 'Remote & Cloud MCP Servers Directory | FreeStack',
     description:
-      'Discover 2,400+ hosted and cloud-ready MCP servers for connecting AI coding agents to APIs, databases, fintech, and developer workflows.',
+      'Discover 2,600+ hosted and cloud-ready MCP servers for connecting AI coding agents to APIs, databases, fintech, and developer workflows.',
     heroEyebrow: 'Remote & Cloud Agents',
     heroHeading: 'Cloud & Remote MCP Servers Directory',
     heroSummary:
-      'Browse 2,400+ cloud-capable MCP servers designed to integrate AI assistants with remote SaaS APIs, cloud platforms, observability stacks, CRM tools, and hosted data sources.',
+      'Browse 2,608 cloud-capable MCP servers designed to integrate AI assistants with remote SaaS APIs, cloud platforms, observability stacks, CRM tools, and hosted data sources.',
     editorialIntro:
       'Cloud-scoped MCP servers bridge AI agents directly to hosted infrastructure, SaaS APIs, and team workflows without manual local runtime dependencies. Compare official and open-source cloud MCP servers across 20+ specialized subcategories.',
     apiQueryString: 'category=mcp&scope=cloud&sort=relevance',
@@ -621,6 +624,138 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
       o.eligibility.student_access !== 'exclusive' &&
       (o.classification.tags.includes('No Student ID Required') ||
         o.eligibility.student_access === 'eligible'),
+  },
+  {
+    slug: 'free-image-generation-apis',
+    name: 'Free Image & Video Generation APIs',
+    shortLabel: 'Image & Video APIs',
+    title: 'Free Image & Video Generation APIs & Models | FreeStack',
+    description:
+      'Compare verified free image and video generation models and APIs, including FLUX, SDXL, and open multimodal endpoints with documented card rules.',
+    heroEyebrow: 'Free Multimodal Vision',
+    heroHeading: 'Free Image & Video Generation APIs & Models',
+    heroSummary:
+      'Generate images, illustrations, vectors, and short video clips with free-tier APIs and open-weight models—separated cleanly from text LLM APIs.',
+    editorialIntro:
+      'Image and video models carry different rate limits, licensing rules, and hardware needs than chat LLMs. This collection gathers FreeStack’s verified Image & Video Generation listings so you can compare free quotas, card rules, and official documentation in one place.',
+    apiQueryString: 'category=ai-ml&subcategory=Image%20%26%20Video%20Generation&sort=relevance',
+    parentCategory: 'ai-ml',
+    accentColor: 'bubblegum-pink',
+    keywords: [
+      'free image generation API',
+      'free FLUX API no credit card',
+      'free AI video generation API',
+      'free text to image API',
+    ],
+    relatedSlugs: ['free-llm-apis', 'free-audio-speech-apis', 'free-embedding-apis', 'no-credit-card'],
+    faqs: [
+      {
+        question: 'Which free image generation models are listed here?',
+        answer:
+          'Every listing in this collection belongs to the Image & Video Generation subcategory under AI & ML, covering free-tier APIs and open-weight generators checked against official HTTPS links.',
+      },
+      {
+        question: 'Why are image generators separated from the Free LLM APIs collection?',
+        answer:
+          'Image and video generation endpoints use per-image or compute-credit quotas rather than text tokens per minute, so separating them keeps the Free LLM APIs guide focused on chat, reasoning, code, and vision-understanding APIs.',
+      },
+      {
+        question: 'Are these free image APIs safe for commercial projects?',
+        answer:
+          'Licensing varies by model and host. Open each listing and verify the linked official terms before using generated images in commercial products.',
+      },
+    ],
+    matchesOffer: (o) =>
+      o.classification.category === 'ai-ml' &&
+      o.classification.subcategory === 'Image & Video Generation',
+  },
+  {
+    slug: 'free-audio-speech-apis',
+    name: 'Free Audio, Speech, TTS & Music APIs',
+    shortLabel: 'Audio & Speech APIs',
+    title: 'Free Audio, Speech, TTS, ASR & Music APIs | FreeStack',
+    description:
+      'Browse verified free text-to-speech (TTS), speech-to-text (ASR), voice, and music generation APIs with documented free quotas and official source links.',
+    heroEyebrow: 'Free Voice & Audio AI',
+    heroHeading: 'Free Audio, Speech, TTS & Music Generation APIs',
+    heroSummary:
+      'Build voice agents, transcription pipelines, and audio tools using free-tier Whisper ASR, TTS, voice cloning, and music models.',
+    editorialIntro:
+      'Audio models are billed by seconds, minutes, or characters rather than chat tokens. This dedicated hub organizes FreeStack’s Audio & Speech Models so builders can inspect official docs, payment card requirements, and free limits separately from text LLMs.',
+    apiQueryString: 'category=ai-ml&subcategory=Audio%20%26%20Speech%20Models&sort=relevance',
+    parentCategory: 'ai-ml',
+    accentColor: 'bubblegum-pink',
+    keywords: [
+      'free TTS API',
+      'free Whisper ASR API',
+      'free speech to text API',
+      'free AI music generation API',
+    ],
+    relatedSlugs: ['free-llm-apis', 'free-image-generation-apis', 'free-embedding-apis', 'no-credit-card'],
+    faqs: [
+      {
+        question: 'What types of audio models are included?',
+        answer:
+          'This collection includes every FreeStack listing in Audio & Speech Models: text-to-speech (TTS), automatic speech recognition (ASR / transcription), and music/audio generation models and APIs.',
+      },
+      {
+        question: 'Do free TTS and transcription APIs require a credit card?',
+        answer:
+          'Card rules are listed explicitly on each offer page using provider documentation. Whenever official docs leave a rule ambiguous, FreeStack marks it unknown rather than guessing.',
+      },
+      {
+        question: 'Can I pair these audio APIs with a free LLM API?',
+        answer:
+          'Yes. Combine any ASR/TTS model here with a text model from our Free LLM APIs collection to build zero-cost voice assistants and transcription workflows.',
+      },
+    ],
+    matchesOffer: (o) =>
+      o.classification.category === 'ai-ml' &&
+      o.classification.subcategory === 'Audio & Speech Models',
+  },
+  {
+    slug: 'free-embedding-apis',
+    name: 'Free Embedding & Reranker APIs',
+    shortLabel: 'Embeddings & Rerankers',
+    title: 'Free Text Embedding & Reranker APIs for RAG | FreeStack',
+    description:
+      'Compare verified free text embedding and reranker APIs and open-weight models for semantic search, RAG pipelines, and vector databases.',
+    heroEyebrow: 'Free RAG Infrastructure',
+    heroHeading: 'Free Embedding & Reranker APIs for Search & RAG',
+    heroSummary:
+      'Power semantic search, retrieval-augmented generation (RAG), and document clustering with free-tier embedding and reranking models.',
+    editorialIntro:
+      'Embeddings and rerankers are the retrieval backbone of RAG systems, with different token caps and pricing models than chat completions. This collection isolates FreeStack’s verified Embeddings & Rerankers entries and pairs naturally with our free vector-capable database collection.',
+    apiQueryString: 'category=ai-ml&subcategory=Embeddings%20%26%20Rerankers&sort=relevance',
+    parentCategory: 'ai-ml',
+    accentColor: 'bubblegum-pink',
+    keywords: [
+      'free embedding API',
+      'free reranker API',
+      'free RAG embeddings',
+      'free text embedding model',
+    ],
+    relatedSlugs: ['free-llm-apis', 'free-databases-no-card', 'free-image-generation-apis', 'free-audio-speech-apis'],
+    faqs: [
+      {
+        question: 'Which free embedding and reranker models are included?',
+        answer:
+          'Every listing in this collection belongs to the Embeddings & Rerankers subcategory under AI & ML, including hosted free APIs and open-weight embedding/reranking models.',
+      },
+      {
+        question: 'Why are embeddings separated from text chat LLMs?',
+        answer:
+          'Embedding endpoints output numeric vectors for indexing and similarity search, not conversational text. Separating them helps developers compare RAG retrieval options directly.',
+      },
+      {
+        question: 'Where can I store vectors on a free tier?',
+        answer:
+          'Check our Free Databases Without Credit Card collection for free PostgreSQL (pgvector) and serverless database options compatible with embedding workflows.',
+      },
+    ],
+    matchesOffer: (o) =>
+      o.classification.category === 'ai-ml' &&
+      o.classification.subcategory === 'Embeddings & Rerankers',
   },
 ];
 

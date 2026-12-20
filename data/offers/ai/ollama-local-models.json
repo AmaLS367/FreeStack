@@ -54,7 +54,10 @@
     "restrictions": [
       "Requires local RAM/VRAM matching the chosen model size.",
       "Individual model weights retain their respective upstream licenses."
-    ]
+    ],
+    "quotas": {
+      "context": 1000000
+    }
   },
   "eligibility": {
     "student_access": "eligible",
@@ -97,6 +100,7 @@
     "created_at": "2026-10-12",
     "updated_at": "2026-12-10",
     "featured": false,
-    "contributor": "freestack-core"
+    "contributor": "freestack-core",
+    "evidence_type": "github_repo"
   }
 }

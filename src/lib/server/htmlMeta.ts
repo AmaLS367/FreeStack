@@ -25,8 +25,18 @@ import {
 import {
   buildCategoryTitle,
   buildOfferTitle,
+  clampDescription,
   clampText,
 } from '../seo/faqs.ts';
+import {
+  CUSTOM_COLLECTION_OG_SLUGS,
+  CUSTOM_OFFER_OG_SLUGS,
+  CUSTOM_REPORT_OG_SLUGS,
+} from '../seo/customOgPaths.ts';
+import {
+  isQualityTierNoindexEnabled,
+  shouldNoindexForQualityTier,
+} from '../seo/qualityTier.ts';
 import {
   CATALOG_TOTAL_OFFERS,
   EXPLORE_DESCRIPTION,
@@ -167,7 +177,7 @@ export const STATIC_ROUTES: Record<
   '/changelog': {
     title: 'FreeStack Changelog — Recently Verified Free Tiers',
     description:
-      'See the latest verified additions and rechecks in the FreeStack catalog: free tiers, APIs, MCP servers and student benefits, each with official-source verification dates.',
+      'Latest verified additions and rechecks in FreeStack: free tiers, APIs, MCP servers, and student benefits with official-source verification dates.',
   },
   '/saved': {
     title: 'Saved Free Developer Stack — FreeStack',
@@ -218,6 +228,16 @@ export const STATIC_ROUTES: Record<
     description:
       'Add a clean Listed on FreeStack, Verified Free Tier, or No Card Required SVG badge to your GitHub README with copyable Markdown and HTML snippets.',
   },
+  '/for-providers': {
+    title: 'For Providers & Maintainers | FreeStack',
+    description:
+      'Claim your FreeStack listing, submit verified free-tier updates via GitHub without an account, grab a live status badge, or request trademark/logo updates.',
+  },
+  '/status': {
+    title: 'Free-Tier Verification Status | FreeStack',
+    description:
+      'Catalog verification summary and optional allowlisted endpoint probe status for FreeStack — zero fabricated uptime or synthetic latency numbers.',
+  },
   '/submit': {
     title: 'Submit a Free Developer Tool or MCP | FreeStack',
     description:
@@ -251,10 +271,13 @@ export function resolveRouteMeta(
   siteUrl: string,
   offerBySlug: Map<string, Offer>,
   categoryBySlug: Map<string, Category>,
-  offers?: Offer[]
+  offers?: Offer[],
+  options?: { qualityTierNoindex?: boolean }
 ): RouteMetaResult {
   const cleanSiteUrl = siteUrl.replace(/\/+$/, '');
   const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  const qualityTierNoindex =
+    options?.qualityTierNoindex ?? isQualityTierNoindexEnabled();
 
   if (Object.prototype.hasOwnProperty.call(STATIC_ROUTES, normalizedPath)) {
     const spec = STATIC_ROUTES[normalizedPath];
@@ -276,9 +299,15 @@ export function resolveRouteMeta(
               ogImagePath: '/og/category/student-benefits.png',
               ogImageAlt: 'Free Student Developer Packs & Cloud Credits — FreeStack',
             }
-          : normalizedPath === '/changelog'
-            ? { rssUrl: `${cleanSiteUrl}/changelog.xml` }
-            : {}),
+          : normalizedPath === '/reports/free-tier-state-2026' &&
+              CUSTOM_REPORT_OG_SLUGS.has('free-tier-state-2026')
+            ? {
+                ogImagePath: '/og/report/free-tier-state-2026.png',
+                ogImageAlt: 'State of Developer Free Tiers (2026) — FreeStack Open Data Report',
+              }
+            : normalizedPath === '/changelog'
+              ? { rssUrl: `${cleanSiteUrl}/changelog.xml` }
+              : {}),
       jsonLd:
         normalizedPath === '/'
           ? {
@@ -574,12 +603,17 @@ export function resolveRouteMeta(
                               isPartOf: { '@id': `${cleanSiteUrl}/#website` },
                               publisher: { '@id': `${cleanSiteUrl}/#organization` },
                               dateModified: EDITORIAL_POLICY.lastReviewed,
-                              author: {
-                                '@type': 'Organization',
-                                name: EDITORIAL_POLICY.editor.name,
-                                url: EDITORIAL_POLICY.editor.profileUrl,
-                              },
+                              author: { '@id': `${cleanSiteUrl}/#maintainer` },
                               about: { '@id': `${cleanSiteUrl}/#organization` },
+                            },
+                            {
+                              '@type': 'Person',
+                              '@id': `${cleanSiteUrl}/#maintainer`,
+                              name: EDITORIAL_POLICY.namedEditor.name,
+                              jobTitle: EDITORIAL_POLICY.namedEditor.role,
+                              url: EDITORIAL_POLICY.namedEditor.profileUrl,
+                              sameAs: [EDITORIAL_POLICY.namedEditor.profileUrl],
+                              worksFor: { '@id': `${cleanSiteUrl}/#organization` },
                             },
                             {
                               '@type': 'Organization',
@@ -613,6 +647,64 @@ export function resolveRouteMeta(
                             },
                           ],
                         }
+                      : normalizedPath === '/methodology'
+                        ? {
+                            '@context': 'https://schema.org',
+                            '@graph': [
+                              {
+                                '@type': 'WebPage',
+                                '@id': `${cleanSiteUrl}/methodology#webpage`,
+                                name: spec.title,
+                                description: spec.description,
+                                url: `${cleanSiteUrl}/methodology`,
+                                inLanguage: 'en',
+                                isPartOf: { '@id': `${cleanSiteUrl}/#website` },
+                                publisher: { '@id': `${cleanSiteUrl}/#organization` },
+                                dateModified: EDITORIAL_POLICY.lastReviewed,
+                                author: { '@id': `${cleanSiteUrl}/#maintainer` },
+                              },
+                              {
+                                '@type': 'Person',
+                                '@id': `${cleanSiteUrl}/#maintainer`,
+                                name: EDITORIAL_POLICY.namedEditor.name,
+                                jobTitle: EDITORIAL_POLICY.namedEditor.role,
+                                url: EDITORIAL_POLICY.namedEditor.profileUrl,
+                                sameAs: [EDITORIAL_POLICY.namedEditor.profileUrl],
+                                worksFor: { '@id': `${cleanSiteUrl}/#organization` },
+                              },
+                              {
+                                '@type': 'BreadcrumbList',
+                                itemListElement: [
+                                  { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
+                                  { '@type': 'ListItem', position: 2, name: 'Verification Methodology', item: `${cleanSiteUrl}/methodology` },
+                                ],
+                              },
+                            ],
+                          }
+                        : normalizedPath === '/contact'
+                          ? {
+                              '@context': 'https://schema.org',
+                              '@graph': [
+                                {
+                                  '@type': 'ContactPage',
+                                  '@id': `${cleanSiteUrl}/contact#webpage`,
+                                  name: spec.title,
+                                  description: spec.description,
+                                  url: `${cleanSiteUrl}/contact`,
+                                  inLanguage: 'en',
+                                  isPartOf: { '@id': `${cleanSiteUrl}/#website` },
+                                  publisher: { '@id': `${cleanSiteUrl}/#organization` },
+                                  mainEntity: { '@id': `${cleanSiteUrl}/#organization` },
+                                },
+                                {
+                                  '@type': 'BreadcrumbList',
+                                  itemListElement: [
+                                    { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
+                                    { '@type': 'ListItem', position: 2, name: 'Contact FreeStack', item: `${cleanSiteUrl}/contact` },
+                                  ],
+                                },
+                              ],
+                            }
                       : normalizedPath === '/alternatives'
                         ? {
                             '@context': 'https://schema.org',
@@ -721,16 +813,45 @@ export function resolveRouteMeta(
                                       },
                                       publisher: { '@id': `${cleanSiteUrl}/#organization` },
                                     },
-                                    {
-                                      '@type': 'BreadcrumbList',
-                                      itemListElement: [
-                                        { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
-                                        { '@type': 'ListItem', position: 2, name: '2026 Free Tier Report', item: `${cleanSiteUrl}/reports/free-tier-state-2026` },
-                                      ],
-                                    },
-                                  ],
-                                }
+                                      {
+                                        '@type': 'Dataset',
+                                        name: 'FreeStack State of Developer Free Tiers (2026)',
+                                        description: spec.description,
+                                        url: `${cleanSiteUrl}/reports/free-tier-state-2026`,
+                                        license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+                                        creator: { '@id': `${cleanSiteUrl}/#organization` },
+                                        dateModified: EDITORIAL_POLICY.lastReviewed,
+                                        isAccessibleForFree: true,
+                                        distribution: [
+                                          {
+                                            '@type': 'DataDownload',
+                                            encodingFormat: 'application/json',
+                                            contentUrl: `${cleanSiteUrl}/_data/free-tier-state-2026.json`,
+                                          },
+                                          {
+                                            '@type': 'DataDownload',
+                                            encodingFormat: 'text/csv',
+                                            contentUrl: `${cleanSiteUrl}/_data/free-tier-state-2026.csv`,
+                                          },
+                                          {
+                                            '@type': 'DataDownload',
+                                            encodingFormat: 'application/json',
+                                            contentUrl: `${cleanSiteUrl}/_data/catalog-index.json`,
+                                          },
+                                        ],
+                                      },
+                                      {
+                                        '@type': 'BreadcrumbList',
+                                        itemListElement: [
+                                          { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanSiteUrl}/` },
+                                          { '@type': 'ListItem', position: 2, name: '2026 Free Tier Report', item: `${cleanSiteUrl}/reports/free-tier-state-2026` },
+                                        ],
+                                      },
+                                    ],
+                                  }
                               : normalizedPath === '/badge' ||
+                                  normalizedPath === '/for-providers' ||
+                                  normalizedPath === '/status' ||
                                   normalizedPath === '/submit' ||
                                   normalizedPath === '/changelog' ||
                                   normalizedPath === '/privacy' ||
@@ -757,15 +878,19 @@ export function resolveRouteMeta(
                                             name:
                                               normalizedPath === '/badge'
                                                 ? 'Embed Badge'
-                                                : normalizedPath === '/submit'
-                                                  ? 'Submit a Tool'
-                                                  : normalizedPath === '/changelog'
-                                                    ? 'Changelog'
-                                                    : normalizedPath === '/privacy'
-                                                      ? 'Privacy Policy'
-                                                      : normalizedPath === '/privacy-requests'
-                                                        ? 'Privacy Requests'
-                                                        : 'Terms of Service',
+                                                : normalizedPath === '/for-providers'
+                                                  ? 'For Providers'
+                                                  : normalizedPath === '/status'
+                                                    ? 'Status'
+                                                    : normalizedPath === '/submit'
+                                                      ? 'Submit a Tool'
+                                                      : normalizedPath === '/changelog'
+                                                        ? 'Changelog'
+                                                        : normalizedPath === '/privacy'
+                                                          ? 'Privacy Policy'
+                                                          : normalizedPath === '/privacy-requests'
+                                                            ? 'Privacy Requests'
+                                                            : 'Terms of Service',
                                             item: `${cleanSiteUrl}${normalizedPath}`,
                                           },
                                         ],
@@ -803,6 +928,10 @@ export function resolveRouteMeta(
         title: col.title,
         description: col.description,
         canonicalUrl,
+        ogImagePath: CUSTOM_COLLECTION_OG_SLUGS.has(col.slug)
+          ? `/og/collection/${col.slug}.png`
+          : resolveCategoryOgImagePath(col.parentCategory),
+        ogImageAlt: `${col.name} — FreeStack`,
         robots: hasQueryParams ? 'noindex, follow' : INDEX_ROBOTS,
         jsonLd: {
           '@context': 'https://schema.org',
@@ -1086,17 +1215,28 @@ export function resolveRouteMeta(
       const offer = Map.prototype.get.call(offerBySlug, slug) as Offer | undefined;
       if (offer) {
         const canonicalUrl = `${cleanSiteUrl}/offer/${encodeURIComponent(offer.identity.slug)}`;
-        const title = buildOfferTitle(offer.identity.name);
+        const title = buildOfferTitle(offer.identity.name, offer.classification.category);
         const offerCategory = categoryBySlug.get(offer.classification.category);
         const candidateDate = offer.verification.last_verified_at ?? offer.metadata.updated_at;
         const lastVerified = /^\d{4}-\d{2}-\d{2}$/.test(candidateDate ?? '')
           ? candidateDate
           : undefined;
         const isVerified = offer.verification.status === 'verified';
+        const isThinNoindex = shouldNoindexForQualityTier(offer, qualityTierNoindex);
         const rawDesc = offer.description.trim();
         const firstLimit = offer.access.free_limits[0];
-        let enrichedDesc = rawDesc;
-        if (rawDesc.length < 85) {
+        const COLLIDING_DESC_SLUGS = new Set<string>([
+          'crawlbrulee-development-api',
+          'crawlbrulee-mcp',
+          'mcp-goyohan0611-png-graph-mind',
+          'mcp-goyohan0611-png-turnbook',
+          'mcp-koda-ai-studio-agent-bom',
+          'mcp-msaad00-agent-bom',
+        ]);
+        let enrichedDesc = COLLIDING_DESC_SLUGS.has(offer.identity.slug)
+          ? `${offer.identity.name}: ${rawDesc}`
+          : rawDesc;
+        if (enrichedDesc.length < 85) {
           const extras: string[] = [];
           if (offer.access.requirements.card_required === 'not_required') {
             extras.push('No credit card required');
@@ -1105,10 +1245,10 @@ export function resolveRouteMeta(
             extras.push(`Free limit: ${firstLimit.name}`);
           }
           if (extras.length > 0 && rawDesc.length > 0) {
-            enrichedDesc = `${rawDesc.replace(/\.$/, '')}. ${extras.join('. ')}.`;
+            enrichedDesc = `${enrichedDesc.replace(/\.$/, '')}. ${extras.join('. ')}.`;
           }
         }
-        const description = clampText(enrichedDesc, 155);
+        const description = clampDescription(enrichedDesc, 155);
         const providerUrls = [
           ...new Set(
             [offer.links.official, offer.links.pricing, offer.links.documentation].filter(
@@ -1121,11 +1261,14 @@ export function resolveRouteMeta(
           title,
           description,
           canonicalUrl,
-          ogImagePath: resolveCategoryOgImagePath(offer.classification.category),
+          ogImagePath: CUSTOM_OFFER_OG_SLUGS.has(offer.identity.slug)
+            ? `/og/offer/${offer.identity.slug}.png`
+            : resolveCategoryOgImagePath(offer.classification.category),
           ogImageAlt: `${offer.identity.name} by ${offer.identity.provider} — FreeStack`,
           // needs_review/unverified offers stay out of the index until their
           // limits are human-verified (sitemap mirrors this allowlist).
-          robots: hasQueryParams || !isVerified ? 'noindex, follow' : INDEX_ROBOTS,
+          // QUALITY_TIER_NOINDEX defaults OFF so thin offers remain unchanged until enabled.
+          robots: hasQueryParams || !isVerified || isThinNoindex ? 'noindex, follow' : INDEX_ROBOTS,
           jsonLd: {
             '@context': 'https://schema.org',
             '@graph': [

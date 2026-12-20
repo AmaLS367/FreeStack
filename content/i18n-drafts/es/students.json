@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "es",
+  "route": "/students",
+  "reviewStatus": "draft",
+  "title": "Free Student Dev Packs & Cloud Credits | FreeStack",
+  "description": "Verified free cloud credits, pro IDEs, domains, and AI tools for students, clearly labeled by Student ID, .edu email, and open eligibility.",
+  "h1": "Student Benefits",
+  "summary": "Verified free cloud credits, pro IDEs, domains, and AI tools for students, clearly labeled by Student ID, .edu email, and open eligibility.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "Ver versión original en inglés",
+    "keyLimitsHeading": "Puntos clave del nivel gratuito",
+    "sourceNote": "Nota: Los límites exactos, cuotas y requisitos de tarjeta citan la documentación oficial en inglés de cada proveedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Free Student Dev Packs & Cloud Credits | FreeStack",
+    "description": "Verified free cloud credits, pro IDEs, domains, and AI tools for students, clearly labeled by Student ID, .edu email, and open eligibility.",
+    "url": "https://thefreestack.com/students"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

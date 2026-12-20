@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "ja",
+  "route": "/offer/google-maps-geocoding-api",
+  "reviewStatus": "draft",
+  "title": "Google Maps API — Free Tier Limits & Rules | FreeStack",
+  "description": "Create/customize digital maps based on Google Maps data. Verified HTTPS Geocoding API (Auth: apiKey, CORS: Unknown).",
+  "h1": "Google Maps API",
+  "summary": "Create/customize digital maps based on Google Maps data. Verified HTTPS Geocoding API (Auth: apiKey, CORS: Unknown).",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Authentication & CORS: Auth: apiKey · CORS: Unknown"
+  ],
+  "uiStrings": {
+    "backToEnglish": "英語のオリジナルページを見る",
+    "keyLimitsHeading": "無料枠の主なポイント",
+    "sourceNote": "注記: 正確な利用上限・クォータ・クレジットカード条件は、各プロバイダーの公式英語ドキュメントに基づきます。",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Google Maps API — Free Tier Limits & Rules | FreeStack",
+    "description": "Create/customize digital maps based on Google Maps data. Verified HTTPS Geocoding API (Auth: apiKey, CORS: Unknown).",
+    "url": "https://thefreestack.com/offer/google-maps-geocoding-api"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "es",
+  "route": "/collections/free-embedding-apis",
+  "reviewStatus": "draft",
+  "title": "Free Text Embedding & Reranker APIs for RAG | FreeStack",
+  "description": "Compare verified free text embedding and reranker APIs and open-weight models for semantic search, RAG pipelines, and vector databases.",
+  "h1": "Free Embedding APIs",
+  "summary": "Compare verified free text embedding and reranker APIs and open-weight models for semantic search, RAG pipelines, and vector databases.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "Ver versión original en inglés",
+    "keyLimitsHeading": "Puntos clave del nivel gratuito",
+    "sourceNote": "Nota: Los límites exactos, cuotas y requisitos de tarjeta citan la documentación oficial en inglés de cada proveedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Free Text Embedding & Reranker APIs for RAG | FreeStack",
+    "description": "Compare verified free text embedding and reranker APIs and open-weight models for semantic search, RAG pipelines, and vector databases.",
+    "url": "https://thefreestack.com/collections/free-embedding-apis"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

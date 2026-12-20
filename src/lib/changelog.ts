@@ -1,4 +1,5 @@
 import type { Offer } from '../types/resource.ts';
+import { getAllOfferHistoryEntries } from './seo/offerHistory.ts';
 
 /**
  * Changelog data derived from catalog verification dates.
@@ -104,29 +105,53 @@ function rssDate(isoDate: string): string {
  */
 export function buildChangelogRss(offers: readonly Offer[], siteUrl: string): string {
   const origin = siteUrl.replace(/\/+$/, '');
+  const diffEntries = getAllOfferHistoryEntries(50);
   const { groups, latestDate } = buildChangelogGroups(offers, {
     perGroupLimit: 50,
     maxGroups: 12,
   });
-  const items = groups
-    .flatMap((group) => group.offers.map((offer) => ({ date: group.date, offer })))
-    .slice(0, 50);
 
-  const itemXml = items
-    .map(({ date, offer }) => {
-      const link = `${origin}/offer/${encodeURIComponent(offer.identity.slug)}`;
-      const category = offer.classification?.category ?? '';
-      return [
-        '    <item>',
-        `      <title>${escapeXml(offer.identity.name)}</title>`,
-        `      <link>${escapeXml(link)}</link>`,
-        `      <guid isPermaLink="true">${escapeXml(link)}</guid>`,
-        `      <pubDate>${rssDate(date)}</pubDate>`,
-        `      <description>${escapeXml(`${offer.identity.provider} — ${category} listing last verified on ${date}.`)}</description>`,
-        '    </item>',
-      ].join('\n');
-    })
-    .join('\n');
+  const diffItemXml = diffEntries.map((entry) => {
+    const link = `${origin}/offer/${encodeURIComponent(entry.slug)}`;
+    const guid = `${link}#${entry.commit}-${entry.date}`;
+    const summary =
+      entry.changes.length > 0
+        ? entry.changes
+            .map((c) => `${c.field}: ${String(c.previousValue ?? 'unknown')} -> ${String(c.nextValue ?? 'unknown')}`)
+            .join('; ')
+        : entry.changeType;
+    return [
+      '    <item>',
+      `      <title>${escapeXml(`${entry.name} (${entry.changeType})`)}</title>`,
+      `      <link>${escapeXml(link)}</link>`,
+      `      <guid isPermaLink="false">${escapeXml(guid)}</guid>`,
+      `      <pubDate>${rssDate(entry.date)}</pubDate>`,
+      `      <description>${escapeXml(`${summary}${entry.officialSourceUrl ? ` — Source: ${entry.officialSourceUrl}` : ''}`)}</description>`,
+      '    </item>',
+    ].join('\n');
+  });
+
+  const fallbackItems =
+    diffItemXml.length > 0
+      ? []
+      : groups
+          .flatMap((group) => group.offers.map((offer) => ({ date: group.date, offer })))
+          .slice(0, 50)
+          .map(({ date, offer }) => {
+            const link = `${origin}/offer/${encodeURIComponent(offer.identity.slug)}`;
+            const category = offer.classification?.category ?? '';
+            return [
+              '    <item>',
+              `      <title>${escapeXml(offer.identity.name)}</title>`,
+              `      <link>${escapeXml(link)}</link>`,
+              `      <guid isPermaLink="true">${escapeXml(link)}</guid>`,
+              `      <pubDate>${rssDate(date)}</pubDate>`,
+              `      <description>${escapeXml(`${offer.identity.provider} — ${category} listing last verified on ${date}.`)}</description>`,
+              '    </item>',
+            ].join('\n');
+          });
+
+  const itemXml = [...diffItemXml, ...fallbackItems].slice(0, 50).join('\n');
 
   const lastBuild = latestDate ? rssDate(latestDate) : new Date(0).toUTCString();
   return [

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/sambanova-cloud-free-api",
+  "reviewStatus": "draft",
+  "title": "SambaNova Cloud (Free Tier Inference API) | FreeStack",
+  "description": "High-speed RDU-accelerated OpenAI-compatible inference API offering a permanent no-card Free Tier for prototyping with open-weight models including…",
+  "h1": "SambaNova Cloud (Free Tier Inference API)",
+  "summary": "High-speed RDU-accelerated OpenAI-compatible inference API offering a permanent no-card Free Tier for prototyping with open-weight models including…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Free Tier quota: 200,000 tokens / day & 20 RPM (no payment method linked)",
+    "Context Window: 128K tokens",
+    "Best for: High-speed open-weight model prototyping & streaming APIs"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "SambaNova Cloud (Free Tier Inference API) | FreeStack",
+    "description": "High-speed RDU-accelerated OpenAI-compatible inference API offering a permanent no-card Free Tier for prototyping with open-weight models including…",
+    "url": "https://thefreestack.com/offer/sambanova-cloud-free-api"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

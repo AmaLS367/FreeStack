@@ -23,7 +23,10 @@ import {
   COMPARISON_HUBS,
   STACK_BLUEPRINTS,
 } from '../seo/seoHubs';
-import { buildCategoryTitle, buildOfferTitle } from '../seo/faqs';
+import { buildCategoryTitle, buildOfferFaqItems, buildOfferTitle, clampDescription } from '../seo/faqs';
+import { OfferCatalogIndex } from './offerCatalogIndex';
+import { parseOffersQuery } from './offersQueryParams';
+import { assessOfferQualityTier, isQualityTierNoindexEnabled } from '../seo/qualityTier';
 import {
   CATALOG_NEEDS_REVIEW_OFFERS,
   CATALOG_NO_CARD_OFFERS,
@@ -153,7 +156,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       );
       assert.equal(
         meta.title,
-        buildOfferTitle(offer.identity.name),
+        buildOfferTitle(offer.identity.name, offer.classification.category),
         `${offer.identity.slug} client/SSR title parity`
       );
     }
@@ -230,23 +233,125 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     );
   });
 
-  it('names a responsible editor with a public profile on /about', () => {
-    const snapshot = buildRouteSsrSnapshot({
+  it('names Aniket Kolsepatil with Person schema on /about and /methodology, and ContactPage on /contact', () => {
+    const aboutSnapshot = buildRouteSsrSnapshot({
       pathname: '/about',
       categories: CATEGORIES,
       offers: ALL_OFFERS,
       offerBySlug,
       categoryBySlug,
     });
-    assert.match(snapshot, /Responsible editor:/i);
+    assert.match(aboutSnapshot, /Responsible editor:/i);
+    assert.ok(aboutSnapshot.includes('Aniket Kolsepatil'));
     assert.ok(
-      snapshot.includes('https://github.com/aniketkolse'),
-      'About page should link the responsible editor’s public profile'
+      aboutSnapshot.includes('https://github.com/aniketkolse'),
+      'About page should link Aniket Kolsepatil’s public GitHub profile'
     );
-    const meta = resolveRouteMeta('/about', false, 'https://thefreestack.com', offerBySlug, categoryBySlug);
-    const jsonLd = JSON.stringify(meta.jsonLd);
-    assert.ok(jsonLd.includes('"@type":"Organization"'), 'About JSON-LD should identify the maintainer organization');
-    assert.ok(jsonLd.includes('"FreeStack Team"'), 'About JSON-LD should name FreeStack Team');
+    const aboutMeta = resolveRouteMeta('/about', false, 'https://thefreestack.com', offerBySlug, categoryBySlug);
+    const aboutJsonLd = JSON.stringify(aboutMeta.jsonLd);
+    assert.ok(aboutJsonLd.includes('"@type":"Organization"'), 'About JSON-LD should retain FreeStack Organization');
+    assert.ok(aboutJsonLd.includes('"@type":"Person"'), 'About JSON-LD should include maintainer Person node');
+    assert.ok(aboutJsonLd.includes('"Aniket Kolsepatil"'), 'About JSON-LD should name Aniket Kolsepatil');
+    assert.ok(aboutJsonLd.includes('https://github.com/aniketkolse'), 'About JSON-LD should link GitHub profile');
+
+    const methodologyMeta = resolveRouteMeta('/methodology', false, 'https://thefreestack.com', offerBySlug, categoryBySlug);
+    const methodologyJsonLd = JSON.stringify(methodologyMeta.jsonLd);
+    assert.ok(methodologyJsonLd.includes('"@type":"WebPage"'));
+    assert.ok(methodologyJsonLd.includes('"@type":"Person"'));
+    assert.ok(methodologyJsonLd.includes('"Aniket Kolsepatil"'));
+    assert.ok(methodologyJsonLd.includes('"@type":"BreadcrumbList"'));
+
+    const contactMeta = resolveRouteMeta('/contact', false, 'https://thefreestack.com', offerBySlug, categoryBySlug);
+    const contactJsonLd = JSON.stringify(contactMeta.jsonLd);
+    assert.ok(contactJsonLd.includes('"@type":"ContactPage"'));
+    assert.ok(contactJsonLd.includes('"@type":"BreadcrumbList"'));
+  });
+
+  it('keeps credit-card FAQ Yes/No polarity accurate across every offer and eliminates Rules suffixes', () => {
+    for (const offer of ALL_OFFERS) {
+      const cat = categoryBySlug.get(offer.classification.category);
+      const faqs = buildOfferFaqItems(offer, cat);
+      const cardFaq = faqs[0];
+      assert.equal(cardFaq.question, `Is ${offer.identity.name} free without a credit card?`);
+      if (offer.access.requirements.card_required === 'not_required') {
+        assert.match(cardFaq.answer, /^Yes\./, `Expected Yes. for not_required offer ${offer.identity.slug}`);
+      } else if (offer.access.requirements.card_required === 'required') {
+        assert.match(cardFaq.answer, /^No\./, `Expected No. for required offer ${offer.identity.slug}`);
+      }
+      const title = buildOfferTitle(offer.identity.name, offer.classification.category);
+      assert.ok(!title.includes('— Rules | FreeStack'), `Unexpected "— Rules" suffix for ${offer.identity.slug}: ${title}`);
+    }
+    assert.equal(
+      clampDescription(
+        'A clean first sentence that fits nicely inside the limit. And a second sentence that pushes the entire paragraph way beyond one hundred and fifty five characters total.',
+        155
+      ),
+      'A clean first sentence that fits nicely inside the limit.'
+    );
+  });
+
+  it('focuses free-llm-apis strictly on text/chat/reasoning/code/vision LLM APIs with SSR/API parity', () => {
+    const col = SEO_COLLECTIONS.find((c) => c.slug === 'free-llm-apis');
+    assert.ok(col, 'Expected free-llm-apis collection');
+    const excluded = new Set(['Audio & Speech Models', 'Image & Video Generation', 'Embeddings & Rerankers']);
+    const matched = ALL_OFFERS.filter((o) => col.matchesOffer(o));
+    assert.equal(matched.length, 67);
+    for (const o of matched) {
+      assert.ok(!excluded.has(o.classification.subcategory), `Unexpected non-LLM subcategory ${o.classification.subcategory} (${o.identity.slug})`);
+    }
+    const index = new OfferCatalogIndex(ALL_OFFERS, CATEGORIES);
+    const params = Object.fromEntries(new URLSearchParams(col.apiQueryString).entries());
+    const parsed = parseOffersQuery(params);
+    assert.ok(parsed.ok, 'Expected free-llm-apis apiQueryString to pass strict validation');
+    const result = index.query({ ...parsed.options, limit: 100 });
+    assert.equal(result.total, matched.length, 'Expected API query count to match matchesOffer 1:1');
+  });
+
+  it('keeps QUALITY_TIER_NOINDEX OFF by default and only marks tier3_thin when explicitly enabled', () => {
+    assert.equal(isQualityTierNoindexEnabled(undefined), false);
+    assert.equal(isQualityTierNoindexEnabled('false'), false);
+    assert.equal(isQualityTierNoindexEnabled('true'), true);
+
+    const thinVerified = ALL_OFFERS.find(
+      (o) => o.verification.status === 'verified' && assessOfferQualityTier(o).tier === 'tier3_thin'
+    );
+    assert.ok(thinVerified, 'Expected at least one verified tier3_thin sample');
+
+    const defaultMeta = resolveRouteMeta(
+      `/offer/${thinVerified.identity.slug}`,
+      false,
+      'https://thefreestack.com',
+      offerBySlug,
+      categoryBySlug,
+      ALL_OFFERS,
+      { qualityTierNoindex: false }
+    );
+    assert.match(defaultMeta.robots, /^index, follow/);
+
+    const flaggedMeta = resolveRouteMeta(
+      `/offer/${thinVerified.identity.slug}`,
+      false,
+      'https://thefreestack.com',
+      offerBySlug,
+      categoryBySlug,
+      ALL_OFFERS,
+      { qualityTierNoindex: true }
+    );
+    assert.equal(flaggedMeta.robots, 'noindex, follow');
+  });
+
+  it('wires targeted custom OG images for report, collections, and top offers (< 300 KB each)', () => {
+    const reportMeta = resolveRouteMeta('/reports/free-tier-state-2026', false, 'https://thefreestack.com', offerBySlug, categoryBySlug);
+    assert.equal(reportMeta.ogImagePath, '/og/report/free-tier-state-2026.png');
+    assert.ok(fs.statSync(path.join(ROOT_DIR, 'public', reportMeta.ogImagePath!)).size < 300 * 1024);
+
+    const colMeta = resolveRouteMeta('/collections/free-llm-apis', false, 'https://thefreestack.com', offerBySlug, categoryBySlug, ALL_OFFERS);
+    assert.equal(colMeta.ogImagePath, '/og/collection/free-llm-apis.png');
+    assert.ok(fs.statSync(path.join(ROOT_DIR, 'public', colMeta.ogImagePath!)).size < 300 * 1024);
+
+    const topOfferMeta = resolveRouteMeta('/offer/cloudflare-workers-ai-free-neurons', false, 'https://thefreestack.com', offerBySlug, categoryBySlug);
+    assert.equal(topOfferMeta.ogImagePath, '/og/offer/cloudflare-workers-ai-free-neurons.png');
+    assert.ok(fs.statSync(path.join(ROOT_DIR, 'public', topOfferMeta.ogImagePath!)).size < 300 * 1024);
   });
 
   it('renders cited official sources and verification claims in the offer SSR snapshot', () => {
@@ -714,9 +819,10 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       offerBySlug,
       categoryBySlug,
     });
-    assert.ok(
-      snapshot.includes('More Verified Free Resources to Explore'),
-      'Offer pages need an explicit cross-catalog exploration section'
+    assert.match(
+      snapshot,
+      /<h2>More Verified Free [^<]+ Resources<\/h2>/,
+      'Offer pages need an explicit same-category exploration ring section'
     );
     const internalLinks = snapshot.match(/href="\/offer\/[a-z0-9-]+"/g) ?? [];
     assert.ok(
@@ -2048,13 +2154,13 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       ).text();
       assert.ok(
         offerHtml.includes(
-          '<meta property="og:image" content="https://thefreestack.com/og/category/ai-ml.png" />'
+          '<meta property="og:image" content="https://thefreestack.com/og/offer/google-ai-studio-gemini-free.png" />'
         ),
-        'Offer page should emit category-specific og:image URL'
+        'Top offer page should emit dedicated custom og:image URL'
       );
       assert.ok(
         offerHtml.includes(
-          '<meta property="og:image:secure_url" content="https://thefreestack.com/og/category/ai-ml.png" />'
+          '<meta property="og:image:secure_url" content="https://thefreestack.com/og/offer/google-ai-studio-gemini-free.png" />'
         ),
         'Offer page should emit og:image:secure_url for WhatsApp preview reliability'
       );
@@ -2064,9 +2170,9 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       );
       assert.ok(
         offerHtml.includes(
-          '<meta name="twitter:image" content="https://thefreestack.com/og/category/ai-ml.png" />'
+          '<meta name="twitter:image" content="https://thefreestack.com/og/offer/google-ai-studio-gemini-free.png" />'
         ),
-        'Offer page should mirror category-specific twitter:image'
+        'Offer page should mirror dedicated custom twitter:image'
       );
 
       const categoryHtml = await (
@@ -2420,4 +2526,410 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       }
     });
   });
+
+  describe('Phase 2 quality, multimodal collections, history & Report v2', () => {
+    it('has zero exact duplicate offer descriptions across the catalog', () => {
+      const seen = new Map<string, string>();
+      for (const offer of ALL_OFFERS) {
+        const key = offer.description.trim().toLowerCase();
+        assert.ok(
+          !seen.has(key),
+          `Duplicate description between ${seen.get(key)} and ${offer.identity.slug}`
+        );
+        seen.set(key, offer.identity.slug);
+      }
+    });
+
+    it('keeps NVIDIA SSR related & ring links strictly inside ai-ml (never Genderize/Geoapify)', () => {
+      const snap = buildRouteSsrSnapshot({
+        pathname: '/offer/nvidia-nim-free-api-catalog',
+        categories: CATEGORIES,
+        offers: ALL_OFFERS,
+        offerBySlug,
+        categoryBySlug,
+      });
+      assert.ok(!snap.includes('genderize-io-development-api'), 'NVIDIA must not link to Genderize');
+      assert.ok(!snap.includes('geoapify'), 'NVIDIA must not link to Geoapify');
+      assert.ok(snap.includes('Structured Access &amp; Quota Facts'), 'Offer v2 facts table missing');
+      assert.ok(snap.includes('Quickstart (https://integrate.api.nvidia.com/v1)'), 'NVIDIA quickstart missing');
+      assert.ok(!snap.includes('Change History'), 'Offer v2 change history section should be removed');
+    });
+
+    it('exposes all 3 dedicated multimodal AI collections with custom OG cards', () => {
+      assert.equal(SEO_COLLECTIONS.length, 16, 'Expected 16 total curated collections');
+      for (const slug of [
+        'free-image-generation-apis',
+        'free-audio-speech-apis',
+        'free-embedding-apis',
+      ]) {
+        const col = SEO_COLLECTIONS.find((c) => c.slug === slug);
+        assert.ok(col, `Missing multimodal collection: ${slug}`);
+        const matches = ALL_OFFERS.filter((o) => col.matchesOffer(o));
+        assert.ok(matches.length >= 6, `${slug} should have >= 6 matching offers, got ${matches.length}`);
+        const ogPath = path.join(ROOT_DIR, 'public', 'og', 'collection', `${slug}.png`);
+        assert.ok(fs.existsSync(ogPath), `Missing custom OG PNG for ${slug}`);
+      }
+    });
+
+    it('ships Dataset JSON-LD, inline SVG charts, and CSV/JSON links on Report v2', () => {
+      const meta = resolveRouteMeta(
+        '/reports/free-tier-state-2026',
+        false,
+        'https://thefreestack.com',
+        offerBySlug,
+        categoryBySlug,
+        ALL_OFFERS
+      );
+      const graph = (meta.jsonLd as { '@graph': Array<Record<string, unknown>> })['@graph'];
+      const dataset = graph.find((n) => n['@type'] === 'Dataset');
+      assert.ok(dataset, 'Report v2 must include Dataset JSON-LD');
+      assert.equal(dataset.license, 'https://www.gnu.org/licenses/agpl-3.0.html');
+
+      const snap = buildRouteSsrSnapshot({
+        pathname: '/reports/free-tier-state-2026',
+        categories: CATEGORIES,
+        offers: ALL_OFFERS,
+        offerBySlug,
+        categoryBySlug,
+      });
+      assert.ok(snap.includes('<svg'), 'Report v2 SSR must include inline SVG charts');
+      assert.ok(snap.includes('/_data/free-tier-state-2026.csv'), 'Report v2 missing CSV link');
+      assert.ok(snap.includes('/_data/free-tier-state-2026.json'), 'Report v2 missing JSON link');
+      assert.ok(snap.includes('LLM API Quota Distributions'), 'Report v2 missing LLM quota distributions');
+    });
+  });
+
+  describe('Phase 3 distribution: MCP parity, dynamic badges, /for-providers, /status & IndexNow', () => {
+    it('keeps server.json, Server Card, RFC 9727 API catalog, OpenAPI, and SKILL.md in parity', async () => {
+      const serverJson = JSON.parse(
+        fs.readFileSync(path.join(ROOT_DIR, 'server.json'), 'utf-8')
+      ) as {
+        $schema: string;
+        name: string;
+        title: string;
+        description: string;
+        websiteUrl: string;
+        version: string;
+        remotes: Array<{ type: string; url: string }>;
+      };
+      assert.equal(serverJson.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
+      assert.equal(serverJson.websiteUrl, 'https://thefreestack.com');
+
+      const skillMd = fs.readFileSync(
+        path.join(ROOT_DIR, 'public', '.well-known', 'agent-skills', 'freestack-catalog-search', 'SKILL.md'),
+        'utf-8'
+      );
+      assert.ok(!skillMd.includes('ai-train=no'), 'SKILL.md must not claim Content-Signal headers absent from robots.txt');
+      assert.ok(skillMd.includes(serverJson.remotes[0].url), 'SKILL.md must match server.json remote URL');
+
+      const { app } = createApp({
+        isProduction: true,
+        offers: ALL_OFFERS,
+        categories: CATEGORIES,
+        sourceRegistry: SOURCE_REGISTRY,
+        enableRateLimits: false,
+        rootDir: ROOT_DIR,
+        siteUrl: 'https://thefreestack.com',
+      });
+      const srv = app.listen(0);
+      try {
+        const addr = srv.address() as { port: number };
+        const base = `http://127.0.0.1:${addr.port}`;
+        const card = (await (await fetch(`${base}/.well-known/mcp/server-card.json`)).json()) as {
+          name: string;
+          title: string;
+          description: string;
+          version: string;
+          remotes: Array<{ type: string; url: string }>;
+        };
+        assert.equal(card.name, serverJson.name);
+        assert.equal(card.title, serverJson.title);
+        assert.equal(card.description, serverJson.description);
+        assert.equal(card.version, serverJson.version);
+        assert.deepEqual(card.remotes, serverJson.remotes);
+
+        const apiCatalog = (await (await fetch(`${base}/.well-known/api-catalog`)).json()) as {
+          linkset: Array<{ anchor: string }>;
+        };
+        assert.ok(apiCatalog.linkset.some((l) => l.anchor === serverJson.remotes[0].url));
+
+        const openApi = (await (await fetch(`${base}/.well-known/openapi.json`)).json()) as {
+          paths: Record<string, unknown>;
+        };
+        for (const ep of ['/_data/catalog-index.json', '/api/health', '/api/quality-report', '/changelog.xml', '/badge/{slug}.svg']) {
+          assert.ok(ep in openApi.paths, `OpenAPI missing ${ep}`);
+          assert.ok(skillMd.includes(ep.replace('{slug}', '<slug>')), `SKILL.md missing ${ep}`);
+        }
+      } finally {
+        srv.close();
+      }
+    });
+
+    it('renders dynamic SVG badges safely with XML escaping, cache headers, and 404 fallbacks', async () => {
+      const { buildBadgeIndex, renderBadgeSvgForEntry } = await import('../seo/badgeIndex.ts');
+      const badgeModUrl = new URL('../../../functions/badge/[slug].js', import.meta.url).href;
+      const badgeMod = (await import(badgeModUrl)) as {
+        escapeXml: (v: string) => string;
+        renderBadgeSvg: (args: { label?: string; message: string; color?: string }) => string;
+        renderOfferBadgeSvg: (entry: unknown) => string;
+        onRequestGet: (ctx: {
+          request: Request;
+          params: { slug: string };
+          env: { ASSETS: { fetch: (req: Request) => Promise<Response> } };
+        }) => Promise<Response>;
+      };
+
+      // XML escaping prevents SVG XSS
+      const escaped = badgeMod.escapeXml('<script>alert("x")</script>\'&');
+      assert.ok(!escaped.includes('<script>'));
+      assert.ok(escaped.includes('&lt;script&gt;'));
+      assert.ok(escaped.includes('&quot;') && escaped.includes('&#39;') && escaped.includes('&amp;'));
+
+      const xssSvg = badgeMod.renderBadgeSvg({ message: '<img onerror=alert(1)>', color: 'bad"color' });
+      assert.ok(!xssSvg.includes('<img '));
+      assert.ok(xssSvg.includes('fill="#7cd88b"'));
+
+      const index = buildBadgeIndex(ALL_OFFERS, '2026-12-20');
+      assert.ok(index.total >= 8000);
+      const mockCtx = (slugParam: string) => ({
+        request: new Request(`https://thefreestack.com/badge/${slugParam}`),
+        params: { slug: slugParam },
+        env: {
+          ASSETS: {
+            fetch: async () =>
+              new Response(JSON.stringify(index), {
+                status: 200,
+                headers: { 'Content-Type': 'application/json' },
+              }),
+          },
+        },
+      });
+
+      const validRes = await badgeMod.onRequestGet(mockCtx('supabase-free-plan.svg'));
+      assert.equal(validRes.status, 200);
+      assert.equal(validRes.headers.get('Content-Type'), 'image/svg+xml; charset=utf-8');
+      assert.equal(validRes.headers.get('Cache-Control'), 'public, max-age=3600, s-maxage=86400');
+      const validSvg = await validRes.text();
+      assert.ok(validSvg.includes('Verified Free'));
+      assert.equal(validSvg, renderBadgeSvgForEntry(index.entries['supabase-free-plan']));
+
+      const unknownRes = await badgeMod.onRequestGet(mockCtx('nonexistent-offer-slug-xyz.svg'));
+      assert.equal(unknownRes.status, 404);
+      assert.ok((await unknownRes.text()).includes('Not Listed'));
+
+      const badRes = await badgeMod.onRequestGet(mockCtx('bad<script>.svg'));
+      assert.equal(badRes.status, 404);
+      assert.ok((await badRes.text()).includes('Invalid Slug'));
+    });
+
+    it('ships /for-providers, /status, provider issue template, and honest disabled probes', () => {
+      assert.ok(
+        fs.existsSync(path.join(ROOT_DIR, '.github', 'ISSUE_TEMPLATE', 'provider_claim_update.yml'))
+      );
+
+      for (const route of ['/for-providers', '/status']) {
+        const meta = resolveRouteMeta(
+          route,
+          false,
+          'https://thefreestack.com',
+          offerBySlug,
+          categoryBySlug,
+          ALL_OFFERS
+        );
+        assert.equal(meta.status, 200);
+        assert.match(meta.robots, /^index, follow/);
+        const graph = (meta.jsonLd as { '@graph': Array<Record<string, unknown>> })['@graph'];
+        assert.ok(graph.some((n) => n['@type'] === 'WebPage'));
+        assert.ok(graph.some((n) => n['@type'] === 'BreadcrumbList'));
+      }
+
+      const statusSnap = buildRouteSsrSnapshot({
+        pathname: '/status',
+        categories: CATEGORIES,
+        offers: ALL_OFFERS,
+        offerBySlug,
+        categoryBySlug,
+      });
+      assert.ok(statusSnap.includes('Automated probes not enabled yet'));
+    });
+
+    it('filters IndexNow candidates to verified canonical URLs only', async () => {
+      const { filterIndexableOfferUrls } = await import('../../../scripts/submit-indexnow.ts');
+      const verifiedSet = new Set(['supabase-free-plan', 'nvidia-nim-free-api-catalog']);
+      const urls = filterIndexableOfferUrls(
+        ['supabase-free-plan', 'needs-review-slug', 'bad/slug', 'supabase-free-plan'],
+        verifiedSet
+      );
+      assert.deepEqual(urls, ['https://thefreestack.com/offer/supabase-free-plan']);
+    });
+
+    it('derives deterministic evidence_type across all offers without mutating bulk catalogs', async () => {
+      const { inferEvidenceType } = await import('../seo/offerStructuredFacts.ts');
+      const counts = { pricing_doc: 0, docs: 0, github_repo: 0, other: 0 };
+      for (const offer of ALL_OFFERS) {
+        counts[inferEvidenceType(offer)] += 1;
+      }
+      assert.equal(
+        counts.pricing_doc + counts.docs + counts.github_repo + counts.other,
+        ALL_OFFERS.length
+      );
+      const summary = JSON.parse(
+        fs.readFileSync(path.join(ROOT_DIR, 'data', 'state-report-summary.json'), 'utf-8')
+      ) as { evidenceTypeCounts: typeof counts };
+      assert.deepEqual(counts, summary.evidenceTypeCounts);
+    });
+  });
+
+  describe('Phase 4: _routes.json safety, IndexNow cleanup & approved-only i18n framework', () => {
+    it('deletes unused duplicate IndexNow key and keeps active key intact', () => {
+      assert.ok(
+        fs.existsSync(path.join(ROOT_DIR, 'public', '3a935cd4f7ef47108870148a6a182b9d.txt')),
+        'Active IndexNow key must remain in public/'
+      );
+      assert.ok(
+        !fs.existsSync(path.join(ROOT_DIR, 'public', 'd757bdb14c7c4f679f5ba20e269b2fb4.txt')),
+        'Unused duplicate IndexNow key must stay deleted'
+      );
+    });
+
+    it('excludes static directories from Functions while routing /badge/*.svg to Functions', () => {
+      const routesPath = path.join(ROOT_DIR, 'dist-pages', '_routes.json');
+      const routes = JSON.parse(fs.readFileSync(routesPath, 'utf-8')) as {
+        include: string[];
+        exclude: string[];
+      };
+      const requiredExcludes = [
+        '/logos/*',
+        '/assets/*',
+        '/badges/*',
+        '/fonts/*',
+        '/og/*',
+        '/_data/*',
+        '/favicon.svg',
+      ];
+      for (const ex of requiredExcludes) {
+        assert.ok(routes.exclude.includes(ex), `_routes.json missing exclusion: ${ex}`);
+      }
+      assert.ok(!routes.exclude.includes('/*.svg'), '_routes.json must not exclude /*.svg');
+
+      const matches = (pattern: string, target: string) => {
+        const re = new RegExp(
+          `^${pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`
+        );
+        return re.test(target);
+      };
+      assert.ok(routes.exclude.some((p) => matches(p, '/logos/supabase.svg')));
+      assert.ok(routes.exclude.some((p) => matches(p, '/assets/app.js')));
+      assert.ok(!routes.exclude.some((p) => matches(p, '/badge/supabase-free-plan.svg')));
+    });
+
+    it('strictly gates i18n builds on reviewStatus=approved and emits reciprocal hreflang + sitemap', async () => {
+      const i18n = await import('../seo/i18n.ts');
+      const manifest = JSON.parse(
+        fs.readFileSync(path.join(ROOT_DIR, 'data', 'i18n', 'top-50-manifest.json'), 'utf-8')
+      ) as { routes: Array<{ route: string }>; locales: Array<{ code: string }> };
+      assert.equal(manifest.routes.length, 50, 'Expected exactly 50 routes in top-50 manifest');
+      assert.equal(manifest.locales.length, 5, 'Expected exactly 5 target locales');
+
+      // Production drafts must contain zero approved pages right now
+      const realApproved = i18n.loadLocalizedEntries(ROOT_DIR);
+      assert.equal(realApproved.length, 0, 'Starter draft skeletons must stay unapproved');
+      assert.ok(
+        !fs.existsSync(path.join(ROOT_DIR, 'dist-pages', 'es.html')),
+        'Draft /es page must never leak into dist-pages/'
+      );
+
+      // In-memory approved fixture proves full rendering, reciprocal hreflang, and sitemap behavior
+      const fixtureEntries = [
+        {
+          schemaVersion: '1.0.0' as const,
+          locale: 'es' as const,
+          route: '/offer/supabase-free-plan',
+          reviewStatus: 'approved' as const,
+          title: 'Plan Gratuito de Supabase — Límites | FreeStack',
+          description: 'Consulta los límites verificados del plan gratuito de Supabase sin tarjeta de crédito y con fuentes oficiales.',
+          h1: 'Plan gratuito de Supabase',
+          summary: 'Base de datos PostgreSQL gratuita con autenticación y almacenamiento incluidos.',
+          keyPoints: ['Sin tarjeta de crédito', '2 proyectos activos'],
+          uiStrings: {
+            backToEnglish: 'Ver versión original en inglés',
+            keyLimitsHeading: 'Puntos clave del nivel gratuito',
+            sourceNote: 'Nota: Los límites citan la documentación oficial en inglés.',
+            reviewedByLabel: 'Revisado por',
+          },
+          sourceEnglish: {
+            title: 'Supabase Free Plan | FreeStack',
+            description: 'Verified Supabase Free Plan limits.',
+            url: 'https://thefreestack.com/offer/supabase-free-plan',
+          },
+          reviewer: 'Test Reviewer',
+          reviewedAt: '2026-12-20',
+        },
+        {
+          schemaVersion: '1.0.0' as const,
+          locale: 'pt-BR' as const,
+          route: '/offer/supabase-free-plan',
+          reviewStatus: 'draft' as const,
+          title: 'Draft PT-BR',
+          description: 'Draft should be excluded.',
+          h1: 'Draft',
+          summary: 'Draft',
+          keyPoints: [],
+          uiStrings: {
+            backToEnglish: 'Ver em inglês',
+            keyLimitsHeading: 'Limites',
+            sourceNote: 'Nota',
+            reviewedByLabel: 'Revisado por',
+          },
+          sourceEnglish: {
+            title: 'Supabase Free Plan | FreeStack',
+            description: 'Verified Supabase Free Plan limits.',
+            url: 'https://thefreestack.com/offer/supabase-free-plan',
+          },
+          reviewer: null,
+          reviewedAt: null,
+        },
+      ];
+
+      const filtered = i18n.loadLocalizedEntries(ROOT_DIR, { fixtureEntries });
+      assert.equal(filtered.length, 1, 'Draft fixture entry must be filtered out');
+      assert.equal(filtered[0].locale, 'es');
+
+      const grouped = i18n.groupApprovedLocalesByRoute(filtered);
+      const alternates = i18n.buildHreflangAlternates(
+        '/offer/supabase-free-plan',
+        grouped,
+        'https://thefreestack.com'
+      );
+      assert.equal(alternates.length, 3, 'Expected en, es, and x-default');
+      assert.ok(alternates.some((a) => a.hreflang === 'en' && a.href === 'https://thefreestack.com/offer/supabase-free-plan'));
+      assert.ok(alternates.some((a) => a.hreflang === 'es' && a.href === 'https://thefreestack.com/es/offer/supabase-free-plan'));
+      assert.ok(alternates.some((a) => a.hreflang === 'x-default' && a.href === 'https://thefreestack.com/offer/supabase-free-plan'));
+
+      const baseHtml = '<!doctype html><html lang="en"><head><title>En</title><meta name="description" content="En desc" /></head><body><div id="root"></div><script type="module" src="/assets/app.js"></script></body></html>';
+      const localizedHtml = i18n.renderLocalizedPageHtml(
+        baseHtml,
+        filtered[0],
+        grouped.get('/offer/supabase-free-plan') ?? [],
+        'https://thefreestack.com'
+      );
+      assert.ok(localizedHtml.includes('<html lang="es" dir="ltr">'));
+      assert.ok(localizedHtml.includes('<link rel="canonical" href="https://thefreestack.com/es/offer/supabase-free-plan" />'));
+      assert.ok(localizedHtml.includes('hreflang="x-default"'));
+      assert.ok(localizedHtml.includes('hreflang="en"'));
+      assert.ok(localizedHtml.includes('hreflang="es"'));
+      assert.ok(!localizedHtml.includes('hreflang="pt-BR"'), 'Unapproved pt-BR must not appear in hreflang');
+      assert.ok(!localizedHtml.includes('/assets/app.js'), 'Static localized page must not overwrite copy with English SPA bundle');
+
+      const enHtmlWithHreflang = i18n.injectHreflangIntoHtml(baseHtml, alternates);
+      assert.ok(enHtmlWithHreflang.includes('hreflang="es"'));
+
+      const sitemapXml = i18n.buildI18nSitemapXml(filtered, 'https://thefreestack.com');
+      assert.ok(sitemapXml.includes('<loc>https://thefreestack.com/es/offer/supabase-free-plan</loc>'));
+      assert.ok(sitemapXml.includes('<xhtml:link rel="alternate" hreflang="x-default"'));
+      assert.ok(!sitemapXml.includes('/pt-br/'), 'Draft pt-BR must not appear in i18n sitemap');
+    });
+  });
 });
+
+

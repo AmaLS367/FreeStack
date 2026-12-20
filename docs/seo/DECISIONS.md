@@ -48,29 +48,25 @@ costing SEO score. Removal changes no crawl allowance. Bots that ignore
 robots.txt (Google user-triggered fetchers) cannot be controlled this way —
 note, don't chase.
 
-**Update 2026-12-19:** Content Signals were re-added per group as
-`ai-train=no, search=yes, ai-input=yes` (contentsignals.org "Allow Search &
-AI Input" policy; `ai-input` is the signal covering RAG/grounding in AI
-answers, which `search=yes` alone excludes) after Cloudflare Diagnostics
-flagged their absence. Cloudflare managed robots.txt is intentionally not
-used: its prepended blocks can add `Disallow` groups contradicting the
-explicit `Allow: /` groups above. Measured with PageSpeed Insights
-(Lighthouse 13.8.0) after publish: `robots-txt` audit **passes**,
-SEO 100 mobile + desktop — the unknown-directive cost from the earlier
-removal no longer reproduces, so the lines stay. Markdown-for-Agents is
-served by `functions/_middleware.js` content negotiation (native toggle is
-Pro-only and `editable:false` on this Free zone; project fail-open verified),
+**Update 2026-12-20 (Phase 1 confirmed):** `Content-Signal` directives are
+**removed** and stay removed per owner decision. Live `https://thefreestack.com/robots.txt`
+contains only standard `User-agent`, `Allow: /`, and `Sitemap:` directives across `*`
+and 20 search/AI crawler groups — zero `Disallow:` entries and zero Cloudflare
+Managed `robots.txt` edge injection. Markdown-for-Agents is served by
+`functions/_middleware.js` content negotiation (project `fail_open=true` verified),
 converting only clean-URL `Accept: text/markdown` requests — query variants
 intentionally stay HTML for canonical/noindex protection.
 
-## D4 — Query-string variants: canonical + edge header, no Functions in prod
+## D4 — Query-string variants & Markdown negotiation: Functions enabled fail-open on pages only
 
-Cloudflare Pages serves the site as pure static assets: `dist-pages/_routes.json`
-is `include: ["/*"], exclude: ["/*"]`. On the Workers Free plan (100k
-requests/day, shared with Pages Functions) routing every HTML page through
-`functions/_middleware.js` burned quota under crawler traffic (~50k/day
-observed in the first 3 days), so Functions are excluded in production.
-`functions/_middleware.js` stays in-repo (unit-tested, Express/dev parity).
+**Update 2026-12-20:** `dist-pages/_routes.json` uses `include: ["/*"]` with an
+explicit static-asset `exclude` list (`/assets/*`, `/_data/*`, `/fonts/*`,
+`/logos/*`, `/og/*`, `/sitemaps/*`, `/.well-known/*`, `/api/*`, and static file
+extensions), so `functions/_middleware.js` runs **in production on page-like
+paths only** (verified live: RFC 9727 `Link:` headers, `Vary: Accept`, and
+`Accept: text/markdown` negotiation active on `thefreestack.com`). The Pages
+project is set to `fail_open=true`, so static assets keep serving if the daily
+Workers Free quota is ever exhausted.
 
 Indexing safety for `?query` variants is therefore layered:
 1. Every pre-rendered page ships a clean absolute self-canonical (Google
@@ -86,14 +82,14 @@ Indexing safety for `?query` variants is therefore layered:
    (verified live). The X-Robots-Tag *header* on 404s is accepted as absent
    in prod (meta covers it; 404s are not indexed).
 
-## D5 — Pages removed by owner commit `899d9c8` (2026-12-15): do not restore silently
+## D5 — Removed `/data` page; `/contact` restored (updated 2026-12-20)
 
-That commit deliberately removed `/data` (Dataset landing) and `/contact`
-pages, `src/lib/seo/titles.ts`, `brandDescription.ts`, and the then-IndexNow
-script/key. Respect it: **`/data` and `/contact` return 404 and must not be
-linked** (verified: no links in `src/`). The dataset remains published at
-`/.well-known/ai-catalog.json`, `/llms.txt`, `/_data/catalog-index.json` and
-GitHub releases. Restoring a Dataset landing page needs explicit owner
+Commit `899d9c8` (2026-12-15) removed `/data` (Dataset landing) and originally
+removed `/contact`. **`/data` remains 404** and must not be linked; the dataset
+remains published at `/.well-known/ai-catalog.json`, `/llms.txt`,
+`/_data/catalog-index.json` and GitHub releases. **`/contact` is live** in
+production with `ContactPage` + `BreadcrumbList` JSON-LD (links to support,
+legal, and security emails plus GitHub Issues). Restoring a Dataset landing page needs explicit owner
 approval + the §6.2 wiring (route, meta, sitemap, snapshot) in one change.
 `metadata.json` (AI-Studio leftover, re-added by the same commit, referenced
 nowhere in code) was deleted again on 2026-12-17.
@@ -125,3 +121,28 @@ Current IndexNow key file: `public/3a935cd4f7ef47108870148a6a182b9d.txt`
 Bing SubmitUrl (100/day) is spent by `scripts/submit-bing-urls.ts` in priority
 order (hubs → popular offers → rest); log in `bing-url-submissions.txt`,
 runbook in `BING-SUBMISSIONS.md`. Google does not use IndexNow.
+
+## D9 — Open data-licensing options proposal (2026-12-20, no license change made)
+
+FreeStack currently uses **`AGPL-3.0-only`** for original code and catalog
+metadata (third-party logos excluded). Because `AGPL-3.0` is a software license,
+researchers and dataset consumers sometimes prefer an explicit data license for
+the structured JSON/CSV catalog dumps (`data/offers/`, `/_data/free-tier-state-2026.*`).
+
+Options for owner consideration (**no change applied**):
+1. **Keep `AGPL-3.0-only` (status quo):** simplest single license, zero legal overhead.
+2. **Dual-license dataset only as `CC-BY-4.0` (code stays `AGPL-3.0-only`):** easiest for researchers, journalists, and AI assistants to cite and redistribute factual quota metadata with attribution.
+3. **Dual-license dataset only as `ODC-By-1.0`:** Open Data Commons attribution license specifically tailored for structured databases.
+
+## Phase 2 Log (2026-12-20)
+
+- Deduplicated all **27** exact duplicate descriptions (25 `public-api`, 2 `mcp`) using factual existing fields (`name`, `hostname`).
+- Replaced hash-slice SSR related/ring links with shared topical relevance scoring (`src/lib/seo/relatedOffers.ts`) + same-category orphan-free crawl ring (eliminating e.g. `NVIDIA -> Genderize/Geoapify`).
+- Added `scripts/build-offer-history.ts` (git diff across bulk catalogs when `.git` exists; clean fallback `data/offer-history.json` when absent; zero mtime/date fabrication).
+- Added optional Phase 2.1 structured fields (`quotas`, `phone_verification`, `id_kyc`, `waitlist`, `commercial_use`, `end_date`, `region_limits`, `evidence_type`, `last_changed`) to `schema/offer.schema.json`, `src/types/resource.ts`, `offerValidator.ts`, conservative backfill (`scripts/backfill-structured-fields.ts`), and prioritized `data/gaps.csv`.
+- Upgraded Offer pages (v2) with answer-first summary, structured facts table, `evidence_type`, optional quickstart snippets (only where explicit `/v1` base URL exists), MCP sidecar hook, and change history.
+- Added 3 multimodal AI collections (`free-image-generation-apis`, `free-audio-speech-apis`, `free-embedding-apis`, total **16** collections) + 3 new OG images (**227** custom PNGs) + draft FAQs in `content/drafts/multimodal-collections-faqs.md`.
+- Upgraded 5 core + 3 new collections with `"Last updated"` dates, strict `"Zero friction"` / `"No international card"` filters, and comparison tables.
+- Added sidecar MCP enrichment (`scripts/enrich-mcp-repos.ts` + `.github/workflows/enrich-mcp.yml`) writing `data/enrichment/mcp-github-meta.json` without bloating `awesome-mcp-servers-catalog.json`.
+- Upgraded `/changelog`, `/changelog.xml`, and `/reports/free-tier-state-2026` (Report v2 with inline SVG charts, CSV/JSON downloads, `"How to cite"`, and **`Dataset`** JSON-LD).
+

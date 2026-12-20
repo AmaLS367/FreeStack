@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "id",
+  "route": "/offer/vercel-hobby",
+  "reviewStatus": "draft",
+  "title": "Vercel Hobby — Free Tier Limits & Rules | FreeStack",
+  "description": "Zero-config Git deployments for Next.js, React, and Astro with preview URLs, edge middleware, and automatic HTTPS.",
+  "h1": "Vercel Hobby",
+  "summary": "Zero-config Git deployments for Next.js, React, and Astro with preview URLs, edge middleware, and automatic HTTPS.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Fast Data Transfer: 100",
+    "Function invocations: 1000000",
+    "Team seats: 1"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Lihat versi asli bahasa Inggris",
+    "keyLimitsHeading": "Ringkasan paket gratis",
+    "sourceNote": "Catatan: Batas kuota, tarif, dan aturan kartu mengutip dokumentasi resmi berbahasa Inggris dari masing-masing penyedia.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Vercel Hobby — Free Tier Limits & Rules | FreeStack",
+    "description": "Zero-config Git deployments for Next.js, React, and Astro with preview URLs, edge middleware, and automatic HTTPS.",
+    "url": "https://thefreestack.com/offer/vercel-hobby"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

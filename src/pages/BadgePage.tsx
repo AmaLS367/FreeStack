@@ -26,10 +26,13 @@ export function BadgePage({ onNavigate }: BadgePageProps) {
     .replace(/[^a-z0-9-]/g, '');
 
   const targetUrl = cleanSlug ? `${ORIGIN}/offer/${cleanSlug}` : `${ORIGIN}/`;
-  const badgeUrl = `${ORIGIN}${selectedBadge.svgPath}`;
+  const badgeUrl = cleanSlug ? `${ORIGIN}/badge/${cleanSlug}.svg` : `${ORIGIN}${selectedBadge.svgPath}`;
+  const activeAlt = cleanSlug ? `${cleanSlug} — FreeStack status` : selectedBadge.alt;
 
-  const markdownSnippet = `[![${selectedBadge.alt}](${badgeUrl})](${targetUrl})`;
-  const htmlSnippet = `<a href="${targetUrl}" target="_blank" rel="noopener noreferrer"><img src="${badgeUrl}" alt="${selectedBadge.alt}" width="${selectedBadge.width}" height="${selectedBadge.height}" /></a>`;
+  const markdownSnippet = `[![${activeAlt}](${badgeUrl})](${targetUrl})`;
+  const htmlSnippet = cleanSlug
+    ? `<a href="${targetUrl}" target="_blank" rel="noopener noreferrer"><img src="${badgeUrl}" alt="${activeAlt}" /></a>`
+    : `<a href="${targetUrl}" target="_blank" rel="noopener noreferrer"><img src="${badgeUrl}" alt="${selectedBadge.alt}" width="${selectedBadge.width}" height="${selectedBadge.height}" /></a>`;
 
   const copySnippet = async (kind: 'md' | 'html', value: string) => {
     try {
@@ -112,10 +115,10 @@ export function BadgePage({ onNavigate }: BadgePageProps) {
               htmlFor="badge-offer-slug"
               className="font-[var(--font-wallop)] font-extrabold text-[17px] sm:text-[22px] text-midnight-mouth"
             >
-              2. Link to your listing (optional)
+              2. Link to your listing (enables live status SVG)
             </label>
             <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[13.5px] text-ink/80">
-              Enter your FreeStack offer slug (for example <code className="font-mono bg-paper px-1.5 py-0.5 rounded">supabase-free-plan</code>) so visitors land straight on your verified limits page.
+              Enter your FreeStack offer slug (for example <code className="font-mono bg-paper px-1.5 py-0.5 rounded">supabase-free-plan</code>) to switch to a live <code className="font-mono bg-paper px-1.5 py-0.5 rounded">/badge/&lt;slug&gt;.svg</code> badge showing your verified month and card rule.
             </p>
             <input
               id="badge-offer-slug"
@@ -130,13 +133,11 @@ export function BadgePage({ onNavigate }: BadgePageProps) {
           <div className="bg-paper rounded-[14px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex flex-col gap-1">
               <span className="font-[var(--font-wallop)] font-bold text-[12px] uppercase tracking-wide text-ink/70">
-                Live preview
+                {cleanSlug ? 'Live dynamic badge URL' : 'Static preview'}
               </span>
               <img
-                src={selectedBadge.svgPath}
-                alt={selectedBadge.alt}
-                width={selectedBadge.width}
-                height={selectedBadge.height}
+                src={cleanSlug ? `/badge/${cleanSlug}.svg` : selectedBadge.svgPath}
+                alt={activeAlt}
                 className="h-6 w-auto self-start"
               />
             </div>

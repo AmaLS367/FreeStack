@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "id",
+  "route": "/offer/github-pages-static",
+  "reviewStatus": "draft",
+  "title": "GitHub Pages — Free Tier Limits & Rules | FreeStack",
+  "description": "Host static websites, project docs, and portfolios directly from a GitHub repository with free custom domain TLS.",
+  "h1": "GitHub Pages",
+  "summary": "Host static websites, project docs, and portfolios directly from a GitHub repository with free custom domain TLS.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Published site size: 1",
+    "Soft bandwidth limit: 100",
+    "Builds: 10"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Lihat versi asli bahasa Inggris",
+    "keyLimitsHeading": "Ringkasan paket gratis",
+    "sourceNote": "Catatan: Batas kuota, tarif, dan aturan kartu mengutip dokumentasi resmi berbahasa Inggris dari masing-masing penyedia.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "GitHub Pages — Free Tier Limits & Rules | FreeStack",
+    "description": "Host static websites, project docs, and portfolios directly from a GitHub repository with free custom domain TLS.",
+    "url": "https://thefreestack.com/offer/github-pages-static"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

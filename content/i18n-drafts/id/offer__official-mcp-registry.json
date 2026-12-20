@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "id",
+  "route": "/offer/official-mcp-registry",
+  "reviewStatus": "draft",
+  "title": "Official Model Context Protocol (MCP) Registry | FreeStack",
+  "description": "The official centralized metadata registry maintained by the Model Context Protocol community for discovering verified server.json MCP packages.",
+  "h1": "Official Model Context Protocol (MCP) Registry",
+  "summary": "The official centralized metadata registry maintained by the Model Context Protocol community for discovering verified server.json MCP packages.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Registry access: Free public search & API discovery"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Lihat versi asli bahasa Inggris",
+    "keyLimitsHeading": "Ringkasan paket gratis",
+    "sourceNote": "Catatan: Batas kuota, tarif, dan aturan kartu mengutip dokumentasi resmi berbahasa Inggris dari masing-masing penyedia.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Official Model Context Protocol (MCP) Registry | FreeStack",
+    "description": "The official centralized metadata registry maintained by the Model Context Protocol community for discovering verified server.json MCP packages.",
+    "url": "https://thefreestack.com/offer/official-mcp-registry"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

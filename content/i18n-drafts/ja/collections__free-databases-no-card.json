@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "ja",
+  "route": "/collections/free-databases-no-card",
+  "reviewStatus": "draft",
+  "title": "Free Databases & Backend Without Card | FreeStack",
+  "description": "Compare free PostgreSQL, MySQL, Redis, MongoDB, and serverless backend tiers that need no credit card, with exact storage and row limits.",
+  "h1": "Free Databases (No Card)",
+  "summary": "Compare free PostgreSQL, MySQL, Redis, MongoDB, and serverless backend tiers that need no credit card, with exact storage and row limits.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "英語のオリジナルページを見る",
+    "keyLimitsHeading": "無料枠の主なポイント",
+    "sourceNote": "注記: 正確な利用上限・クォータ・クレジットカード条件は、各プロバイダーの公式英語ドキュメントに基づきます。",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Free Databases & Backend Without Card | FreeStack",
+    "description": "Compare free PostgreSQL, MySQL, Redis, MongoDB, and serverless backend tiers that need no credit card, with exact storage and row limits.",
+    "url": "https://thefreestack.com/collections/free-databases-no-card"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

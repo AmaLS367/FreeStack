@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "pt-BR",
+  "route": "/offer/google-cloud-free-program-300",
+  "reviewStatus": "draft",
+  "title": "Google Cloud Free Program — Limits & Details | FreeStack",
+  "description": "New customers receive $300 in free Google Cloud credits for 90 days to run any GCP service, plus permanent Always Free usage limits on Compute Engine…",
+  "h1": "Google Cloud Free Program ($300 Free Credits + 20+ Always Free Products)",
+  "summary": "New customers receive $300 in free Google Cloud credits for 90 days to run any GCP service, plus permanent Always Free usage limits on Compute Engine…",
+  "keyPoints": [
+    "Card requirement: required",
+    "Free trial cloud credit: $300",
+    "Always Free products: 20+ services (e2-micro VM, Cloud Run, 1 TB BigQuery)"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versão original em inglês",
+    "keyLimitsHeading": "Destaques do plano gratuito",
+    "sourceNote": "Nota: Os limites exatos, cotas e regras de cartão citam a documentação oficial em inglês de cada provedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Google Cloud Free Program — Limits & Details | FreeStack",
+    "description": "New customers receive $300 in free Google Cloud credits for 90 days to run any GCP service, plus permanent Always Free usage limits on Compute Engine…",
+    "url": "https://thefreestack.com/offer/google-cloud-free-program-300"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

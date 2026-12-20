@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "FreeStack Verified Developer Free Tiers Dataset",
+  "version": "2026.Q4",
+  "releaseDate": "2026-12-20",
+  "license": "AGPL-3.0-only",
+  "repository": "https://github.com/aniketkolse/FreeStack",
+  "homepage": "https://thefreestack.com",
+  "totalCatalogOffers": 8468,
+  "verifiedOffersExported": 8272,
+  "excludedNeedsReview": 196,
+  "files": [
+    {
+      "name": "offers-verified.jsonl",
+      "bytes": 5415842,
+      "sha256": "608d961d23c0d43b9c73d9990253099d932cd2d602d5db7b4c71cd48be5d689a"
+    },
+    {
+      "name": "offers-verified.csv",
+      "bytes": 2056909,
+      "sha256": "cea676c023247ca84ebb3df190b5beb6b9cfd5170d426548e75470ed7d150c7b"
+    },
+    {
+      "name": "CITATION.cff",
+      "bytes": 1319,
+      "sha256": "4a0c55a4d8de73e510bf8b058162263c4644a6450dc5d8cba80b657182d61535"
+    }
+  ]
+}

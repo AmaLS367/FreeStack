@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "pt-BR",
+  "route": "/offer/github-rest-graphql-api",
+  "reviewStatus": "draft",
+  "title": "GitHub REST & GraphQL API — Free Limits & Rules | FreeStack",
+  "description": "Official GitHub REST v3 and GraphQL v4 APIs with webhooks and Octokit SDKs for querying repositories, commits, releases, issues, and developer activity.",
+  "h1": "GitHub REST & GraphQL API",
+  "summary": "Official GitHub REST v3 and GraphQL v4 APIs with webhooks and Octokit SDKs for querying repositories, commits, releases, issues, and developer activity.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Authenticated REST API: 5,000 requests",
+    "GraphQL API Points: 5,000 points",
+    "Unauthenticated Public Requests: 60 requests"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versão original em inglês",
+    "keyLimitsHeading": "Destaques do plano gratuito",
+    "sourceNote": "Nota: Os limites exatos, cotas e regras de cartão citam a documentação oficial em inglês de cada provedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "GitHub REST & GraphQL API — Free Limits & Rules | FreeStack",
+    "description": "Official GitHub REST v3 and GraphQL v4 APIs with webhooks and Octokit SDKs for querying repositories, commits, releases, issues, and developer activity.",
+    "url": "https://thefreestack.com/offer/github-rest-graphql-api"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

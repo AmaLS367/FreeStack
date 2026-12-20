@@ -3,6 +3,7 @@
   "name": "com.thefreestack/catalog-search",
   "title": "FreeStack Catalog Search",
   "description": "Search verified free developer tools, APIs and MCP servers with cited limits.",
+  "websiteUrl": "https://thefreestack.com",
   "repository": {
     "url": "https://github.com/aniketkolse/FreeStack",
     "source": "github"

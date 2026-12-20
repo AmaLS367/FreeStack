@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "es",
+  "route": "/offer/google-maps-geocoding-api",
+  "reviewStatus": "draft",
+  "title": "Google Maps API — Free Tier Limits & Rules | FreeStack",
+  "description": "Create/customize digital maps based on Google Maps data. Verified HTTPS Geocoding API (Auth: apiKey, CORS: Unknown).",
+  "h1": "Google Maps API",
+  "summary": "Create/customize digital maps based on Google Maps data. Verified HTTPS Geocoding API (Auth: apiKey, CORS: Unknown).",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Authentication & CORS: Auth: apiKey · CORS: Unknown"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versión original en inglés",
+    "keyLimitsHeading": "Puntos clave del nivel gratuito",
+    "sourceNote": "Nota: Los límites exactos, cuotas y requisitos de tarjeta citan la documentación oficial en inglés de cada proveedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Google Maps API — Free Tier Limits & Rules | FreeStack",
+    "description": "Create/customize digital maps based on Google Maps data. Verified HTTPS Geocoding API (Auth: apiKey, CORS: Unknown).",
+    "url": "https://thefreestack.com/offer/google-maps-geocoding-api"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

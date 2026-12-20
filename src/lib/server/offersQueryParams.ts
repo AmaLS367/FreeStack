@@ -132,6 +132,21 @@ const offersQuerySchema = z
     typeGroup: z.string().max(64).optional(),
     resourceType: z.enum(['all', ...RESOURCE_TYPES]).optional(),
     subcategory: z.string().max(100).optional(),
+    excludeSubcategory: z
+      .string()
+      .max(300)
+      .refine(
+        (val) => {
+          if (!val.trim()) return true;
+          const parts = val
+            .split(',')
+            .map((p) => p.trim())
+            .filter(Boolean);
+          return parts.length <= 10 && parts.every((p) => /^[a-zA-Z0-9&/()., _-]{1,80}$/.test(p));
+        },
+        { message: 'Invalid excludeSubcategory filter value' }
+      )
+      .optional(),
     subtype: z.string().max(100).optional(),
     tag: z
       .string()
@@ -255,6 +270,13 @@ export function parseOffersQuery(rawQuery: Record<string, unknown>): ParseOffers
         .filter(Boolean)
     : undefined;
 
+  const excludeSubcategories = data.excludeSubcategory
+    ? data.excludeSubcategory
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : undefined;
+
   let resourceType: ResourceType | 'all' | undefined = data.resourceType;
   let typeVal: string | undefined = data.type;
   // `type` accepts a single resource type or a comma-separated list
@@ -282,6 +304,9 @@ export function parseOffersQuery(rawQuery: Record<string, unknown>): ParseOffers
     ...(data.typeGroup !== undefined ? { typeGroup: data.typeGroup } : {}),
     ...(resourceType !== undefined ? { resourceType } : {}),
     ...(data.subcategory !== undefined ? { subcategory: data.subcategory } : {}),
+    ...(excludeSubcategories && excludeSubcategories.length > 0
+      ? { excludeSubcategories }
+      : {}),
     ...(data.subtype !== undefined ? { subtype: data.subtype } : {}),
     ...(data.tag !== undefined ? { tag: data.tag } : {}),
     ...(data.card !== undefined ? { card: data.card } : {}),

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "ja",
+  "route": "/offer/official-mcp-registry",
+  "reviewStatus": "draft",
+  "title": "Official Model Context Protocol (MCP) Registry | FreeStack",
+  "description": "The official centralized metadata registry maintained by the Model Context Protocol community for discovering verified server.json MCP packages.",
+  "h1": "Official Model Context Protocol (MCP) Registry",
+  "summary": "The official centralized metadata registry maintained by the Model Context Protocol community for discovering verified server.json MCP packages.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Registry access: Free public search & API discovery"
+  ],
+  "uiStrings": {
+    "backToEnglish": "英語のオリジナルページを見る",
+    "keyLimitsHeading": "無料枠の主なポイント",
+    "sourceNote": "注記: 正確な利用上限・クォータ・クレジットカード条件は、各プロバイダーの公式英語ドキュメントに基づきます。",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Official Model Context Protocol (MCP) Registry | FreeStack",
+    "description": "The official centralized metadata registry maintained by the Model Context Protocol community for discovering verified server.json MCP packages.",
+    "url": "https://thefreestack.com/offer/official-mcp-registry"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/github-pages-static",
+  "reviewStatus": "draft",
+  "title": "GitHub Pages — Free Tier Limits & Rules | FreeStack",
+  "description": "Host static websites, project docs, and portfolios directly from a GitHub repository with free custom domain TLS.",
+  "h1": "GitHub Pages",
+  "summary": "Host static websites, project docs, and portfolios directly from a GitHub repository with free custom domain TLS.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Published site size: 1",
+    "Soft bandwidth limit: 100",
+    "Builds: 10"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "GitHub Pages — Free Tier Limits & Rules | FreeStack",
+    "description": "Host static websites, project docs, and portfolios directly from a GitHub repository with free custom domain TLS.",
+    "url": "https://thefreestack.com/offer/github-pages-static"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

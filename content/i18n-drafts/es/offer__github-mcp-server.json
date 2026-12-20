@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "es",
+  "route": "/offer/github-mcp-server",
+  "reviewStatus": "draft",
+  "title": "GitHub Official MCP Server — Free Limits & Rules | FreeStack",
+  "description": "Official GitHub Model Context Protocol server enabling AI coding assistants and agents to read repositories, manage issues and pull requests, inspect…",
+  "h1": "GitHub Official MCP Server",
+  "summary": "Official GitHub Model Context Protocol server enabling AI coding assistants and agents to read repositories, manage issues and pull requests, inspect…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "MCP Server Binary & Docker Image: Free (MIT License)",
+    "Authenticated GitHub API Calls: 5,000 requests"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versión original en inglés",
+    "keyLimitsHeading": "Puntos clave del nivel gratuito",
+    "sourceNote": "Nota: Los límites exactos, cuotas y requisitos de tarjeta citan la documentación oficial en inglés de cada proveedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "GitHub Official MCP Server — Free Limits & Rules | FreeStack",
+    "description": "Official GitHub Model Context Protocol server enabling AI coding assistants and agents to read repositories, manage issues and pull requests, inspect…",
+    "url": "https://thefreestack.com/offer/github-mcp-server"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

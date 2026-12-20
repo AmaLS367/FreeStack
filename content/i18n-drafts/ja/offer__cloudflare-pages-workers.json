@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "ja",
+  "route": "/offer/cloudflare-pages-workers",
+  "reviewStatus": "draft",
+  "title": "Cloudflare Pages & Workers — Free Limits & Rules | FreeStack",
+  "description": "Global edge hosting for static sites, Next.js or React apps, and serverless Workers with unlimited static bandwidth.",
+  "h1": "Cloudflare Pages & Workers",
+  "summary": "Global edge hosting for static sites, Next.js or React apps, and serverless Workers with unlimited static bandwidth.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Static site bandwidth: Unlimited",
+    "Workers requests: 100000",
+    "Pages builds: 500"
+  ],
+  "uiStrings": {
+    "backToEnglish": "英語のオリジナルページを見る",
+    "keyLimitsHeading": "無料枠の主なポイント",
+    "sourceNote": "注記: 正確な利用上限・クォータ・クレジットカード条件は、各プロバイダーの公式英語ドキュメントに基づきます。",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Cloudflare Pages & Workers — Free Limits & Rules | FreeStack",
+    "description": "Global edge hosting for static sites, Next.js or React apps, and serverless Workers with unlimited static bandwidth.",
+    "url": "https://thefreestack.com/offer/cloudflare-pages-workers"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

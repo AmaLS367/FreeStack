@@ -34,6 +34,9 @@ curl https://bb93fc7c-4327-4571-92a8-924240e4b936.search.ai.cloudflare.com/mcp \
 For machine-readable discovery, start from the API catalog:
 https://thefreestack.com/.well-known/api-catalog
 
+MCP Server Card:
+https://thefreestack.com/.well-known/mcp/server-card.json
+
 ## Bulk access: downloadable dataset
 
 For filtering many offers locally, download the full catalog once and cache
@@ -47,8 +50,12 @@ Also useful:
 
 - Quality report (verified/no-card counts):
   https://thefreestack.com/api/quality-report
+- Health endpoint (status & offer counts):
+  https://thefreestack.com/api/health
 - Recent verifications feed (RSS):
   https://thefreestack.com/changelog.xml
+- Per-offer status badge SVG:
+  https://thefreestack.com/badge/<slug>.svg
 - Plain-text site guide: https://thefreestack.com/llms.txt
 - API description (OpenAPI): https://thefreestack.com/.well-known/openapi.json
 
@@ -68,6 +75,5 @@ Also useful:
 
 ## Etiquette
 
-Respect https://thefreestack.com/robots.txt and its Content Signals
-(`ai-train=no, search=yes, ai-input=yes`). Cache the dataset and prefer the
+Respect https://thefreestack.com/robots.txt. Cache the dataset and prefer the
 MCP/dataset endpoints over repeatedly fetching HTML pages.

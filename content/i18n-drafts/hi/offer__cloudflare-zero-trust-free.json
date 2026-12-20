@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/cloudflare-zero-trust-free",
+  "reviewStatus": "draft",
+  "title": "Cloudflare Zero Trust Free — Limits & Details | FreeStack",
+  "description": "Cloudflare Access, Gateway DNS filtering, and Cloudflare Tunnels for exposing local dev environments or private apps securely for up to 50 users.",
+  "h1": "Cloudflare Zero Trust Free",
+  "summary": "Cloudflare Access, Gateway DNS filtering, and Cloudflare Tunnels for exposing local dev environments or private apps securely for up to 50 users.",
+  "keyPoints": [
+    "Card requirement: unknown",
+    "Active seats: 50",
+    "Cloudflare Tunnels: Included"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Cloudflare Zero Trust Free — Limits & Details | FreeStack",
+    "description": "Cloudflare Access, Gateway DNS filtering, and Cloudflare Tunnels for exposing local dev environments or private apps securely for up to 50 users.",
+    "url": "https://thefreestack.com/offer/cloudflare-zero-trust-free"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

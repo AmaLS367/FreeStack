@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/groq-cloud-free-tier",
+  "reviewStatus": "draft",
+  "title": "GroqCloud Free API — Verified Tier & Card Rules | FreeStack",
+  "description": "Ultra-fast LPU inference API for open-weights models including Llama, Gemma, Qwen, GPT-OSS, and Whisper speech-to-text with a free developer tier.",
+  "h1": "GroqCloud Free API",
+  "summary": "Ultra-fast LPU inference API for open-weights models including Llama, Gemma, Qwen, GPT-OSS, and Whisper speech-to-text with a free developer tier.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Context window: 131K",
+    "Requests per day: 1,000–14,400",
+    "Requests per minute: 30"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "GroqCloud Free API — Verified Tier & Card Rules | FreeStack",
+    "description": "Ultra-fast LPU inference API for open-weights models including Llama, Gemma, Qwen, GPT-OSS, and Whisper speech-to-text with a free developer tier.",
+    "url": "https://thefreestack.com/offer/groq-cloud-free-tier"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

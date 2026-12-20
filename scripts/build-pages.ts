@@ -33,6 +33,17 @@ import {
   serializeRouteBootstrap,
 } from '../src/lib/server/routeBootstrap.ts';
 import { buildHomeSsrAsideHtml, buildRouteSsrSnapshot } from '../src/lib/server/ssrSnapshot.ts';
+import { buildStateReportCsv, computeStateReportStats } from '../src/lib/seo/stateReportStats.ts';
+import { buildBadgeIndex } from '../src/lib/seo/badgeIndex.ts';
+import {
+  buildHreflangAlternates,
+  buildI18nSitemapXml,
+  getLocaleUrlPath,
+  groupApprovedLocalesByRoute,
+  injectHreflangIntoHtml,
+  loadLocalizedEntries,
+  renderLocalizedPageHtml,
+} from '../src/lib/seo/i18n.ts';
 import type { CategorySlug, Offer } from '../src/types/resource.ts';
 import { validateSiteUrl } from '../src/lib/server/securityUtils.ts';
 
@@ -214,6 +225,13 @@ function buildHeadersFile(baseHtml: string): string {
     '  Access-Control-Allow-Origin: *',
     '  Cross-Origin-Resource-Policy: cross-origin',
     '',
+    '/badge/*',
+    '  Content-Type: image/svg+xml; charset=utf-8',
+    '  Cache-Control: public, max-age=3600, s-maxage=86400',
+    '  Access-Control-Allow-Origin: *',
+    '  Cross-Origin-Resource-Policy: cross-origin',
+    '  X-Content-Type-Options: nosniff',
+    '',
     '/og-image.png',
     '  Content-Type: image/png',
     '  Cache-Control: public, max-age=86400',
@@ -370,6 +388,13 @@ async function main() {
   execSync('npx tsx scripts/build-home-ssr.ts', { stdio: 'inherit', env: buildEnv });
   execSync('npx vite build --outDir dist-pages', { stdio: 'inherit', env: buildEnv });
 
+  // Strip internal AI Studio attachment directory if present in public/
+  const leakedAistudioDir = path.join(OUT_DIR, 'assets', 'aistudio');
+  if (fs.existsSync(leakedAistudioDir)) {
+    fs.rmSync(leakedAistudioDir, { recursive: true, force: true });
+    console.log('[build:pages] Stripped public/assets/aistudio from dist-pages/.');
+  }
+
   // 2. Load catalog and build index
   const categories = loadCategoriesFromDisk(ROOT_DIR);
   const sourceRegistry = loadSourceRegistryFromDisk(ROOT_DIR);
@@ -394,6 +419,10 @@ async function main() {
   const sitemapUrlCount = assertSitemapSingleOrigin();
   console.log(`[build:pages] Sitemap single-origin check passed (${sitemapUrlCount} URLs on ${SITE_URL}).`);
 
+  // Strictly gate localized pages on human reviewStatus === "approved"
+  const approvedI18nEntries = loadLocalizedEntries(ROOT_DIR);
+  const approvedLocalesByRoute = groupApprovedLocalesByRoute(approvedI18nEntries);
+
   // 4. Emit static client catalog index + 200 hash-sharded offer detail buckets
   const dataDir = path.join(OUT_DIR, '_data');
   const detailsDir = path.join(dataDir, 'details');
@@ -417,6 +446,17 @@ async function main() {
     };
   });
   writeFileEnsureDir(path.join(dataDir, 'catalog-index.json'), JSON.stringify(indexOffers));
+  const reportStats = computeStateReportStats(offers, categories);
+  writeFileEnsureDir(
+    path.join(dataDir, 'free-tier-state-2026.json'),
+    JSON.stringify(reportStats, null, 2)
+  );
+  writeFileEnsureDir(
+    path.join(dataDir, 'free-tier-state-2026.csv'),
+    buildStateReportCsv(reportStats)
+  );
+  const badgeIndex = buildBadgeIndex(offers);
+  writeFileEnsureDir(path.join(dataDir, 'badge-index.json'), JSON.stringify(badgeIndex));
 
   const detailBuckets = new Map<string, Record<string, { offer: Offer; related: Offer[] }>>();
   for (const offer of offers) {
@@ -496,7 +536,15 @@ async function main() {
 
   let htmlCount = 0;
   const writeRouteHtml = (routePath: string, customOutputFile?: string) => {
-    const html = renderRoute(routePath);
+    let html = renderRoute(routePath);
+    const hreflangAlternates = buildHreflangAlternates(
+      routePath,
+      approvedLocalesByRoute,
+      SITE_URL
+    );
+    if (hreflangAlternates.length > 0) {
+      html = injectHreflangIntoHtml(html, hreflangAlternates);
+    }
     // Single-origin guard: a pre-rendered canonical on any other origin would
     // split indexing signals across hosts. Fail the build instead of shipping it.
     const canonicalMatch = /<link rel="canonical" href="([^"]+)"/.exec(html);
@@ -535,6 +583,8 @@ async function main() {
     '/stacks',
     '/reports/free-tier-state-2026',
     '/badge',
+    '/for-providers',
+    '/status',
     '/submit',
     '/about',
     '/contact',
@@ -589,6 +639,41 @@ async function main() {
   // Cloudflare Pages native 404.html
   writeRouteHtml('/404', path.join(OUT_DIR, '404.html'));
 
+  // Emit ONLY human-approved localized pages + sitemaps/i18n.xml (zero draft leakage)
+  if (approvedI18nEntries.length > 0) {
+    for (const entry of approvedI18nEntries) {
+      const localesForRoute = approvedLocalesByRoute.get(entry.route) ?? [];
+      const localizedHtml = renderLocalizedPageHtml(
+        baseTemplateHtml,
+        entry,
+        localesForRoute,
+        SITE_URL
+      );
+      const localizedPath = getLocaleUrlPath(entry.locale, entry.route);
+      writeFileEnsureDir(
+        path.join(OUT_DIR, `${localizedPath.replace(/^\/+/, '')}.html`),
+        localizedHtml
+      );
+      htmlCount += 1;
+    }
+
+    const i18nSitemapXml = buildI18nSitemapXml(approvedI18nEntries, SITE_URL);
+    writeFileEnsureDir(path.join(OUT_DIR, 'sitemaps', 'i18n.xml'), i18nSitemapXml);
+
+    const sitemapIndexPath = path.join(OUT_DIR, 'sitemap.xml');
+    const sitemapIndexXml = fs.readFileSync(sitemapIndexPath, 'utf-8');
+    const i18nEntryXml = `  <sitemap>\n    <loc>${SITE_URL}/sitemaps/i18n.xml</loc>\n  </sitemap>\n`;
+    if (sitemapIndexXml.includes('</sitemapindex>') && !sitemapIndexXml.includes('/sitemaps/i18n.xml')) {
+      fs.writeFileSync(
+        sitemapIndexPath,
+        sitemapIndexXml.replace('</sitemapindex>', `${i18nEntryXml}</sitemapindex>`)
+      );
+    }
+  }
+  console.log(
+    `[build:pages] i18n: ${approvedI18nEntries.length} approved localized page(s) emitted (drafts excluded).`
+  );
+
   // 6. Write Cloudflare Pages _headers with strict hash-based CSP & edge cache rules,
   //    plus _routes.json. Page-like paths invoke functions/_middleware.js for
   //    Markdown-for-Agents negotiation (Accept: text/markdown), 404/query
@@ -637,12 +722,12 @@ async function main() {
           '/*.jpeg',
           '/*.gif',
           '/*.webp',
-          '/*.svg',
           '/*.ico',
           '/*.woff2',
           '/*.woff',
           '/*.webmanifest',
           '/*.pdf',
+          '/badges/*',
           '/robots.txt',
           '/sitemap.xml',
           '/llms.txt',
@@ -704,6 +789,8 @@ async function main() {
     'changelog.html',
     'changelog.xml',
     'badge.html',
+    'for-providers.html',
+    'status.html',
     'submit.html',
     'alternatives.html',
     'compare.html',
@@ -738,6 +825,7 @@ async function main() {
     'api/health',
     'api/quality-report',
     '_data/catalog-index.json',
+    '_data/badge-index.json',
   ];
   for (const rel of requiredOutputs) {
     if (!fs.existsSync(path.join(OUT_DIR, rel))) {
@@ -748,6 +836,15 @@ async function main() {
     throw new Error('Missing required Cloudflare Pages Functions middleware: functions/_middleware.js');
   }
 
+  if (fs.existsSync(path.join(OUT_DIR, 'assets', 'aistudio'))) {
+    throw new Error('Unexpected internal audit directory leaked into dist-pages/assets/aistudio');
+  }
+  if (!fs.existsSync(path.join(OUT_DIR, 'og', 'report', 'free-tier-state-2026.png'))) {
+    throw new Error('Missing generated report OG image: og/report/free-tier-state-2026.png');
+  }
+  if (!fs.existsSync(path.join(OUT_DIR, 'og', 'collection', 'free-llm-apis.png'))) {
+    throw new Error('Missing generated collection OG image: og/collection/free-llm-apis.png');
+  }
   if (allFiles.length >= CF_MAX_FILES) {
     throw new Error(`Exceeded Cloudflare Pages 20,000-file limit (${allFiles.length} files).`);
   }

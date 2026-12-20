@@ -54,5 +54,8 @@ jobs:
       - name: Check Pages performance budgets (dist-pages)
         run: npm run perf:pages
 
+      - name: Check post-build SEO regression gates (dist-pages)
+        run: npm run check:seo-gates
+
       - name: Production dependency vulnerability audit
         run: npm audit --omit=dev --audit-level=high

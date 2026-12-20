@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/github-free",
+  "reviewStatus": "draft",
+  "title": "GitHub Free — Verified Tier & Card Rules | FreeStack",
+  "description": "Unlimited public and private Git repositories, Dependabot security alerts, and 2,000 CI/CD Actions minutes per month.",
+  "h1": "GitHub Free",
+  "summary": "Unlimited public and private Git repositories, Dependabot security alerts, and 2,000 CI/CD Actions minutes per month.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Public & private repos: Unlimited",
+    "GitHub Actions (private repos): 2000",
+    "GitHub Actions (public repos): Unlimited"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "GitHub Free — Verified Tier & Card Rules | FreeStack",
+    "description": "Unlimited public and private Git repositories, Dependabot security alerts, and 2,000 CI/CD Actions minutes per month.",
+    "url": "https://thefreestack.com/offer/github-free"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

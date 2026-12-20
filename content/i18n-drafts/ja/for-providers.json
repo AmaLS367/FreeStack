@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "ja",
+  "route": "/for-providers",
+  "reviewStatus": "draft",
+  "title": "For Providers & Maintainers | FreeStack",
+  "description": "Claim your FreeStack listing, submit verified free-tier updates via GitHub without an account, grab a live status badge, or request trademark/logo updates.",
+  "h1": "For Providers",
+  "summary": "Claim your FreeStack listing, submit verified free-tier updates via GitHub without an account, grab a live status badge, or request trademark/logo updates.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "英語のオリジナルページを見る",
+    "keyLimitsHeading": "無料枠の主なポイント",
+    "sourceNote": "注記: 正確な利用上限・クォータ・クレジットカード条件は、各プロバイダーの公式英語ドキュメントに基づきます。",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "For Providers & Maintainers | FreeStack",
+    "description": "Claim your FreeStack listing, submit verified free-tier updates via GitHub without an account, grab a live status badge, or request trademark/logo updates.",
+    "url": "https://thefreestack.com/for-providers"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "es",
+  "route": "/collections/free-image-generation-apis",
+  "reviewStatus": "draft",
+  "title": "Free Image & Video Generation APIs & Models | FreeStack",
+  "description": "Compare verified free image and video generation models and APIs, including FLUX, SDXL, and open multimodal endpoints with documented card rules.",
+  "h1": "Free Image Generation APIs",
+  "summary": "Compare verified free image and video generation models and APIs, including FLUX, SDXL, and open multimodal endpoints with documented card rules.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "Ver versión original en inglés",
+    "keyLimitsHeading": "Puntos clave del nivel gratuito",
+    "sourceNote": "Nota: Los límites exactos, cuotas y requisitos de tarjeta citan la documentación oficial en inglés de cada proveedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Free Image & Video Generation APIs & Models | FreeStack",
+    "description": "Compare verified free image and video generation models and APIs, including FLUX, SDXL, and open multimodal endpoints with documented card rules.",
+    "url": "https://thefreestack.com/collections/free-image-generation-apis"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "ja",
+  "route": "/offer/visual-studio-code",
+  "reviewStatus": "draft",
+  "title": "Visual Studio Code — Free Tier Limits & Rules | FreeStack",
+  "description": "Lightweight, extensible source-code editor for Windows, macOS, and Linux with built-in Git, debugging, IntelliSense, and C++, Python, and TypeScript…",
+  "h1": "Visual Studio Code",
+  "summary": "Lightweight, extensible source-code editor for Windows, macOS, and Linux with built-in Git, debugging, IntelliSense, and C++, Python, and TypeScript…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Personal & commercial use: Unlimited",
+    "Extension marketplace: Full access"
+  ],
+  "uiStrings": {
+    "backToEnglish": "英語のオリジナルページを見る",
+    "keyLimitsHeading": "無料枠の主なポイント",
+    "sourceNote": "注記: 正確な利用上限・クォータ・クレジットカード条件は、各プロバイダーの公式英語ドキュメントに基づきます。",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Visual Studio Code — Free Tier Limits & Rules | FreeStack",
+    "description": "Lightweight, extensible source-code editor for Windows, macOS, and Linux with built-in Git, debugging, IntelliSense, and C++, Python, and TypeScript…",
+    "url": "https://thefreestack.com/offer/visual-studio-code"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

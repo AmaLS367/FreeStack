@@ -108,6 +108,8 @@ export const LEARNING_RESOURCE_TYPES = new Set([
 ]);
 
 const VALID_CONFIDENCES = new Set(['high', 'medium', 'low']);
+export const VALID_COMMERCIAL_USE = new Set(['allowed', 'restricted', 'not_allowed', 'unknown']);
+export const VALID_EVIDENCE_TYPES = new Set(['pricing_doc', 'docs', 'github_repo', 'other']);
 
 export const DISALLOWED_URL_SHORTENERS = new Set([
   'bit.ly',
@@ -421,6 +423,26 @@ export function validateOffer(
       if (offer.access.requirements.payment_method_notes === undefined) {
         errors.push('access.requirements.payment_method_notes is required (may be null)');
       }
+      for (const reqKey of ['phone_verification', 'id_kyc', 'waitlist'] as const) {
+        const val = offer.access.requirements[reqKey];
+        if (val !== undefined && !VALID_REQUIREMENT_STATES.has(val)) {
+          errors.push(`Invalid access.requirements.${reqKey}: ${String(val)}`);
+        }
+      }
+    }
+    if (offer.access.quotas !== undefined) {
+      for (const qKey of ['rpm', 'rpd', 'tpm', 'tpd', 'context'] as const) {
+        const qVal = offer.access.quotas[qKey];
+        if (qVal !== undefined && qVal !== null && (typeof qVal !== 'number' || !Number.isFinite(qVal) || qVal < 0)) {
+          errors.push(`Invalid access.quotas.${qKey}: must be non-negative number or null`);
+        }
+      }
+    }
+    if (offer.access.commercial_use !== undefined && !VALID_COMMERCIAL_USE.has(offer.access.commercial_use)) {
+      errors.push(`Invalid access.commercial_use: ${String(offer.access.commercial_use)}`);
+    }
+    if (offer.access.end_date !== undefined && offer.access.end_date !== null && !isIsoDateString(offer.access.end_date)) {
+      errors.push(`Invalid access.end_date: must be null or YYYY-MM-DD`);
     }
     if (!offer.access.validity || typeof offer.access.validity !== 'object') {
       errors.push('Missing access.validity');
@@ -617,6 +639,19 @@ export function validateOffer(
       errors.push(
         `metadata.updated_at (${offer.metadata.updated_at}) precedes created_at (${offer.metadata.created_at})`
       );
+    }
+    if (
+      offer.metadata.last_changed !== undefined &&
+      offer.metadata.last_changed !== null &&
+      !isIsoDateString(offer.metadata.last_changed)
+    ) {
+      errors.push(`Invalid metadata.last_changed: ${String(offer.metadata.last_changed)}`);
+    }
+    if (
+      offer.metadata.evidence_type !== undefined &&
+      !VALID_EVIDENCE_TYPES.has(offer.metadata.evidence_type)
+    ) {
+      errors.push(`Invalid metadata.evidence_type: ${String(offer.metadata.evidence_type)}`);
     }
   }
 

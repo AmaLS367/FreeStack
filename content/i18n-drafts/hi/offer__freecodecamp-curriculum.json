@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/freecodecamp-curriculum",
+  "reviewStatus": "draft",
+  "title": "freeCodeCamp Core Curriculum — Free Resource | FreeStack",
+  "description": "Self-paced interactive coding curriculum covering responsive web design, JavaScript algorithms, React frontends, relational databases, and Python.",
+  "h1": "freeCodeCamp Core Curriculum",
+  "summary": "Self-paced interactive coding curriculum covering responsive web design, JavaScript algorithms, React frontends, relational databases, and Python.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Full interactive curriculum: All certifications",
+    "Verified certificates: Included free"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "freeCodeCamp Core Curriculum — Free Resource | FreeStack",
+    "description": "Self-paced interactive coding curriculum covering responsive web design, JavaScript algorithms, React frontends, relational databases, and Python.",
+    "url": "https://thefreestack.com/offer/freecodecamp-curriculum"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

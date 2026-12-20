@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "pt-BR",
+  "route": "/offer/aws-free-tier-cloud-credits",
+  "reviewStatus": "draft",
+  "title": "Amazon Web Services Free Tier — Limits & Details | FreeStack",
+  "description": "Comprehensive cloud infrastructure program offering up to $200 in AWS Free Tier credits for new accounts alongside 30+ Always Free monthly allowances…",
+  "h1": "Amazon Web Services (AWS) Free Tier (Up to $200 Credits + 30+ Always Free Services)",
+  "summary": "Comprehensive cloud infrastructure program offering up to $200 in AWS Free Tier credits for new accounts alongside 30+ Always Free monthly allowances…",
+  "keyPoints": [
+    "Card requirement: required",
+    "New account AWS credits: Up to $200",
+    "Amazon CloudFront CDN: 1 TB data transfer out",
+    "AWS Lambda & DynamoDB: 1M requests & 25 GB storage"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versão original em inglês",
+    "keyLimitsHeading": "Destaques do plano gratuito",
+    "sourceNote": "Nota: Os limites exatos, cotas e regras de cartão citam a documentação oficial em inglês de cada provedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Amazon Web Services Free Tier — Limits & Details | FreeStack",
+    "description": "Comprehensive cloud infrastructure program offering up to $200 in AWS Free Tier credits for new accounts alongside 30+ Always Free monthly allowances…",
+    "url": "https://thefreestack.com/offer/aws-free-tier-cloud-credits"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

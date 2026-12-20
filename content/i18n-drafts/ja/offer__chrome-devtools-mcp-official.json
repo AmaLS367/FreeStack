@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "ja",
+  "route": "/offer/chrome-devtools-mcp-official",
+  "reviewStatus": "draft",
+  "title": "Chrome DevTools MCP Server — Free Limits & Rules | FreeStack",
+  "description": "Official open-source MCP server built by the Google Chrome DevTools team enabling coding agents to inspect DOM, network logs, console errors, and…",
+  "h1": "Chrome DevTools MCP Server (Official Google Chrome)",
+  "summary": "Official open-source MCP server built by the Google Chrome DevTools team enabling coding agents to inspect DOM, network logs, console errors, and…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Local NPX server: 100% free & open-source via npx chrome-devtools-mcp"
+  ],
+  "uiStrings": {
+    "backToEnglish": "英語のオリジナルページを見る",
+    "keyLimitsHeading": "無料枠の主なポイント",
+    "sourceNote": "注記: 正確な利用上限・クォータ・クレジットカード条件は、各プロバイダーの公式英語ドキュメントに基づきます。",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Chrome DevTools MCP Server — Free Limits & Rules | FreeStack",
+    "description": "Official open-source MCP server built by the Google Chrome DevTools team enabling coding agents to inspect DOM, network logs, console errors, and…",
+    "url": "https://thefreestack.com/offer/chrome-devtools-mcp-official"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

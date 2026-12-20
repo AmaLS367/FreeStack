@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "es",
+  "route": "/offer/google-ai-studio-gemini-free",
+  "reviewStatus": "draft",
+  "title": "Google AI Studio (Gemini API) — Free Limits | FreeStack",
+  "description": "Direct browser prototyping and Gemini API free tier for text, multimodal reasoning, and structured JSON extraction in Python, JS, or REST.",
+  "h1": "Google AI Studio (Gemini API)",
+  "summary": "Direct browser prototyping and Gemini API free tier for text, multimodal reasoning, and structured JSON extraction in Python, JS, or REST.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Requests per minute: Rate-limited by model",
+    "Input & output token cost: 0",
+    "Context window: Up to 1M+"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versión original en inglés",
+    "keyLimitsHeading": "Puntos clave del nivel gratuito",
+    "sourceNote": "Nota: Los límites exactos, cuotas y requisitos de tarjeta citan la documentación oficial en inglés de cada proveedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Google AI Studio (Gemini API) — Free Limits | FreeStack",
+    "description": "Direct browser prototyping and Gemini API free tier for text, multimodal reasoning, and structured JSON extraction in Python, JS, or REST.",
+    "url": "https://thefreestack.com/offer/google-ai-studio-gemini-free"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/railway-backend-databases-trial",
+  "reviewStatus": "draft",
+  "title": "Railway Managed Databases & Backend Cloud — Free | FreeStack",
+  "description": "Instant infrastructure and database cloud that provisions managed PostgreSQL (with pgvector), MongoDB, MySQL, Redis, ClickHouse, and backend…",
+  "h1": "Railway Managed Databases & Backend Cloud (Postgres, Redis, MongoDB, MySQL)",
+  "summary": "Instant infrastructure and database cloud that provisions managed PostgreSQL (with pgvector), MongoDB, MySQL, Redis, ClickHouse, and backend…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Trial execution & database credit: $5.00 free starter resource credit (no card required)"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Railway Managed Databases & Backend Cloud — Free | FreeStack",
+    "description": "Instant infrastructure and database cloud that provisions managed PostgreSQL (with pgvector), MongoDB, MySQL, Redis, ClickHouse, and backend…",
+    "url": "https://thefreestack.com/offer/railway-backend-databases-trial"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

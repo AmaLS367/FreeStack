@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "ja",
+  "route": "/offer/render-free-postgres-redis-backend",
+  "reviewStatus": "draft",
+  "title": "Render Free Backend Services, Managed Postgres & Key Value | FreeStack",
+  "description": "Unified cloud backend platform providing free Node.js, Python, Go, Rust, and Docker web services alongside free managed Render Postgres (1 GB) and Render…",
+  "h1": "Render Free Backend Services, Managed Postgres & Key Value",
+  "summary": "Unified cloud backend platform providing free Node.js, Python, Go, Rust, and Docker web services alongside free managed Render Postgres (1 GB) and Render…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Free Web Services (750 hrs/mo), 1 GB Postgres & 25 MB Key Value: 750 free instance hours/month + free Postgres & Key Value"
+  ],
+  "uiStrings": {
+    "backToEnglish": "英語のオリジナルページを見る",
+    "keyLimitsHeading": "無料枠の主なポイント",
+    "sourceNote": "注記: 正確な利用上限・クォータ・クレジットカード条件は、各プロバイダーの公式英語ドキュメントに基づきます。",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Render Free Backend Services, Managed Postgres & Key Value | FreeStack",
+    "description": "Unified cloud backend platform providing free Node.js, Python, Go, Rust, and Docker web services alongside free managed Render Postgres (1 GB) and Render…",
+    "url": "https://thefreestack.com/offer/render-free-postgres-redis-backend"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

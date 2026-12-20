@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "pt-BR",
+  "route": "/offer/nvidia-nim-free-api-catalog",
+  "reviewStatus": "draft",
+  "title": "NVIDIA Build Models (Free NIM API) — Limits | FreeStack",
+  "description": "NVIDIA Build & NIM official model catalog (build.nvidia.com/models) offering free OpenAI-compatible inference APIs (integrate.api.nvidia.com/v1) across…",
+  "h1": "NVIDIA Build Models (Free NIM API)",
+  "summary": "NVIDIA Build & NIM official model catalog (build.nvidia.com/models) offering free OpenAI-compatible inference APIs (integrate.api.nvidia.com/v1) across…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Context window: 1M",
+    "Best free rate limit: Free Prototyping API Tier (Dynamic / 40 RPM, No Card)",
+    "Best for: NVIDIA Build model catalog & OpenAI-compatible NIM inference"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versão original em inglês",
+    "keyLimitsHeading": "Destaques do plano gratuito",
+    "sourceNote": "Nota: Os limites exatos, cotas e regras de cartão citam a documentação oficial em inglês de cada provedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "NVIDIA Build Models (Free NIM API) — Limits | FreeStack",
+    "description": "NVIDIA Build & NIM official model catalog (build.nvidia.com/models) offering free OpenAI-compatible inference APIs (integrate.api.nvidia.com/v1) across…",
+    "url": "https://thefreestack.com/offer/nvidia-nim-free-api-catalog"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

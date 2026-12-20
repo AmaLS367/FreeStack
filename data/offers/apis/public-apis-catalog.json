@@ -4128,7 +4128,7 @@
         "rest-api"
       ]
     },
-    "description": "IP/domain/URL reputation. Verified HTTPS Anti-Malware API (Auth: apiKey, CORS: Unknown).",
+    "description": "AbuseIPDB API (docs.abuseipdb.com): IP/domain/URL reputation. Verified HTTPS Anti-Malware API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -4230,7 +4230,7 @@
         "rest-api"
       ]
     },
-    "description": "IP/domain/URL reputation. Verified HTTPS Anti-Malware API (Auth: apiKey, CORS: Unknown).",
+    "description": "AlienVault Open Threat Exchange (OTX) API (otx.alienvault.com): IP/domain/URL reputation. Verified HTTPS Anti-Malware API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -5542,7 +5542,7 @@
         "rest-api"
       ]
     },
-    "description": "IP/domain/URL reputation. Verified HTTPS Anti-Malware API (Auth: apiKey, CORS: Unknown).",
+    "description": "Web of Trust API (support.mywot.com): IP/domain/URL reputation. Verified HTTPS Anti-Malware API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -19849,7 +19849,7 @@
         "rest-api"
       ]
     },
-    "description": "File Sharing and Storage. Verified HTTPS Cloud Storage & File Sharing API (Auth: OAuth, CORS: Unknown).",
+    "description": "Box API (developer.box.com): File Sharing and Storage. Verified HTTPS Cloud Storage & File Sharing API (Auth: OAuth, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -20155,7 +20155,7 @@
         "rest-api"
       ]
     },
-    "description": "File Sharing and Storage. Verified HTTPS Cloud Storage & File Sharing API (Auth: OAuth, CORS: Unknown).",
+    "description": "Dropbox API (dropbox.com): File Sharing and Storage. Verified HTTPS Cloud Storage & File Sharing API (Auth: OAuth, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -20664,7 +20664,7 @@
         "rest-api"
       ]
     },
-    "description": "File Sharing and Storage. Verified HTTPS Cloud Storage & File Sharing API (Auth: OAuth, CORS: Unknown).",
+    "description": "Google Drive API (developers.google.com): File Sharing and Storage. Verified HTTPS Cloud Storage & File Sharing API (Auth: OAuth, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -20970,7 +20970,7 @@
         "rest-api"
       ]
     },
-    "description": "File Sharing and Storage. Verified HTTPS Cloud Storage & File Sharing API (Auth: OAuth, CORS: Unknown).",
+    "description": "OneDrive API (developer.microsoft.com): File Sharing and Storage. Verified HTTPS Cloud Storage & File Sharing API (Auth: OAuth, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -23625,7 +23625,7 @@
         "rest-api"
       ]
     },
-    "description": "Cryptocurrency Trading Platform. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
+    "description": "Bitfinex API (docs.bitfinex.com): Cryptocurrency Trading Platform. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -23931,7 +23931,7 @@
         "rest-api"
       ]
     },
-    "description": "Bitcoin Payment, Wallet & Transaction Data. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
+    "description": "Block API (block.io): Bitcoin Payment, Wallet & Transaction Data. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -24237,7 +24237,7 @@
         "rest-api"
       ]
     },
-    "description": "Bitcoin Payment, Wallet & Transaction Data. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
+    "description": "Blockchain API (blockchain.com): Bitcoin Payment, Wallet & Transaction Data. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -25127,7 +25127,7 @@
         "rest-api"
       ]
     },
-    "description": "Cryptocurrency Trading Platform. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
+    "description": "Coinbase Pro API (docs.pro.coinbase.com): Cryptocurrency Trading Platform. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -25331,7 +25331,7 @@
         "rest-api"
       ]
     },
-    "description": "Cryptocurrency Trading Platform. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
+    "description": "CoinDCX API (docs.coindcx.com): Cryptocurrency Trading Platform. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -25827,7 +25827,7 @@
         "rest-api"
       ]
     },
-    "description": "Cryptocurrencies Prices. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
+    "description": "CoinMarketCap API (coinmarketcap.com): Cryptocurrencies Prices. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -29005,7 +29005,7 @@
         "rest-api"
       ]
     },
-    "description": "Cryptocurrency Trading Platform. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
+    "description": "KuCoin API (docs.kucoin.com): Cryptocurrency Trading Platform. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -31471,7 +31471,7 @@
         "rest-api"
       ]
     },
-    "description": "Cryptocurrencies Prices. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
+    "description": "WorldCoinIndex API (worldcoinindex.com): Cryptocurrencies Prices. Verified HTTPS Cryptocurrency API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -76418,7 +76418,7 @@
         "rest-api"
       ]
     },
-    "description": "Realtime and historical stock data. Verified HTTPS Finance API (Auth: apiKey, CORS: Unknown).",
+    "description": "Alpha Vantage API (alphavantage.co): Realtime and historical stock data. Verified HTTPS Finance API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -79260,7 +79260,7 @@
         "rest-api"
       ]
     },
-    "description": "Realtime and historical stock data. Verified HTTPS Finance API (Auth: apiKey, CORS: Unknown).",
+    "description": "Financial Modeling Prep API (site.financialmodelingprep.com): Realtime and historical stock data. Verified HTTPS Finance API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -128183,7 +128183,7 @@
         "rest-api"
       ]
     },
-    "description": "Job board aggregator. Verified HTTPS Jobs API (Auth: apiKey, CORS: Unknown).",
+    "description": "Adzuna API (developer.adzuna.com): Job board aggregator. Verified HTTPS Jobs API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -130385,7 +130385,7 @@
         "rest-api"
       ]
     },
-    "description": "Job board aggregator. Verified HTTPS Jobs API (Auth: apiKey, CORS: Unknown).",
+    "description": "Reed API (reed.co.uk): Job board aggregator. Verified HTTPS Jobs API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -200964,7 +200964,7 @@
         "rest-api"
       ]
     },
-    "description": "URL shortener service. Verified HTTPS URL Shorteners API (Auth: apiKey, CORS: Unknown).",
+    "description": "Clico API (cli.com): URL shortener service. Verified HTTPS URL Shorteners API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -201066,7 +201066,7 @@
         "rest-api"
       ]
     },
-    "description": "URL shortener service. Verified HTTPS URL Shorteners API (Auth: apiKey, CORS: Unknown).",
+    "description": "Cutt.ly API (cutt.ly): URL shortener service. Verified HTTPS URL Shorteners API (Auth: apiKey, CORS: Unknown).",
     "access": {
       "free_limits": [
         {
@@ -202071,7 +202071,7 @@
         "cors-enabled"
       ]
     },
-    "description": "Simple and efficient short link creation. Verified HTTPS URL Shorteners API (Auth: apiKey, CORS: Yes).",
+    "description": "Shrtlnk API (shrtlnk.dev): Simple and efficient short link creation. Verified HTTPS URL Shorteners API (Auth: apiKey, CORS: Yes).",
     "access": {
       "free_limits": [
         {
@@ -202275,7 +202275,7 @@
         "cors-enabled"
       ]
     },
-    "description": "Simple and efficient short link creation. Verified HTTPS URL Shorteners API (Auth: apiKey, CORS: Yes).",
+    "description": "UrlBae API (urlbae.com): Simple and efficient short link creation. Verified HTTPS URL Shorteners API (Auth: apiKey, CORS: Yes).",
     "access": {
       "free_limits": [
         {
@@ -213370,7 +213370,7 @@
         "no-api-key"
       ]
     },
-    "description": "EU retail eligibility (PRIIPs) of tickers and UCITS alternatives to US ETFs",
+    "description": "EU ETF Check (api.ucitsfinder.com): EU retail eligibility (PRIIPs) of tickers and UCITS alternatives to US ETFs",
     "access": {
       "free_limits": [
         {
@@ -222718,7 +222718,7 @@
         "cors-enabled"
       ]
     },
-    "description": "EU retail eligibility (PRIIPs) of tickers and UCITS alternatives to US ETFs",
+    "description": "EU ETF Check (Finance API) (api.ucitsfinder.com): EU retail eligibility (PRIIPs) of tickers and UCITS alternatives to US ETFs",
     "access": {
       "free_limits": [
         {

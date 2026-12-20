@@ -51,7 +51,10 @@
       },
       "restrictions": [
         "Dynamic GPU quota based on platform demand; idle runtimes disconnect after ~90 minutes."
-      ]
+      ],
+      "quotas": {
+        "context": 128000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -91,7 +94,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -145,7 +149,10 @@
       },
       "restrictions": [
         "CN free models require real-name authentication and have fixed rate limits (some models use dynamic limits); global-site usage is pay-as-you-go after the starter credit."
-      ]
+      ],
+      "quotas": {
+        "context": 32000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -252,7 +259,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-18",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "pricing_doc"
     }
   },
   {
@@ -300,7 +308,10 @@
         "duration": null,
         "auto_renewal": null
       },
-      "restrictions": []
+      "restrictions": [],
+      "quotas": {
+        "context": 1000000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -341,7 +352,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -389,7 +401,10 @@
         "duration": null,
         "auto_renewal": null
       },
-      "restrictions": []
+      "restrictions": [],
+      "quotas": {
+        "context": 1000000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -429,7 +444,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -477,7 +493,10 @@
         "duration": null,
         "auto_renewal": null
       },
-      "restrictions": []
+      "restrictions": [],
+      "quotas": {
+        "context": 256000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -518,7 +537,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -566,7 +586,10 @@
         "duration": null,
         "auto_renewal": null
       },
-      "restrictions": []
+      "restrictions": [],
+      "quotas": {
+        "context": 256000
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -607,7 +630,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -655,7 +679,10 @@
         "duration": null,
         "auto_renewal": null
       },
-      "restrictions": []
+      "restrictions": [],
+      "quotas": {
+        "rpm": 10
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -695,7 +722,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -743,7 +771,10 @@
         "duration": null,
         "auto_renewal": null
       },
-      "restrictions": []
+      "restrictions": [],
+      "quotas": {
+        "rpm": 100
+      }
     },
     "eligibility": {
       "student_access": "eligible",
@@ -783,7 +814,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -871,7 +903,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -960,7 +993,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -1042,7 +1076,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -1124,7 +1159,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -1208,7 +1244,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1290,7 +1327,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1372,7 +1410,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1455,7 +1494,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1538,7 +1578,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1620,7 +1661,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1703,7 +1745,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1785,7 +1828,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1868,7 +1912,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -1962,7 +2007,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": true,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -2045,7 +2091,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "github_repo"
     }
   },
   {
@@ -2128,7 +2175,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -2211,7 +2259,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -2294,7 +2343,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -2377,7 +2427,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -2460,7 +2511,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -2543,7 +2595,8 @@
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "featured": false,
-      "contributor": "freestack-verifier"
+      "contributor": "freestack-verifier",
+      "evidence_type": "docs"
     }
   },
   {
@@ -2637,7 +2690,8 @@
     "metadata": {
       "featured": true,
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "evidence_type": "github_repo"
     }
   }
 ]

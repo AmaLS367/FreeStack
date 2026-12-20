@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "id",
+  "route": "/offer/microsoft-azure-free-account-200",
+  "reviewStatus": "draft",
+  "title": "Microsoft Azure Free Account — Limits & Details | FreeStack",
+  "description": "Start on Microsoft Azure with a $200 credit for 30 days, 12 months of popular free services (750 hrs/mo B1s Linux and Windows VMs, 5 GB Blob Storage)…",
+  "h1": "Microsoft Azure Free Account ($200 Credit + 12 Months Free VMs + 55+ Free Services)",
+  "summary": "Start on Microsoft Azure with a $200 credit for 30 days, 12 months of popular free services (750 hrs/mo B1s Linux and Windows VMs, 5 GB Blob Storage)…",
+  "keyPoints": [
+    "Card requirement: required",
+    "Starting cloud credit: $200",
+    "B1s Linux & Windows VMs: 750 hours each",
+    "Always Free services: 55+ services (Functions, App Service, Cosmos DB)"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Lihat versi asli bahasa Inggris",
+    "keyLimitsHeading": "Ringkasan paket gratis",
+    "sourceNote": "Catatan: Batas kuota, tarif, dan aturan kartu mengutip dokumentasi resmi berbahasa Inggris dari masing-masing penyedia.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Microsoft Azure Free Account — Limits & Details | FreeStack",
+    "description": "Start on Microsoft Azure with a $200 credit for 30 days, 12 months of popular free services (750 hrs/mo B1s Linux and Windows VMs, 5 GB Blob Storage)…",
+    "url": "https://thefreestack.com/offer/microsoft-azure-free-account-200"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

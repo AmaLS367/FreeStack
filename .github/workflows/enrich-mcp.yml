@@ -1,0 +1,46 @@
+name: Weekly MCP GitHub Sidecar Enrichment
+
+on:
+  schedule:
+    - cron: "30 5 * * 0"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Maximum repositories to refresh in this run"
+        required: false
+        default: "500"
+
+permissions:
+  contents: read
+
+jobs:
+  enrich-mcp:
+    name: Enrich Official MCP GitHub Metadata Sidecar
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 24 LTS
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Run rate-limited GitHub sidecar enrichment
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx tsx scripts/enrich-mcp-repos.ts --limit "${{ inputs.limit || '500' }}"
+
+      - name: Upload MCP metadata sidecar artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mcp-github-meta
+          path: data/enrichment/mcp-github-meta.json
+          retention-days: 30

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "hi",
+  "route": "/offer/cloudflare-pages-workers",
+  "reviewStatus": "draft",
+  "title": "Cloudflare Pages & Workers — Free Limits & Rules | FreeStack",
+  "description": "Global edge hosting for static sites, Next.js or React apps, and serverless Workers with unlimited static bandwidth.",
+  "h1": "Cloudflare Pages & Workers",
+  "summary": "Global edge hosting for static sites, Next.js or React apps, and serverless Workers with unlimited static bandwidth.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Static site bandwidth: Unlimited",
+    "Workers requests: 100000",
+    "Pages builds: 500"
+  ],
+  "uiStrings": {
+    "backToEnglish": "मूल अंग्रेज़ी संस्करण देखें",
+    "keyLimitsHeading": "मुफ़्त टियर की मुख्य बातें",
+    "sourceNote": "नोट: सटीक सीमाएँ, कोटा और कार्ड नियम प्रत्येक प्रदाता के आधिकारिक अंग्रेज़ी दस्तावेज़ों का संदर्भ देते हैं।",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Cloudflare Pages & Workers — Free Limits & Rules | FreeStack",
+    "description": "Global edge hosting for static sites, Next.js or React apps, and serverless Workers with unlimited static bandwidth.",
+    "url": "https://thefreestack.com/offer/cloudflare-pages-workers"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

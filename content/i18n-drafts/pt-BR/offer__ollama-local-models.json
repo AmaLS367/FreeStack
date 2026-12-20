@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "pt-BR",
+  "route": "/offer/ollama-local-models",
+  "reviewStatus": "draft",
+  "title": "Ollama — Free Tier Limits & Rules | FreeStack",
+  "description": "Run open-weight text, vision, coding, and embedding models locally on macOS, Linux, and Windows with a clean CLI and OpenAI-compatible local REST API.",
+  "h1": "Ollama",
+  "summary": "Run open-weight text, vision, coding, and embedding models locally on macOS, Linux, and Windows with a clean CLI and OpenAI-compatible local REST API.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Context window: 1M",
+    "Local inference usage: Unlimited",
+    "Model library access: All open weights"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versão original em inglês",
+    "keyLimitsHeading": "Destaques do plano gratuito",
+    "sourceNote": "Nota: Os limites exatos, cotas e regras de cartão citam a documentação oficial em inglês de cada provedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Ollama — Free Tier Limits & Rules | FreeStack",
+    "description": "Run open-weight text, vision, coding, and embedding models locally on macOS, Linux, and Windows with a clean CLI and OpenAI-compatible local REST API.",
+    "url": "https://thefreestack.com/offer/ollama-local-models"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

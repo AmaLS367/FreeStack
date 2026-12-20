@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "es",
+  "route": "/offer/google-colab-free-gpu-notebooks",
+  "reviewStatus": "draft",
+  "title": "Google Colab — Verified Tier & Card Rules | FreeStack",
+  "description": "Hosted zero-setup Jupyter notebook environment from Google with free access to NVIDIA T4 GPUs and TPUs for Python, PyTorch, and TensorFlow workflows.",
+  "h1": "Google Colab (Free Cloud Jupyter Notebooks & T4 GPU)",
+  "summary": "Hosted zero-setup Jupyter notebook environment from Google with free access to NVIDIA T4 GPUs and TPUs for Python, PyTorch, and TensorFlow workflows.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "GPU runtime: Free NVIDIA T4 GPU (dynamic availability)",
+    "Session duration: Up to 12 hours continuous",
+    "Context Window: Up to 128K+ tokens (model dependent on T4 GPU)"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versión original en inglés",
+    "keyLimitsHeading": "Puntos clave del nivel gratuito",
+    "sourceNote": "Nota: Los límites exactos, cuotas y requisitos de tarjeta citan la documentación oficial en inglés de cada proveedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Google Colab — Verified Tier & Card Rules | FreeStack",
+    "description": "Hosted zero-setup Jupyter notebook environment from Google with free access to NVIDIA T4 GPUs and TPUs for Python, PyTorch, and TensorFlow workflows.",
+    "url": "https://thefreestack.com/offer/google-colab-free-gpu-notebooks"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "es",
+  "route": "/offer/exa-ai-neural-search-api-free",
+  "reviewStatus": "draft",
+  "title": "Exa AI Neural Search API ($10/mo Free Credits) | FreeStack",
+  "description": "Semantic and neural web search engine API built for AI applications, offering embeddings-based discovery and clean page contents.",
+  "h1": "Exa AI Neural Search API ($10/mo Free Credits)",
+  "summary": "Semantic and neural web search engine API built for AI applications, offering embeddings-based discovery and clean page contents.",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Monthly credits: $10/month free credits (~2,500 searches)",
+    "Onboarding bonus: $10 one-time onboarding bonus"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versión original en inglés",
+    "keyLimitsHeading": "Puntos clave del nivel gratuito",
+    "sourceNote": "Nota: Los límites exactos, cuotas y requisitos de tarjeta citan la documentación oficial en inglés de cada proveedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Exa AI Neural Search API ($10/mo Free Credits) | FreeStack",
+    "description": "Semantic and neural web search engine API built for AI applications, offering embeddings-based discovery and clean page contents.",
+    "url": "https://thefreestack.com/offer/exa-ai-neural-search-api-free"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

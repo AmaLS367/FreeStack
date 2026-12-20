@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "pt-BR",
+  "route": "/collections/free-llm-apis",
+  "reviewStatus": "draft",
+  "title": "Free AI & LLM APIs Without Credit Card | FreeStack",
+  "description": "Compare 67 free text, chat, reasoning, code, and vision LLM APIs with no credit card required. Check published quotas, context windows, and official docs.",
+  "h1": "Free LLM APIs",
+  "summary": "Compare 67 free text, chat, reasoning, code, and vision LLM APIs with no credit card required. Check published quotas, context windows, and official docs.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "Ver versão original em inglês",
+    "keyLimitsHeading": "Destaques do plano gratuito",
+    "sourceNote": "Nota: Os limites exatos, cotas e regras de cartão citam a documentação oficial em inglês de cada provedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Free AI & LLM APIs Without Credit Card | FreeStack",
+    "description": "Compare 67 free text, chat, reasoning, code, and vision LLM APIs with no credit card required. Check published quotas, context windows, and official docs.",
+    "url": "https://thefreestack.com/collections/free-llm-apis"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

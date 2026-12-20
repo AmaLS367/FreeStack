@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "es",
+  "route": "/reports/free-tier-state-2026",
+  "reviewStatus": "draft",
+  "title": "State of Developer Free Tiers (2026) | FreeStack",
+  "description": "Original 2026 data report from auditing FreeStack’s live catalog: verified vs needs-review ratios, no-credit-card availability, and category breakdowns.",
+  "h1": "State of Free Tiers 2026 Report",
+  "summary": "Original 2026 data report from auditing FreeStack’s live catalog: verified vs needs-review ratios, no-credit-card availability, and category breakdowns.",
+  "keyPoints": [],
+  "uiStrings": {
+    "backToEnglish": "Ver versión original en inglés",
+    "keyLimitsHeading": "Puntos clave del nivel gratuito",
+    "sourceNote": "Nota: Los límites exactos, cuotas y requisitos de tarjeta citan la documentación oficial en inglés de cada proveedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "State of Developer Free Tiers (2026) | FreeStack",
+    "description": "Original 2026 data report from auditing FreeStack’s live catalog: verified vs needs-review ratios, no-credit-card availability, and category breakdowns.",
+    "url": "https://thefreestack.com/reports/free-tier-state-2026"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

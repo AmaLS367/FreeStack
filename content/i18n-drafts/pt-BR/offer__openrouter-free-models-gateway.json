@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "pt-BR",
+  "route": "/offer/openrouter-free-models-gateway",
+  "reviewStatus": "draft",
+  "title": "OpenRouter Free Models Gateway (:free Tier) | FreeStack",
+  "description": "Unified OpenAI-compatible API gateway hosting 17+ live verified $0 models (`:free` suffix) including Gemma 4 31B/26B, NVIDIA Nemotron 3 Ultra 550B (1M)…",
+  "h1": "OpenRouter Free Models Gateway (:free Tier)",
+  "summary": "Unified OpenAI-compatible API gateway hosting 17+ live verified $0 models (`:free` suffix) including Gemma 4 31B/26B, NVIDIA Nemotron 3 Ultra 550B (1M)…",
+  "keyPoints": [
+    "Card requirement: not required",
+    "Context window: 1M",
+    "Best free rate limit: 20 RPM / 50 RPD Free across 17+ verified :free models",
+    "Best for: Single OpenAI-compatible API key for 17+ free text, vision & code models"
+  ],
+  "uiStrings": {
+    "backToEnglish": "Ver versão original em inglês",
+    "keyLimitsHeading": "Destaques do plano gratuito",
+    "sourceNote": "Nota: Os limites exatos, cotas e regras de cartão citam a documentação oficial em inglês de cada provedor.",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "OpenRouter Free Models Gateway (:free Tier) | FreeStack",
+    "description": "Unified OpenAI-compatible API gateway hosting 17+ live verified $0 models (`:free` suffix) including Gemma 4 31B/26B, NVIDIA Nemotron 3 Ultra 550B (1M)…",
+    "url": "https://thefreestack.com/offer/openrouter-free-models-gateway"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

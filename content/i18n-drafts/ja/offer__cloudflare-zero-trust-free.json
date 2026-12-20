@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "ja",
+  "route": "/offer/cloudflare-zero-trust-free",
+  "reviewStatus": "draft",
+  "title": "Cloudflare Zero Trust Free — Limits & Details | FreeStack",
+  "description": "Cloudflare Access, Gateway DNS filtering, and Cloudflare Tunnels for exposing local dev environments or private apps securely for up to 50 users.",
+  "h1": "Cloudflare Zero Trust Free",
+  "summary": "Cloudflare Access, Gateway DNS filtering, and Cloudflare Tunnels for exposing local dev environments or private apps securely for up to 50 users.",
+  "keyPoints": [
+    "Card requirement: unknown",
+    "Active seats: 50",
+    "Cloudflare Tunnels: Included"
+  ],
+  "uiStrings": {
+    "backToEnglish": "英語のオリジナルページを見る",
+    "keyLimitsHeading": "無料枠の主なポイント",
+    "sourceNote": "注記: 正確な利用上限・クォータ・クレジットカード条件は、各プロバイダーの公式英語ドキュメントに基づきます。",
+    "reviewedByLabel": "Reviewed by"
+  },
+  "sourceEnglish": {
+    "title": "Cloudflare Zero Trust Free — Limits & Details | FreeStack",
+    "description": "Cloudflare Access, Gateway DNS filtering, and Cloudflare Tunnels for exposing local dev environments or private apps securely for up to 50 users.",
+    "url": "https://thefreestack.com/offer/cloudflare-zero-trust-free"
+  },
+  "reviewer": null,
+  "reviewedAt": null
+}

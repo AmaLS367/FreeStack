@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   FileText,
   BookOpen,
+  Copy,
   Flag,
 } from 'lucide-react';
 import {
@@ -45,6 +46,15 @@ import { getCategoryBgClass } from '../components/illustrations/TocaStickers';
 import { OfferLogo } from '../components/offers/OfferLogo';
 import { ResourceCard } from '../components/offers/ResourceCard';
 import type { ReportContext } from '../lib/feedback/reportIssue';
+import {
+  extractExtraRequirements,
+  extractStructuredQuotas,
+  formatEvidenceTypeLabel,
+  formatQuotaNumber,
+  inferEvidenceType,
+} from '../lib/seo/offerStructuredFacts';
+import { buildOfferQuickstart } from '../lib/seo/offerQuickstart';
+import { getMcpGithubMeta } from '../lib/seo/mcpSidecar';
 
 interface OfferDetailPageProps {
   slug: string;
@@ -62,6 +72,7 @@ export function OfferDetailPage({
   onOpenReport,
 }: OfferDetailPageProps) {
   const [sharedFeedback, setSharedFeedback] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const { isSaved, toggleSave } = useSavedOffers();
 
   const { offer, related, isLoading, notFound, error, retry } = useOfferDetailQuery(slug);
@@ -145,6 +156,19 @@ export function OfferDetailPage({
     }
   };
 
+  const handleCopy = (key: string, text: string) => {
+    if (!navigator.clipboard?.writeText) return;
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        setCopiedKey(key);
+        window.setTimeout(() => {
+          setCopiedKey((current) => (current === key ? null : current));
+        }, 1800);
+      })
+      .catch(() => {});
+  };
+
   const statusIcon =
     offer.verification.status === 'verified' ? (
       <CheckCircle2 className="w-4 h-4 text-midnight-mouth shrink-0" aria-hidden="true" />
@@ -168,6 +192,20 @@ export function OfferDetailPage({
     : null;
 
   const offerFaqs = buildOfferFaqItems(offer, category);
+  const evidenceType = inferEvidenceType(offer);
+  const evidenceLabel = formatEvidenceTypeLabel(evidenceType);
+  const quotas = extractStructuredQuotas(offer);
+  const extraReq = extractExtraRequirements(offer);
+  const quickstart = buildOfferQuickstart(offer);
+  const mcpMeta = offer.classification.category === 'mcp' ? getMcpGithubMeta(offer.identity.slug) : null;
+  const answerSummaryParts = [
+    `${offer.identity.name} by ${offer.identity.provider} offers a ${formatPricingModel(offer.classification.pricing_model)} plan`,
+    `with payment card rule: ${formatCardRequirement(offer.access.requirements.card_required)}.`,
+    quotas.context != null ? `Context window: ${formatQuotaNumber(quotas.context)} tokens.` : '',
+    quotas.rpm != null ? `Rate limit: ${formatQuotaNumber(quotas.rpm)} RPM.` : '',
+    quotas.rpd != null ? `Daily cap: ${formatQuotaNumber(quotas.rpd)} RPD.` : '',
+    `Evidence: ${evidenceLabel}${offer.verification.last_verified_at ? ` (verified ${offer.verification.last_verified_at})` : ''}.`,
+  ].filter(Boolean);
 
   return (
     <div className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 pt-2 sm:pt-5 pb-8 sm:pb-12 flex flex-col gap-3.5 sm:gap-7">
@@ -310,6 +348,13 @@ export function OfferDetailPage({
 
         <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[15.5px] leading-[1.45] sm:leading-[1.5] text-ink max-w-3xl">
           {offer.description}
+        </p>
+
+        <p
+          data-testid="offer-answer-summary"
+          className="font-[var(--font-inter)] text-[12px] sm:text-[13.5px] leading-[1.45] text-midnight-mouth bg-paper/85 rounded-[12px] px-3 sm:px-4 py-2 max-w-3xl"
+        >
+          <strong>At a glance:</strong> {answerSummaryParts.join(' ')}
         </p>
       </section>
 
@@ -459,7 +504,108 @@ export function OfferDetailPage({
                 {offer.eligibility.conditions ?? 'Unknown / not explicitly stated.'}
               </p>
             </div>
+
+            <div className="overflow-x-auto bg-paper rounded-[11px] sm:rounded-[14px] p-3 sm:p-4">
+              <h3 className="font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[14px] text-midnight-mouth mb-2">
+                Structured access &amp; quota facts
+              </h3>
+              <table className="w-full text-left border-collapse font-[var(--font-inter)] text-[12px] sm:text-[13px]">
+                <tbody>
+                  {[
+                    ['Phone verification', extraReq.phone_verification.replace(/_/g, ' ')],
+                    ['ID / KYC', extraReq.id_kyc.replace(/_/g, ' ')],
+                    ['Waitlist', extraReq.waitlist.replace(/_/g, ' ')],
+                    ['Commercial use', extraReq.commercial_use.replace(/_/g, ' ')],
+                    ['Region limits', offer.eligibility.region_limits ?? (offer.eligibility.regions.length > 0 ? offer.eligibility.regions.join(', ') : 'unknown')],
+                    ['Evidence type', `${evidenceLabel} (${evidenceType})`],
+                    ...(offer.access.end_date ? [['End date', offer.access.end_date]] : []),
+                    ...(quotas.rpm != null ? [['RPM', formatQuotaNumber(quotas.rpm)]] : []),
+                    ...(quotas.rpd != null ? [['RPD', formatQuotaNumber(quotas.rpd)]] : []),
+                    ...(quotas.tpm != null ? [['TPM', formatQuotaNumber(quotas.tpm)]] : []),
+                    ...(quotas.tpd != null ? [['TPD', formatQuotaNumber(quotas.tpd)]] : []),
+                    ...(quotas.context != null ? [['Context window', `${formatQuotaNumber(quotas.context)} tokens`]] : []),
+                    ...(mcpMeta?.stars != null ? [['GitHub stars', mcpMeta.stars.toLocaleString('en-US')]] : []),
+                    ...(mcpMeta?.license ? [['License', mcpMeta.license]] : []),
+                    ...(mcpMeta?.language ? [['Language', mcpMeta.language]] : []),
+                    ...(mcpMeta?.last_commit ? [['Last commit', mcpMeta.last_commit]] : []),
+                    ...(mcpMeta?.install_command ? [['Install command', mcpMeta.install_command]] : []),
+                  ].map(([label, value]) => (
+                    <tr key={label} className="border-t border-midnight-mouth/10 first:border-t-0">
+                      <th scope="row" className="py-1.5 pr-3 font-semibold text-midnight-mouth whitespace-nowrap">
+                        {label}
+                      </th>
+                      <td className="py-1.5 text-ink/90 break-words">{value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
+
+          {quickstart && (
+            <section className="bg-daylight rounded-[15px] sm:rounded-[24px] p-3.5 sm:p-6 md:p-7 flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-[var(--font-wallop)] font-bold text-[16.5px] sm:text-[22px] leading-[1.15] text-midnight-mouth break-all">
+                  Quickstart ({quickstart.baseUrl})
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('quickstart-url', quickstart.baseUrl)}
+                  aria-label={`Copy Quickstart base URL ${quickstart.baseUrl}`}
+                  className="inline-flex items-center gap-1.5 bg-paper hover:bg-sunshine-yellow/70 border border-midnight-mouth/15 text-midnight-mouth font-[var(--font-wallop)] font-semibold text-[11.5px] sm:text-[12.5px] rounded-full px-3 py-1.5 min-h-[32px] transition-colors cursor-pointer shrink-0"
+                >
+                  {copiedKey === 'quickstart-url' ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Copied URL</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Copy URL</span>
+                    </>
+                  )}
+                </button>
+              </div>
+              <p className="font-[var(--font-inter)] text-[12px] sm:text-[13.5px] text-ink/80">
+                Auth scheme: {quickstart.authScheme === 'anonymous' ? 'Anonymous / no API key noted' : 'API key via API_KEY environment variable'}.
+              </p>
+              <div className="flex flex-col gap-2.5">
+                {[
+                  { key: 'quickstart-curl', label: 'curl', code: quickstart.curl },
+                  { key: 'quickstart-python', label: 'Python', code: quickstart.python },
+                  { key: 'quickstart-js', label: 'JavaScript', code: quickstart.javascript },
+                ].map((snippet) => (
+                  <div key={snippet.key}>
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <h3 className="font-[var(--font-wallop)] font-semibold text-[12.5px] text-midnight-mouth">
+                        {snippet.label}
+                      </h3>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(snippet.key, snippet.code)}
+                        aria-label={`Copy ${snippet.label} quickstart script`}
+                        className="inline-flex items-center gap-1 bg-paper hover:bg-sunshine-yellow/70 border border-midnight-mouth/15 text-midnight-mouth font-[var(--font-wallop)] font-semibold text-[11px] sm:text-[11.5px] rounded-full px-2.5 py-1 min-h-[28px] transition-colors cursor-pointer shrink-0"
+                      >
+                        {copiedKey === snippet.key ? (
+                          <>
+                            <Check className="w-3 h-3 shrink-0" aria-hidden="true" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3 h-3 shrink-0" aria-hidden="true" />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    <pre className="bg-paper rounded-[11px] p-3 overflow-x-auto font-[var(--font-mono)] text-[11.5px] text-midnight-mouth">{snippet.code}</pre>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Section 21: 10-Question FreeStack Standard Summary */}
           <section
