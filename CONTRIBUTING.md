@@ -29,7 +29,8 @@ Pull requests will be rejected by CI (`npm run validate:data`) or maintainers if
 - Non-HTTPS URLs (`http://`, `javascript:`, `data:`), punycode homograph domains (`xn--` unless explicitly allowlisted), or URL shorteners.
 - Tools that require paid subscriptions upfront with no genuine free tier, open-source edition, or verified student benefit.
 - Unofficial wrappers, pirated keys, leaked credentials, or services that violate third-party Terms of Service.
-- Modifications that break `npm run verify` (`lint`, `test`, `validate:data`, `build`).
+- Catalog changes that leave the derived counts stale (`data/state-report-summary.json`, `data/og-fingerprint.json`, the category counts asserted in `src/lib/offers/offerLogos.test.ts`).
+- Modifications that break `npm run verify` (`lint`, `test`, `validate:data`, `build`, `perf:check`).
 
 ---
 
@@ -52,13 +53,66 @@ npm run validate:data
 npm run lint
 npm test
 
-# 4. Run the full verification suite (lint + test + validate:data + build)
+# 4. Run the full verification suite (lint + test + validate:data + build + perf:check)
 npm run verify
+
+# 5. Only needed once your change adds, renames, or removes catalog offers
+npm run check:internal-links
+npm run check:og
+npm run build:pages
 ```
+
+`npm run check:og` fails when the catalog counts baked into the committed OG cards no longer match `src/lib/seo/catalogStats.ts`, so regenerate the cards (`npm run og:generate`) whenever total / verified / no-card counts change. The generator needs ImageMagick (`convert`) and the `DejaVu-Sans` fonts; if you cannot install them, run everything else and say so in the PR.
 
 ---
 
-## 4. Submitting Changes
+## 4. Adding or Updating a Catalog Offer
+
+A catalog entry is not just one JSON file: counts, bootstrap data, the derived state-report summary, and the OG cards all have to move together, or CI goes red. New entries start as `"status": "needs_review"`; a maintainer promotes them to `verified` after re-checking the quoted sources.
+
+### 4.1 The offer file
+
+1. Place the record at `data/offers/<category-folder>/<slug>.json`. `classification.category` and `classification.subcategory` must match entries in `data/categories.json` exactly.
+2. Use a descriptive multi-word slug (e.g. `supabase-free-plan`, not `supabase`); the slug becomes the public URL `/offer/<slug>` and should not change after release.
+3. `access.free_limits` must contain real limits, each with a `period` (`500 MB` / `per project`, `20` / `requests per minute`). Marketing sentences belong in `description`, not here. When the provider does not state a number, leave `value` as `null` — the UI renders `See official docs` instead of inventing a limit.
+4. `access.requirements.card_required` must be `not_required`, `required`, `conditional`, or `unknown` when the official page stays silent. Never guess, and record the exact wording in `payment_method_notes`.
+5. Keep paid prices out of `access.restrictions` — they rot. Record the capability boundary instead ("cloud sync is paid-plan only").
+6. Normalise `classification.tags` to the catalog vocabulary (lowercase, kebab-case, with `os:` prefixes: `mcp`, `ai-agents`, `os:macos`, `os:windows`).
+
+### 4.2 Evidence
+
+- Every claim in `evidence.claims` must quote the cited `evidence.sources[]` entry verbatim (paraphrases get the PR sent back) and carry the ISO `checked_at` date on the source.
+- Add claims for the limits, the card rule, the eligibility conditions, and any restriction you assert — a claim pointing at the wrong `field_path` is treated as unverified.
+- Leave `verification.status` at `needs_review` unless you re-checked every quote yourself on the submission date; then note the date and sources in `verification.notes`.
+
+### 4.3 Logo
+
+- Add the mark as `public/logos/<name>.svg` (SVG preferred; `.png` / `.webp` accepted), square-ish, transparent background, **≤5,120 bytes** — `npm run perf:check` enforces that budget.
+- Use the provider's own logo or favicon, and only submit it if you own the mark or have permission. Say which in the PR.
+- Wire it up in `src/lib/offers/offerLogos.ts` as `'<slug>': '/logos/<name>.svg'`. Every catalogued offer must resolve to a real file in `public/logos` (a test enforces this).
+- Leave `identity.logo_url` as `null`. When it is set the validator requires an absolute `https://` URL, so a relative `/logos/...` path there fails `validate:data`.
+
+### 4.4 Derived files and counts
+
+Update all of these in the same PR:
+
+| File | What changes |
+|---|---|
+| `src/lib/seo/catalogStats.ts` | `CATALOG_TOTAL_OFFERS`, `CATALOG_VERIFIED_OFFERS`, `CATALOG_NO_CARD_OFFERS` |
+| `data/site-facts.json` | `catalogMetrics` counts (+ `prerenderedHtmlPages` after a `build:pages` run) |
+| `index.html` | the three description metas that quote the totals |
+| `public/manifest.webmanifest` | `description` |
+| `data/state-report-summary.json` | recompute from `src/lib/seo/stateReportStats.ts` (a parity test compares it with the live catalog) |
+| `src/lib/offers/offerLogos.test.ts` | your category's verified-offer count |
+| `src/lib/filters/popularityRankings.ts` | your slug in the category sequence |
+| `src/lib/data/homeBootstrap.json` | regenerate with `npx tsx scripts/build-bootstrap.ts`, never by hand |
+| `public/og/**` + `data/og-fingerprint.json` | regenerate with `npm run og:generate` when the headline counts changed |
+
+`CITATION.cff`, `DEPLOY.md`, and `README.md` also quote the totals; keep them in sync when the numbers move.
+
+---
+
+## 5. Submitting Changes
 
 1. Fork the repository and create a descriptive branch (e.g., `catalog/update-supabase-quotas` or `fix/filter-accessibility`).
 2. Make your changes and run `npm run verify`.
