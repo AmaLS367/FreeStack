@@ -82,3 +82,9 @@ perf/
 # SEO audit working files (local only)
 seo-audit/
 screaming-frog-reports/
+
+# Generated catalog gap report (regenerate with `npm run gaps:export`)
+/data/gaps.csv
+
+# Maintainer evidence archive (GSC exports, analytics PDFs, screenshots)
+/docs/archive/

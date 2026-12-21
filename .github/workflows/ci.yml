@@ -10,10 +10,10 @@ permissions:
   contents: read
 
 jobs:
-  verify:
-    name: Lint, Test, Validate Catalog, Build & Audit
+  quality:
+    name: Lint, Validate Catalog & Audit (no builds)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -32,17 +32,44 @@ jobs:
       - name: Lint (TypeScript strict check)
         run: npm run lint
 
-      - name: Build Cloudflare Pages output (Pages-only breakage guard)
-        run: npm run build:pages
-
-      - name: Run unit & security test suite
-        run: npm test
-
       - name: Validate catalog data & source registry
         run: npm run validate:data
 
       - name: Verify every offer page has an internal inlink
         run: npm run check:internal-links
+
+      - name: Verify static OG images match manifests & catalog counts
+        run: npm run check:og
+
+      - name: Production dependency vulnerability audit
+        run: npm audit --omit=dev --audit-level=high
+
+  build:
+    name: Build, Test & SEO Gates
+    runs-on: ubuntu-latest
+    # Runs the Cloudflare Pages build plus the Node bundle build; keep headroom
+    # above the measured worst case so a slow runner does not look like breakage.
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 24 LTS
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build Cloudflare Pages output (Pages-only breakage guard)
+        run: npm run build:pages
+
+      - name: Run unit & security test suite
+        run: npm test
 
       - name: Build production client & server
         run: npm run build
@@ -56,6 +83,3 @@ jobs:
 
       - name: Check post-build SEO regression gates (dist-pages)
         run: npm run check:seo-gates
-
-      - name: Production dependency vulnerability audit
-        run: npm audit --omit=dev --audit-level=high

@@ -87,7 +87,7 @@ Applied automatically by Cloudflare Pages on every deploy—no manual Cache Rule
    - `https://www.thefreestack.com/` (redirects `301` → `https://thefreestack.com/`)
    - `https://thefreestack.com/explore`, `/category/mcp`, `/collections/free-llm-apis`, `/offer/supabase-free-plan`
    - `https://thefreestack.com/robots.txt` (`Allow: /` + 15 AI bots + `Sitemap: https://thefreestack.com/sitemap.xml`)
-   - `https://thefreestack.com/sitemap.xml` (sitemap **index** over `sitemaps/pages.xml`, `sitemaps/offers-mcp.xml`, `sitemaps/offers-apis.xml`, `sitemaps/offers-rest.xml` - 8,473 URLs total, offers freshest-first per child)
+   - `https://thefreestack.com/sitemap.xml` (sitemap **index** over `sitemaps/pages.xml`, `sitemaps/offers-mcp.xml`, `sitemaps/offers-apis.xml`, `sitemaps/offers-rest.xml` - 8,525 URLs total, offers freshest-first per child)
    - `https://thefreestack.com/llms.txt` & `https://thefreestack.com/.well-known/ai-catalog.json`
    - `https://thefreestack.com/nonexistent-page-check` (returns real HTTP `404`)
 2. **Submit Sitemaps to Search Engines:**

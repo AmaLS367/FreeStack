@@ -20,6 +20,10 @@ import {
  * - Exports every remaining unknown field across all 8,468 offers to
  *   `data/gaps.csv`, prioritized by high-value category first:
  *   `ai-ml` -> `databases-backend` -> `cloud-hosting` -> `apis-integrations` -> rest.
+ *
+ * `data/gaps.csv` is a local working artifact: it is gitignored because it goes
+ * stale the moment the catalog changes. Regenerate on demand with
+ * `npm run gaps:export` (add `--write` to also backfill high-confidence fields).
  */
 
 const CATEGORY_PRIORITY = new Map<string, number>([

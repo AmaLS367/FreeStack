@@ -6,6 +6,7 @@ import type { CategoryColorToken, Offer } from '../src/types/resource.ts';
 import { loadOffersFromDisk } from '../src/lib/data/nodeLoader.ts';
 import { compareOffersByPopularity } from '../src/lib/filters/popularityRankings.ts';
 import { SEO_COLLECTIONS } from '../src/lib/seo/collections.ts';
+import { CUSTOM_REPORT_OG_SLUGS } from '../src/lib/seo/customOgPaths.ts';
 import {
   CATALOG_NO_CARD_OFFERS,
   CATALOG_TOTAL_OFFERS,
@@ -17,6 +18,7 @@ const execFileAsync = promisify(execFile);
 const ROOT_DIR = process.cwd();
 const PUBLIC_OG_DIR = path.join(ROOT_DIR, 'public', 'og');
 const MANIFEST_PATH = path.join(ROOT_DIR, 'src', 'lib', 'seo', 'customOgPaths.ts');
+const FINGERPRINT_PATH = path.join(ROOT_DIR, 'data', 'og-fingerprint.json');
 const MAX_OG_BYTES = 300 * 1024;
 const RENDER_CONCURRENCY = 6;
 
@@ -382,6 +384,25 @@ async function main() {
     sumSize += size;
     if (size > maxSize) maxSize = size;
   });
+
+  // Record the catalog counts baked into the cards so `check:og` can detect a
+  // catalog refresh that left the committed PNGs stale.
+  const fingerprint: {
+    catalog: { total: number; verified: number; noCard: number };
+    report: string[];
+    collections: string[];
+    offers: string[];
+  } = {
+    catalog: {
+      total: CATALOG_TOTAL_OFFERS,
+      verified: CATALOG_VERIFIED_OFFERS,
+      noCard: CATALOG_NO_CARD_OFFERS,
+    },
+    report: [...CUSTOM_REPORT_OG_SLUGS].sort(),
+    collections: collectionSlugs.slice().sort(),
+    offers: offerSlugs.slice().sort(),
+  };
+  fs.writeFileSync(FINGERPRINT_PATH, `${JSON.stringify(fingerprint, null, 2)}\n`, 'utf-8');
 
   // Emit lightweight lookup manifest so htmlMeta.ts never emits a 404 OG URL.
   collectionSlugs.sort();

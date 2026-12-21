@@ -4,7 +4,15 @@ All work preserves FreeStack's non-negotiable promises: zero cookies, zero accou
 
 ---
 
-## Phase 4 — International, CI SEO Gates & Measurement (2026-12-20)
+## Phase 5 - Repository Hygiene, CI Split & Structured-Data Guards (2026-12-21)
+
+- **Generated/evidence artifacts untracked**: `data/gaps.csv` and `docs/archive/` moved out of the index and into `.gitignore` (files kept locally; no history rewrite). Added `npm run gaps:export` and `npm run og:generate` so both are reproducible on demand. Recorded as **D10** in `docs/seo/DECISIONS.md`.
+- **OG integrity guard**: added `scripts/check-og-images.ts` (`npm run check:og`) plus `data/og-fingerprint.json`. Fails when a manifest slug has no PNG, a PNG has no manifest entry, an offer/collection slug disappeared from the catalog, or the catalog counts baked into the cards changed since generation. Now verifies 238 images (1 report, 16 collections, 210 offers, 11 categories).
+- **Structured-metadata coverage report**: `validate:data` prints coverage for `access.quotas`, resolved `card_required`, `metadata.evidence_type`, and extra requirements, and warns only when coverage regresses more than `0.5pp` below `data/structured-coverage.json`. It also warns when a declared `evidence_type` disagrees with the offer's `evidence.sources[]` types.
+- **CI split**: the single `verify` job became `quality` (lint, catalog validation, internal inlinks, OG guard, audit; 10 min) and `build` (Pages build, tests, production build, perf + SEO gates; 30 min), so a slow Pages build can no longer time out the whole suite.
+- **Verified, no change needed**: duplicate IndexNow key `d757...txt` is intentionally retired (active key `3a935...txt`); `/badge/<slug>.svg` returns `200 image/svg+xml` and `404` for unknown slugs; `enrich-mcp` runs with `contents: read` and only publishes a workflow artifact.
+
+---
 
 - **Pre-Phase-4 Cleanups**:
   - Deleted unused duplicate IndexNow key `public/d757bdb14c7c4f679f5ba20e269b2fb4.txt` (kept active `public/3a935cd4f7ef47108870148a6a182b9d.txt`); updated `docs/seo/BING-SUBMISSIONS.md`.

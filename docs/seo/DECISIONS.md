@@ -146,3 +146,24 @@ Options for owner consideration (**no change applied**):
 - Added sidecar MCP enrichment (`scripts/enrich-mcp-repos.ts` + `.github/workflows/enrich-mcp.yml`) writing `data/enrichment/mcp-github-meta.json` without bloating `awesome-mcp-servers-catalog.json`.
 - Upgraded `/changelog`, `/changelog.xml`, and `/reports/free-tier-state-2026` (Report v2 with inline SVG charts, CSV/JSON downloads, `"How to cite"`, and **`Dataset`** JSON-LD).
 
+## D10 - Generated catalog artifacts stay out of git (2026-12-21)
+
+`data/gaps.csv` (8,468-row structured-metadata gap export) and `docs/archive/`
+(GSC CSV exports, analytics PDFs, screenshots) were removed from the repository
+index and added to `.gitignore`. The files remain on disk locally and in
+history; nothing was rewritten.
+
+Rationale: both are generated or evidence-only artifacts that go stale the
+moment the catalog changes, and neither is a build/runtime input — `data/offers/`
+is the source of truth.
+
+Regenerate on demand:
+- `npm run gaps:export` -> `data/gaps.csv` (append `--write` to backfill high-confidence AI fields).
+- `npm run og:generate` -> `public/og/**`, `src/lib/seo/customOgPaths.ts`, `data/og-fingerprint.json`.
+
+OG PNGs stay tracked because they are committed build inputs (ImageMagick `convert`
+is not available in CI). `npm run check:og` guards them instead: manifest <-> file
+parity, catalog slug existence, and a catalog-count fingerprint that fails when the
+catalog changed without regenerating the cards. `validate:data` reports optional
+structured-field coverage against `data/structured-coverage.json` and warns only on
+a regression greater than 0.5pp, so honest "unknown" values are never treated as errors.
