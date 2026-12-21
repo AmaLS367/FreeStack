@@ -96,6 +96,9 @@ remains published at `/.well-known/ai-catalog.json`, `/llms.txt`,
 production with `ContactPage` + `BreadcrumbList` JSON-LD (links to support,
 legal, and security emails plus GitHub Issues). Restoring a Dataset landing page needs explicit owner
 approval + the §6.2 wiring (route, meta, sitemap, snapshot) in one change.
+**Update 2026-12-21:** the URL-level GSC *Not found (404)* export showed the single
+404 was `/home`, not `/data`. The `/data` 301 remains as dead-end cleanup; `/home`
+is now `301` → `/` (D11).
 `metadata.json` (AI-Studio leftover, re-added by the same commit, referenced
 nowhere in code) was deleted again on 2026-12-17.
 
@@ -172,3 +175,20 @@ parity, catalog slug existence, and a catalog-count fingerprint that fails when 
 catalog changed without regenerating the cards. `validate:data` reports optional
 structured-field coverage against `data/structured-coverage.json` and warns only on
 a regression greater than 0.5pp, so honest "unknown" values are never treated as errors.
+
+## D11 — `/home` → `/` permanent redirect as a named homepage-alias exception (2026-12-21)
+
+The URL-level GSC *Not found (404)* export (`Y:\GSC\not-found.csv\Table.csv`,
+2026-12-21) shows the single 404 was `/home`, not `/data` (the `/data` 301 stays
+as dead-end cleanup; D5). `/home` was never a live FreeStack page, has no internal
+link in `src/`, and is not in any sitemap. It is the conventional homepage alias
+that crawlers, tools, and LLMs solicit by default, so `LEGACY_REDIRECTS` now
+carries `{ from: '/home', to: '/', status: 301 }`: `_redirects` emits both
+`/home / 301` and `/home/ / 301`, and the Express server 301s both forms while
+preserving query strings.
+
+This is a single named "homepage alias" exception to the never-live-URLs-stay-404
+rule, not a precedent: `/dataset` and all other never-live paths stay 404
+(test-pinned). The redirect creates no indexable duplicate and costs one rule if
+wrong. Removing it would only be considered if a real route ever owns `/home`;
+none is planned.

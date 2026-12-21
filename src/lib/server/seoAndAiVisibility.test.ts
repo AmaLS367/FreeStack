@@ -2948,6 +2948,11 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         redirects.includes('/data/ /reports/free-tier-state-2026 301'),
         '_redirects matches exact paths, so the trailing-slash variant needs its own rule'
       );
+      assert.ok(redirects.includes('/home / 301'), '_redirects must 301 the /home homepage alias to /');
+      assert.ok(
+        redirects.includes('/home/ / 301'),
+        '_redirects matches exact paths, so the trailing-slash /home alias needs its own rule'
+      );
       assert.ok(redirects.includes('/index.html / 301'));
       // Never redirect URLs that never existed — that would soften real 404 signals.
       assert.ok(!redirects.includes('/dataset '), '_redirects must not invent redirects for never-live URLs');

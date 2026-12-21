@@ -563,5 +563,22 @@ describe('FreeStack Server Security & API Hardening (Phase 2 & 6)', () => {
     const retiredSlash = await fetch(`${baseUrl}/data/`, { redirect: 'manual' });
     assert.equal(retiredSlash.status, 301);
     assert.equal(retiredSlash.headers.get('location'), '/reports/free-tier-state-2026');
+
+    // Homepage alias: `/home` (and its trailing-slash form) 301s to `/`,
+    // preserving any query string, without capturing near-miss paths.
+    const home = await fetch(`${baseUrl}/home`, { redirect: 'manual' });
+    assert.equal(home.status, 301);
+    assert.equal(home.headers.get('location'), '/');
+
+    const homeSlash = await fetch(`${baseUrl}/home/`, { redirect: 'manual' });
+    assert.equal(homeSlash.status, 301);
+    assert.equal(homeSlash.headers.get('location'), '/');
+
+    const homeWithQuery = await fetch(`${baseUrl}/home?utm_source=alias`, { redirect: 'manual' });
+    assert.equal(homeWithQuery.status, 301);
+    assert.equal(homeWithQuery.headers.get('location'), '/?utm_source=alias');
+
+    const homeless = await fetch(`${baseUrl}/homeless`, { redirect: 'manual' });
+    assert.equal(homeless.status, 404);
   });
 });
