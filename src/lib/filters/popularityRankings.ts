@@ -985,6 +985,7 @@ export const CATEGORY_POPULARITY_SEQUENCES: Record<CategorySlug, readonly string
     'docuseal-open-source-document-filling-signing',
     'documenso-open-source-docusign-alternative',
     'flow-launcher-open-source-windows-launcher',
+    'remynd',
     'espanso-cross-platform-text-expander',
   ],
 

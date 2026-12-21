@@ -424,6 +424,7 @@ const SLUG_TO_LOGO_PATH: Record<string, string> = {
   'maxgrowth-ai-search-tools': '/logos/brand-maxgrowth.webp',
   'kunavo-api-error-diagnoser': '/logos/brand-kunavo.png',
   'agnost-ai-agent-evals': '/logos/brand-agnost-ai.png',
+  'remynd': '/logos/remynd.png',
   'hoppscotch-api-client': '/logos/hoppscotch.webp',
   'visual-studio-code': '/logos/vscode.svg',
   'vscodium-open-source-editor': '/logos/brand-vscodium.svg',
