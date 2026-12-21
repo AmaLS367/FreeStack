@@ -57,6 +57,33 @@ function formatPricingModel(offer: Offer): string {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+function formatLimits(offer: Offer): string[] {
+  if (offer.access.free_limits.length === 0) return ['Free access tier'];
+  return offer.access.free_limits.map(
+    (l) =>
+      `${l.name}: ${l.value === null ? 'See official docs' : String(l.value)}${
+        l.period ? ` (${l.period})` : ''
+      }`
+  );
+}
+
+function formatValidity(offer: Offer): string {
+  const type = offer.access.validity.type.replace(/_/g, ' ');
+  return offer.access.validity.duration ? `${type} (${offer.access.validity.duration})` : type;
+}
+
+function formatEligibility(offer: Offer): string {
+  const parts = [
+    `Student access: ${offer.eligibility.student_access.replace(/_/g, ' ')}`,
+    `Regions: ${
+      offer.eligibility.regions.length > 0 ? offer.eligibility.regions.join(', ') : 'unknown'
+    }`,
+  ];
+  if (offer.eligibility.region_limits) parts.push(`Region limits: ${offer.eligibility.region_limits}`);
+  if (offer.eligibility.conditions) parts.push(`Conditions: ${offer.eligibility.conditions}`);
+  return parts.join('; ');
+}
+
 export function AlternativesPage({ slug, onNavigate, onBack }: AlternativesPageProps) {
   const hub = slug ? getAlternativeHubBySlug(slug) : undefined;
   const [offersBySlug, setOffersBySlug] = useState<Record<string, Offer>>({});
@@ -309,7 +336,7 @@ export function AlternativesPage({ slug, onNavigate, onBack }: AlternativesPageP
                     </span>
                   </div>
 
-                  <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[13px] leading-[1.45] text-ink/85 line-clamp-2 sm:line-clamp-3">
+                  <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[13px] leading-[1.45] text-ink/85">
                     {offer.description}
                   </p>
                 </div>
@@ -337,17 +364,46 @@ export function AlternativesPage({ slug, onNavigate, onBack }: AlternativesPageP
                     )}
                   </div>
 
-                  {offer.access.free_limits[0] && (
-                    <div className="bg-paper rounded-[10px] px-3 py-1.5 text-[11.5px] sm:text-[12px] font-[var(--font-inter)] text-midnight-mouth">
-                      <span className="font-semibold">{offer.access.free_limits[0].name}:</span>{' '}
-                      {offer.access.free_limits[0].value === null
-                        ? 'Free'
-                        : String(offer.access.free_limits[0].value)}
-                      {offer.access.free_limits[0].period
-                        ? ` (${offer.access.free_limits[0].period})`
-                        : ''}
-                    </div>
-                  )}
+                  <div className="bg-paper rounded-[10px] px-3 py-1.5 text-[11.5px] sm:text-[12px] font-[var(--font-inter)] text-midnight-mouth">
+                    <ul className="flex flex-col gap-0.5">
+                      {formatLimits(offer).map((line, index) => (
+                        <li key={index}>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex flex-col gap-1 text-[11px] sm:text-[11.5px] font-[var(--font-inter)] text-ink/75">
+                    <p>
+                      <span className="font-semibold text-midnight-mouth">Account:</span>{' '}
+                      {offer.access.requirements.account_required.replace(/_/g, ' ')} ·{' '}
+                      <span className="font-semibold text-midnight-mouth">Validity:</span>{' '}
+                      {formatValidity(offer)} ·{' '}
+                      <span className="font-semibold text-midnight-mouth">Category:</span>{' '}
+                      {offer.classification.category} / {offer.classification.subcategory}
+                    </p>
+                    <p>
+                      <span className="font-semibold text-midnight-mouth">Eligibility:</span>{' '}
+                      {formatEligibility(offer)}
+                    </p>
+                    {offer.access.requirements.payment_method_notes && (
+                      <p>
+                        <span className="font-semibold text-midnight-mouth">Payment notes:</span>{' '}
+                        {offer.access.requirements.payment_method_notes}
+                      </p>
+                    )}
+                    {offer.access.restrictions.length > 0 && (
+                      <p>
+                        <span className="font-semibold text-midnight-mouth">Key restrictions:</span>{' '}
+                        {offer.access.restrictions.join('; ')}
+                      </p>
+                    )}
+                    {offer.classification.tags.length > 0 && (
+                      <p>
+                        <span className="font-semibold text-midnight-mouth">Tags:</span>{' '}
+                        {offer.classification.tags.join(', ')}
+                      </p>
+                    )}
+                  </div>
                 </div>
               </a>
             );

@@ -39,6 +39,16 @@ function cardBadgeText(offer: Offer): { label: string; noCard: boolean } {
   return { label: 'Card unconfirmed', noCard: false };
 }
 
+function formatLimits(offer: Offer): string[] {
+  if (offer.access.free_limits.length === 0) return ['Free access tier'];
+  return offer.access.free_limits.map(
+    (l) =>
+      `${l.name}: ${l.value === null ? 'See official docs' : String(l.value)}${
+        l.period ? ` (${l.period})` : ''
+      }`
+  );
+}
+
 export function StacksPage({ slug, onNavigate, onBack }: StacksPageProps) {
   const stack = slug ? getStackBlueprintBySlug(slug) : undefined;
   const [offersBySlug, setOffersBySlug] = useState<Record<string, Offer>>({});
@@ -354,6 +364,19 @@ export function StacksPage({ slug, onNavigate, onBack }: StacksPageProps) {
                   <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[13px] leading-[1.5] text-ink/85">
                     {layer.why}
                   </p>
+
+                  {offer && (
+                    <div className="flex flex-col gap-1 rounded-[10px] bg-daylight/60 px-3 py-2 text-[11.5px] sm:text-[12px] font-[var(--font-inter)] text-ink/85">
+                      <p className="font-[var(--font-wallop)] font-semibold text-midnight-mouth capitalize">
+                        Pricing model: {offer.classification.pricing_model.replace(/_/g, ' ')}
+                      </p>
+                      <ul className="flex flex-col gap-0.5">
+                        {formatLimits(offer).map((line, limitIndex) => (
+                          <li key={limitIndex}>• {line}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </div>
 

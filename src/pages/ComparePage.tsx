@@ -40,13 +40,52 @@ function cardLabel(offer: Offer | null): string {
 }
 
 function formatLimitsList(offer: Offer | null): string[] {
-  if (!offer || offer.access.free_limits.length === 0) return [];
-  return offer.access.free_limits
-    .slice(0, 4)
-    .map(
-      (l) =>
-        `${l.name}: ${l.value === null ? 'Free' : String(l.value)}${l.period ? ` (${l.period})` : ''}`
-    );
+  if (!offer) return [];
+  if (offer.access.free_limits.length === 0) return ['Free access tier'];
+  return offer.access.free_limits.map(
+    (l) =>
+      `${l.name}: ${l.value === null ? 'See official docs' : String(l.value)}${
+        l.period ? ` (${l.period})` : ''
+      }`
+  );
+}
+
+function formatValidity(offer: Offer | null): string {
+  if (!offer) return 'Check listing';
+  const type = offer.access.validity.type.replace(/_/g, ' ');
+  return offer.access.validity.duration ? `${type} (${offer.access.validity.duration})` : type;
+}
+
+function formatAccountRule(offer: Offer | null): string {
+  return offer ? offer.access.requirements.account_required.replace(/_/g, ' ') : 'Check listing';
+}
+
+function formatEligibility(offer: Offer | null): string {
+  if (!offer) return 'Check listing';
+  const parts = [
+    `Student access: ${offer.eligibility.student_access.replace(/_/g, ' ')}`,
+    `Regions: ${
+      offer.eligibility.regions.length > 0 ? offer.eligibility.regions.join(', ') : 'unknown'
+    }`,
+  ];
+  if (offer.eligibility.region_limits) parts.push(`Region limits: ${offer.eligibility.region_limits}`);
+  if (offer.eligibility.conditions) parts.push(`Conditions: ${offer.eligibility.conditions}`);
+  return parts.join('; ');
+}
+
+function formatNotes(offer: Offer | null): string {
+  if (!offer) return 'Check listing';
+  const parts: string[] = [];
+  if (offer.access.requirements.payment_method_notes) {
+    parts.push(`Payment notes: ${offer.access.requirements.payment_method_notes}`);
+  }
+  if (offer.access.restrictions.length > 0) {
+    parts.push(`Key restrictions: ${offer.access.restrictions.join('; ')}`);
+  }
+  if (offer.classification.tags.length > 0) {
+    parts.push(`Tags: ${offer.classification.tags.join(', ')}`);
+  }
+  return parts.length > 0 ? parts.join('; ') : '—';
 }
 
 function shortCompareLabel(heading: string): string {
@@ -253,23 +292,47 @@ export function ComparePage({ slug, onNavigate, onBack }: ComparePageProps) {
                 </p>
               </div>
             </div>
+            {side.offer && (
+              <p className="font-[var(--font-inter)] text-[12px] leading-[1.45] text-ink/85">
+                {side.offer.description}
+              </p>
+            )}
             <div className="flex flex-wrap gap-1.5 text-[11px] font-[var(--font-wallop)] font-semibold">
               <span className="inline-flex items-center gap-1 rounded-full bg-paper px-2.5 py-0.5 text-midnight-mouth">
                 <CreditCard className="w-3 h-3" aria-hidden="true" />
                 {cardLabel(side.offer)}
               </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-paper px-2.5 py-0.5 text-midnight-mouth">
+                Account: {formatAccountRule(side.offer)}
+              </span>
               {side.offer && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-paper px-2.5 py-0.5 text-midnight-mouth capitalize">
-                  {side.offer.access.validity.type.replace(/_/g, ' ')}
+                  {formatValidity(side.offer)}
                 </span>
               )}
             </div>
             {side.limits.length > 0 && (
               <ul className="bg-paper rounded-[10px] p-2.5 flex flex-col gap-1 text-[12px] font-[var(--font-inter)] text-ink/90">
-                {side.limits.map((line) => (
-                  <li key={line}>• {line}</li>
+                {side.limits.map((line, index) => (
+                  <li key={index}>• {line}</li>
                 ))}
               </ul>
+            )}
+            {side.offer && (
+              <div className="flex flex-col gap-1 text-[11.5px] font-[var(--font-inter)] text-ink/80">
+                <p>
+                  <span className="font-semibold text-midnight-mouth">Category:</span>{' '}
+                  {side.offer.classification.category} / {side.offer.classification.subcategory}
+                </p>
+                <p>
+                  <span className="font-semibold text-midnight-mouth">Eligibility:</span>{' '}
+                  {formatEligibility(side.offer)}
+                </p>
+                <p>
+                  <span className="font-semibold text-midnight-mouth">Notes &amp; tags:</span>{' '}
+                  {formatNotes(side.offer)}
+                </p>
+              </div>
             )}
             <div className="flex items-center gap-3 pt-0.5">
               <a
@@ -338,30 +401,46 @@ export function ComparePage({ slug, onNavigate, onBack }: ComparePageProps) {
               </td>
             </tr>
             <tr className="border-b border-midnight-mouth/10">
+              <td className="py-3.5 pr-4 font-semibold text-midnight-mouth">Account rule</td>
+              <td className="py-3.5 px-4">{formatAccountRule(leftOffer)}</td>
+              <td className="py-3.5 px-4">{formatAccountRule(rightOffer)}</td>
+            </tr>
+            <tr className="border-b border-midnight-mouth/10">
               <td className="py-3.5 pr-4 font-semibold text-midnight-mouth align-top">Free tier limits</td>
               <td className="py-3.5 px-4 align-top">
                 {leftLimits.length > 0 ? (
                   <ul className="space-y-1">
-                    {leftLimits.map((l) => <li key={l}>• {l}</li>)}
+                    {leftLimits.map((l, index) => <li key={index}>• {l}</li>)}
                   </ul>
                 ) : 'See official listing'}
               </td>
               <td className="py-3.5 px-4 align-top">
                 {rightLimits.length > 0 ? (
                   <ul className="space-y-1">
-                    {rightLimits.map((l) => <li key={l}>• {l}</li>)}
+                    {rightLimits.map((l, index) => <li key={index}>• {l}</li>)}
                   </ul>
                 ) : 'See official listing'}
               </td>
             </tr>
             <tr className="border-b border-midnight-mouth/10">
               <td className="py-3.5 pr-4 font-semibold text-midnight-mouth">Validity</td>
-              <td className="py-3.5 px-4 capitalize">
-                {leftOffer?.access.validity.type.replace(/_/g, ' ') ?? 'Check listing'}
-              </td>
-              <td className="py-3.5 px-4 capitalize">
-                {rightOffer?.access.validity.type.replace(/_/g, ' ') ?? 'Check listing'}
-              </td>
+              <td className="py-3.5 px-4 capitalize">{formatValidity(leftOffer)}</td>
+              <td className="py-3.5 px-4 capitalize">{formatValidity(rightOffer)}</td>
+            </tr>
+            <tr className="border-b border-midnight-mouth/10">
+              <td className="py-3.5 pr-4 font-semibold text-midnight-mouth align-top">Description</td>
+              <td className="py-3.5 px-4 align-top">{leftOffer?.description ?? 'Check listing'}</td>
+              <td className="py-3.5 px-4 align-top">{rightOffer?.description ?? 'Check listing'}</td>
+            </tr>
+            <tr className="border-b border-midnight-mouth/10">
+              <td className="py-3.5 pr-4 font-semibold text-midnight-mouth align-top">Eligibility</td>
+              <td className="py-3.5 px-4 align-top">{formatEligibility(leftOffer)}</td>
+              <td className="py-3.5 px-4 align-top">{formatEligibility(rightOffer)}</td>
+            </tr>
+            <tr className="border-b border-midnight-mouth/10">
+              <td className="py-3.5 pr-4 font-semibold text-midnight-mouth align-top">Notes &amp; tags</td>
+              <td className="py-3.5 px-4 align-top">{formatNotes(leftOffer)}</td>
+              <td className="py-3.5 px-4 align-top">{formatNotes(rightOffer)}</td>
             </tr>
             <tr className="border-b border-midnight-mouth/10">
               <td className="py-3.5 pr-4 font-semibold text-midnight-mouth">Last verified</td>
