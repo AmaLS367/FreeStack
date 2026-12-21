@@ -24,7 +24,7 @@ early crawl ramp on a new domain, not a blockage.
 | Excluded by `noindex` | 20 | **Expected.** Live-verified `noindex, follow` on `/explore`, `/search`, `/saved`, `/design-system` (DECISIONS D2) and on all 196 `needs_review` offers (`htmlMeta.ts:1271`). The build ships **201** intentional noindex pages, so this count will rise toward 201 as crawl continues. No action. |
 | Page with redirect | 3 | **Expected.** `www` → apex and `http` → apex, single-hop 301 with correct `Location`. GSC confirms user-declared canonical = Google-selected canonical (`https://thefreestack.com/`). No action; never request indexing for a redirecting host. |
 | Not found (404) | 1 | **Addressed — target confirmed as `/home`** from the URL-level GSC export (`not-found.csv/Table.csv`, 2026-12-21), not `/data`. `/home` was never live, has no internal link in `src/`, and is not in any sitemap; it is the conventional homepage alias, so it now `301`s to `/` (`LEGACY_REDIRECTS`, both `/home` and `/home/`, query string preserved; DECISIONS D11). The earlier `/data` → `/reports/free-tier-state-2026` redirect stays as dead-end cleanup for the removed Dataset page (`899d9c8`). Never-live URLs such as `/dataset` still return a real 404. |
-| Crawled – currently not indexed | 82 | **Open — needs URL list.** Source is "Google systems" (quality/crawl-budget selection, not a technical block). Not inferable from the summary CSV: open *Pages → Crawled – currently not indexed → Export* and classify by pattern (offer / pagination / hub) before any code change. |
+| Crawled – currently not indexed | 82 | **Addressed by enrichment, monitoring open.** URL-level export (2026-12-21) classifies them as 57 `verified` offers + 11 of 20 `/alternatives/*` + 8 of 10 `/compare*` + all 4 `/stacks/*` + `/badge` + `/submit`. The hub cause was thin SSR (≈2.6–4.2 KB main content vs ≈19.6 KB on an offer page): signed off as quality/crawl-budget selection, so the hub detail snapshots now render full offer facts (all free limits, rules, validity, eligibility, official source) and the client pages match. `/badge` and `/submit` stay indexable utility pages; the 57 offers are monitored only — if they persist unchanged after 2+ weeks, that is a separate enrichment decision. |
 
 ## Intentional non-actions
 
@@ -56,6 +56,16 @@ early crawl ramp on a new domain, not a blockage.
    Express parity + tests).
 2. IndexNow re-submitted for the three URLs whose content changed since the
    2026-12-16 batch: `/`, `/for-providers`, `/status` (HTTP 200).
+3. Hub detail SSR enriched (`renderOfferExpandedList` in `ssrSnapshot.ts`): full
+   description (capped 600 chars), *all* free limits with `See official docs` /
+   `Free access tier` fallbacks, pricing + card + account rules, validity,
+   verification date, category/subcategory, eligibility, payment notes,
+   restrictions, tags, and the verified official HTTPS link. Compare matrix gained
+   Account / Validity / Last Verified rows; stack layers gained pricing model and
+   all limits. All 34 hub detail routes now render ≥502 stripped words (was
+   ≈300–437). Client hub pages were brought to parity in the same pass.
+4. `/home` → `301 /` (`LEGACY_REDIRECTS`, named homepage-alias exception; both
+   `/home` and `/home/`, query preserved, `/homeless` still 404; DECISIONS D11).
 
 ## Owner actions still required (cannot be automated)
 

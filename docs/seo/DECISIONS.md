@@ -96,11 +96,11 @@ remains published at `/.well-known/ai-catalog.json`, `/llms.txt`,
 production with `ContactPage` + `BreadcrumbList` JSON-LD (links to support,
 legal, and security emails plus GitHub Issues). Restoring a Dataset landing page needs explicit owner
 approval + the §6.2 wiring (route, meta, sitemap, snapshot) in one change.
+`metadata.json` (AI-Studio leftover, re-added by the same commit, referenced
+nowhere in code) was deleted again on 2026-12-17.
 **Update 2026-12-21:** the URL-level GSC *Not found (404)* export showed the single
 404 was `/home`, not `/data`. The `/data` 301 remains as dead-end cleanup; `/home`
 is now `301` → `/` (D11).
-`metadata.json` (AI-Studio leftover, re-added by the same commit, referenced
-nowhere in code) was deleted again on 2026-12-17.
 
 ## D6 — Brand descriptor is single-sourced
 

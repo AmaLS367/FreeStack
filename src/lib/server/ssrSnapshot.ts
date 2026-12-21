@@ -1071,7 +1071,9 @@ function renderCompareDetailSnapshot(
           `<tr><th>Validity</th><td>${escapeHtmlText(formatValidity(left))}</td><td>${escapeHtmlText(formatValidity(right))}</td></tr>`,
           `<tr><th>Verification Status</th><td>${escapeHtmlText(left.verification.status)}</td><td>${escapeHtmlText(right.verification.status)}</td></tr>`,
           `<tr><th>Last Verified</th><td>${escapeHtmlText(left.verification.last_verified_at ?? '—')}</td><td>${escapeHtmlText(right.verification.last_verified_at ?? '—')}</td></tr>`,
-          `<tr><th>Primary Free Limit</th><td>${escapeHtmlText(left.access.free_limits[0] ? `${left.access.free_limits[0].name}: ${String(left.access.free_limits[0].value ?? 'Free')}` : 'See official docs')}</td><td>${escapeHtmlText(right.access.free_limits[0] ? `${right.access.free_limits[0].name}: ${String(right.access.free_limits[0].value ?? 'Free')}` : 'See official docs')}</td></tr>`,
+          // Same limit wording as the expanded list: a null value is unknown, so
+          // it reads `See official docs` rather than asserting a bare "Free".
+          `<tr><th>Primary Free Limit</th><td>${formatFreeLimits(left)[0]}</td><td>${formatFreeLimits(right)[0]}</td></tr>`,
         ].join('')
       : '';
   const more = COMPARISON_HUBS.filter((h) => h.slug !== hub.slug)
