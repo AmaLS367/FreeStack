@@ -759,7 +759,12 @@ async function main() {
     ...categories.map(
       (cat) => `/category/${encodeURIComponent(cat.slug)}/page/1 /category/${encodeURIComponent(cat.slug)} 301`
     ),
-    ...LEGACY_REDIRECTS.map((redirect) => `${redirect.from} ${redirect.to} ${redirect.status}`),
+    // `_redirects` matches exact paths only, so the trailing-slash variant of a
+    // retired route needs its own rule (one hop, never a redirect chain).
+    ...LEGACY_REDIRECTS.flatMap((redirect) => [
+      `${redirect.from} ${redirect.to} ${redirect.status}`,
+      `${redirect.from}/ ${redirect.to} ${redirect.status}`,
+    ]),
     '',
   ];
   writeFileEnsureDir(path.join(OUT_DIR, '_redirects'), redirectsLines.join('\n'));

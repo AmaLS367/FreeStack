@@ -558,5 +558,10 @@ describe('FreeStack Server Security & API Hardening (Phase 2 & 6)', () => {
     // A URL that was never live must stay a real 404, not a speculative redirect.
     const neverExisted = await fetch(`${baseUrl}/dataset`, { redirect: 'manual' });
     assert.equal(neverExisted.status, 404);
+
+    // Trailing-slash variant must reach the successor in one hop, not 404.
+    const retiredSlash = await fetch(`${baseUrl}/data/`, { redirect: 'manual' });
+    assert.equal(retiredSlash.status, 301);
+    assert.equal(retiredSlash.headers.get('location'), '/reports/free-tier-state-2026');
   });
 });
