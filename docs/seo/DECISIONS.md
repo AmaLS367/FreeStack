@@ -85,7 +85,12 @@ Indexing safety for `?query` variants is therefore layered:
 ## D5 — Removed `/data` page; `/contact` restored (updated 2026-12-20)
 
 Commit `899d9c8` (2026-12-15) removed `/data` (Dataset landing) and originally
-removed `/contact`. **`/data` remains 404** and must not be linked; the dataset
+removed `/contact`. **`/data` is not being restored as a page**: since 2026-12-21 it
+returns a permanent `301` to `/reports/free-tier-state-2026` (`LEGACY_REDIRECTS` in
+`src/lib/server/legacyRedirects.ts`, written into `dist-pages/_redirects` and mirrored
+by the Express server) because GSC reported one `Not found (404)` and `/data` is the
+only previously-live, previously-sitemapped page ever removed. Nothing links to it;
+the redirect only removes a dead end for old external links. The dataset
 remains published at `/.well-known/ai-catalog.json`, `/llms.txt`,
 `/_data/catalog-index.json` and GitHub releases. **`/contact` is live** in
 production with `ContactPage` + `BreadcrumbList` JSON-LD (links to support,

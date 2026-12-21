@@ -33,6 +33,7 @@ import {
 import { injectHtmlMeta, resolveRouteMeta } from './htmlMeta.ts';
 import { parseOffersQuery, toOffersApiPayload } from './offersQueryParams.ts';
 import { buildRouteBootstrap, runOffersListQuery, serializeRouteBootstrap } from './routeBootstrap.ts';
+import { LEGACY_REDIRECTS } from './legacyRedirects.ts';
 import { OfferCatalogIndex } from './offerCatalogIndex.ts';
 import { buildHomeSsrAsideHtml, buildRouteSsrSnapshot } from './ssrSnapshot.ts';
 import {
@@ -1388,6 +1389,21 @@ export function createApp(options: CreateAppOptions) {
     });
   }
 
+  // Permanently retired routes 301 to their canonical successor. This must run
+  // before the raw-data leak guard (which 404s `/data` and `/data/*`), and it
+  // mirrors the `_redirects` file that Cloudflare Pages serves in production.
+  app.use((req, res, next) => {
+    const pathname = req.path.length > 1 ? req.path.replace(/\/+$/, '') : req.path;
+    const legacyRedirect = LEGACY_REDIRECTS.find((redirect) => redirect.from === pathname);
+    if (!legacyRedirect) {
+      next();
+      return;
+    }
+    const qIdx = req.originalUrl.indexOf('?');
+    const search = qIdx !== -1 ? req.originalUrl.slice(qIdx) : '';
+    res.redirect(legacyRedirect.status, `${legacyRedirect.to}${search}`);
+  });
+
   // Explicit Helmet Security Headers & Content Security Policy
   // Allows Google AI Studio preview iframe embedding by default while blocking arbitrary third-party clickjacking frames.
   app.use(
@@ -2428,6 +2444,9 @@ export function createApp(options: CreateAppOptions) {
         res.redirect(301, `${pageOneMatch[1]}${search}`);
         return;
       }
+
+      // Permanently retired routes are handled by an earlier middleware so they
+      // take precedence over the raw-data leak guard (see LEGACY_REDIRECTS).
 
       const hasQuery = Object.keys(req.query).length > 0;
       const effectiveOrigin = resolveRequestSiteUrl(req);

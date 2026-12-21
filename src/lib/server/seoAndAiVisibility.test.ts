@@ -2840,6 +2840,18 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       assert.ok(!routes.exclude.some((p) => matches(p, '/badge/supabase-free-plan.svg')));
     });
 
+    it('emits the legacy redirect map into _redirects so retired pages 301 instead of 404', () => {
+      const redirectsPath = path.join(ROOT_DIR, 'dist-pages', '_redirects');
+      const redirects = fs.readFileSync(redirectsPath, 'utf-8');
+      assert.ok(
+        redirects.includes('/data /reports/free-tier-state-2026 301'),
+        '_redirects must 301 the retired /data dataset landing page'
+      );
+      assert.ok(redirects.includes('/index.html / 301'));
+      // Never redirect URLs that never existed — that would soften real 404 signals.
+      assert.ok(!redirects.includes('/dataset '), '_redirects must not invent redirects for never-live URLs');
+    });
+
     it('strictly gates i18n builds on reviewStatus=approved and emits reciprocal hreflang + sitemap', async () => {
       const i18n = await import('../seo/i18n.ts');
       const manifest = JSON.parse(
