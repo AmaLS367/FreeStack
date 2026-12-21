@@ -328,6 +328,17 @@ export function SiteFooter({ onNavigate, onOpenReport }: SiteFooterProps) {
                       GitHub Repository
                     </a>
                   </li>
+                  <li>
+                    <a
+                      href="https://glama.ai/mcp/connectors/com.thefreestack/catalog-search"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid="footer-glama-link"
+                      className="inline-flex items-center min-h-[26px] sm:min-h-[30px] py-0.5 font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[13.5px] text-midnight-mouth/90 hover:text-midnight-mouth hover:underline underline-offset-4"
+                    >
+                      Glama MCP Connector
+                    </a>
+                  </li>
                 </ul>
               </div>
 

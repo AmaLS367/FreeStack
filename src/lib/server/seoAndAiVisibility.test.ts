@@ -687,7 +687,7 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     }
   });
 
-  it('keeps footer column headings out of the h2 outline and links GitHub', () => {
+  it('keeps footer column headings out of the h2 outline and links GitHub and the Glama connector', () => {
     const html = renderToString(React.createElement(App));
     const footerStart = html.indexOf('<footer');
     assert.ok(footerStart > -1, 'App should render a footer');
@@ -696,6 +696,23 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
     assert.ok(
       footerHtml.includes('https://github.com/aniketkolse/FreeStack'),
       'Footer should link the GitHub repository'
+    );
+    assert.ok(
+      footerHtml.includes('https://glama.ai/mcp/connectors/com.thefreestack/catalog-search'),
+      'Footer should link the Glama MCP connector listing'
+    );
+
+    // Crawlers reading pre-rendered HTML without JavaScript need the same link.
+    const snapshot = buildRouteSsrSnapshot({
+      pathname: '/',
+      categories: CATEGORIES,
+      offers: ALL_OFFERS,
+      offerBySlug,
+      categoryBySlug,
+    });
+    assert.ok(
+      snapshot.includes('https://glama.ai/mcp/connectors/com.thefreestack/catalog-search'),
+      'SSR footer snapshot should include the Glama MCP connector link'
     );
   });
 
