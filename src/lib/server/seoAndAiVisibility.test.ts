@@ -2456,6 +2456,103 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       }
     });
 
+    it('renders expanded offer facts (all free limits, rules, validity) on every hub detail snapshot', () => {
+      const ctx = { categories: CATEGORIES, offers: ALL_OFFERS, offerBySlug, categoryBySlug };
+      const detailRoutes = [
+        ...ALTERNATIVE_HUBS.map((h) => `/alternatives/${h.slug}`),
+        ...COMPARISON_HUBS.map((h) => `/compare/${h.slug}`),
+        ...STACK_BLUEPRINTS.map((s) => `/stacks/${s.slug}`),
+      ];
+      for (const route of detailRoutes) {
+        const snap = buildRouteSsrSnapshot({ pathname: route, ...ctx });
+        const words = stripHtmlToWords(snap).length;
+        assert.ok(words >= 450, `${route} hub detail should have >= 450 words after enrichment, got ${words}`);
+      }
+
+      const altSnap = buildRouteSsrSnapshot({ pathname: '/alternatives/auth0', ...ctx });
+      assert.ok(altSnap.includes('Credit card'), 'alternatives detail must render the card rule');
+
+      const cmpSnap = buildRouteSsrSnapshot({ pathname: '/compare/render-vs-netlify', ...ctx });
+      assert.ok(cmpSnap.includes('Account'), 'compare matrix must include an Account row');
+      assert.ok(cmpSnap.includes('Valid'), 'compare matrix must include a Validity row');
+
+      const stackSnap = buildRouteSsrSnapshot({ pathname: '/stacks/ai-agent-mcp-app', ...ctx });
+      const stack = STACK_BLUEPRINTS.find((s) => s.slug === 'ai-agent-mcp-app');
+      assert.ok(stack, 'stack blueprint ai-agent-mcp-app must exist');
+      for (const layer of stack.layers) {
+        const offer = offerBySlug.get(layer.slug);
+        assert.ok(offer, `stack layer offer missing: ${layer.slug}`);
+        assert.ok(
+          stackSnap.includes(offer.classification.pricing_model.replace(/_/g, ' ')),
+          `stack detail missing pricing model for ${layer.slug}`
+        );
+      }
+    });
+
+    it('handles missing offers, empty free limits, null limit values, and unknown card rules on hub details', () => {
+      const ctx = { categories: CATEGORIES, offers: ALL_OFFERS, offerBySlug, categoryBySlug };
+      const baseOffer = offerBySlug.get('auth0-free-identity-platform');
+      assert.ok(baseOffer, 'fixture offer auth0-free-identity-platform must exist');
+
+      const emptyLimitsMap = new Map(offerBySlug);
+      emptyLimitsMap.set('auth0-free-identity-platform', {
+        ...baseOffer,
+        access: { ...baseOffer.access, free_limits: [] },
+      });
+      const emptyLimitsSnap = buildRouteSsrSnapshot({
+        pathname: '/alternatives/auth0',
+        ...ctx,
+        offerBySlug: emptyLimitsMap,
+      });
+      assert.ok(emptyLimitsSnap.includes('Free access tier'), 'empty free_limits must show fallback text');
+      assert.ok(!emptyLimitsSnap.includes('undefined'), 'snapshot must not print undefined');
+      assert.ok(!emptyLimitsSnap.includes('null'), 'snapshot must not print null');
+
+      const nullValueMap = new Map(offerBySlug);
+      nullValueMap.set('auth0-free-identity-platform', {
+        ...baseOffer,
+        access: {
+          ...baseOffer.access,
+          free_limits: [{ name: 'Mystery Quota', value: null, period: null }],
+        },
+      });
+      const nullValueSnap = buildRouteSsrSnapshot({
+        pathname: '/alternatives/auth0',
+        ...ctx,
+        offerBySlug: nullValueMap,
+      });
+      assert.ok(
+        nullValueSnap.includes('Mystery Quota: See official docs'),
+        'null free-limit value must render "See official docs"'
+      );
+
+      const unknownCardMap = new Map(offerBySlug);
+      unknownCardMap.set('auth0-free-identity-platform', {
+        ...baseOffer,
+        access: {
+          ...baseOffer.access,
+          requirements: { ...baseOffer.access.requirements, card_required: 'unknown' },
+        },
+      });
+      const unknownCardSnap = buildRouteSsrSnapshot({
+        pathname: '/alternatives/auth0',
+        ...ctx,
+        offerBySlug: unknownCardMap,
+      });
+      assert.ok(
+        unknownCardSnap.includes('Credit card: unknown'),
+        'unknown card rule must render literally as unknown'
+      );
+
+      const emptyOffersSnap = buildRouteSsrSnapshot({
+        pathname: '/alternatives/auth0',
+        ...ctx,
+        offerBySlug: new Map(),
+      });
+      assert.ok(emptyOffersSnap.includes('(0)'), 'matched count must reflect only matched offers');
+      assert.ok(!emptyOffersSnap.includes('/offer/'), 'missing offers must not render broken offer links');
+    });
+
     it('includes Free Stack disambiguation in WebSite alternateName and HOME_FAQ_ITEMS', () => {
       const homeMeta = resolveRouteMeta(
         '/',

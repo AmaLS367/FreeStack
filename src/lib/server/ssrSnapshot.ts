@@ -131,6 +131,92 @@ function renderOfferSummaryList(items: Offer[]): string {
   return `<ul>${listItems}</ul>`;
 }
 
+function formatFreeLimits(offer: Offer): string[] {
+  if (offer.access.free_limits.length === 0) return ['Free access tier'];
+  return offer.access.free_limits.map((limit) => {
+    const value =
+      limit.value === null || limit.value === undefined
+        ? 'See official docs'
+        : escapeHtmlText(String(limit.value));
+    const period = limit.period ? ` (${escapeHtmlText(limit.period)})` : '';
+    return `${escapeHtmlText(limit.name)}: ${value}${period}`;
+  });
+}
+
+function formatValidity(offer: Offer): string {
+  const type = offer.access.validity.type.replace(/_/g, ' ');
+  const duration = offer.access.validity.duration;
+  return duration ? `${type} (${duration})` : type;
+}
+
+function capText(value: string, max: number): string {
+  const chars = Array.from(value);
+  return chars.length > max ? `${chars.slice(0, max).join('')}…` : value;
+}
+
+function renderOfferExpandedList(items: Offer[]): string {
+  if (items.length === 0) return '';
+  const listItems = items
+    .map((offer) => {
+      const slug = encodeURIComponent(offer.identity.slug);
+      const name = escapeHtmlText(offer.identity.name);
+      const provider = escapeHtmlText(offer.identity.provider);
+      const desc = escapeHtmlText(capText(offer.description, 600));
+      const limits = formatFreeLimits(offer)
+        .map((limit) => `<li>${limit}</li>`)
+        .join('');
+      const req = offer.access.requirements;
+      const eligibilityParts = [
+        `Student access: ${escapeHtmlText(offer.eligibility.student_access.replace(/_/g, ' '))}`,
+        `Regions: ${escapeHtmlText(
+          offer.eligibility.regions.length > 0 ? offer.eligibility.regions.join(', ') : 'unknown'
+        )}`,
+      ];
+      if (offer.eligibility.region_limits) {
+        eligibilityParts.push(
+          `Region limits: ${escapeHtmlText(capText(offer.eligibility.region_limits, 300))}`
+        );
+      }
+      if (offer.eligibility.conditions) {
+        eligibilityParts.push(
+          `Conditions: ${escapeHtmlText(capText(offer.eligibility.conditions, 300))}`
+        );
+      }
+      const facts = [
+        `Pricing model: ${escapeHtmlText(offer.classification.pricing_model.replace(/_/g, ' '))}`,
+        `Credit card: ${escapeHtmlText(req.card_required.replace(/_/g, ' '))}`,
+        `Account: ${escapeHtmlText(req.account_required.replace(/_/g, ' '))}`,
+        `Validity: ${escapeHtmlText(formatValidity(offer))}`,
+        `Verification: ${escapeHtmlText(offer.verification.status)}${
+          offer.verification.last_verified_at
+            ? ` (last verified ${escapeHtmlText(offer.verification.last_verified_at)})`
+            : ''
+        }`,
+        `Category: ${escapeHtmlText(offer.classification.category)} / ${escapeHtmlText(offer.classification.subcategory)}`,
+        `Eligibility: ${eligibilityParts.join('; ')}`,
+      ];
+      if (req.payment_method_notes) {
+        facts.push(`Payment notes: ${escapeHtmlText(capText(req.payment_method_notes, 300))}`);
+      }
+      if (offer.access.restrictions.length > 0) {
+        facts.push(
+          `Key restrictions: ${escapeHtmlText(capText(offer.access.restrictions.join('; '), 300))}`
+        );
+      }
+      if (offer.classification.tags.length > 0) {
+        facts.push(`Tags: ${escapeHtmlText(offer.classification.tags.join(', '))}`);
+      }
+      if (isSafeExternalHttpsUrl(offer.links.official)) {
+        facts.push(
+          `Official source: <a href="${escapeHtmlAttr(offer.links.official)}" rel="noopener noreferrer">${provider}</a>`
+        );
+      }
+      return `<li><article><h3><a href="/offer/${slug}">${name}</a></h3><p>Provided by ${provider}. ${desc}</p><p>Free limits:</p><ul>${limits}</ul><p>${facts.join('. ')}.</p></article></li>`;
+    })
+    .join('');
+  return `<ul>${listItems}</ul>`;
+}
+
 function renderShortParagraphs(text: string): string {
   const sentences = text
     .split(/(?<=[.!?])\s+/)
@@ -947,7 +1033,7 @@ function renderAlternativeDetailSnapshot(
     `<h1>${escapeHtmlText(hub.heading)}</h1>`,
     `<p>${escapeHtmlText(hub.summary)}</p>`,
     `<section><h2>Editorial Selection Notes</h2><p>${escapeHtmlText(hub.editorialNote)} Every listed alternative is verified against primary provider documentation inside FreeStack so you can check real usage quotas, open-source licenses, and whether a credit card is needed before switching.</p></section>`,
-    `<section><h2>Verified Free ${escapeHtmlText(hub.targetName)} Alternatives (${matched.length})</h2>${renderOfferSummaryList(matched)}</section>`,
+    `<section><h2>Verified Free ${escapeHtmlText(hub.targetName)} Alternatives (${matched.length})</h2>${renderOfferExpandedList(matched)}</section>`,
     renderFaqSection(`Frequently Asked Questions — ${hub.targetName} Alternatives`, hub.faqs),
     `<section><h2>Explore More Free Alternative Guides</h2><ul>${otherHubs}</ul><p>Continue exploring <a href="/alternatives">all free alternatives</a>, <a href="/compare">head-to-head comparisons</a>, <a href="/stacks">$0 starter stacks</a>, and <a href="/collections">curated collections</a>.</p></section>`,
     `</main>`,
@@ -981,7 +1067,10 @@ function renderCompareDetailSnapshot(
       ? [
           `<tr><th>Pricing Model</th><td>${escapeHtmlText(left.classification.pricing_model.replace(/_/g, ' '))}</td><td>${escapeHtmlText(right.classification.pricing_model.replace(/_/g, ' '))}</td></tr>`,
           `<tr><th>Credit Card</th><td>${escapeHtmlText(left.access.requirements.card_required.replace(/_/g, ' '))}</td><td>${escapeHtmlText(right.access.requirements.card_required.replace(/_/g, ' '))}</td></tr>`,
+          `<tr><th>Account Required</th><td>${escapeHtmlText(left.access.requirements.account_required.replace(/_/g, ' '))}</td><td>${escapeHtmlText(right.access.requirements.account_required.replace(/_/g, ' '))}</td></tr>`,
+          `<tr><th>Validity</th><td>${escapeHtmlText(formatValidity(left))}</td><td>${escapeHtmlText(formatValidity(right))}</td></tr>`,
           `<tr><th>Verification Status</th><td>${escapeHtmlText(left.verification.status)}</td><td>${escapeHtmlText(right.verification.status)}</td></tr>`,
+          `<tr><th>Last Verified</th><td>${escapeHtmlText(left.verification.last_verified_at ?? '—')}</td><td>${escapeHtmlText(right.verification.last_verified_at ?? '—')}</td></tr>`,
           `<tr><th>Primary Free Limit</th><td>${escapeHtmlText(left.access.free_limits[0] ? `${left.access.free_limits[0].name}: ${String(left.access.free_limits[0].value ?? 'Free')}` : 'See official docs')}</td><td>${escapeHtmlText(right.access.free_limits[0] ? `${right.access.free_limits[0].name}: ${String(right.access.free_limits[0].value ?? 'Free')}` : 'See official docs')}</td></tr>`,
         ].join('')
       : '';
@@ -1000,7 +1089,7 @@ function renderCompareDetailSnapshot(
     tableRows && left && right
       ? `<section><h2>Side-by-Side Free Tier Matrix</h2><table><thead><tr><th>Attribute</th><th><a href="/offer/${encodeURIComponent(left.identity.slug)}">${escapeHtmlText(left.identity.name)}</a></th><th><a href="/offer/${encodeURIComponent(right.identity.slug)}">${escapeHtmlText(right.identity.name)}</a></th></tr></thead><tbody>${tableRows}</tbody></table></section>`
       : '',
-    `<section><h2>Detailed Listing Overviews</h2>${renderOfferSummaryList(pair)}</section>`,
+    `<section><h2>Detailed Listing Overviews</h2>${renderOfferExpandedList(pair)}</section>`,
     renderFaqSection(`Frequently Asked Questions — ${hub.heading}`, hub.faqs),
     `<section><h2>More Free Tier Comparisons</h2><ul>${more}</ul><p>Browse <a href="/compare">all comparisons</a>, <a href="/alternatives">free alternatives</a>, <a href="/stacks">$0 starter stacks</a>, and <a href="/collections">curated collections</a>.</p></section>`,
     `</main>`,
@@ -1030,7 +1119,7 @@ function renderStackDetailSnapshot(
     .map((layer) => {
       const offer = ctx.offerBySlug.get(layer.slug);
       return offer
-        ? `<li><h3>${escapeHtmlText(layer.role)}: <a href="/offer/${encodeURIComponent(offer.identity.slug)}">${escapeHtmlText(offer.identity.name)}</a></h3><p>${escapeHtmlText(layer.why)} Payment card rule: ${escapeHtmlText(offer.access.requirements.card_required.replace(/_/g, ' '))}.</p></li>`
+        ? `<li><h3>${escapeHtmlText(layer.role)}: <a href="/offer/${encodeURIComponent(offer.identity.slug)}">${escapeHtmlText(offer.identity.name)}</a></h3><p>${escapeHtmlText(layer.why)} Payment card rule: ${escapeHtmlText(offer.access.requirements.card_required.replace(/_/g, ' '))}. Pricing model: ${escapeHtmlText(offer.classification.pricing_model.replace(/_/g, ' '))}. Free limits: ${formatFreeLimits(offer).join('; ')}.</p></li>`
         : '';
     })
     .filter(Boolean)
