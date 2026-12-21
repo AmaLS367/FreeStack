@@ -13,45 +13,48 @@
     "resource_type": "software",
     "pricing_model": "freemium",
     "tags": [
-      "macOS",
-      "Screen memory",
-      "Local transcription",
-      "MCP",
-      "AI agents"
+      "os:macos",
+      "os:windows",
+      "screen-memory",
+      "local-transcription",
+      "mcp",
+      "ai-agents",
+      "knowledge-memory"
     ]
   },
-  "description": "macOS desktop app that gives your computer local photographic memory for you and your AI agents. Captures focused windows and runs local audio transcription on your Mac, stored on your computer by default. Works with Claude Code, Codex, or any MCP agent on the free plan.",
+  "description": "Desktop app for macOS 15+ on Apple Silicon and Windows 11 that gives your computer a local photographic memory: it records what was on your screen and transcribes what was said on calls, storing the history on your own machine by default. The bundled MCP server lets Claude Code, Codex or any MCP client search that history over stdio, with no network port and no API key.",
   "access": {
     "free_limits": [
       {
-        "name": "Free plan",
-        "value": "The full app on your computer: capture, search, and AI questions",
+        "name": "On-device capture, search and AI questions",
+        "value": "The full app runs locally on the free plan; history stays on your computer",
         "period": "ongoing"
       },
       {
-        "name": "Cloud storage on Free",
-        "value": "None (no cloud storage or sync)",
-        "period": null
+        "name": "MCP access for Claude Code, Codex and other MCP clients",
+        "value": "Included on the free plan; stdio transport, no API key",
+        "period": "ongoing"
       },
       {
-        "name": "MCP access",
-        "value": "Works with Claude Code, Codex, or any MCP agent on the free plan",
+        "name": "Cloud storage and sync",
+        "value": "Not included; paid plans only",
         "period": null
       }
     ],
     "requirements": {
       "account_required": "unknown",
       "card_required": "not_required",
-      "payment_method_notes": "The pricing page says the Free plan needs no card. It does not say whether an account is required."
+      "payment_method_notes": "The official pricing page states the Free plan needs no card. It does not state whether an account is required."
     },
     "validity": {
       "type": "ongoing",
       "duration": null,
-      "auto_renewal": null
+      "auto_renewal": "No subscription on the free plan."
     },
     "restrictions": [
-      "Paid plans add work write-ups on Mac and cloud storage for backups: Personal $12/mo, Professional $20/mo, Teams $30 per seat per month.",
-      "macOS 15+ on Apple Silicon, or Windows 11."
+      "Cloud backup storage and the on-Mac work write-ups are paid-plan features; the free plan captures, searches and answers on your own machine.",
+      "Requires macOS 15+ on Apple Silicon, or Windows 11, with screen recording permission enabled.",
+      "Captures only from install time onward; earlier screen or call history cannot be recovered."
     ]
   },
   "eligibility": {
@@ -73,15 +76,22 @@
         "id": "src-remynd-pricing",
         "url": "https://remyndai.com/pricing",
         "source_type": "official_pricing",
-        "checked_at": "2026-12-20",
+        "checked_at": "2026-12-21",
         "title": "ReMynd pricing"
       },
       {
         "id": "src-remynd-mcp",
         "url": "https://github.com/move37-com/remynd-mcp",
         "source_type": "official_docs",
-        "checked_at": "2026-12-20",
+        "checked_at": "2026-12-21",
         "title": "ReMynd MCP server README"
+      },
+      {
+        "id": "src-remynd-home",
+        "url": "https://remyndai.com",
+        "source_type": "official_docs",
+        "checked_at": "2026-12-21",
+        "title": "ReMynd product page"
       }
     ],
     "claims": [
@@ -90,7 +100,7 @@
         "field_path": "access.free_limits",
         "quote": "Free is the full app on your computer: capture, search, and AI questions. No card needed. No cloud storage or sync",
         "confidence": "high",
-        "notes": "Read from the live remyndai.com/pricing page on 2026-12-20."
+        "notes": "Verbatim from the live pricing page on 2026-12-21."
       },
       {
         "source_id": "src-remynd-pricing",
@@ -100,11 +110,11 @@
         "notes": null
       },
       {
-        "source_id": "src-remynd-pricing",
-        "field_path": "access.restrictions",
-        "quote": "Personal is $12/mo or $120/yr",
+        "source_id": "src-remynd-mcp",
+        "field_path": "access.free_limits",
+        "quote": "The server ships inside the ReMynd desktop app and speaks MCP over stdio. No network port, no API key.",
         "confidence": "high",
-        "notes": "Professional $20/mo or $200/yr; ReMynd Teams is $30 per seat per month."
+        "notes": "README introduction; supports the free-plan MCP access limit."
       },
       {
         "source_id": "src-remynd-mcp",
@@ -112,17 +122,31 @@
         "quote": "ReMynd for Mac (macOS 15+, Apple Silicon) or Windows 11.",
         "confidence": "high",
         "notes": null
+      },
+      {
+        "source_id": "src-remynd-mcp",
+        "field_path": "access.restrictions",
+        "quote": "Screen recording turned on, and some history recorded. ReMynd captures from the moment you install it. It can't recover earlier work.",
+        "confidence": "high",
+        "notes": null
+      },
+      {
+        "source_id": "src-remynd-home",
+        "field_path": "description",
+        "quote": "ReMynd remembers what was on your screen and what was said on your calls, and stores it on your computer by default.",
+        "confidence": "high",
+        "notes": "Product page headline paragraph, read on 2026-12-21."
       }
     ]
   },
   "verification": {
     "status": "verified",
-    "last_verified_at": "2026-12-20",
-    "notes": "Evidence quoted from the live official remyndai.com/pricing page and the official move37-com/remynd-mcp README on 2026-12-20. Self-submission by Tony Udotong, COO at ReMynd; maintainer review requested."
+    "last_verified_at": "2026-12-21",
+    "notes": "Free-plan limits, card rule, MCP access and OS requirements re-checked against the live remyndai.com/pricing page and the official move37-com/remynd-mcp README on 2026-12-21. Original submission by Tony Udotong, COO at ReMynd."
   },
   "metadata": {
     "created_at": "2026-12-20",
-    "updated_at": "2026-12-20",
+    "updated_at": "2026-12-21",
     "featured": false,
     "contributor": "uda-eth"
   }

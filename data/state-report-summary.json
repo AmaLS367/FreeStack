@@ -1,24 +1,24 @@
 {
-  "totalOffers": 8468,
-  "verifiedCount": 8272,
+  "totalOffers": 8469,
+  "verifiedCount": 8273,
   "needsReviewCount": 196,
   "cardRequiredCounts": {
-    "not_required": 8437,
+    "not_required": 8438,
     "required": 27,
     "unknown": 4
   },
   "phoneCounts": {
     "not_required": 0,
     "required": 2,
-    "unknown": 8466
+    "unknown": 8467
   },
   "kycCounts": {
     "not_required": 0,
     "required": 7,
-    "unknown": 8461
+    "unknown": 8462
   },
   "evidenceTypeCounts": {
-    "pricing_doc": 164,
+    "pricing_doc": 165,
     "docs": 1018,
     "github_repo": 7232,
     "other": 54
@@ -141,11 +141,11 @@
     {
       "slug": "productivity-collaboration",
       "name": "Productivity & Collaboration",
-      "total": 125,
-      "verified": 125,
+      "total": 126,
+      "verified": 126,
       "needsReview": 0,
-      "noCard": 125
+      "noCard": 126
     }
   ],
-  "latestVerifiedAt": "2026-12-20"
+  "latestVerifiedAt": "2026-12-21"
 }

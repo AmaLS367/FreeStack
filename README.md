@@ -165,7 +165,7 @@ Combine live-verified, no-credit-card building blocks straight from FreeStack ([
 
 ## 🔌 Consume FreeStack Programmatically (JSON Feeds & AI Discovery)
 
-FreeStack is deployed on **Cloudflare Pages** as **8,726 pre-rendered static HTML pages** plus fast, globally cached JSON and AI discovery feeds you can query directly from scripts, CLIs, or LLM agents:
+FreeStack is deployed on **Cloudflare Pages** as **8,727 pre-rendered static HTML pages** plus fast, globally cached JSON and AI discovery feeds you can query directly from scripts, CLIs, or LLM agents:
 
 ```bash
 # Fetch live catalog verification & quality metrics (8,273 / 8,469 verified)
@@ -249,7 +249,7 @@ cp .env.example .env
 npm run dev
 ```
 
-For **Cloudflare Pages** production static builds (outputs all `8,726` pre-rendered SEO pages, static search/detail shards, and `_headers` into `dist-pages/`):
+For **Cloudflare Pages** production static builds (outputs all `8,727` pre-rendered SEO pages, static search/detail shards, and `_headers` into `dist-pages/`):
 
 ```bash
 SITE_URL=https://thefreestack.com npm run build:pages
@@ -262,7 +262,7 @@ See [**DEPLOY.md**](./DEPLOY.md) for the exact Cloudflare Pages Git settings, `t
 | Script | What It Does |
 | :--- | :--- |
 | `npm run dev` | Starts local Express + Vite development server on port `3000` |
-| `npm run build:pages` | Builds the complete Cloudflare Pages static site (`dist-pages/`): `8,726` pre-rendered SEO HTML pages, static search index, 200 detail shards, `sitemap.xml`, `llms.txt`, `changelog.xml` & strict CSP `_headers` |
+| `npm run build:pages` | Builds the complete Cloudflare Pages static site (`dist-pages/`): `8,727` pre-rendered SEO HTML pages, static search index, 200 detail shards, `sitemap.xml`, `llms.txt`, `changelog.xml` & strict CSP `_headers` |
 | `npm run build` | Builds the local Node/Express production bundle (`dist/`, `dist-server/server.js`) & Brotli/Gzip companions |
 | `npm run start:prod` | Runs the compiled local Node server (`node dist-server/server.js`) |
 | `npm run verify` | Full release gate: `lint` + `test` (`155` tests) + `validate:data` (`8,469` offers) + `build` + `perf:check` |
@@ -297,7 +297,7 @@ Before opening a Pull Request:
 
 ## 🔒 Security, Performance, Privacy & Cloudflare Pages Edge Hosting
 
-- **Cloudflare Pages Global Edge Delivery (`dist-pages/`)**: Pre-renders all `8,726` canonical HTML pages with `FAQPage` + `BreadcrumbList` JSON-LD, zero-CLS inlined route data, `X-Robots-Tag` crawl controls, and 1-year immutable edge caching on `/assets/*`, `/logos/*`, and `/fonts/*` (`0` cold starts, unlimited free bandwidth).
+- **Cloudflare Pages Global Edge Delivery (`dist-pages/`)**: Pre-renders all `8,727` canonical HTML pages with `FAQPage` + `BreadcrumbList` JSON-LD, zero-CLS inlined route data, `X-Robots-Tag` crawl controls, and 1-year immutable edge caching on `/assets/*`, `/logos/*`, and `/fonts/*` (`0` cold starts, unlimited free bandwidth).
 - **Automated Security Pipeline (4 GitHub Actions Workflows)**: Continuous `CI` (lint, `155` tests, catalog validation, orphan-link check, build, perf budgets, npm audit), **CodeQL Static Analysis**, **Gitleaks Secret Scanning**, and scheduled **Link Checks**.
 - **Strict Performance Budgets**: First-load JS within the enforced `< 150 KB` gzip budget, a compact home data bootstrap payload, `0` third-party network requests, and every provider logo in `public/logos/` kept strictly `<= 5 KB`.
 - **Zero Cookies, Zero Trackers & Zero-`unsafe-inline` CSP**: Variable fonts (`@fontsource-variable/*`) and all `1,900+` logos (`/logos/*`) are self-hosted on-origin under a strict hash-based Content Security Policy (`default-src 'self'`, `script-src 'self'`, `img-src 'self' data: blob:`, `frame-ancestors 'none'`), `HSTS preload`, and `X-Frame-Options: DENY` enforced via generated `dist-pages/_headers`.

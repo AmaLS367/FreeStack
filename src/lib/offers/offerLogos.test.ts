@@ -240,7 +240,7 @@ test('Databases & Backend category contains 126 verified offers across 10 subcat
   );
 });
 
-test('Security & Networking category contains 126 verified offers across 10 subcategories ordered from Most Popular to Least Popular by default', async () => {
+test('Security & Networking category contains 125 verified offers across 10 subcategories ordered from Most Popular to Least Popular by default', async () => {
   const { filterAndSortOffers, DEFAULT_FILTER_STATE } = await import('../filters/filterOffers');
   const offers = loadOffersFromDisk();
   const secNet = offers.filter((o) => o.classification.category === 'security-networking');
