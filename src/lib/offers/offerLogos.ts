@@ -33,6 +33,7 @@ const SLUG_TO_LOGO_PATH: Record<string, string> = {
   'llm7-io-anonymous-free-gateway': '/logos/brand-llm7.svg',
   'groq-cloud-free-tier': '/logos/groq.svg',
   'hugging-face-hub-spaces': '/logos/huggingface.svg',
+  'amafloat-local-inference': '/logos/amafloat.webp',
   'ollama-local-models': '/logos/ollama.webp',
   'google-colab-free-gpu-notebooks': '/logos/brand-colab.svg',
   'siliconflow-free-open-models-api': '/logos/brand-siliconflow.webp',

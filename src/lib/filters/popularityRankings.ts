@@ -730,6 +730,7 @@ export const CATEGORY_POPULARITY_SEQUENCES: Record<CategorySlug, readonly string
     'maxgrowth-ai-search-tools',
     'kunavo-api-error-diagnoser',
     'agnost-ai-agent-evals',
+    'amafloat-local-inference',
   ],
 
   'security-networking': [
